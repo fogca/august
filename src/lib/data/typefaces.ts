@@ -399,9 +399,9 @@ const HUMORIST_TESTER_LINES: TesterLine[] = [
  *  request — "Regularで少し小さく、デフォで少し長めの文章で記号とか通貨とかも
  *  出るような文章"): an invented boutique's notice, full of prices, signs and
  *  punctuation. No accented letters or © — the face has neither — and no ™,
- *  which VF06 sets as two full-size capitals. VF06 draws only some of the signs;
- *  the currency signs and most others here are among the 46 being added
- *  (Qutis/Export/symbols/), and are set in Norma until a build with them ships. */
+ *  which the face sets as two full-size capitals. Since VF08 (2026-11-29, with
+ *  the 46 signs built in Qutis/Export/symbols/) every character here is Gigi's
+ *  own; before, the currency signs and most others were set in Norma. */
 const GIGI_TESTER_TEXT =
 	'“Chic,” she said — «very chic». The atelier opens Monday–Saturday (10:00–19:30) at No. 24, ' +
 	'2nd floor. A silk scarf is €180, a card case £95 and the eau de parfum ¥18,700 / $128.50 ' +
@@ -414,9 +414,9 @@ const GIGI_TESTER_TEXT =
  *  Added 2026-11-26 at the user's request, from a screenshot of the tester
  *  ("こういう感じにして"), with the dictionary sense of "quaint", the face's name
  *  then; new words 2026-11-27, at the user's request, and the same day new
- *  line breaks. AND EFFORTLESSLY, the longest, is 8.83em in Bold (8.96em in
- *  Black; VF06), so the three lines hold in either at 150px on a 1440px screen
- *  and at 42px on a 390px phone. The five weight rows follow. */
+ *  line breaks. AND EFFORTLESSLY, the longest, is 8.60em in Bold (8.97em in
+ *  Black; VF08, respaced), so the three lines hold in either at 150px on a
+ *  1440px screen and at 42px on a 390px phone. The five weight rows follow. */
 const GIGI_TESTER_LINES: TesterLine[] = [
 	{
 		text: 'CHIC, GRACEFUL\nAND EFFORTLESSLY\nREFINED',
