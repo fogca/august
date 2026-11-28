@@ -395,6 +395,21 @@ const HUMORIST_TESTER_LINES: TesterLine[] = [
 	{ text: aliceText(6), wght: 450, sizeDesktop: 14, sizeMobile: 13, lineHeight: 1.4, columns: 3 }
 ];
 
+/** The running text under Gigi Sans's opening line (2026-11-29, at the user's
+ *  request — "Regularで少し小さく、デフォで少し長めの文章で記号とか通貨とかも
+ *  出るような文章"): an invented boutique's notice, full of prices, signs and
+ *  punctuation. No accented letters or © — the face has neither — and no ™,
+ *  which VF06 sets as two full-size capitals. VF06 draws only some of the signs;
+ *  the currency signs and most others here are among the 46 being added
+ *  (Qutis/Export/symbols/), and are set in Norma until a build with them ships. */
+const GIGI_TESTER_TEXT =
+	'“Chic,” she said — «very chic». The atelier opens Monday–Saturday (10:00–19:30) at No. 24, ' +
+	'2nd floor. A silk scarf is €180, a card case £95 and the eau de parfum ¥18,700 / $128.50 ' +
+	'online — 15% off for members* & free delivery over $200.\n' +
+	'Refills cost just 50¢ per 10 ml: 3 × 40 ml = 120 ml, best kept below 25°C (±2°). ' +
+	'Questions? ¡Hola! Write to hello@atelier.example, ask at desk #7, or see §4 [Terms] of the ' +
+	'Gigi Club…';
+
 /** Gigi Sans's opening tester line: three centred lines in capitals, Bold.
  *  Added 2026-11-26 at the user's request, from a screenshot of the tester
  *  ("こういう感じにして"), with the dictionary sense of "quaint", the face's name
@@ -409,7 +424,8 @@ const GIGI_TESTER_LINES: TesterLine[] = [
 		sizeDesktop: 150,
 		sizeMobile: 42,
 		lineHeight: 1
-	}
+	},
+	{ text: GIGI_TESTER_TEXT, wght: 400, sizeDesktop: 48, sizeMobile: 24, lineHeight: 1.2 }
 ];
 
 /** Running text for Maxa's Type Tester (2026-11-09, at the user's request —
