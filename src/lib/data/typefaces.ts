@@ -398,8 +398,8 @@ const HUMORIST_TESTER_LINES: TesterLine[] = [
 /** The running text under Gigi Sans's opening line (2026-11-29, at the user's
  *  request — "Regularで少し小さく、デフォで少し長めの文章で記号とか通貨とかも
  *  出るような文章"): an invented boutique's notice, full of prices, signs and
- *  punctuation. No accented letters or © — the face has neither — and no ™,
- *  which the face sets as two full-size capitals. Since VF08 (2026-11-29, with
+ *  punctuation. No accented letters (the face has them only since VF09) or ©
+ *  (it has none), and no ™, which the face sets as two full-size capitals. Since VF08 (2026-11-29, with
  *  the 46 signs built in Qutis/Export/symbols/) every character here is Gigi's
  *  own; before, the currency signs and most others were set in Norma. */
 const GIGI_TESTER_TEXT =
