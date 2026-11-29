@@ -401,8 +401,8 @@ const HUMORIST_TESTER_LINES: TesterLine[] = [
  *  出るような文章"): an invented boutique's notice, full of prices, signs and
  *  punctuation, and since later that day of accented words too ("発音記号なども
  *  含めたテスターに"; VF09 added the Western European accented letters). Every
- *  character is in VF09. Not in the face yet, so kept out: Æ æ Œ œ Ø ø (ß only
- *  since VF10), and
+ *  character is in VF09. Not in the face then, so kept out: Æ æ Œ œ Ø ø (in it
+ *  since VF12) and ß (since VF10); the text has not been changed to use them. Nor
  *  the phonetic alphabet. No ™, which the face sets as two full-size capitals. */
 const GIGI_TESTER_TEXT =
 	'“Très chic,” she said — «vraiment élégant». The atelier opens Monday–Saturday (10:00–19:30) ' +
@@ -712,13 +712,13 @@ export const TYPEFACES: Typeface[] = [
 		testerLines: GIGI_TESTER_LINES,
 		// The particulars, on the page since 2026-11-29 (at the user's request —
 		// "Gigi Sansも詳細・スペック(グリフ数や対応言語数)など記載して。実際互換性の
-		// とれてるグリフのみ正直に"). Measured from the shipped GigiSans-VF11: the
-		// 201 characters it maps (space aside; 8 are combining accents), every one
+		// とれてるグリフのみ正直に"). Measured from the shipped GigiSans-VF12: the
+		// 207 characters it maps (space aside; 8 are combining accents), every one
 		// checked to change with the weight axis — a glyph the masters do not
 		// agree on is left out of the build, so is not counted. Languages:
 		// Hyperglot 0.7.3, base support, validity=verified, as Humorist's.
-		// German counts since VF10 (ß); French (Æ Œ) and Danish (Æ Ø) are not
-		// among them yet.
+		// German counts since VF10 (ß); French, Danish and Norwegian since VF12
+		// (Æ Ø Œ æ ø œ).
 		// With the next build: redo these, and gigiOverview.ts with
 		// docs/gen_humorist_overview.py.
 		info: {
@@ -726,8 +726,8 @@ export const TYPEFACES: Typeface[] = [
 			release: 'TBD',
 			collection: '5 weights',
 			formats: 'OTF, TTF, WOFF2',
-			glyphs: '201',
-			languages: '80'
+			glyphs: '207',
+			languages: '83'
 		},
 		overview: { groups: GIGI_GLYPH_GROUPS, metrics: GIGI_METRICS },
 		information: { features: GIGI_FEATURES, languages: GIGI_LANGUAGES },

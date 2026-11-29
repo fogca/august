@@ -14,7 +14,7 @@ export const GIGI_GLYPH_GROUPS: GlyphGroup[] = [
 	{ title: 'Figures', chars: '0123456789' },
 	{ title: 'Punctuation', chars: '!"#%&\'()*,-./:;?@[\\]_{}¡§«¶·»¿–—‘’‚“”„†‡•…‰‹›' },
 	{ title: 'Symbols', chars: '$+<=>^`|~¢£¥¦¨©¬®¯°±´¸×÷˚˜€™−' },
-	{ title: 'Other Letters', chars: 'ßıˆ' },
+	{ title: 'Other Letters', chars: 'ÆØßæøıŒœˆ' },
 ];
 
 /** hhea ascent / descent: what the browser sets the line box from (os/2 typo: 750 / -250). */
@@ -49,9 +49,11 @@ export const GIGI_LANGUAGES: string[] = [
 	'Chiga',
 	'Cornish',
 	'Corsican',
+	'Danish',
 	'Eastern Arrernte',
 	'Eastern Oromo',
 	'Fijian',
+	'French',
 	'Friulian',
 	'German',
 	'Gheg Albanian',
@@ -81,6 +83,7 @@ export const GIGI_LANGUAGES: string[] = [
 	'Neapolitan',
 	'Nobiin',
 	'North Ndebele',
+	'Norwegian',
 	'Nyankole',
 	'Orma',
 	'Pampanga',
