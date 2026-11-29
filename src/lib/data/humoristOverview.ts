@@ -1,5 +1,5 @@
 // Generated from the shipped Ango VF (the face sold as PF Humorist) by
-// docs/gen_humorist_overview.py — the encoded characters by group, the vertical metrics and the
+// docs/gen_humorist_overview.py — the encoded characters by Unicode block, the vertical metrics and the
 // Hyperglot language list (0.7.3, base support, validity=verified: the same
 // method and thresholds as the spec table's language count). Regenerate whenever
 // the shipped VF changes; do not edit by hand.
@@ -17,14 +17,16 @@ export interface MetricLine {
 }
 
 export const HUMORIST_GLYPH_GROUPS: GlyphGroup[] = [
-	{ title: 'Latin Uppercase', chars: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ' },
-	{ title: 'Latin Lowercase', chars: 'abcdefghijklmnopqrstuvwxyz' },
-	{ title: 'Accented Latin Uppercase', chars: 'ÀÁÂÃÄÅÇÈÉÊËÌÍÎÏÑÒÓÔÕÖÙÚÛÜÝĀĒĪŌŠŪŸŽ' },
-	{ title: 'Accented Latin Lowercase', chars: 'àáâãäåçèéêëìíîïñòóôõöùúûüýÿāēīōšūž' },
-	{ title: 'Figures', chars: '0123456789²³¹¼½¾⁴' },
-	{ title: 'Punctuation', chars: '!"#%&\'()*,-./:;?[\\]_{}¡§«¶·»¿–—‘’‚“”„•…‰‹›' },
-	{ title: 'Symbols', chars: '$+<=>^`|~¢¥¦¨©¬®¯°±´¸×÷˜⁄€™−' },
-	{ title: 'Other Letters', chars: 'µºÆÐØÞæðøþıŒœƒˆ' },
+	{ title: 'Basic Latin', chars: '!"#$%&\'()*+,-./0123456789:;<=>?ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~' },
+	{ title: 'Latin-1 Supplement', chars: '¡¢¤¥¦§¨©ª«¬®¯°±²³´µ¶·¸¹º»¼½¾¿ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖ×ØÙÚÛÜÝÞàáâãäåæçèéêëìíîïðñòóôõö÷øùúûüýþÿ' },
+	{ title: 'Latin Extended-A', chars: 'ĀāĒēĪīıŌōŒœŠšŪūŸŽž' },
+	{ title: 'Latin Extended-B', chars: 'ƒ' },
+	{ title: 'Spacing Modifier Letters', chars: 'ˆ˜' },
+	{ title: 'General Punctuation', chars: '–—‘’‚“”„†‡•…‰‹›⁄' },
+	{ title: 'Superscripts and Subscripts', chars: '⁴' },
+	{ title: 'Currency Symbols', chars: '€' },
+	{ title: 'Letterlike Symbols', chars: '™' },
+	{ title: 'Mathematical Operators', chars: '−' },
 ];
 
 /** hhea ascent / descent: what the browser sets the line box from (os/2 typo: 800 / -200). */

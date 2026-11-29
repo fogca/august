@@ -1,8 +1,11 @@
 <!-- Glyph Overview, after Kontrapunkt Type's: a style switch and a "Show
      metrics" toggle, then — left — one glyph set huge with the font's vertical
      metrics ruled across it, and — right — the encoded characters in boxed
-     grids by group, any of which can be picked. Everything shown is the
-     shipped font's own (see $lib/data/humoristOverview.ts).
+     grids, one per Unicode block (since 2026-11-30, after CAST's Franco Stone
+     page), any of which can be picked. All blocks show at once, and from
+     tablet width up the big glyph stays on screen while they scroll past.
+     Everything shown is the shipped font's own (see
+     $lib/data/humoristOverview.ts).
 
      The big glyph's box is exactly the font's line box: line-height is
      (ascender - descender) / 1000, so the baseline sits `ascender` units below
@@ -25,19 +28,17 @@
 
 	let { name, weights, groups, metrics }: Props = $props();
 
-	/** How many groups show before "Show full character set". */
-	const FIRST_GROUPS = 4;
+	/** The glyph on the stage until one is picked ("!" comes first in Basic Latin). */
+	const DEFAULT_CHAR = 'A';
 
 	const defaultWeight = $derived(weights.find((w) => w.label === 'Regular') ?? weights[0]);
 	let weightId = $state<number | null>(null);
 	const weight = $derived(weights.find((w) => w.id === weightId) ?? defaultWeight);
 
 	let picked = $state<string | null>(null);
-	const selected = $derived(picked ?? groups[0]?.chars[0] ?? 'A');
+	const selected = $derived(picked ?? DEFAULT_CHAR);
 
 	let showMetrics = $state(true);
-	let showFull = $state(false);
-	const visibleGroups = $derived(showFull ? groups : groups.slice(0, FIRST_GROUPS));
 
 	const ascender = $derived(metrics[0]?.value ?? 1000);
 	const descender = $derived(metrics[metrics.length - 1]?.value ?? -200);
@@ -155,7 +156,7 @@
 		</div>
 
 		<div class="GlyphOverview__sets">
-			{#each visibleGroups as g (g.title)}
+			{#each groups as g (g.title)}
 				<div class="GlyphOverview__group">
 					<p class="GlyphOverview__groupTitle">{g.title}</p>
 					<div
@@ -178,12 +179,6 @@
 					</div>
 				</div>
 			{/each}
-
-			{#if groups.length > FIRST_GROUPS}
-				<button type="button" class="GlyphOverview__more" onclick={() => (showFull = !showFull)}>
-					{showFull ? 'Show fewer characters' : 'Show full character set'}
-				</button>
-			{/if}
 		</div>
 	</div>
 </section>
@@ -270,6 +265,20 @@
 	/* ── The big glyph with its metrics ── */
 	.GlyphOverview__stage {
 		container-type: inline-size;
+	}
+
+	/* Beside the characters the stage pins below the Header while they scroll.
+	   Its width, and so the square's height, is capped by the screen's height:
+	   a short window still shows the whole square. */
+	@media (min-width: 768px) {
+		.GlyphOverview__stage {
+			--pin-top: calc(var(--header-bar-h) + 16px);
+			position: sticky;
+			top: var(--pin-top);
+			align-self: start;
+			width: 100%;
+			max-width: calc(100vh - var(--pin-top) - 16px);
+		}
 	}
 
 	/* The square: as wide as the stage, as tall as it is wide, framed. Inside, the
@@ -421,17 +430,5 @@
 
 	.GlyphOverview__cell.is-selected {
 		background: color-mix(in srgb, var(--color-text) 14%, transparent);
-	}
-
-	.GlyphOverview__more {
-		justify-self: start;
-		padding: 5px 14px;
-		border: 1px solid var(--color-text);
-		border-radius: 999px;
-		background: transparent;
-		color: var(--color-text);
-		font-size: 14px;
-		line-height: 1.3;
-		cursor: pointer;
 	}
 </style>

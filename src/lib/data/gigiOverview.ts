@@ -1,5 +1,5 @@
 // Generated from the shipped Gigi Sans VF (PF Gigi Sans) by
-// docs/gen_humorist_overview.py — the encoded characters by group, the vertical metrics and the
+// docs/gen_humorist_overview.py — the encoded characters by Unicode block, the vertical metrics and the
 // Hyperglot language list (0.7.3, base support, validity=verified: the same
 // method and thresholds as the spec table's language count). Regenerate whenever
 // the shipped VF changes; do not edit by hand.
@@ -7,14 +7,14 @@
 import type { GlyphGroup, MetricLine } from './humoristOverview.js';
 
 export const GIGI_GLYPH_GROUPS: GlyphGroup[] = [
-	{ title: 'Latin Uppercase', chars: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ' },
-	{ title: 'Latin Lowercase', chars: 'abcdefghijklmnopqrstuvwxyz' },
-	{ title: 'Accented Latin Uppercase', chars: 'ÀÁÂÃÄÅÇÈÉÊËÌÍÎÏÑÒÓÔÕÖÙÚÛÜÝŸ' },
-	{ title: 'Accented Latin Lowercase', chars: 'àáâãäåçèéêëìíîïñòóôõöùúûüýÿ' },
-	{ title: 'Figures', chars: '0123456789' },
-	{ title: 'Punctuation', chars: '!"#%&\'()*,-./:;?@[\\]_{}¡§«¶·»¿–—‘’‚“”„†‡•…‰‹›' },
-	{ title: 'Symbols', chars: '$+<=>^`|~¢£¥¦¨©¬®¯°±´¸×÷˚˜€™−' },
-	{ title: 'Other Letters', chars: 'ÆØßæøıŒœˆ' },
+	{ title: 'Basic Latin', chars: '!"#$%&\'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~' },
+	{ title: 'Latin-1 Supplement', chars: '¡¢£¥¦§¨©«¬®¯°±´¶·¸»¿ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÑÒÓÔÕÖ×ØÙÚÛÜÝßàáâãäåæçèéêëìíîïñòóôõö÷øùúûüýÿ' },
+	{ title: 'Latin Extended-A', chars: 'ıŒœŸ' },
+	{ title: 'Spacing Modifier Letters', chars: 'ˆ˚˜' },
+	{ title: 'General Punctuation', chars: '–—‘’‚“”„†‡•…‰‹›' },
+	{ title: 'Currency Symbols', chars: '€' },
+	{ title: 'Letterlike Symbols', chars: '™' },
+	{ title: 'Mathematical Operators', chars: '−' },
 ];
 
 /** hhea ascent / descent: what the browser sets the line box from (os/2 typo: 750 / -250). */

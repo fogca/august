@@ -1,5 +1,5 @@
 """Generate src/lib/data/humoristOverview.ts from the shipped Ango VF (the face
-sold as PF Humorist): the encoded glyphs by group, the vertical metrics and
+sold as PF Humorist): the encoded glyphs by Unicode block, the vertical metrics and
 the Hyperglot language list. Run from anywhere:
 
     python3 docs/gen_humorist_overview.py <path to Ango-VF*.woff2> <out .ts>
@@ -25,32 +25,46 @@ os2, hhea, post = font['OS/2'], font['hhea'], font['post']
 chars = [chr(cp) for cp in sorted(cmap) if cp > 0x20 and cp != 0xA0 and unicodedata.category(chr(cp)) not in ('Cc', 'Cf')]  # Cf: soft hyphen has no ink to show
 
 
-def base_letter(c):
-    d = unicodedata.normalize('NFD', c)
-    return d[0] if len(d) > 1 and d[0].isascii() and d[0].isalpha() else None
+# Grouped by Unicode block, as type foundries' character maps do (2026-11-30,
+# after CAST's Franco Stone page): block name by first and last code point.
+BLOCKS = [
+    (0x0000, 0x007F, 'Basic Latin'),
+    (0x0080, 0x00FF, 'Latin-1 Supplement'),
+    (0x0100, 0x017F, 'Latin Extended-A'),
+    (0x0180, 0x024F, 'Latin Extended-B'),
+    (0x0250, 0x02AF, 'IPA Extensions'),
+    (0x02B0, 0x02FF, 'Spacing Modifier Letters'),
+    (0x0300, 0x036F, 'Combining Diacritical Marks'),
+    (0x0370, 0x03FF, 'Greek and Coptic'),
+    (0x0400, 0x04FF, 'Cyrillic'),
+    (0x1E00, 0x1EFF, 'Latin Extended Additional'),
+    (0x2000, 0x206F, 'General Punctuation'),
+    (0x2070, 0x209F, 'Superscripts and Subscripts'),
+    (0x20A0, 0x20CF, 'Currency Symbols'),
+    (0x2100, 0x214F, 'Letterlike Symbols'),
+    (0x2150, 0x218F, 'Number Forms'),
+    (0x2190, 0x21FF, 'Arrows'),
+    (0x2200, 0x22FF, 'Mathematical Operators'),
+    (0x25A0, 0x25FF, 'Geometric Shapes'),
+    (0xE000, 0xF8FF, 'Private Use Area'),
+    (0xFB00, 0xFB4F, 'Alphabetic Presentation Forms'),
+]
 
 
-groups = {
-    'Latin Uppercase': [], 'Latin Lowercase': [],
-    'Accented Latin Uppercase': [], 'Accented Latin Lowercase': [],
-    'Figures': [], 'Punctuation': [], 'Symbols': [], 'Marks': [], 'Other Letters': [],
-}
+def block_name(c):
+    cp = ord(c)
+    for first, last, name in BLOCKS:
+        if first <= cp <= last:
+            return name
+    sys.exit(f'U+{cp:04X} is in no listed block: add its block to BLOCKS')
+
+
+# Combining marks are left out: on their own they have no base to sit on.
+# chars is in code point order, so the groups come out in block order.
+groups = {}
 for c in chars:
-    cat = unicodedata.category(c)
-    if c.isascii() and c.isalpha():
-        groups['Latin Uppercase' if c.isupper() else 'Latin Lowercase'].append(c)
-    elif cat in ('Lu', 'Ll') and base_letter(c):
-        groups['Accented Latin Uppercase' if cat == 'Lu' else 'Accented Latin Lowercase'].append(c)
-    elif cat.startswith('N'):
-        groups['Figures'].append(c)
-    elif cat.startswith('P'):
-        groups['Punctuation'].append(c)
-    elif cat.startswith('S'):
-        groups['Symbols'].append(c)
-    elif cat.startswith('M'):
-        groups['Marks'].append(c)
-    else:
-        groups['Other Letters'].append(c)
+    if not unicodedata.category(c).startswith('M'):
+        groups.setdefault(block_name(c), []).append(c)
 
 # GPOS feature tags -> the names a reader knows them by
 gpos = sorted({fr.FeatureTag for fr in font['GPOS'].table.FeatureList.FeatureRecord}) if 'GPOS' in font else []
@@ -79,7 +93,7 @@ if not humorist:
 lines = []
 source = 'Ango VF (the face sold as PF Humorist)' if humorist else 'Gigi Sans VF (PF Gigi Sans)'
 lines.append(f"// Generated from the shipped {source} by")
-lines.append("// docs/gen_humorist_overview.py — the encoded characters by group, the vertical metrics and the")
+lines.append("// docs/gen_humorist_overview.py — the encoded characters by Unicode block, the vertical metrics and the")
 lines.append("// Hyperglot language list (0.7.3, base support, validity=verified: the same")
 lines.append("// method and thresholds as the spec table's language count). Regenerate whenever")
 lines.append("// the shipped VF changes; do not edit by hand.")
@@ -101,10 +115,8 @@ else:
     lines.append("import type { GlyphGroup, MetricLine } from './humoristOverview.js';")
     lines.append('')
 lines.append('export const ' + prefix + '_GLYPH_GROUPS: GlyphGroup[] = [')
-# Combining marks are left out: on their own they have no base to sit on.
 for title, cs in groups.items():
-    if cs and title != 'Marks':
-        lines.append(f"\t{{ title: {js(title)}, chars: {js(''.join(cs))} }},")
+    lines.append(f"\t{{ title: {js(title)}, chars: {js(''.join(cs))} }},")
 lines.append('];')
 lines.append('')
 lines.append(f'/** hhea ascent / descent: what the browser sets the line box from (os/2 typo: {os2.sTypoAscender} / {os2.sTypoDescender}). */')
@@ -123,4 +135,4 @@ for n in languages:
     lines.append(f'\t{js(n)},')
 lines.append('];')
 open(out_path, 'w', encoding='utf-8').write('\n'.join(lines) + '\n')
-print('glyphs', len(chars), {k: len(v) for k, v in groups.items() if v}, 'features', features, 'languages', len(languages), 'hhea', hhea.ascent, hhea.descent, 'typo', os2.sTypoAscender, os2.sTypoDescender, 'fsSelection bit7', bool(os2.fsSelection & (1 << 7)))
+print('glyphs', len(chars), {k: len(v) for k, v in groups.items()}, 'features', features, 'languages', len(languages), 'hhea', hhea.ascent, hhea.descent, 'typo', os2.sTypoAscender, os2.sTypoDescender, 'fsSelection bit7', bool(os2.fsSelection & (1 << 7)))
