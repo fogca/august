@@ -1,5 +1,5 @@
 """Generate src/lib/data/humoristOverview.ts from the shipped Ango VF (the face
-sold as PF Humorist): the encoded glyphs by Unicode block, the vertical metrics and
+sold as PF Humorist): the encoded glyphs by Unicode block and by OpenType feature, the vertical metrics and
 the Hyperglot language list. Run from anywhere:
 
     python3 docs/gen_humorist_overview.py <path to Ango-VF*.woff2> <out .ts>
@@ -67,6 +67,41 @@ for c in chars:
     if not unicodedata.category(c).startswith('M'):
         groups.setdefault(block_name(c), []).append(c)
 
+# Substitution features with no look of their own to show: they build or
+# localise glyphs behind the reader's back.
+HIDDEN_FEATURES = {'ccmp', 'locl'}
+SINGLE_SUBST, EXTENSION_SUBST = 1, 7
+
+
+def single_substitutions(lookup, tag):
+    """The glyph -> glyph mapping of a lookup; stops at any other kind."""
+    mapping = {}
+    for table in lookup.SubTable:
+        kind = lookup.LookupType
+        if kind == EXTENSION_SUBST:
+            kind, table = table.ExtensionLookupType, table.ExtSubTable
+        if kind != SINGLE_SUBST:
+            sys.exit(f'{tag}: GSUB lookup type {kind} is not handled: add it here and to GlyphOverview.svelte')
+        mapping.update(table.mapping)
+    return mapping
+
+
+def feature_characters():
+    """{tag: the listed characters whose glyph the feature swaps}."""
+    if 'GSUB' not in font:
+        return {}
+    table = font['GSUB'].table
+    changed = {}
+    for record in table.FeatureList.FeatureRecord:
+        tag = record.FeatureTag
+        if tag in HIDDEN_FEATURES:
+            continue
+        for index in record.Feature.LookupListIndex:
+            swapped = single_substitutions(table.LookupList.Lookup[index], tag)
+            changed.setdefault(tag, set()).update(c for c in chars if cmap[ord(c)] in swapped)
+    return {tag: sorted(found) for tag, found in sorted(changed.items()) if found}
+
+
 # GPOS feature tags -> the names a reader knows them by
 gpos = sorted({fr.FeatureTag for fr in font['GPOS'].table.FeatureList.FeatureRecord}) if 'GPOS' in font else []
 gsub = sorted({fr.FeatureTag for fr in font['GSUB'].table.FeatureList.FeatureRecord}) if 'GSUB' in font else []
@@ -104,6 +139,9 @@ if humorist:
     lines.append('\ttitle: string;')
     lines.append('\t/** The characters, in code point order. */')
     lines.append('\tchars: string;')
+    lines.append("\t/** An OpenType feature's group (its tag): the characters it changes, shown")
+    lines.append('\t *  with it switched on. */')
+    lines.append('\tfeature?: string;')
     lines.append('}')
     lines.append('')
     lines.append('export interface MetricLine {')
@@ -118,6 +156,10 @@ else:
 lines.append('export const ' + prefix + '_GLYPH_GROUPS: GlyphGroup[] = [')
 for title, cs in groups.items():
     lines.append(f"\t{{ title: {js(title)}, chars: {js(''.join(cs))} }},")
+# After the blocks: one group per OpenType feature, shown with it switched on.
+by_feature = feature_characters()
+for tag, cs in by_feature.items():
+    lines.append(f"\t{{ title: {js(NAMES.get(tag, tag))}, chars: {js(''.join(cs))}, feature: {js(tag)} }},")
 lines.append('];')
 lines.append('')
 lines.append(f'/** hhea ascent / descent: what the browser sets the line box from (os/2 typo: {os2.sTypoAscender} / {os2.sTypoDescender}). */')
@@ -136,4 +178,4 @@ for n in languages:
     lines.append(f'\t{js(n)},')
 lines.append('];')
 open(out_path, 'w', encoding='utf-8').write('\n'.join(lines) + '\n')
-print('glyphs', len(chars), {k: len(v) for k, v in groups.items()}, 'features', features, 'languages', len(languages), 'hhea', hhea.ascent, hhea.descent, 'typo', os2.sTypoAscender, os2.sTypoDescender, 'fsSelection bit7', bool(os2.fsSelection & (1 << 7)))
+print('glyphs', len(chars), {k: len(v) for k, v in groups.items()}, 'feature groups', by_feature, 'features', features, 'languages', len(languages), 'hhea', hhea.ascent, hhea.descent, 'typo', os2.sTypoAscender, os2.sTypoDescender, 'fsSelection bit7', bool(os2.fsSelection & (1 << 7)))

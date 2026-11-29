@@ -15,6 +15,7 @@ export const GIGI_GLYPH_GROUPS: GlyphGroup[] = [
 	{ title: 'Currency Symbols', chars: '€' },
 	{ title: 'Letterlike Symbols', chars: '™' },
 	{ title: 'Mathematical Operators', chars: '−' },
+	{ title: 'Stylistic Set 01', chars: 'J', feature: 'ss01' },
 ];
 
 /** hhea ascent / descent: what the browser sets the line box from (os/2 typo: 750 / -250). */

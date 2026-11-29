@@ -2,7 +2,9 @@
      metrics" toggle, then — left — one glyph set huge with the font's vertical
      metrics ruled across it, and — right — the encoded characters in boxed
      grids, one per Unicode block (since 2026-11-30, after CAST's Franco Stone
-     page), any of which can be picked. All blocks show at once, and from
+     page) and then one per OpenType feature that swaps glyphs, shown with it
+     on; each character sits in its own square of the grid and any can be
+     picked. All groups show at once, and from
      tablet width up the big glyph stays on screen while they scroll past.
      Everything shown is the shipped font's own (see
      $lib/data/humoristOverview.ts).
@@ -35,8 +37,11 @@
 	let weightId = $state<number | null>(null);
 	const weight = $derived(weights.find((w) => w.id === weightId) ?? defaultWeight);
 
-	let picked = $state<string | null>(null);
-	const selected = $derived(picked ?? DEFAULT_CHAR);
+	/** The cell picked: its character, and its group's OpenType feature if any
+	 *  (the same character can sit in a block and in a feature's group). */
+	let picked = $state<{ char: string; feature?: string } | null>(null);
+	const selected = $derived(picked?.char ?? DEFAULT_CHAR);
+	const selectedFeature = $derived(picked?.feature);
 
 	let showMetrics = $state(true);
 
@@ -45,8 +50,14 @@
 
 	const hex = (c: string) =>
 		'U+' + (c.codePointAt(0) ?? 0).toString(16).toUpperCase().padStart(4, '0');
-	/** What a screen reader calls a character: the space has nothing to read out. */
-	const spoken = (c: string) => (c === ' ' ? 'Space' : c);
+	/** A cell's name for a screen reader: the character (the space has nothing
+	 *  to read out), its code point and its feature group's title. */
+	const label = (c: string, group?: string) =>
+		`${c === ' ' ? 'Space' : c} ${hex(c)}${group ? `, ${group}` : ''}`;
+	/** font-feature-settings with the feature on. It goes on the element that
+	 *  holds the text: base.css sets the property on spans and buttons. */
+	const featureOn = (tag?: string) => (tag ? `"${tag}" 1` : undefined);
+	const selectedTitle = $derived(groups.find((g) => g.feature && g.feature === selectedFeature)?.title);
 
 	// Where the baseline really is. The browser sets the text on a whole device
 	// pixel, so the baseline the metrics predict (ascender / 1000 × size from
@@ -73,6 +84,7 @@
 	// A new glyph or weight changes the text; wait for it to be laid out.
 	$effect(() => {
 		void selected;
+		void selectedFeature;
 		void weight.axisValue;
 		void showMetrics;
 		requestAnimationFrame(measureBaseline);
@@ -156,8 +168,8 @@
 					class="GlyphOverview__em"
 					style="font-variation-settings: 'wght' {weight.axisValue}; font-weight: {weight.axisValue};"
 				>
-					<span class="GlyphOverview__glyph" aria-label="{spoken(selected)} {hex(selected)}"
-						><span class="GlyphOverview__text"
+					<span class="GlyphOverview__glyph" aria-label={label(selected, selectedTitle)}
+						><span class="GlyphOverview__text" style:font-feature-settings={featureOn(selectedFeature)}
 							>{selected}<i class="GlyphOverview__base" bind:this={baseMarker}></i></span
 						></span
 					>
@@ -176,14 +188,16 @@
 						style="font-variation-settings: 'wght' {weight.axisValue}; font-weight: {weight.axisValue};"
 					>
 						{#each [...g.chars] as c (c)}
+							{@const isSelected = c === selected && g.feature === selectedFeature}
 							<button
 								type="button"
 								class="GlyphOverview__cell"
-								class:is-selected={c === selected}
-								aria-pressed={c === selected}
-								aria-label="{spoken(c)} {hex(c)}"
+								class:is-selected={isSelected}
+								aria-pressed={isSelected}
+								aria-label={label(c, g.feature ? g.title : undefined)}
 								title={hex(c)}
-								onclick={() => (picked = c)}>{c}</button
+								style:font-feature-settings={featureOn(g.feature)}
+								onclick={() => (picked = { char: c, feature: g.feature })}>{c}</button
 							>
 						{/each}
 					</div>
@@ -195,6 +209,8 @@
 
 <style>
 	.GlyphOverview {
+		/* The lines of the big glyph's frame and of the characters' grid. */
+		--line: color-mix(in srgb, var(--color-text) 30%, #fff);
 		padding: 0 var(--padding);
 		margin-top: 96px;
 	}
@@ -303,7 +319,6 @@
 		--fs: min(62cqw, 520px, var(--fit, 520px));
 		/* A whole number of 20-unit cells (50 to the em): whole pixels for the
 		   grid and for every line. */
-		--line: color-mix(in srgb, var(--color-text) 30%, #fff);
 		--grid: color-mix(in srgb, var(--color-text) 6%, #fff);
 		--em-h: calc(var(--fs) * (var(--asc) - var(--desc)) / 1000);
 		/* Until the baseline is measured: where the metrics put it. */
@@ -415,15 +430,16 @@
 		opacity: 0.6;
 	}
 
+	/* Each character in its own square of a ruled grid (2026-11-30, at the
+	   user's request); the places a last row leaves empty are not ruled. */
 	.GlyphOverview__cells {
 		display: grid;
 		grid-template-columns: repeat(8, minmax(0, 1fr));
-		border: var(--border-line);
-		border-radius: 6px;
-		overflow: hidden;
 	}
 
-	@media (min-width: 768px) {
+	/* 14 across once a column is wide enough for it (8 until then, so that the
+	   squares never get too small to read). */
+	@media (min-width: 1100px) {
 		.GlyphOverview__cells {
 			grid-template-columns: repeat(14, minmax(0, 1fr));
 		}
@@ -434,13 +450,36 @@
 		display: grid;
 		place-items: center;
 		padding: 0;
-		border: 0;
+		/* A square rules its right and bottom edge; the first row and the first
+		   column close the other two, so no line is drawn twice. */
+		border: 0 solid var(--line);
+		border-width: 0 1px 1px 0;
 		background: transparent;
 		color: var(--color-text);
 		font-size: clamp(16px, 1.5vw, 22px);
 		line-height: 1;
 		letter-spacing: 0;
 		cursor: pointer;
+	}
+
+	@media (max-width: 1099.98px) {
+		.GlyphOverview__cell:nth-child(-n + 8) {
+			border-top-width: 1px;
+		}
+
+		.GlyphOverview__cell:nth-child(8n + 1) {
+			border-left-width: 1px;
+		}
+	}
+
+	@media (min-width: 1100px) {
+		.GlyphOverview__cell:nth-child(-n + 14) {
+			border-top-width: 1px;
+		}
+
+		.GlyphOverview__cell:nth-child(14n + 1) {
+			border-left-width: 1px;
+		}
 	}
 
 	.GlyphOverview__cell:hover {
