@@ -15,10 +15,11 @@
 import { fail } from '@sveltejs/kit';
 import { env } from '$env/dynamic/private';
 import { dev } from '$app/environment';
+import { CONTACT_EMAIL } from '$lib/data/site';
 
 const RESEND_ENDPOINT = 'https://api.resend.com/emails';
-const TO_ADDRESS = 'hi@august.tf';
-const FROM_ADDRESS = 'PLEASANT website <hi@august.tf>';
+const TO_ADDRESS = CONTACT_EMAIL;
+const FROM_ADDRESS = `PLEASANT website <${CONTACT_EMAIL}>`;
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 

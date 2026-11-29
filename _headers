@@ -1,0 +1,7 @@
+# Cloudflare Pages sends "Access-Control-Allow-Origin: *" on every asset, which
+# lets any website load these fonts in its own pages. Taken off here: browsers
+# then load them for this site's own pages only. (It does not stop someone
+# downloading a file directly; see docs/webfonts.md.)
+/fonts/*
+  ! Access-Control-Allow-Origin
+  Cross-Origin-Resource-Policy: same-origin

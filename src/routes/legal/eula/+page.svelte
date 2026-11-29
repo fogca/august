@@ -52,7 +52,7 @@
 	<PageSection
 		title="EULA"
 		as="h1"
-		subtitle="End User Licence Agreement — Version 2.0, August 2026"
+		subtitle="End User Licence Agreement — Version 2.1, November 2026"
 		flow
 	>
 		{#snippet head()}

@@ -1,4 +1,4 @@
-// End User Licence Agreement content — Apres Guerre.
+// End User Licence Agreement content — PLEASANT.
 // Structured as one Article-numbered mini-agreement per licence sold on
 // /buy: Individual, Organisation (Team through Global, bundling full
 // commercial use into one tier priced by company size), and Project
@@ -55,7 +55,7 @@ export const EULA_SECTIONS: EulaSection[] = [
 				clauses: [
 					'"Licensor", "we", "us", or "PLEASANT" means Mirai Service Co., Ltd., a company registered in Japan and trading as PLEASANT.',
 					'"Licensee" or "you" means the individual named on the Sales Receipt.',
-					'"Fonts" means the PLEASANT font software covered by your Sales Receipt, supplied as OpenType (.otf) or TrueType (.ttf) files for installation on desktop devices — currently Norma, across its full range of weights.',
+					'"Fonts" means the PLEASANT font software covered by your Sales Receipt, supplied as OpenType (.otf) or TrueType (.ttf) files for installation on desktop devices.',
 					'"Sales Receipt" means the order confirmation we issue at checkout, recording the licence tier, price paid, and date — it is the master record of what you are licensed for.'
 				]
 			},
@@ -116,7 +116,7 @@ export const EULA_SECTIONS: EulaSection[] = [
 				clauses: [
 					'This Agreement is governed by the laws of Japan.',
 					'Licensor is Mirai Service Co., Ltd. (trading as PLEASANT), 1-16 Hinokuchi-cho, Nishi-ku, Nagoya, Aichi 451-0034, Japan.',
-					'For licensing questions, contact us through our contact form at august.tf/contact.',
+					'For licensing questions, contact us through the contact form on our website.',
 					'We may update this Agreement from time to time; the version in effect on the date of your Sales Receipt governs your licence.'
 				]
 			}
@@ -146,7 +146,7 @@ export const EULA_SECTIONS: EulaSection[] = [
 				clauses: [
 					'"Licensor", "we", "us", or "PLEASANT" means Mirai Service Co., Ltd., a company registered in Japan and trading as PLEASANT.',
 					'"Licensee" or "you" means the organisation named on the Sales Receipt.',
-					'"Fonts" means the PLEASANT font software covered by your Sales Receipt — OpenType, TrueType, and WOFF2 files as applicable to desktop, web, and app use — currently Norma, across its full range of weights.',
+					'"Fonts" means the PLEASANT font software covered by your Sales Receipt — OpenType, TrueType, and WOFF2 files as applicable to desktop, web, and app use.',
 					'"Organisation Size" means the total number of people at Licensee — full-time and part-time — authorised to use the Fonts under this licence, including staff, contractors, and freelancers working on Licensee\'s behalf.',
 					'"Licensed Tier" means the tier named on your Sales Receipt (Team, Studio, Agency, Brand, or Firm) and its associated Organisation Size ceiling.',
 					'"Sales Receipt" means the order confirmation we issue at checkout, recording your Licensed Tier, price paid, and date — it is the master record of what you are licensed for.'
@@ -214,7 +214,7 @@ export const EULA_SECTIONS: EulaSection[] = [
 				clauses: [
 					'This Agreement is governed by the laws of Japan.',
 					'Licensor is Mirai Service Co., Ltd. (trading as PLEASANT), 1-16 Hinokuchi-cho, Nishi-ku, Nagoya, Aichi 451-0034, Japan.',
-					'For licensing questions, including upgrades or a Global quote, contact us through our contact form at august.tf/contact.',
+					'For licensing questions, including upgrades or a Global quote, contact us through the contact form on our website.',
 					'We may update this Agreement from time to time; the version in effect on the date of your Sales Receipt governs your licence.'
 				]
 			}
@@ -247,7 +247,7 @@ export const EULA_SECTIONS: EulaSection[] = [
 					'"Licensor", "we", "us", or "PLEASANT" means Mirai Service Co., Ltd., a company registered in Japan and trading as PLEASANT.',
 					'"Purchaser" means the person or company named on the Sales Receipt as having bought this licence — often a design studio or agency buying on behalf of a client.',
 					'"Brand" means the single named business, brand identity, or client project stated on the Sales Receipt, which this licence is scoped to.',
-					'"Fonts" means the PLEASANT font software covered by your Sales Receipt — currently Norma, across its full range of weights.',
+					'"Fonts" means the PLEASANT font software covered by your Sales Receipt.',
 					'"Sales Receipt" means the order confirmation we issue at checkout, recording the named Brand, price paid, and date — it is the master record of what this licence covers.'
 				]
 			},
@@ -309,7 +309,7 @@ export const EULA_SECTIONS: EulaSection[] = [
 				clauses: [
 					'This Agreement is governed by the laws of Japan.',
 					'Licensor is Mirai Service Co., Ltd. (trading as PLEASANT), 1-16 Hinokuchi-cho, Nishi-ku, Nagoya, Aichi 451-0034, Japan.',
-					'For licensing questions — including extending a Project License to a company-wide Organisation License — contact us through our contact form at august.tf/contact.',
+					'For licensing questions — including extending a Project License to a company-wide Organisation License — contact us through the contact form on our website.',
 					'We may update this Agreement from time to time; the version in effect on the date of your Sales Receipt governs your licence.'
 				]
 			}

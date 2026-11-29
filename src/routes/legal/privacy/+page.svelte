@@ -2,8 +2,10 @@
      increments.cc/privacy (paraphrased, not copied). Processors in use:
      Stripe (payments), a transactional email provider, Cloudflare (hosting).
      Layout: Figma node 3:671 long-form (see PageSection.svelte `flow`) —
-     title stays put on the left, the policy runs on down the right. Text
-     unchanged from the 2026-08 version except the brand's macron. -->
+     title stays put on the left, the policy runs on down the right.
+     2026-11-30: former names (Apres Guerre, august.tf, Norma on sale) taken
+     out, and the browser storage and the email provider's transfers added.
+     Not yet reviewed by a lawyer. -->
 <script lang="ts">
 	import PageSection from '$lib/components/PageSection.svelte';
 </script>
@@ -14,12 +16,12 @@
 </svelte:head>
 
 <main class="Legal">
-	<PageSection title="Privacy" as="h1" subtitle="Privacy Policy — last updated August 2026" flow>
+	<PageSection title="Privacy" as="h1" subtitle="Privacy Policy — last updated November 2026" flow>
 		<p>
-			This Privacy Policy describes how Mirai Service Co., Ltd., trading as PLEASANT ("Apres
-			Guerre," "we," "us," or "our"), handles personal information collected through august.tf and
-			through the purchase, delivery, and support of our font licences — currently Norma, in 20
-			weights, and any other typefaces we release under the PLEASANT name. It applies whenever
+			This Privacy Policy describes how Mirai Service Co., Ltd., trading as PLEASANT
+			("PLEASANT," "we," "us," or "our"), handles personal information collected through this
+			website and through the purchase, delivery, and support of licences for the typefaces we
+			release under the PLEASANT name. It applies whenever
 			you browse the site, buy a Desktop, Web, App, or Books licence, or write to us about an
 			existing licence. It does not apply to the websites, apps, or publications you build using our
 			fonts — those are covered by your own privacy practices, not ours.
@@ -73,8 +75,8 @@
 			files.
 		</p>
 		<p>
-			Cloudflare hosts august.tf and keeps basic security and traffic logs to protect the site from
-			abuse.
+			Cloudflare hosts this website and keeps basic security and traffic logs to protect the site
+			from abuse.
 		</p>
 		<p>
 			We don't share your contact or billing details with anyone beyond these providers, and never
@@ -83,8 +85,9 @@
 
 		<h3>Cookies &amp; Tracking</h3>
 		<p>
-			august.tf does not use advertising or analytics cookies, and we don't run first-party visitor
-			tracking. The only cookie you're likely to encounter is a short-lived session cookie set by
+			This website does not use advertising or analytics cookies, and we don't run first-party
+			visitor tracking. It keeps your language choice in your browser's session storage, which is
+			cleared when the tab is closed. The only cookie you're likely to encounter is a short-lived session cookie set by
 			Stripe's own checkout page while you complete a purchase — that one belongs to Stripe, is
 			governed by Stripe's privacy policy, and expires once checkout is done.
 		</p>
@@ -118,9 +121,10 @@
 
 		<h3>International Data Transfers</h3>
 		<p>
-			Mirai Service Co., Ltd. is based in Nagoya, Japan, but the providers we rely on — Stripe and
-			Cloudflare — operate globally, which means your information may be processed on servers
-			outside Japan, including in the United States. Both maintain their own safeguards for handling
+			Mirai Service Co., Ltd. is based in Nagoya, Japan, but the providers we rely on — Stripe,
+			Cloudflare and our email provider — operate globally, which means your information may be
+			processed on servers outside Japan, including in the United States. Each maintains its own
+			safeguards for handling
 			data across borders; we choose providers with established security and privacy practices
 			rather than running our own international infrastructure.
 		</p>

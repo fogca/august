@@ -24,8 +24,8 @@
 /* ------------------------------------------------------------
    1. Font faces
    ------------------------------------------------------------
-   Norma / Mokuseki Sans @font-face live in app.html (versioned
-   filenames). No other webfonts ship. */
+   The @font-face rules live in app.html (versioned filenames);
+   see docs/webfonts.md for what may be served. */
 
 /* ------------------------------------------------------------
    2. Modern reset

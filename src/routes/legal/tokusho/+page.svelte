@@ -4,6 +4,7 @@
      layout via PageSection `flow`, brand macron). -->
 <script lang="ts">
 	import PageSection from '$lib/components/PageSection.svelte';
+	import { CONTACT_EMAIL } from '$lib/data/site';
 </script>
 
 <svelte:head>
@@ -45,7 +46,7 @@
 			</div>
 			<div class="Legal__fact">
 				<dt>Email address</dt>
-				<dd><a href="mailto:hi@august.tf">hi@august.tf</a></dd>
+				<dd><a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a></dd>
 			</div>
 			<div class="Legal__fact">
 				<dt>Selling price</dt>

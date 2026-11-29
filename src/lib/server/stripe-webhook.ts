@@ -15,10 +15,11 @@
 // STRIPE_WEBHOOK_SECRET (see .env.example).
 import Stripe from 'stripe';
 import { buildOrderNotice } from './order-notice';
+import { CONTACT_EMAIL } from '../data/site';
 
 const RESEND_ENDPOINT = 'https://api.resend.com/emails';
-const TO_ADDRESS = 'hi@august.tf';
-const FROM_ADDRESS = 'PLEASANT orders <hi@august.tf>';
+const TO_ADDRESS = CONTACT_EMAIL;
+const FROM_ADDRESS = `PLEASANT orders <${CONTACT_EMAIL}>`;
 
 /** Reads STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET and RESEND_API_KEY. Typed as a
  *  plain env record so SvelteKit's `$env/dynamic/private` object can be passed as-is. */

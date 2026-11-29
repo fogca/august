@@ -3,6 +3,9 @@
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+		<!-- Kept out of search results until the launch (2026-11-30): take this
+		     line out at launch. robots.txt stays open, so crawlers can read it. -->
+		<meta name="robots" content="noindex" />
 		<!-- Decide the display language before first paint (avoids a flash of the
 		     wrong one). An explicit choice from this tab session (sessionStorage,
 		     cleared on tab close) always wins; otherwise fall back to the
@@ -55,7 +58,7 @@
 		<style>
 			@font-face {
 				font-family: 'Norma';
-				src: url('%sveltekit.assets%/fonts/Norma-VF09.woff2?v=20260929a') format('woff2-variations');
+				src: url('%sveltekit.assets%/fonts/Norma-VF09.woff2?v=20261130s') format('woff2-variations');
 				font-weight: 1 950;
 				font-style: normal;
 				font-display: swap;
@@ -63,17 +66,8 @@
 
 			@font-face {
 				font-family: 'Norma VF09';
-				src: url('%sveltekit.assets%/fonts/Norma-VF09.woff2?v=20260929a') format('woff2-variations');
+				src: url('%sveltekit.assets%/fonts/Norma-VF09.woff2?v=20261130s') format('woff2-variations');
 				font-weight: 1 950;
-				font-style: normal;
-				font-display: swap;
-			}
-
-			/* Mokuseki Sans (latest v08) — used by the home-page wordmark */
-			@font-face {
-				font-family: 'Mokuseki Sans';
-				src: url('%sveltekit.assets%/fonts/MokusekiSans08-Regular.woff2?v=08') format('woff2');
-				font-weight: 400;
 				font-style: normal;
 				font-display: swap;
 			}
@@ -110,7 +104,7 @@
 			   . : ! ... and figures 2 5 7 (re-matched between the masters); 260 characters. */
 			@font-face {
 				font-family: 'Maxica';
-				src: url('%sveltekit.assets%/fonts/Maxica-VF38.woff2?v=20261116a') format('woff2-variations');
+				src: url('%sveltekit.assets%/fonts/Maxica-VF38.woff2?v=20261130s') format('woff2-variations');
 				font-weight: 50 950;
 				font-style: normal;
 				font-display: swap;
@@ -150,17 +144,8 @@
 			   through to the next face in the stack. */
 			@font-face {
 				font-family: 'Gigi Sans';
-				src: url('%sveltekit.assets%/fonts/GigiSans-VF21.woff2') format('woff2-variations');
+				src: url('%sveltekit.assets%/fonts/GigiSans-VF21.woff2?v=20261130s') format('woff2-variations');
 				font-weight: 100 900;
-				font-style: normal;
-				font-display: swap;
-			}
-
-			/* Mokuseki Sans 01 (first cut) — the ANDERSEN logotype face */
-			@font-face {
-				font-family: 'Mokuseki Sans 01';
-				src: url('%sveltekit.assets%/fonts/MokusekiSans01-Regular.woff2?v=01g') format('woff2');
-				font-weight: 400;
 				font-style: normal;
 				font-display: swap;
 			}
@@ -233,7 +218,7 @@
 			   Full history: static/fonts/README.md. */
 			@font-face {
 				font-family: 'Ango';
-				src: url('%sveltekit.assets%/fonts/Ango-VF55.woff2?v=20261125b') format('woff2-variations');
+				src: url('%sveltekit.assets%/fonts/Ango-VF55.woff2?v=20261130s') format('woff2-variations');
 				font-weight: 50 950;
 				font-style: normal;
 				font-display: swap;
