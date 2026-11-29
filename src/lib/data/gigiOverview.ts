@@ -21,7 +21,7 @@ export const GIGI_GLYPH_GROUPS: GlyphGroup[] = [
 export const GIGI_METRICS: MetricLine[] = [
 	{ label: 'Ascender', value: 950 },
 	{ label: 'Cap height', value: 700 },
-	{ label: 'x-height', value: 468 },
+	{ label: 'x-height', value: 469 },
 	{ label: 'Baseline', value: 0 },
 	{ label: 'Descender', value: -250 }
 ];

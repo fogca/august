@@ -425,15 +425,16 @@ const GIGI_ACCENTS =
  *  Added 2026-11-26 at the user's request, from a screenshot of the tester
  *  ("こういう感じにして"), with the dictionary sense of "quaint", the face's name
  *  then; new words 2026-11-27, at the user's request, and the same day new
- *  line breaks. AND EFFORTLESSLY, the longest, is 8.60em in Bold (8.97em in
- *  Black; VF08, respaced), so the three lines hold in either at 150px on a
- *  1440px screen and at 42px on a 390px phone. The five weight rows follow. */
+ *  line breaks. AND EFFORTLESSLY, the longest, is 9.25em in Bold (9.47em in
+ *  Black; VF20), so the three lines hold in either at 140px on a 1440px screen
+ *  and at 39px on a 390px phone (150 / 42 broke it into four from VF17's
+ *  wider spacing on). The seven weight rows follow. */
 const GIGI_TESTER_LINES: TesterLine[] = [
 	{
 		text: 'CHIC, GRACEFUL\nAND EFFORTLESSLY\nREFINED',
 		wght: 700,
-		sizeDesktop: 150,
-		sizeMobile: 42,
+		sizeDesktop: 140,
+		sizeMobile: 39,
 		lineHeight: 1
 	},
 	{ text: GIGI_TESTER_TEXT, wght: 400, sizeDesktop: 48, sizeMobile: 24, lineHeight: 1.2 },
@@ -712,7 +713,7 @@ export const TYPEFACES: Typeface[] = [
 			'It pares the forms back further still and rebuilds them, not as a revival, but as a sans serif for the present. ' +
 			'These capitals came with no lowercase, so Gigi’s lowercase is drawn anew to stand beside them. ' +
 			'At large sizes, words take on the presence of an inscription; in text, that lineage settles quietly into the rhythm of the line. ' +
-			'Drawn in five weights, from Thin to Black, PF Gigi Sans will be offered in OTF, TTF and WOFF2 formats.',
+			'Drawn in seven weights, from Thin to Black, PF Gigi Sans will be offered in OTF, TTF and WOFF2 formats.',
 		descriptionFr:
 			'PF Gigi Sans associe l’autorité de la lettre gravée à la clarté du sans-serif contemporain. ' +
 			'Bien avant la typographie, on taillait les lettres pour qu’elles durent, dans la pierre et le métal, et l’outil comme la matière en façonnaient les contours. ' +
@@ -726,7 +727,7 @@ export const TYPEFACES: Typeface[] = [
 			'Il en épure encore les formes et les reconstruit, non comme une restitution, mais comme un sans-serif pour aujourd’hui. ' +
 			'Ces capitales n’ayant pas de minuscules pour les accompagner, celles de Gigi ont été dessinées à neuf. ' +
 			'En grand corps, les mots prennent la présence d’une inscription ; dans le texte courant, cette filiation se fond discrètement dans le rythme de la ligne. ' +
-			'Dessiné en cinq graisses, du Thin au Black, PF Gigi Sans sera proposé aux formats OTF, TTF et WOFF2.',
+			'Dessiné en sept graisses, du Thin au Black, PF Gigi Sans sera proposé aux formats OTF, TTF et WOFF2.',
 		classification: 'Sans-serif · In development',
 		// A variable font since 2026-11-26 (at the user's request —
 		// "テスターもweight複数対応して"): one tester row per stop, and the menu
@@ -738,7 +739,7 @@ export const TYPEFACES: Typeface[] = [
 		testerLines: GIGI_TESTER_LINES,
 		// The particulars, on the page since 2026-11-29 (at the user's request —
 		// "Gigi Sansも詳細・スペック(グリフ数や対応言語数)など記載して。実際互換性の
-		// とれてるグリフのみ正直に"). Measured from the shipped GigiSans-VF17: the
+		// とれてるグリフのみ正直に"). Measured from the shipped GigiSans-VF20: the
 		// 207 characters it maps (space aside; 8 are combining accents), every one
 		// checked to change with the weight axis — a glyph the masters do not
 		// agree on is left out of the build, so is not counted. Languages:
@@ -750,7 +751,7 @@ export const TYPEFACES: Typeface[] = [
 		info: {
 			design: 'Takumi Isobe',
 			release: 'TBD',
-			collection: '5 weights',
+			collection: '7 weights',
 			formats: 'OTF, TTF, WOFF2',
 			glyphs: '207',
 			languages: '83'

@@ -212,7 +212,7 @@ export const TYPEFACE_PRICING: TypefacePricing[] = [
 			}
 		]
 	}
-	// pf-gigi-sans: in development — not for sale yet (its five weights' names
+	// pf-gigi-sans: in development — not for sale yet (its seven weights' names
 	// and which are drawn are not settled)
 ];
 

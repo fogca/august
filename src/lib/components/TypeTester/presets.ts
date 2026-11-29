@@ -115,12 +115,16 @@ export const ANGO_WEIGHTS: WeightDef[] = [
 
 // Gigi Sans (Quad Sans until 2026-11-26, Quaint Sans until 11-27): five weights (at the user's
 // request, 2026-11-26 — "Thin Light Regular Bold Black"). Thin 100 and Black
-// 900 are drawn masters; since VF03 (11-27) the three in between are all
-// interpolated (the drawn stem-62 master, at about wght 349, is not a stop).
+// 900 are drawn masters; since VF03 (11-27) the ones in between are all
+// interpolated (the drawn stem-62 master is not a stop). Seven since VF20
+// (11-29, "Regularを中心に7weight展開に…Mediumを追加して"): ExtraLight and
+// Medium joined, Regular in the middle.
 export const GIGI_WEIGHTS: WeightDef[] = [
 	{ id: 100, name: '10', label: 'Thin', axisValue: 100 },
+	{ id: 200, name: '20', label: 'ExtraLight', axisValue: 200 },
 	{ id: 300, name: '30', label: 'Light', axisValue: 300 },
 	{ id: 400, name: '40', label: 'Regular', axisValue: 400 },
+	{ id: 500, name: '50', label: 'Medium', axisValue: 500 },
 	{ id: 700, name: '70', label: 'Bold', axisValue: 700 },
 	{ id: 900, name: '90', label: 'Black', axisValue: 900 }
 ];
