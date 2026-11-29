@@ -1,28 +1,29 @@
 #!/usr/bin/env python3
-"""NOT IN USE since 2026-11-25: wordmark.ts now comes from the logo artwork
-(scripts/build_wordmark_from_svg.py) — running this would overwrite it.
-
-(2026-11-20: the name became PLEASANT. Until the logo artwork for it exists, this
-script sets it in Humorist Regular — the interim wordmark. When the artwork
-arrives, scripts/build_wordmark_from_svg.py takes over again.)
-
-Sets the site's wordmark in a face of ours and writes it out as outlines.
+"""Sets the site's wordmark in PF Gigi Sans Bold and writes it out as outlines.
 
     python3 scripts/build_wordmark.py
 
-Reads the Maxica woff2 named by FONT below, pins it to one weight, shapes WORDMARK_TEXT
-with HarfBuzz (kerning on) and writes src/lib/data/wordmark.ts: one SVG path per
-letter, in one coordinate space, y down, the baseline at CAP + PAD. Logo.svelte
-draws them the way it drew the old artwork's paths, so the opening's letter-by-
-letter rise and the Header's shrink into its compact lockup work unchanged, and
-the Header needs no web font to show its mark.
+2026-11-30, at the user's request ("ロゴはGigi Sans Boldで打ち文字で
+letter-spacing 0emで"): the name as typed — the font's own spacing and kerning,
+no tracking added. It replaces the supplied logo artwork
+(scripts/build_wordmark_from_svg.py, no longer in use).
+
+Reads the woff2 named by FONT below, pins it to one weight, shapes
+WORDMARK_TEXT with HarfBuzz (kerning on) and writes src/lib/data/wordmark.ts:
+one SVG path per letter, in one coordinate space, y down. Logo.svelte draws
+them, so the opening's letter-by-letter rise and the Header's shrink into its
+compact lockup work unchanged, and the Header needs no web font to show its
+mark. The box is cropped to the ink on all four sides, so the page's inset is
+measured to the letters themselves, not to their side bearings.
+
+After running it, run scripts/build_icons.py (favicon, icons, share image) and
+re-measure the home page's pile letter (PILE_* in src/routes/+page.svelte).
 
 Needs fontTools, brotli and uharfbuzz. To change the name, the face or the
 weight, edit the constants below and run it again.
 """
 
 import io
-import math
 from pathlib import Path
 
 import uharfbuzz as hb
@@ -33,29 +34,20 @@ from fontTools.ttLib import TTFont
 from fontTools.varLib import instancer
 
 ROOT = Path(__file__).resolve().parent.parent
-# The wordmark is still set in Maxa VF19 (VF18 until 2026-11-05). VF20 (2026-11-08) changed
-# the face (x-height, widths, spacing); the file is kept here, out of static/, so the
-# wordmark stays reproducible. Point FONT at static/fonts/Maxica-VF20.woff2 to follow the new Maxa.
-# 2026-11-10, at the user's request ("ロゴも最新のMaxa使って"): VF35, copied here
-# from static/fonts for the same reason.
-# 2026-11-11, at the user's request ("TIME TYPE TOKYOとして、HUMORISTのRegular使
-# って、それをロゴとして"): Humorist (the Ango family) VF46, in capitals.
-FONT = ROOT / "scripts/fonts/Ango-VF46.woff2"
+# A copy kept out of static/, so the wordmark stays reproducible when the site's
+# font moves on. Point FONT at a newer build to follow the face.
+FONT = ROOT / "scripts/fonts/GigiSans-VF20.woff2"
 OUT = ROOT / "src/lib/data/wordmark.ts"
 
-# 2026-11-05, at the user's request: the name in Maxa Regular, capitalised
-# (initial capitals; first set in all caps by mistake, then corrected). It was
-# "Texmex Typefoundry Tokyo" for a day; since 2026-11-06 it is "Time Type
-# Tokyo". Maxica draws A-Z and a-y, so the name has to stay clear of "z".
 WORDMARK_TEXT = "PLEASANT"
-WEIGHT = 450  # Humorist Regular
+WEIGHT = 700  # Bold
 # Where the name breaks into the two words the Header moves (the first word's
 # letters, then the rest — a space inside the second word stays a space).
 FIRST_WORD = "PLEA"
 
-# Room above the tallest ink and below the lowest, in font units: the box is
-# measured off the letters themselves (ascenders d f k, descenders y p).
-PAD = 4
+# The wordmark's height in the output's units: about what the artwork's was, so
+# sizes given in viewBox units (a split letter's padding, the pile) still hold.
+OUT_HEIGHT = 112
 
 DECIMALS = 2
 
@@ -97,57 +89,61 @@ def glyph_bounds(font: TTFont, char: str) -> tuple[float, float, float, float]:
 
 
 def outline(
-    font: TTFont, char: str, x: float, baseline: float
-) -> tuple[str, float, float]:
-    """The letter's path in wordmark space and its horizontal extent."""
+    font: TTFont, char: str, x: float, k: float, left: float, ascent: float
+) -> str:
+    """The letter's path in wordmark space: origin at x (font units), scaled by
+    k, with `left` and `ascent` (font units) at the box's top-left corner."""
     glyph_set = font.getGlyphSet()
     name = font.getBestCmap()[ord(char)]
     pen = SVGPathPen(glyph_set, ntos=lambda v: f"{r(v):g}")
-    glyph_set[name].draw(TransformPen(pen, (1, 0, 0, -1, x, baseline)))
-    x0, _, x1, _ = glyph_bounds(font, char)
-    return pen.getCommands(), r(x + x0), r(x + x1)
+    transform = (k, 0, 0, -k, (x - left) * k, ascent * k)
+    glyph_set[name].draw(TransformPen(pen, transform))
+    return pen.getCommands()
 
 
 def build() -> str:
     font = pinned_font()
     assert font["head"].unitsPerEm == 1000, "the numbers below are in 1000-unit em"
-    placed, total = shaped_positions(font)
+    placed, _ = shaped_positions(font)
 
-    # The box: from the top of the tallest letter to the foot of the lowest.
-    ink = [glyph_bounds(font, ch) for ch, _ in placed if ch != " "]
-    ascent = math.ceil(max(b[3] for b in ink)) + PAD
-    descent = math.ceil(-min(b[1] for b in ink)) + PAD
-    baseline, height = ascent, ascent + descent
+    # The box: the ink of the whole name, scaled to OUT_HEIGHT.
+    inked = [(i, ch, x, glyph_bounds(font, ch)) for i, (ch, x) in enumerate(placed) if ch != " "]
+    left = min(x + b[0] for _, _, x, b in inked)
+    right = max(x + b[2] for _, _, x, b in inked)
+    ascent = max(b[3] for _, _, _, b in inked)
+    descent = -min(b[1] for _, _, _, b in inked)
+    k = OUT_HEIGHT / (ascent + descent)
+    total, height = (right - left) * k, OUT_HEIGHT
 
-    letters = []
-    origins = {}
-    for i, (char, x) in enumerate(placed):
-        origins[i] = x
-        if char == " ":
-            continue
-        d, x0, x1 = outline(font, char, x, baseline)
-        letters.append({"char": char, "x0": x0, "x1": x1, "d": d, "index": i})
-
-    first_end = len(FIRST_WORD)
-    # The space after the first word, if the name has one (PLEASANT has none).
-    gap_end = first_end + 1 if WORDMARK_TEXT[first_end : first_end + 1] == " " else first_end
-    n_first = sum(1 for lt in letters if lt["index"] < first_end)
-    words = [
-        {"text": FIRST_WORD, "from": 0, "to": n_first, "x0": 0, "x1": r(origins[first_end])},
+    letters = [
         {
-            "text": WORDMARK_TEXT[gap_end:],
-            "from": n_first,
-            "to": len(letters),
-            "x0": r(origins[gap_end]),
-            "x1": r(total),
-        },
+            "char": ch,
+            "x0": r((x + b[0] - left) * k),
+            "x1": r((x + b[2] - left) * k),
+            "d": outline(font, ch, x, k, left, ascent),
+            "index": i,
+        }
+        for i, ch, x, b in inked
+    ]
+
+    # The two words as ink crops: the first FIRST_WORD, then the rest.
+    n_first = sum(1 for lt in letters if lt["index"] < len(FIRST_WORD))
+    words = [
+        {"text": text, "from": start, "to": end,
+         "x0": min(lt["x0"] for lt in letters[start:end]),
+         "x1": max(lt["x1"] for lt in letters[start:end])}
+        for text, start, end in (
+            (FIRST_WORD, 0, n_first),
+            (WORDMARK_TEXT[len(FIRST_WORD):].strip(), n_first, len(letters)),
+        )
     ]
 
     lines = [
         "// GENERATED by scripts/build_wordmark.py — edit that, not this.",
         "//",
-        f"// The wordmark \"{WORDMARK_TEXT}\" in {FONT.stem} at wght {WEIGHT} (Humorist Regular),",
-        "// one outline per letter in one coordinate space (y down, em = 1000 units).",
+        f"// The wordmark \"{WORDMARK_TEXT}\" in {FONT.stem} at wght {WEIGHT} (PF Gigi Sans Bold),",
+        "// set with the font's own spacing and kerning, one outline per letter in one",
+        "// coordinate space (y down), cropped to the ink.",
         "// Logo.svelte draws it; $lib/data/logo.ts turns its proportions into the CSS",
         "// custom properties the Header's lockup and the masthead are laid out from.",
         "",

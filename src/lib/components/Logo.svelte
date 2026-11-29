@@ -7,7 +7,8 @@
      Since 2026-11-05 the wordmark is the user's trial name in Maxa Regular,
      black — "Texmex Typefoundry Tokyo" on the first day, "PLEASANT"
      since 2026-11-06 (see $lib/data/wordmark.ts, generated from the font by
-     scripts/build_wordmark.py). The words keep the layout's
+     scripts/build_wordmark.py) — since 2026-11-30 in PF Gigi Sans Bold, as
+     typed, with no tracking added. The words keep the layout's
      old names, `apres` (the first word) and `guerre` (the second): see
      LOGO_WORDS in $lib/data/logo.ts.
 

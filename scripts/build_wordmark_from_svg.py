@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Writes src/lib/data/wordmark.ts from the supplied PLEASANT logo artwork.
+"""NOT IN USE since 2026-11-30: the wordmark is now set in PF Gigi Sans Bold
+(scripts/build_wordmark.py) — running this would overwrite it.
+
+Writes src/lib/data/wordmark.ts from the supplied PLEASANT logo artwork.
 
     python3 scripts/build_wordmark_from_svg.py
 
