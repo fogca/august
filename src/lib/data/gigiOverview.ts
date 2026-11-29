@@ -14,14 +14,14 @@ export const GIGI_GLYPH_GROUPS: GlyphGroup[] = [
 	{ title: 'Figures', chars: '0123456789' },
 	{ title: 'Punctuation', chars: '!"#%&\'()*,-./:;?@[\\]_{}¡§«¶·»¿–—‘’‚“”„†‡•…‰‹›' },
 	{ title: 'Symbols', chars: '$+<=>^`|~¢£¥¦¨©¬®¯°±´¸×÷˚˜€™−' },
-	{ title: 'Other Letters', chars: 'ıˆ' },
+	{ title: 'Other Letters', chars: 'ßıˆ' },
 ];
 
 /** hhea ascent / descent: what the browser sets the line box from (os/2 typo: 750 / -250). */
 export const GIGI_METRICS: MetricLine[] = [
 	{ label: 'Ascender', value: 950 },
 	{ label: 'Cap height', value: 700 },
-	{ label: 'x-height', value: 496 },
+	{ label: 'x-height', value: 468 },
 	{ label: 'Baseline', value: 0 },
 	{ label: 'Descender', value: -250 }
 ];
@@ -53,6 +53,7 @@ export const GIGI_LANGUAGES: string[] = [
 	'Eastern Oromo',
 	'Fijian',
 	'Friulian',
+	'German',
 	'Gheg Albanian',
 	'Gilbertese',
 	'Gusii',
