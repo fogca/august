@@ -710,7 +710,7 @@ export const TYPEFACES: Typeface[] = [
 			'In time, classical serifs returned to inscriptional capitals, and this spare letter became a brief chapter in the history of lettering.\n\n' +
 			'Gigi Sans takes up that chapter’s restraint. ' +
 			'It pares the forms back further still and rebuilds them, not as a revival, but as a sans serif for the present. ' +
-			'Inscriptions have no lowercase, so Gigi’s lowercase is drawn anew to stand beside these capitals. ' +
+			'These capitals came with no lowercase, so Gigi’s lowercase is drawn anew to stand beside them. ' +
 			'At large sizes, words take on the presence of an inscription; in text, that lineage settles quietly into the rhythm of the line. ' +
 			'Drawn in five weights, from Thin to Black, PF Gigi Sans will be offered in OTF, TTF and WOFF2 formats.',
 		descriptionFr:
@@ -724,7 +724,7 @@ export const TYPEFACES: Typeface[] = [
 			'Avec le temps, les empattements classiques revinrent sur les capitales des inscriptions, et cette lettre dépouillée devint un bref chapitre de l’histoire de la lettre.\n\n' +
 			'Gigi Sans reprend la retenue de ce chapitre. ' +
 			'Il en épure encore les formes et les reconstruit, non comme une restitution, mais comme un sans-serif pour aujourd’hui. ' +
-			'Les inscriptions ne connaissant pas les minuscules, celles de Gigi ont été dessinées à neuf pour accompagner ces capitales. ' +
+			'Ces capitales n’ayant pas de minuscules pour les accompagner, celles de Gigi ont été dessinées à neuf. ' +
 			'En grand corps, les mots prennent la présence d’une inscription ; dans le texte courant, cette filiation se fond discrètement dans le rythme de la ligne. ' +
 			'Dessiné en cinq graisses, du Thin au Black, PF Gigi Sans sera proposé aux formats OTF, TTF et WOFF2.',
 		classification: 'Sans-serif · In development',
