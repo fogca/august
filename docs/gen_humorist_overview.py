@@ -22,7 +22,8 @@ font = TTFont(font_path)
 cmap = font.getBestCmap()
 os2, hhea, post = font['OS/2'], font['hhea'], font['post']
 
-chars = [chr(cp) for cp in sorted(cmap) if cp > 0x20 and cp != 0xA0 and unicodedata.category(chr(cp)) not in ('Cc', 'Cf')]  # Cf: soft hyphen has no ink to show
+# From the space (U+0020), where Basic Latin's printable characters start.
+chars = [chr(cp) for cp in sorted(cmap) if cp >= 0x20 and cp != 0xA0 and unicodedata.category(chr(cp)) not in ('Cc', 'Cf')]  # Cf: soft hyphen has no ink to show
 
 
 # Grouped by Unicode block, as type foundries' character maps do (2026-11-30,

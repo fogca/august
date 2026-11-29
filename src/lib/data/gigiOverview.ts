@@ -7,7 +7,7 @@
 import type { GlyphGroup, MetricLine } from './humoristOverview.js';
 
 export const GIGI_GLYPH_GROUPS: GlyphGroup[] = [
-	{ title: 'Basic Latin', chars: '!"#$%&\'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~' },
+	{ title: 'Basic Latin', chars: ' !"#$%&\'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~' },
 	{ title: 'Latin-1 Supplement', chars: '¡¢£¥¦§¨©«¬®¯°±´¶·¸»¿ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÑÒÓÔÕÖ×ØÙÚÛÜÝßàáâãäåæçèéêëìíîïñòóôõö÷øùúûüýÿ' },
 	{ title: 'Latin Extended-A', chars: 'ıŒœŸ' },
 	{ title: 'Spacing Modifier Letters', chars: 'ˆ˚˜' },

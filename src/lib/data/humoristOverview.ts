@@ -17,7 +17,7 @@ export interface MetricLine {
 }
 
 export const HUMORIST_GLYPH_GROUPS: GlyphGroup[] = [
-	{ title: 'Basic Latin', chars: '!"#$%&\'()*+,-./0123456789:;<=>?ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~' },
+	{ title: 'Basic Latin', chars: ' !"#$%&\'()*+,-./0123456789:;<=>?ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~' },
 	{ title: 'Latin-1 Supplement', chars: '¡¢¤¥¦§¨©ª«¬®¯°±²³´µ¶·¸¹º»¼½¾¿ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖ×ØÙÚÛÜÝÞàáâãäåæçèéêëìíîïðñòóôõö÷øùúûüýþÿ' },
 	{ title: 'Latin Extended-A', chars: 'ĀāĒēĪīıŌōŒœŠšŪūŸŽž' },
 	{ title: 'Latin Extended-B', chars: 'ƒ' },

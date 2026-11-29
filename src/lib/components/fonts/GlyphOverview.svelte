@@ -28,7 +28,7 @@
 
 	let { name, weights, groups, metrics }: Props = $props();
 
-	/** The glyph on the stage until one is picked ("!" comes first in Basic Latin). */
+	/** The glyph on the stage until one is picked (Basic Latin starts at the space). */
 	const DEFAULT_CHAR = 'A';
 
 	const defaultWeight = $derived(weights.find((w) => w.label === 'Regular') ?? weights[0]);
@@ -45,6 +45,8 @@
 
 	const hex = (c: string) =>
 		'U+' + (c.codePointAt(0) ?? 0).toString(16).toUpperCase().padStart(4, '0');
+	/** What a screen reader calls a character: the space has nothing to read out. */
+	const spoken = (c: string) => (c === ' ' ? 'Space' : c);
 
 	// Where the baseline really is. The browser sets the text on a whole device
 	// pixel, so the baseline the metrics predict (ascender / 1000 × size from
@@ -53,18 +55,18 @@
 	// "baselineとグリフの間に隙間1pxくらいある"). A zero-size marker sitting on
 	// the text's baseline is measured, and every line and the grid hang from
 	// that.
-	let squareEl = $state<HTMLElement>();
+	let frameEl = $state<HTMLElement>();
 	let baseMarker = $state<HTMLElement>();
 	let baseY = $state<number | null>(null);
 
 	function measureBaseline() {
-		if (!squareEl || !baseMarker) return;
+		if (!frameEl || !baseMarker) return;
 		const dpr = window.devicePixelRatio || 1;
-		// From the top of the square's padding box (inside its frame), which is
+		// From the top of the frame's padding box (inside its border), which is
 		// what the lines and the grid are positioned from.
 		const y =
 			baseMarker.getBoundingClientRect().top -
-			(squareEl.getBoundingClientRect().top + squareEl.clientTop);
+			(frameEl.getBoundingClientRect().top + frameEl.clientTop);
 		baseY = Math.round(y * dpr) / dpr;
 	}
 
@@ -78,8 +80,8 @@
 
 	onMount(() => {
 		measureBaseline();
-		const observer = squareEl ? new ResizeObserver(measureBaseline) : undefined;
-		if (squareEl) observer?.observe(squareEl);
+		const observer = frameEl ? new ResizeObserver(measureBaseline) : undefined;
+		if (frameEl) observer?.observe(frameEl);
 		document.fonts?.ready.then(measureBaseline);
 		document.fonts?.addEventListener('loadingdone', measureBaseline);
 		return () => {
@@ -121,12 +123,15 @@
 
 	<div class="GlyphOverview__grid">
 		<div class="GlyphOverview__stage">
-			<!-- A square, framed (2026-11-21, at the user's request — "全体が正方形に
-			     なるようにして欲しくて、枠線つけて"): the grid fills it, the metric
-			     lines run across it, and the glyph's line box stands in the middle. -->
+			<!-- Framed from the ascender to the descender, with nothing above or
+			     below (2026-11-30, at the user's request; a square until then): the
+			     frame is the font's line box, its top and bottom edges standing for
+			     those two lines. The grid fills it and the other lines run across.
+			     Nothing is clipped: a glyph drawn past either line shows past the
+			     edge. -->
 			<div
-				class="GlyphOverview__square"
-				bind:this={squareEl}
+				class="GlyphOverview__frame"
+				bind:this={frameEl}
 				style="--asc: {ascender}; --desc: {descender};{baseY === null ? '' : ` --base: ${baseY}px;`}"
 			>
 				{#if showMetrics}
@@ -134,8 +139,13 @@
 					     細かくしたい"), which every metric line (1000, 720, 480, 0, -200)
 					     lands on. Paler than the lines. -->
 					<div class="GlyphOverview__paper" aria-hidden="true"></div>
-					{#each metrics as m (m.label)}
-						<div class="GlyphOverview__line" style="--v: {m.value}">
+					{#each metrics as m, i (m.label)}
+						<div
+							class="GlyphOverview__line"
+							class:is-top={i === 0}
+							class:is-bottom={i === metrics.length - 1}
+							style="--v: {m.value}"
+						>
 							<span class="GlyphOverview__lineText">
 								<span>{m.label}</span><span>{m.value}</span>
 							</span>
@@ -146,7 +156,7 @@
 					class="GlyphOverview__em"
 					style="font-variation-settings: 'wght' {weight.axisValue}; font-weight: {weight.axisValue};"
 				>
-					<span class="GlyphOverview__glyph" aria-label="{selected} {hex(selected)}"
+					<span class="GlyphOverview__glyph" aria-label="{spoken(selected)} {hex(selected)}"
 						><span class="GlyphOverview__text"
 							>{selected}<i class="GlyphOverview__base" bind:this={baseMarker}></i></span
 						></span
@@ -171,7 +181,7 @@
 								class="GlyphOverview__cell"
 								class:is-selected={c === selected}
 								aria-pressed={c === selected}
-								aria-label="{c} {hex(c)}"
+								aria-label="{spoken(c)} {hex(c)}"
 								title={hex(c)}
 								onclick={() => (picked = c)}>{c}</button
 							>
@@ -268,52 +278,49 @@
 	}
 
 	/* Beside the characters the stage pins below the Header while they scroll.
-	   Its width, and so the square's height, is capped by the screen's height:
-	   a short window still shows the whole square. */
+	   On a short window the glyph, and the frame with it, shrinks to fit. */
 	@media (min-width: 768px) {
 		.GlyphOverview__stage {
 			--pin-top: calc(var(--header-bar-h) + 16px);
 			position: sticky;
 			top: var(--pin-top);
 			align-self: start;
-			width: 100%;
-			max-width: calc(100vh - var(--pin-top) - 16px);
+		}
+
+		/* The screen below the pin, less 16px clear at the bottom and the
+		   frame's 2px of border, as a font size. */
+		.GlyphOverview__frame {
+			--fit: calc((100vh - var(--pin-top) - 18px) * 1000 / (var(--asc) - var(--desc)));
 		}
 	}
 
-	/* The square: as wide as the stage, as tall as it is wide, framed. Inside, the
+	/* The frame: as wide as the stage and exactly as tall as the em box, the
+	   font's line box (ascender - descender), which is all it holds in flow. The
 	   grid and the metric lines are positioned from its top (--base is the
-	   measured baseline, from there), and the em box — the font's line box
-	   (ascender - descender) — is centred in it. cqw is the stage's width. */
-	.GlyphOverview__square {
-		--fs: min(62cqw, 520px);
+	   measured baseline, from there). cqw is the stage's width; --fit is the
+	   largest size the screen's height allows (set where the stage pins). */
+	.GlyphOverview__frame {
+		--fs: min(62cqw, 520px, var(--fit, 520px));
 		/* A whole number of 20-unit cells (50 to the em): whole pixels for the
 		   grid and for every line. */
 		--line: color-mix(in srgb, var(--color-text) 30%, #fff);
 		--grid: color-mix(in srgb, var(--color-text) 6%, #fff);
-		/* Until the baseline is measured: where the metrics put it in the
-		   centred em box. */
 		--em-h: calc(var(--fs) * (var(--asc) - var(--desc)) / 1000);
-		--base: calc((100cqw - 2px - var(--em-h)) / 2 + var(--asc) / 1000 * var(--fs));
+		/* Until the baseline is measured: where the metrics put it. */
+		--base: calc(var(--asc) / 1000 * var(--fs));
 		position: relative;
-		aspect-ratio: 1 / 1;
-		overflow: hidden;
 		border: 1px solid var(--line);
 	}
 
 	@supports (width: round(nearest, 1px, 1px)) {
-		.GlyphOverview__square {
-			--fs: round(nearest, min(62cqw, 520px), 50px);
+		.GlyphOverview__frame {
+			--fs: min(round(nearest, min(62cqw, 520px), 50px), round(down, var(--fit, 520px), 50px));
 		}
 	}
 
 	.GlyphOverview__em {
-		position: absolute;
-		left: 0;
-		right: 0;
-		top: 50%;
+		position: relative;
 		height: var(--em-h);
-		margin-top: calc(var(--em-h) / -2);
 	}
 
 	/* The square grid, a cell 20 units wide and tall. Its rows hang from the
@@ -364,6 +371,18 @@
 		top: calc(var(--base) - var(--v) / 1000 * var(--fs));
 		border-top: 1px solid var(--line);
 		pointer-events: none;
+	}
+
+	/* The first and last lines are the frame's own edges: only their labels
+	   show, the ascender's below its line so that it stays inside. */
+	.GlyphOverview__line.is-top,
+	.GlyphOverview__line.is-bottom {
+		border-top: 0;
+	}
+
+	.GlyphOverview__line.is-top .GlyphOverview__lineText {
+		top: 2px;
+		bottom: auto;
 	}
 
 	.GlyphOverview__lineText {
