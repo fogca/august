@@ -688,6 +688,8 @@
 		color: var(--color-text);
 		max-width: none;
 		margin: 0;
+		/* A blank line in the data starts a new paragraph. */
+		white-space: pre-line;
 	}
 
 	/* One language at a time — [data-lang] lives on <html>, set by the header

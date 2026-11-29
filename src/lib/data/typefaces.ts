@@ -695,12 +695,38 @@ export const TYPEFACES: Typeface[] = [
 		placeholder: true,
 		fontFamily: 'Gigi Sans',
 		tagline: 'In development.',
+		// The concept text (2026-11-29, agreed line by line with the user): the
+		// lineage, with the period and place left general on purpose. The history
+		// in the second paragraph rests on Stiff and Mardersteig (Typography
+		// Papers 6) and Unger (Typography Papers 9); check them before changing
+		// a claim. Blank lines make the paragraphs (pre-line on the page).
 		description:
-			'PF Gigi Sans is a sans-serif in development at PLEASANT, one half of a family that will pair it with a serif. ' +
-			'Details on its design direction, weights and release schedule will follow.',
+			'PF Gigi Sans joins the authority of inscriptional lettering with the clarity of the contemporary sans serif. ' +
+			'Long before there was type, letters were cut to last, in stone and in metal, their contours shaped by the tool and the material. ' +
+			'Gigi Sans takes its sources from inscriptions that survive to this day.\n\n' +
+			'Above all, it looks to the inscriptions of a moment when the Middle Ages were ending and interest in the classical world was reviving. ' +
+			'In places where old churches and ruins stood close at hand, carvers moved away from Gothic letters in search of “ancient” ones, yet what they cut was no copy of the Roman capital. ' +
+			'Coloured by memories of the Romanesque inscriptions around them, it was a new capital, part ancient, part medieval. ' +
+			'In time, classical serifs returned to inscriptional capitals, and this spare letter became a brief chapter in the history of lettering.\n\n' +
+			'Gigi Sans takes up that chapter’s restraint. ' +
+			'It pares the forms back further still and rebuilds them, not as a revival, but as a sans serif for the present. ' +
+			'Inscriptions have no lowercase, so Gigi’s lowercase is drawn anew to stand beside these capitals. ' +
+			'At large sizes, words take on the presence of an inscription; in text, that lineage settles quietly into the rhythm of the line. ' +
+			'Drawn in five weights, from Thin to Black, PF Gigi Sans will be offered in OTF, TTF and WOFF2 formats.',
 		descriptionFr:
-			'PF Gigi Sans est un sans-serif en cours de développement chez PLEASANT, une moitié d’une famille qui l’associera à un serif. ' +
-			'Les détails sur son orientation, ses graisses et son calendrier de sortie suivront.',
+			'PF Gigi Sans associe l’autorité de la lettre gravée à la clarté du sans-serif contemporain. ' +
+			'Bien avant la typographie, on taillait les lettres pour qu’elles durent, dans la pierre et le métal, et l’outil comme la matière en façonnaient les contours. ' +
+			'Gigi Sans prend pour sources des inscriptions parvenues jusqu’à nous.\n\n' +
+			'Il se tourne avant tout vers les inscriptions d’une époque où le Moyen Âge s’achevait et où renaissait l’intérêt pour l’Antiquité. ' +
+			'Sur des terres où vieilles églises et ruines restaient à portée de regard, tailleurs de pierre et sculpteurs s’éloignèrent des lettres gothiques, en quête de lettres « antiques ». ' +
+			'Pourtant, ce qu’ils gravèrent n’était pas une copie de la capitale romaine. ' +
+			'Imprégnée du souvenir des inscriptions romanes alentour, c’était une capitale nouvelle, où se mêlaient l’antique et le médiéval. ' +
+			'Avec le temps, les empattements classiques revinrent sur les capitales des inscriptions, et cette lettre dépouillée devint un bref chapitre de l’histoire de la lettre.\n\n' +
+			'Gigi Sans reprend la retenue de ce chapitre. ' +
+			'Il en épure encore les formes et les reconstruit, non comme une restitution, mais comme un sans-serif pour aujourd’hui. ' +
+			'Les inscriptions ne connaissant pas les minuscules, celles de Gigi ont été dessinées à neuf pour accompagner ces capitales. ' +
+			'En grand corps, les mots prennent la présence d’une inscription ; dans le texte courant, cette filiation se fond discrètement dans le rythme de la ligne. ' +
+			'Dessiné en cinq graisses, du Thin au Black, PF Gigi Sans sera proposé aux formats OTF, TTF et WOFF2.',
 		classification: 'Sans-serif · In development',
 		// A variable font since 2026-11-26 (at the user's request —
 		// "テスターもweight複数対応して"): one tester row per stop, and the menu
