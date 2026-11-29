@@ -712,7 +712,7 @@ export const TYPEFACES: Typeface[] = [
 		testerLines: GIGI_TESTER_LINES,
 		// The particulars, on the page since 2026-11-29 (at the user's request —
 		// "Gigi Sansも詳細・スペック(グリフ数や対応言語数)など記載して。実際互換性の
-		// とれてるグリフのみ正直に"). Measured from the shipped GigiSans-VF10: the
+		// とれてるグリフのみ正直に"). Measured from the shipped GigiSans-VF11: the
 		// 201 characters it maps (space aside; 8 are combining accents), every one
 		// checked to change with the weight axis — a glyph the masters do not
 		// agree on is left out of the build, so is not counted. Languages:
