@@ -3,6 +3,11 @@ sold as PF Humorist): the encoded glyphs by group, the vertical metrics and
 the Hyperglot language list. Run from anywhere:
 
     python3 docs/gen_humorist_overview.py <path to Ango-VF*.woff2> <out .ts>
+
+It writes PF Gigi Sans's too, given the export prefix:
+
+    python3 docs/gen_humorist_overview.py static/fonts/GigiSans-VF*.woff2 \\
+        src/lib/data/gigiOverview.ts GIGI
 """
 import sys
 import unicodedata
@@ -11,6 +16,8 @@ from fontTools.ttLib import TTFont
 from hyperglot.checker import FontChecker
 
 font_path, out_path = sys.argv[1], sys.argv[2]
+prefix = sys.argv[3] if len(sys.argv) > 3 else 'HUMORIST'
+humorist = prefix == 'HUMORIST'
 font = TTFont(font_path)
 cmap = font.getBestCmap()
 os2, hhea, post = font['OS/2'], font['hhea'], font['post']
@@ -48,7 +55,8 @@ for c in chars:
 # GPOS feature tags -> the names a reader knows them by
 gpos = sorted({fr.FeatureTag for fr in font['GPOS'].table.FeatureList.FeatureRecord}) if 'GPOS' in font else []
 gsub = sorted({fr.FeatureTag for fr in font['GSUB'].table.FeatureList.FeatureRecord}) if 'GSUB' in font else []
-NAMES = {'kern': 'Kerning', 'mark': 'Mark Positioning', 'mkmk': 'Mark to Mark Positioning'}
+NAMES = {'kern': 'Kerning', 'mark': 'Mark Positioning', 'mkmk': 'Mark to Mark Positioning',
+         'ccmp': 'Glyph Composition', 'ss01': 'Stylistic Set 01'}
 features = [NAMES.get(t, t) for t in gpos + gsub]
 
 res = FontChecker(font_path).get_supported_languages(supportlevel='base', validity='verified')
@@ -59,26 +67,40 @@ def js(s):
     return "'" + s.replace('\\', '\\\\').replace("'", "\\'") + "'"
 
 
+x_height = os2.sxHeight
+if not humorist:
+    # Gigi's OS/2 sxHeight does not match its drawings, so the line is put
+    # where the default weight's flat-topped x actually reaches.
+    from fontTools.pens.boundsPen import BoundsPen
+    pen = BoundsPen(font.getGlyphSet())
+    font.getGlyphSet()[cmap[ord('x')]].draw(pen)
+    x_height = round(pen.bounds[3])
+
 lines = []
-lines.append("// Generated from the shipped Ango VF (the face sold as PF Humorist) by")
+source = 'Ango VF (the face sold as PF Humorist)' if humorist else 'Gigi Sans VF (PF Gigi Sans)'
+lines.append(f"// Generated from the shipped {source} by")
 lines.append("// docs/gen_humorist_overview.py — the encoded characters by group, the vertical metrics and the")
 lines.append("// Hyperglot language list (0.7.3, base support, validity=verified: the same")
 lines.append("// method and thresholds as the spec table's language count). Regenerate whenever")
 lines.append("// the shipped VF changes; do not edit by hand.")
 lines.append('')
-lines.append('export interface GlyphGroup {')
-lines.append('\ttitle: string;')
-lines.append('\t/** The characters, in code point order. */')
-lines.append('\tchars: string;')
-lines.append('}')
-lines.append('')
-lines.append('export interface MetricLine {')
-lines.append('\tlabel: string;')
-lines.append('\t/** Font units (1000 per em), up from the baseline. */')
-lines.append('\tvalue: number;')
-lines.append('}')
-lines.append('')
-lines.append('export const HUMORIST_GLYPH_GROUPS: GlyphGroup[] = [')
+if humorist:
+    lines.append('export interface GlyphGroup {')
+    lines.append('\ttitle: string;')
+    lines.append('\t/** The characters, in code point order. */')
+    lines.append('\tchars: string;')
+    lines.append('}')
+    lines.append('')
+    lines.append('export interface MetricLine {')
+    lines.append('\tlabel: string;')
+    lines.append('\t/** Font units (1000 per em), up from the baseline. */')
+    lines.append('\tvalue: number;')
+    lines.append('}')
+    lines.append('')
+else:
+    lines.append("import type { GlyphGroup, MetricLine } from './humoristOverview.js';")
+    lines.append('')
+lines.append('export const ' + prefix + '_GLYPH_GROUPS: GlyphGroup[] = [')
 # Combining marks are left out: on their own they have no base to sit on.
 for title, cs in groups.items():
     if cs and title != 'Marks':
@@ -86,17 +108,17 @@ for title, cs in groups.items():
 lines.append('];')
 lines.append('')
 lines.append(f'/** hhea ascent / descent: what the browser sets the line box from (os/2 typo: {os2.sTypoAscender} / {os2.sTypoDescender}). */')
-lines.append('export const HUMORIST_METRICS: MetricLine[] = [')
+lines.append('export const ' + prefix + '_METRICS: MetricLine[] = [')
 lines.append(f"\t{{ label: 'Ascender', value: {hhea.ascent} }},")
 lines.append(f"\t{{ label: 'Cap height', value: {os2.sCapHeight} }},")
-lines.append(f"\t{{ label: 'x-height', value: {os2.sxHeight} }},")
+lines.append(f"\t{{ label: 'x-height', value: {x_height} }},")
 lines.append("\t{ label: 'Baseline', value: 0 },")
 lines.append(f"\t{{ label: 'Descender', value: {hhea.descent} }}")
 lines.append('];')
 lines.append('')
-lines.append('export const HUMORIST_FEATURES: string[] = [' + ', '.join(js(f) for f in features) + '];')
+lines.append('export const ' + prefix + '_FEATURES: string[] = [' + ', '.join(js(f) for f in features) + '];')
 lines.append('')
-lines.append('export const HUMORIST_LANGUAGES: string[] = [')
+lines.append('export const ' + prefix + '_LANGUAGES: string[] = [')
 for n in languages:
     lines.append(f'\t{js(n)},')
 lines.append('];')

@@ -10,6 +10,7 @@ import {
 	HUMORIST_FEATURES,
 	HUMORIST_LANGUAGES
 } from './humoristOverview.js';
+import { GIGI_GLYPH_GROUPS, GIGI_METRICS, GIGI_FEATURES, GIGI_LANGUAGES } from './gigiOverview.js';
 
 export type { WeightDef as TypefaceWeight };
 
@@ -398,17 +399,26 @@ const HUMORIST_TESTER_LINES: TesterLine[] = [
 /** The running text under Gigi Sans's opening line (2026-11-29, at the user's
  *  request — "Regularで少し小さく、デフォで少し長めの文章で記号とか通貨とかも
  *  出るような文章"): an invented boutique's notice, full of prices, signs and
- *  punctuation. No accented letters (the face has them only since VF09) or ©
- *  (it has none), and no ™, which the face sets as two full-size capitals. Since VF08 (2026-11-29, with
- *  the 46 signs built in Qutis/Export/symbols/) every character here is Gigi's
- *  own; before, the currency signs and most others were set in Norma. */
+ *  punctuation, and since later that day of accented words too ("発音記号なども
+ *  含めたテスターに"; VF09 added the Western European accented letters). Every
+ *  character is in VF09. Not in the face yet, so kept out: Æ æ Œ œ ß Ø ø, and
+ *  the phonetic alphabet. No ™, which the face sets as two full-size capitals. */
 const GIGI_TESTER_TEXT =
-	'“Chic,” she said — «very chic». The atelier opens Monday–Saturday (10:00–19:30) at No. 24, ' +
-	'2nd floor. A silk scarf is €180, a card case £95 and the eau de parfum ¥18,700 / $128.50 ' +
-	'online — 15% off for members* & free delivery over $200.\n' +
-	'Refills cost just 50¢ per 10 ml: 3 × 40 ml = 120 ml, best kept below 25°C (±2°). ' +
-	'Questions? ¡Hola! Write to hello@atelier.example, ask at desk #7, or see §4 [Terms] of the ' +
-	'Gigi Club…';
+	'“Très chic,” she said — «vraiment élégant». The atelier opens Monday–Saturday (10:00–19:30) ' +
+	'at No. 24, Allée des Chênes. A silk scarf is €180, a crêpe blouse £95 and the eau de parfum ' +
+	'¥18,700 / $128.50 online — 15% off for members* & free delivery to Zürich, São Paulo or ' +
+	'Málaga over $200.\n' +
+	'Refills cost just 50¢ per 10 ml: 3 × 40 ml = 120 ml, best kept below 25°C (±2°). Questions? ' +
+	'¡Hola, señorita! ¿Qué tal? Ask Zoë, José or François at desk #7, write to ' +
+	'hello@atelier.example, or see §4 [Terms] © Gigi Club®…';
+
+/** Every accented letter the face draws, capitals then lowercase, in groups by
+ *  base letter (2026-11-29, "発音記号なども含めたテスターに"). The accented i's
+ *  are spaced apart: set side by side, their marks run into each other. The longer capital
+ *  line is 8.72em in Regular (9.17em in Black), so the four lines hold at 108px
+ *  on a desktop and 40px on a 390px phone. Extend it when the font gains more. */
+const GIGI_ACCENTS =
+	'ÀÁÂÃÄÅ ÇÈÉÊË Ì Í Î Ï\nÑ ÒÓÔÕÖ ÙÚÛÜ ÝŸ\nàáâãäå çèéêë ì í î ï ı\nñ òóôõö ùúûü ýÿ';
 
 /** Gigi Sans's opening tester line: three centred lines in capitals, Bold.
  *  Added 2026-11-26 at the user's request, from a screenshot of the tester
@@ -425,7 +435,9 @@ const GIGI_TESTER_LINES: TesterLine[] = [
 		sizeMobile: 42,
 		lineHeight: 1
 	},
-	{ text: GIGI_TESTER_TEXT, wght: 400, sizeDesktop: 48, sizeMobile: 24, lineHeight: 1.2 }
+	{ text: GIGI_TESTER_TEXT, wght: 400, sizeDesktop: 48, sizeMobile: 24, lineHeight: 1.2 },
+	// 1.25: the accents on one line must clear the line above.
+	{ text: GIGI_ACCENTS, wght: 400, sizeDesktop: 108, sizeMobile: 40, lineHeight: 1.25 }
 ];
 
 /** Running text for Maxa's Type Tester (2026-11-09, at the user's request —
@@ -697,6 +709,26 @@ export const TYPEFACES: Typeface[] = [
 		weightMenu: GIGI_WEIGHTS,
 		defaultTexts: ['PF Gigi Sans'],
 		testerLines: GIGI_TESTER_LINES,
+		// The particulars, on the page since 2026-11-29 (at the user's request —
+		// "Gigi Sansも詳細・スペック(グリフ数や対応言語数)など記載して。実際互換性の
+		// とれてるグリフのみ正直に"). Measured from the shipped GigiSans-VF09: the
+		// 200 characters it maps (space aside; 8 are combining accents), every one
+		// checked to change with the weight axis — a glyph the masters do not
+		// agree on is left out of the build, so is not counted. Languages:
+		// Hyperglot 0.7.3, base support, validity=verified, as Humorist's.
+		// French (Æ Œ), German (ß) and Danish (Æ Ø) are not among them yet.
+		// With the next build: redo these, and gigiOverview.ts with
+		// docs/gen_humorist_overview.py.
+		info: {
+			design: 'Takumi Isobe',
+			release: 'TBD',
+			collection: '5 weights',
+			formats: 'OTF, TTF, WOFF2',
+			glyphs: '200',
+			languages: '79'
+		},
+		overview: { groups: GIGI_GLYPH_GROUPS, metrics: GIGI_METRICS },
+		information: { features: GIGI_FEATURES, languages: GIGI_LANGUAGES },
 		// About a quarter of the basic set is still undrawn (? @ % $ ( ) [ ] …);
 		// the build leaves those out, so the page sets them in another face.
 		testerNotice:

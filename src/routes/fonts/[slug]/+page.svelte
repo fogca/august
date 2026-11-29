@@ -142,7 +142,8 @@
 	const specColumns = $derived.by(() => {
 		const a: [string, string][] = [['Name', tf.name]];
 		if (tf.category) a.push(['Classification', tf.category]);
-		if (!tf.placeholder) a.push(['Styles', `${tf.weights.length} upright`]);
+		// A placeholder with its own particulars (Gigi Sans) has real styles too.
+		if (!tf.placeholder || tf.info) a.push(['Styles', `${tf.weights.length} upright`]);
 		a.push(['Status', isAvailable ? 'Available' : 'In development']);
 		const b: [string, string][] = [];
 		if (tf.info) {
@@ -435,6 +436,11 @@
 		     user's request (temporary, "一旦"). Re-add
 		     <OpenTypeFeatures fontFamily={tf.fontFamily} /> here when ready. -->
 	{/if}
+	{/if}
+
+	<!-- Glyph Overview and Information sit outside that guard: they show wherever
+	     the data is there, so a typeface still in development can state its own
+	     particulars. -->
 
 	<!-- The lower half after Kontrapunkt Type's typeface pages (2026-10-31, at
 	     the user's request): Glyph Overview, then Information. (Its OpenType
@@ -455,7 +461,6 @@
 			features={tf.information.features}
 			languages={tf.information.languages}
 		/>
-	{/if}
 	{/if}
 
 	<!-- On-page buy block -->
