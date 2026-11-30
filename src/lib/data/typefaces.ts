@@ -429,14 +429,24 @@ const GODET_TESTER_TEXT =
 const GODET_ACCENTS =
 	'ÀÁÂÃÄÅ ÇÈÉÊË Ì Í Î Ï\nÑ ÒÓÔÕÖ ÙÚÛÜ ÝŸ\nàáâãäå çèéêë ì í î ï ı\nñ òóôõö ùúûü ýÿ';
 
-/** GODET Sans's opening tester line: three centred lines in capitals, Bold
- *  (added 2026-11-26 at the user's request, from a screenshot of the tester —
- *  "こういう感じにして"). The words since 2026-11-30, agreed with the user: they
- *  start from the name — a godet is the wedge of cloth set into a hem to give
- *  it flare and movement. All three lines are shorter than the ones before
- *  them ("AND EFFORTLESSLY"), which held at 140px on a 1440px screen and at
- *  39px on a 390px phone. The seven weight rows follow. */
+/** GODET Sans's opening tester lines: two rows of three centred lines in
+ *  capitals, Bold. The first was added 2026-11-26 at the user's request, from a
+ *  screenshot of the tester ("こういう感じにして"); its words date from 11-27.
+ *  The second, under it since 2026-11-30 ("最初のは残しておいて。その下に入れる
+ *  ように"), starts from the name: a godet is the wedge of cloth set into a hem
+ *  to give it flare and movement. AND EFFORTLESSLY, the longest line, is
+ *  9.25em in Bold (9.47em in Black; VF20), so both rows hold in three lines in
+ *  either at 140px on a 1440px screen and at 39px on a 390px phone (150 / 42
+ *  broke the first into four from VF17's wider spacing on). The seven weight
+ *  rows follow. */
 const GODET_TESTER_LINES: TesterLine[] = [
+	{
+		text: 'CHIC, GRACEFUL\nAND EFFORTLESSLY\nREFINED',
+		wght: 700,
+		sizeDesktop: 140,
+		sizeMobile: 39,
+		lineHeight: 1
+	},
 	{
 		text: 'POISED, FLUID\nAND QUIETLY\nDYNAMIC',
 		wght: 700,
