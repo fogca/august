@@ -6,9 +6,10 @@
 2026-12-01, at the user's request ("™いまTMとなってるので、ちゃんと小さく右上に
 表示されるようにしてほしい"). The exported ™ is the face's T and M side by side at
 full cap height. This builds it from the same two letters, scaled down and hung
-from the cap height. Scaling alone would thin the strokes with the size, so each
-master takes its T and M from a heavier point of the weight axis (extrapolated
-past Black for the Black master).
+from the cap height: each master's own T and M, nothing added to their weight.
+(The first version took heavier letters to make up for the strokes the scaling
+thins, and the user found it too heavy, by about two weights: "ただコンポーネント
+そのまま小さくするだけでもいい".)
 
 It rewrites only ™: its outline, its variations and its advance (glyf, gvar,
 hmtx, HVAR), and it takes out the kerning that pulled the full-size mark closer
@@ -32,24 +33,9 @@ SCALE = 0.42  # the mark's height as a share of the capitals'
 SIDE = 40  # space either side of the mark
 GAP = 34  # between the T and the M
 
-# The stem of each master, by its normalised position on the axis
-STEMS = {-1.0: 25, "middle": 62, 0.0: 90, 1.0: 160}
-# How heavy the mark's strokes are, as a share of the master's own
-WEIGHT_SHARE = {-1.0: 0.85, "middle": 0.78, 0.0: 0.73, 1.0: 0.62}
-
-
-def location_of_stem(stem: float, masters: list[tuple[float, float]]) -> float:
-    """The normalised position whose stem is `stem`, extrapolating at the ends."""
-    segments = list(zip(masters, masters[1:]))
-    for (x0, s0), (x1, s1) in segments:
-        if stem <= s1:
-            break
-    return x0 + (stem - s0) * (x1 - x0) / (s1 - s0)
-
 
 def letter_at(font: TTFont, name: str, loc: float) -> tuple[list, float]:
-    """The glyph's points and advance at a normalised position. Past the ends of
-    the axis it carries on along the last segment."""
+    """The glyph's points and advance at a normalised position."""
     glyf, gvar = font["glyf"], font["gvar"]
     coords, control = glyf._getCoordinatesAndControls(name, font["hmtx"].metrics)
     ends = control.endPts
@@ -69,11 +55,7 @@ def letter_at(font: TTFont, name: str, loc: float) -> tuple[list, float]:
                 out[i][1] += scalar * dy
         return out
 
-    if loc > 1:
-        near, far = at(0.0), at(1.0)
-        points = [[a + (b - a) * loc for a, b in zip(p, q)] for p, q in zip(near, far)]
-    else:
-        points = at(loc)
+    points = at(loc)
     outline, phantom = points[:-4], points[-4:]
     return outline, phantom[1][0] - phantom[0][0]
 
@@ -115,14 +97,8 @@ def redraw(font: TTFont) -> bool:
     peaks = [s["wght"][1] for s in supports]
     middle = next(p for p in peaks if -1 < p < 0)
     assert sorted(peaks) == [-1.0, middle, 1.0], f"unexpected masters: {peaks}"
-    masters = [(-1.0, STEMS[-1.0]), (middle, STEMS["middle"]), (0.0, STEMS[0.0]), (1.0, STEMS[1.0])]
 
-    def target(master: float) -> tuple[list, int]:
-        key = "middle" if master == middle else master
-        stem = STEMS[key] * WEIGHT_SHARE[key] / SCALE
-        return mark_at(font, location_of_stem(stem, masters))
-
-    base_points, base_advance = target(0.0)
+    base_points, base_advance = mark_at(font, 0.0)
     glyph = font["glyf"][name]
     ends, flags = contours_of_t_and_m(font)
     old_points, old_ends, _ = glyph.getCoordinates(font["glyf"])
@@ -132,7 +108,7 @@ def redraw(font: TTFont) -> bool:
 
     variations, advance_deltas = [], []
     for support, peak in zip(supports, peaks):
-        points, advance = target(peak)
+        points, advance = mark_at(font, peak)
         deltas = [(p[0] - b[0], p[1] - b[1]) for p, b in zip(points, base_points)]
         delta_advance = advance - base_advance
         # the four phantom points: left origin, advance, top, bottom
