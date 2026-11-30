@@ -68,37 +68,48 @@ for c in chars:
         groups.setdefault(block_name(c), []).append(c)
 
 # Substitution features with no look of their own to show: they build or
-# localise glyphs behind the reader's back.
-HIDDEN_FEATURES = {'ccmp', 'locl'}
-SINGLE_SUBST, EXTENSION_SUBST = 1, 7
+# localise glyphs behind the reader's back, or (aalt) list every alternate
+# again for an application's glyph palette.
+HIDDEN_FEATURES = {'ccmp', 'locl', 'aalt'}
+SINGLE_SUBST, LIGATURE_SUBST, EXTENSION_SUBST = 1, 4, 7
 
 
-def single_substitutions(lookup, tag):
-    """The glyph -> glyph mapping of a lookup; stops at any other kind."""
-    mapping = {}
+def substitutions(lookup, tag):
+    """A lookup's glyph -> glyph swaps and its ligatures (glyph name tuples, in
+    the order typed); stops at any other kind."""
+    mapping, ligatures = {}, []
     for table in lookup.SubTable:
         kind = lookup.LookupType
         if kind == EXTENSION_SUBST:
             kind, table = table.ExtensionLookupType, table.ExtSubTable
-        if kind != SINGLE_SUBST:
+        if kind == SINGLE_SUBST:
+            mapping.update(table.mapping)
+        elif kind == LIGATURE_SUBST:
+            for first, ligs in table.ligatures.items():
+                ligatures.extend((first, *lig.Component) for lig in ligs)
+        else:
             sys.exit(f'{tag}: GSUB lookup type {kind} is not handled: add it here and to GlyphOverview.svelte')
-        mapping.update(table.mapping)
-    return mapping
+    return mapping, ligatures
 
 
 def feature_characters():
-    """{tag: the listed characters whose glyph the feature swaps}."""
+    """{tag: what the feature changes}: the listed characters whose glyph it
+    swaps, or, for a ligature feature (since Gigi Sans VF22), the character
+    sequences it joins."""
     if 'GSUB' not in font:
         return {}
     table = font['GSUB'].table
+    listed = {cmap[ord(c)]: c for c in chars}
     changed = {}
     for record in table.FeatureList.FeatureRecord:
         tag = record.FeatureTag
         if tag in HIDDEN_FEATURES:
             continue
         for index in record.Feature.LookupListIndex:
-            swapped = single_substitutions(table.LookupList.Lookup[index], tag)
-            changed.setdefault(tag, set()).update(c for c in chars if cmap[ord(c)] in swapped)
+            swapped, ligatures = substitutions(table.LookupList.Lookup[index], tag)
+            found = changed.setdefault(tag, set())
+            found.update(c for c in chars if cmap[ord(c)] in swapped)
+            found.update(''.join(listed[g] for g in seq) for seq in ligatures if all(g in listed for g in seq))
     return {tag: sorted(found) for tag, found in sorted(changed.items()) if found}
 
 
@@ -106,7 +117,9 @@ def feature_characters():
 gpos = sorted({fr.FeatureTag for fr in font['GPOS'].table.FeatureList.FeatureRecord}) if 'GPOS' in font else []
 gsub = sorted({fr.FeatureTag for fr in font['GSUB'].table.FeatureList.FeatureRecord}) if 'GSUB' in font else []
 NAMES = {'kern': 'Kerning', 'mark': 'Mark Positioning', 'mkmk': 'Mark to Mark Positioning',
-         'ccmp': 'Glyph Composition', 'ss01': 'Stylistic Set 01'}
+         'ccmp': 'Glyph Composition', 'ss01': 'Stylistic Set 01', 'aalt': 'Access All Alternates',
+         'case': 'Case-Sensitive Forms', 'tnum': 'Tabular Figures', 'liga': 'Standard Ligatures',
+         'dlig': 'Discretionary Ligatures'}
 features = [NAMES.get(t, t) for t in gpos + gsub]
 
 res = FontChecker(font_path).get_supported_languages(supportlevel='base', validity='verified')
@@ -139,6 +152,9 @@ if humorist:
     lines.append('\ttitle: string;')
     lines.append('\t/** The characters, in code point order. */')
     lines.append('\tchars: string;')
+    lines.append("\t/** A ligature feature's group instead (chars is then empty): the character")
+    lines.append('\t *  sequences it joins, each shown in one square. */')
+    lines.append('\tsequences?: string[];')
     lines.append("\t/** An OpenType feature's group (its tag): the characters it changes, shown")
     lines.append('\t *  with it switched on. */')
     lines.append('\tfeature?: string;')
@@ -159,7 +175,10 @@ for title, cs in groups.items():
 # After the blocks: one group per OpenType feature, shown with it switched on.
 by_feature = feature_characters()
 for tag, cs in by_feature.items():
-    lines.append(f"\t{{ title: {js(NAMES.get(tag, tag))}, chars: {js(''.join(cs))}, feature: {js(tag)} }},")
+    if any(len(c) > 1 for c in cs):
+        lines.append(f"\t{{ title: {js(NAMES.get(tag, tag))}, chars: '', sequences: [{', '.join(js(c) for c in cs)}], feature: {js(tag)} }},")
+    else:
+        lines.append(f"\t{{ title: {js(NAMES.get(tag, tag))}, chars: {js(''.join(cs))}, feature: {js(tag)} }},")
 lines.append('];')
 lines.append('')
 lines.append(f'/** hhea ascent / descent: what the browser sets the line box from (os/2 typo: {os2.sTypoAscender} / {os2.sTypoDescender}). */')

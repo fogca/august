@@ -139,12 +139,18 @@
 			   one smaller tilde for both cases, and Black's acute, grave,
 			   dieresis and ring drawn again. VF20 (11-29) is seven weights
 			   (ExtraLight and Medium added), a heavier, evened-out Regular and
-			   a redrawn two-storey g and U. VF21 (11-30) refines the g.
+			   a redrawn two-storey g and U. VF21 (11-30) refines the g. VF22
+			   (11-30) spaces each weight its own way (Thin about +.01em, Regular
+			   -.015em, Black -.03em) and adds case-sensitive forms, tabular
+			   figures, ª º, the fixed-width spaces and ligatures: standard (on
+			   by default: ff fi fl ffi ffl fj, AA CA ET FF FT NN OO TT gy ry)
+			   and discretionary (dlig). Browsers leave ligatures out where
+			   letter-spacing is not 0.
 			   Characters not drawn yet are left out of the file, so they fall
 			   through to the next face in the stack. */
 			@font-face {
 				font-family: 'Gigi Sans';
-				src: url('%sveltekit.assets%/fonts/GigiSans-VF21.woff2?v=20261130s') format('woff2-variations');
+				src: url('%sveltekit.assets%/fonts/GigiSans-VF22.woff2?v=20261130t') format('woff2-variations');
 				font-weight: 100 900;
 				font-style: normal;
 				font-display: swap;

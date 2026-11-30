@@ -3,7 +3,8 @@
      metrics ruled across it, and — right — the encoded characters in boxed
      grids, one per Unicode block (since 2026-11-30, after CAST's Franco Stone
      page) and then one per OpenType feature that swaps glyphs, shown with it
-     on; each character sits in its own square of the grid and any can be
+     on (a ligature feature shows the letters it joins, a pair or three to a
+     square); each character sits in its own square of the grid and any can be
      picked. All groups show at once, and from
      tablet width up the big glyph stays on screen while they scroll past.
      Everything shown is the shipped font's own (see
@@ -48,8 +49,12 @@
 	const ascender = $derived(metrics[0]?.value ?? 1000);
 	const descender = $derived(metrics[metrics.length - 1]?.value ?? -200);
 
+	/** The code point, or a ligature's code points one after another. */
 	const hex = (c: string) =>
-		'U+' + (c.codePointAt(0) ?? 0).toString(16).toUpperCase().padStart(4, '0');
+		[...c].map((ch) => 'U+' + (ch.codePointAt(0) ?? 0).toString(16).toUpperCase().padStart(4, '0')).join(' ');
+	/** A group's squares: its characters, or a ligature feature's sequences
+	 *  (since Gigi Sans VF22), each set whole in one square. */
+	const cellsOf = (g: GlyphGroup) => g.sequences ?? [...g.chars];
 	/** A cell's name for a screen reader: the character (the space has nothing
 	 *  to read out), its code point and its feature group's title. */
 	const label = (c: string, group?: string) =>
@@ -187,7 +192,7 @@
 						aria-label={g.title}
 						style="font-variation-settings: 'wght' {weight.axisValue}; font-weight: {weight.axisValue};"
 					>
-						{#each [...g.chars] as c (c)}
+						{#each cellsOf(g) as c (c)}
 							{@const isSelected = c === selected && g.feature === selectedFeature}
 							<button
 								type="button"

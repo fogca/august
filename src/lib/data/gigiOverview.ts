@@ -8,14 +8,19 @@ import type { GlyphGroup, MetricLine } from './humoristOverview.js';
 
 export const GIGI_GLYPH_GROUPS: GlyphGroup[] = [
 	{ title: 'Basic Latin', chars: ' !"#$%&\'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~' },
-	{ title: 'Latin-1 Supplement', chars: '¡¢£¥¦§¨©«¬®¯°±´¶·¸»¿ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÑÒÓÔÕÖ×ØÙÚÛÜÝßàáâãäåæçèéêëìíîïñòóôõö÷øùúûüýÿ' },
+	{ title: 'Latin-1 Supplement', chars: '¡¢£¥¦§¨©ª«¬®¯°±´¶·¸º»¿ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÑÒÓÔÕÖ×ØÙÚÛÜÝßàáâãäåæçèéêëìíîïñòóôõö÷øùúûüýÿ' },
 	{ title: 'Latin Extended-A', chars: 'ıŒœŸ' },
 	{ title: 'Spacing Modifier Letters', chars: 'ˆ˚˜' },
-	{ title: 'General Punctuation', chars: '–—‘’‚“”„†‡•…‰‹›' },
+	{ title: 'General Punctuation', chars: '  –—‘’‚“”„†‡•… ‰‹›' },
 	{ title: 'Currency Symbols', chars: '€' },
 	{ title: 'Letterlike Symbols', chars: '™' },
 	{ title: 'Mathematical Operators', chars: '−' },
+	{ title: 'Alphabetic Presentation Forms', chars: 'ﬀﬁﬂﬃﬄ' },
+	{ title: 'Case-Sensitive Forms', chars: '()-:@[]{}¡«·»¿–—•‹›', feature: 'case' },
+	{ title: 'Discretionary Ligatures', chars: '', sequences: ['EA', 'HE', 'HT', 'KA', 'LA', 'ME', 'NE', 'NT', 'OC', 'OG', 'RA', 'TH', 'THE', 'TY', 'Th'], feature: 'dlig' },
+	{ title: 'Standard Ligatures', chars: '', sequences: ['AA', 'CA', 'ET', 'FF', 'FT', 'NN', 'OO', 'TT', 'ff', 'ffi', 'ffl', 'fi', 'fj', 'fl', 'gy', 'ry'], feature: 'liga' },
 	{ title: 'Stylistic Set 01', chars: 'J', feature: 'ss01' },
+	{ title: 'Tabular Figures', chars: '$+0123456789<=>¢£¥±×÷€−', feature: 'tnum' },
 ];
 
 /** hhea ascent / descent: what the browser sets the line box from (os/2 typo: 750 / -250). */
@@ -27,7 +32,7 @@ export const GIGI_METRICS: MetricLine[] = [
 	{ label: 'Descender', value: -250 }
 ];
 
-export const GIGI_FEATURES: string[] = ['Kerning', 'Mark Positioning', 'Mark to Mark Positioning', 'Glyph Composition', 'Stylistic Set 01'];
+export const GIGI_FEATURES: string[] = ['Kerning', 'Mark Positioning', 'Mark to Mark Positioning', 'Access All Alternates', 'Case-Sensitive Forms', 'Glyph Composition', 'Discretionary Ligatures', 'Standard Ligatures', 'Stylistic Set 01', 'Tabular Figures'];
 
 export const GIGI_LANGUAGES: string[] = [
 	'Afar',

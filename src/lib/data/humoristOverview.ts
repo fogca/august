@@ -8,6 +8,9 @@ export interface GlyphGroup {
 	title: string;
 	/** The characters, in code point order. */
 	chars: string;
+	/** A ligature feature's group instead (chars is then empty): the character
+	 *  sequences it joins, each shown in one square. */
+	sequences?: string[];
 	/** An OpenType feature's group (its tag): the characters it changes, shown
 	 *  with it switched on. */
 	feature?: string;
