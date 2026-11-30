@@ -128,7 +128,9 @@
 
 	$effect(() => endDrag);
 
-	// Seed both contenteditables on mount.
+	// Seed both contenteditables on mount. Both are "plaintext-only" (2026-12-01,
+	// at the user's request): text pasted or dropped in leaves its source's
+	// styling behind and takes the row's own.
 	$effect(() => {
 		if (el && el.textContent === '') el.textContent = defaultText;
 	});
@@ -249,7 +251,7 @@
 		<div
 			class="WeightRow__text"
 			bind:this={el}
-			contenteditable="true"
+			contenteditable="plaintext-only"
 			role="textbox"
 			tabindex="0"
 			aria-multiline="true"
@@ -274,7 +276,7 @@
 		<div
 			class="WeightRow__note"
 			bind:this={noteEl}
-			contenteditable="true"
+			contenteditable="plaintext-only"
 			role="textbox"
 			tabindex="0"
 			aria-multiline="true"
