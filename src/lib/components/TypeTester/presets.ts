@@ -18,6 +18,8 @@ export interface WeightDef {
  *  says only the typeface and the wght it is set at. */
 export interface TesterLine {
 	text: string;
+	/** Set instead of text on a phone, where the line breaks have to differ */
+	textMobile?: string;
 	/** The wght it is set at */
 	wght: number;
 	/** Starting size in px, on a desktop screen and on a phone */

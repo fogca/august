@@ -411,7 +411,9 @@ const GODET_DESCRIPTION_WEIGHT = 350;
  *  含めたテスターに"; VF09 added the Western European accented letters). Every
  *  character is in VF09. Not in the face then, so kept out: Æ æ Œ œ Ø ø (in it
  *  since VF12) and ß (since VF10); the text has not been changed to use them. Nor
- *  the phonetic alphabet. No ™, which the face sets as two full-size capitals. */
+ *  the phonetic alphabet. Longer since 2026-12-01, at the user's request ("©, ®、
+ *  TMなどが入った文章があれば少し長めにして"), with two paragraphs that use ©, ®
+ *  and ™. The face still draws ™ as two full-size capitals. */
 const GODET_TESTER_TEXT =
 	'“Très chic,” she said — «vraiment élégant». The atelier opens Monday–Saturday (10:00–19:30) ' +
 	'at No. 24, Allée des Chênes. A silk scarf is €180, a crêpe blouse £95 and the eau de parfum ' +
@@ -419,7 +421,13 @@ const GODET_TESTER_TEXT =
 	'Málaga over $200.\n' +
 	'Refills cost just 50¢ per 10 ml: 3 × 40 ml = 120 ml, best kept below 25°C (±2°). Questions? ' +
 	'¡Hola, señorita! ¿Qué tal? Ask Zoë, José or François at desk #7, write to ' +
-	'hello@atelier.example, or see §4 [Terms] © GODET Club®…';
+	'hello@atelier.example, or see §4 [Terms] © GODET Club®.\n' +
+	'New this autumn: the Godet Coat™ in double-faced wool, with eight godets set into the hem ' +
+	'so that it moves with every step. Sizes 34–46 in ivory, navy & charcoal, from €640; each ' +
+	'one is cut to order in 3–4 weeks.\n' +
+	'Movement, Cut In™ and Maison Godet® are marks of GODET Club®. Photographs © 2026 ' +
+	'GODET Club — all rights reserved. Prices include 20% VAT • Returns within 14 days † ' +
+	'Gift cards never expire ‡';
 
 /** Every accented letter the face draws, capitals then lowercase, in groups by
  *  base letter (2026-11-29, "発音記号なども含めたテスターに"). The accented i's
@@ -429,16 +437,17 @@ const GODET_TESTER_TEXT =
 const GODET_ACCENTS =
 	'ÀÁÂÃÄÅ ÇÈÉÊË Ì Í Î Ï\nÑ ÒÓÔÕÖ ÙÚÛÜ ÝŸ\nàáâãäå çèéêë ì í î ï ı\nñ òóôõö ùúûü ýÿ';
 
-/** GODET Sans's opening tester lines: two rows of three centred lines in
- *  capitals, Bold. The first was added 2026-11-26 at the user's request, from a
- *  screenshot of the tester ("こういう感じにして"); its words date from 11-27.
- *  The second, under it since 2026-11-30 ("最初のは残しておいて。その下に入れる
- *  ように"), starts from the name: a godet is the wedge of cloth set into a hem
- *  to give it flare and movement. AND EFFORTLESSLY, the longest line, is
- *  9.25em in Bold (9.47em in Black; VF20), so both rows hold in three lines in
- *  either at 140px on a 1440px screen and at 39px on a 390px phone (150 / 42
- *  broke the first into four from VF17's wider spacing on). The seven weight
- *  rows follow. */
+/** GODET Sans's opening tester lines: two rows of centred capitals. The first,
+ *  in Bold, was added 2026-11-26 at the user's request, from a screenshot of the
+ *  tester ("こういう感じにして"); its words date from 11-27. The second, under it
+ *  since 2026-11-30 ("最初のは残しておいて。その下に入れるように"), starts from the
+ *  name: a godet is the wedge of cloth set into a hem to give it flare and
+ *  movement. Since 12-01 it is in Regular, in two lines from the tablet up and
+ *  three on a phone. In the first, AND EFFORTLESSLY, the longest line, is 9.25em
+ *  in Bold (9.47em in Black; VF20), so it holds in three lines in either at
+ *  140px on a 1440px screen and at 39px on a 390px phone (150 / 42 broke it into
+ *  four from VF17's wider spacing on). The running text and the accents follow,
+ *  then the seven weight rows. */
 const GODET_TESTER_LINES: TesterLine[] = [
 	{
 		text: 'CHIC, GRACEFUL\nAND EFFORTLESSLY\nREFINED',
@@ -448,13 +457,14 @@ const GODET_TESTER_LINES: TesterLine[] = [
 		lineHeight: 1
 	},
 	{
-		text: 'POISED, FLUID\nAND QUIETLY\nDYNAMIC',
-		wght: 700,
+		text: 'POISED, FLUID AND\nQUIETLY DYNAMIC',
+		textMobile: 'POISED, FLUID\nAND QUIETLY\nDYNAMIC',
+		wght: 400,
 		sizeDesktop: 140,
 		sizeMobile: 39,
 		lineHeight: 1
 	},
-	{ text: GODET_TESTER_TEXT, wght: 400, sizeDesktop: 48, sizeMobile: 24, lineHeight: 1.2 },
+	{ text: GODET_TESTER_TEXT, wght: 400, sizeDesktop: 36, sizeMobile: 24, lineHeight: 1.2 },
 	// 1.25: the accents on one line must clear the line above.
 	{ text: GODET_ACCENTS, wght: 400, sizeDesktop: 108, sizeMobile: 40, lineHeight: 1.25 }
 ];
