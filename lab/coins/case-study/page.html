@@ -30,6 +30,9 @@
 	* {
 		box-sizing: border-box;
 	}
+	[hidden] {
+		display: none !important;
+	}
 	body {
 		background: var(--bg);
 		color: var(--fg);
@@ -165,16 +168,13 @@
 			grid-template-columns: repeat(3, minmax(0, 1fr));
 		}
 	}
-	.split {
-		display: grid;
-		gap: 12px;
-		grid-template-columns: minmax(0, 1fr);
-		align-items: start;
+	.square {
+		width: 100%;
+		max-width: 760px;
+		margin-inline: auto;
 	}
-	@media (min-width: 900px) {
-		.split {
-			grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-		}
+	.three {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
 	}
 	.table-wrap {
 		overflow-x: auto;
@@ -436,10 +436,25 @@
 
 	<section>
 		<div class="lead">
+			<h2>Drawn, then struck</h2>
+			<p>
+				Every face starts as a drawing set in the font: the legend on its circle, the figure, the
+				rim and the outline of the blank. The same drawing becomes the relief, so what is struck
+				is what was set.
+			</p>
+		</div>
+		<figure>
+			<img class="media" src="media/coinage-drawings.jpg" alt="Outline drawings of all fourteen faces of the coinage" width="2400" height="1350" loading="lazy" />
+			<figcaption>The drawings for the dies, obverse and reverse.</figcaption>
+		</figure>
+	</section>
+
+	<section>
+		<div class="lead">
 			<h2>The legend, up close</h2>
 			<p>
 				On a crowded rim the medallists joined letters to save room. GODET Sans keeps the habit
-				in its discretionary ligatures, among them ET, NE, NT, TH and LA. Every legend here is
+				in its ligatures, among them ET, NE, NT, TH and LA. Every legend here is
 				set by the browser’s own text engine, with kerning, ligatures and the raised interpunct,
 				and then struck.
 			</p>
@@ -460,16 +475,14 @@
 				plateau with sloping sides, as a punch would leave it.
 			</p>
 		</div>
-		<div class="split">
-			<figure>
-				<video class="media" src="media/restrike.mp4" poster="media/weight-400.jpg" width="1080" height="1080" autoplay muted loop playsinline preload="metadata" aria-label="A proof coin whose figure thickens from 100 to 900 and back"></video>
-				<img class="media" src="media/weight-400.jpg" alt="The weight coin at 400" width="1350" height="1350" hidden />
-			</figure>
-			<div class="three" style="grid-template-columns: repeat(3, minmax(0, 1fr))">
-				<figure><img class="media" src="media/weight-100.jpg" alt="Struck at 100" width="1350" height="1350" loading="lazy" /><figcaption>100 Thin</figcaption></figure>
-				<figure><img class="media" src="media/weight-400.jpg" alt="Struck at 400" width="1350" height="1350" loading="lazy" /><figcaption>400 Regular</figcaption></figure>
-				<figure><img class="media" src="media/weight-900.jpg" alt="Struck at 900" width="1350" height="1350" loading="lazy" /><figcaption>900 Black</figcaption></figure>
-			</div>
+		<figure class="square">
+			<video class="media" src="media/restrike.mp4" poster="media/weight-400.jpg" width="1080" height="1080" autoplay muted loop playsinline preload="metadata" aria-label="A proof coin whose figure thickens from 100 to 900 and back"></video>
+			<img class="media" src="media/weight-400.jpg" alt="The weight coin at 400" width="1350" height="1350" hidden />
+		</figure>
+		<div class="three">
+			<figure><img class="media" src="media/weight-100.jpg" alt="Struck at 100" width="1350" height="1350" loading="lazy" /><figcaption>100 Thin</figcaption></figure>
+			<figure><img class="media" src="media/weight-400.jpg" alt="Struck at 400" width="1350" height="1350" loading="lazy" /><figcaption>400 Regular</figcaption></figure>
+			<figure><img class="media" src="media/weight-900.jpg" alt="Struck at 900" width="1350" height="1350" loading="lazy" /><figcaption>900 Black</figcaption></figure>
 		</div>
 	</section>
 

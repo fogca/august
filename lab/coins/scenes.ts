@@ -21,6 +21,7 @@ import {
 	type Denomination
 } from '$lib/coins/designs.js';
 import { environment, type EnvPreset } from '$lib/coins/studio.js';
+import { outlinePath } from '$lib/coins/shape.js';
 import { elementMarkup, svgDocument, type FontSource } from '$lib/coins/svg.js';
 import { plasterWall } from './plaster.js';
 
@@ -438,6 +439,88 @@ export const SCENES: Record<string, Scene> = {
 				ctx.scene.environmentRotation.y = Math.sin((t / duration) * Math.PI * 2) * 0.15;
 			}
 		};
+	},
+
+	/** The drawings behind the relief, as plates: every face of the coinage
+	 *  in outline, obverses above, reverses below, with their particulars. */
+	async plates(ctx) {
+		const W = ctx.width;
+		const H = ctx.height;
+		const fg = ctx.params.get('fg') ?? '#e9e3d7';
+		const muted = '#8a8378';
+		ctx.overlay.style.cssText += `;background:${ctx.params.get('bg') ? '#' + ctx.params.get('bg') : '#050505'}`;
+		const cols = DENOMINATIONS.length;
+		const cell = (W * 0.94) / cols;
+		const size = cell * 0.82;
+		const top = H * 0.17;
+		const rowGap = H * 0.36;
+		const stroke = Number(ctx.params.get('stroke') ?? 0.045);
+		DENOMINATIONS.forEach((d, i) => {
+			const spec = coinSpec(d);
+			for (const [row, face] of [spec.obverse, spec.reverse].entries()) {
+				const box = d.diameter * 1.04;
+				const R = d.diameter / 2;
+				const rimW = face.rim?.width ?? 1;
+				const inner = d.shape.kind === 'circle' ? R - rimW : R - rimW * 1.1;
+				const lines =
+					`<path d="${outlinePath(d.shape, R)}"/>` +
+					`<path d="${outlinePath(d.shape, inner)}"/>` +
+					(d.hole ? `<circle r="${d.hole / 2}"/><circle r="${d.hole / 2 + rimW * 0.8}"/>` : '') +
+					(d.core ? `<circle r="${d.core.diameter / 2}"/>` : '') +
+					face.groups.flatMap((g) => g.elements.map((e) => elementMarkup(ctx.font, e))).join('');
+				const svg = svgDocument(ctx.font, lines, {
+					box,
+					px: Math.round(size),
+					outline: (stroke * d.diameter) / 25.75,
+					background: 'transparent'
+				});
+				const holder = document.createElement('div');
+				holder.innerHTML = svg;
+				Object.assign(holder.style, {
+					position: 'absolute',
+					left: `${W * 0.03 + cell * i + (cell - size) / 2}px`,
+					top: `${top + row * rowGap}px`,
+					width: `${size}px`,
+					height: `${size}px`,
+					color: fg
+				});
+				const el = holder.firstElementChild as SVGElement;
+				el.querySelector('g')?.setAttribute('stroke', fg);
+				ctx.overlay.appendChild(holder);
+				label(ctx, row === 0 ? `${d.roman}` : `${d.value} GODET`, {
+					left: `${W * 0.03 + cell * i + cell / 2}px`,
+					top: `${top + row * rowGap + size + H * 0.018}px`,
+					transform: 'translateX(-50%)',
+					fontSize: `${W * 0.0098}px`,
+					fontVariationSettings: `'wght' ${d.weight}`,
+					fontWeight: String(d.weight),
+					fontFeatureSettings: LEGEND_FEATURES,
+					color: fg
+				});
+				label(ctx, `${d.weightName} ${d.weight}`, {
+					left: `${W * 0.03 + cell * i + cell / 2}px`,
+					top: `${top + row * rowGap + size + H * 0.044}px`,
+					transform: 'translateX(-50%)',
+					fontSize: `${W * 0.0085}px`,
+					color: muted
+				});
+			}
+		});
+		label(ctx, 'TF GODET Sans', {
+			left: `${W * 0.03}px`,
+			top: `${H * 0.05}px`,
+			fontSize: `${W * 0.0105}px`,
+			color: fg
+		});
+		label(ctx, 'The GODET coinage\nDrawings for the dies, obverse and reverse', {
+			right: `${W * 0.03}px`,
+			top: `${H * 0.05}px`,
+			textAlign: 'right',
+			lineHeight: '1.3',
+			fontSize: `${W * 0.0105}px`,
+			color: muted
+		});
+		return { duration: 1, frame() {} };
 	},
 
 	/** A mirror ball in an environment: where the lights really are. */

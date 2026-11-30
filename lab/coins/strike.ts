@@ -30,10 +30,9 @@ export const WEIGHT_NAMES: [number, string][] = [
 	[900, 'Black']
 ];
 
+/** The name of a weight, when it is one of the named instances. */
 export function weightName(w: number): string {
-	let best = WEIGHT_NAMES[0];
-	for (const n of WEIGHT_NAMES) if (Math.abs(n[0] - w) < Math.abs(best[0] - w)) best = n;
-	return best[0] === w ? best[1] : `${best[1]}`;
+	return WEIGHT_NAMES.find((n) => n[0] === w)?.[1] ?? '';
 }
 
 const SHAPES: Record<StrikeState['shape'], { shape: ShapeSpec; inner: number }> = {
@@ -256,7 +255,7 @@ export function mountStrike(root: HTMLElement, o: MountOptions): () => void {
 	const weightOut = document.createElement('output');
 	weightOut.className = 'strike-weight-out';
 	const showWeight = () => {
-		weightOut.textContent = `${state.weight} ${weightName(state.weight)}`;
+		weightOut.textContent = `${state.weight} ${weightName(state.weight)}`.trim();
 		weightOut.style.fontVariationSettings = `'wght' ${state.weight}`;
 	};
 	showWeight();
@@ -391,7 +390,7 @@ export function mountStrike(root: HTMLElement, o: MountOptions): () => void {
 		coin = next;
 		holder.add(coin.group);
 		scene.environment = env(state.finish === 'proof' ? 'cameo' : 'noir');
-		status.textContent = `Struck in ${((performance.now() - t0) / 1000).toFixed(1)} s · ${state.weight} ${weightName(state.weight)}`;
+		status.textContent = `Struck in ${((performance.now() - t0) / 1000).toFixed(1)} s · ${`${state.weight} ${weightName(state.weight)}`.trim()}`;
 		if (res < 2048) {
 			clearTimeout(fine);
 			fine = setTimeout(() => strike(2048), 900);

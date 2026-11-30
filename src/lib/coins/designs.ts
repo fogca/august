@@ -8,8 +8,8 @@
 // (Time & Form), and the year, MMXXVI. Around the reverse, LITTERA SCRIPTA
 // MANET — the written letter remains.
 //
-// The legends use the face's discretionary ligatures (ET, ME, NE, NT …), as
-// the medallists did on a crowded rim, and the case-sensitive interpunct.
+// The legends use the face's ligatures, standard and discretionary (ET, NE,
+// NT, RA …), as the medallists did on a crowded rim, and the interpunct.
 
 import type { CoinSpec, FaceSpec, ReliefGroup } from './coin.js';
 import type { MetalName } from './metals.js';
