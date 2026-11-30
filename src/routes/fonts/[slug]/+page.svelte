@@ -212,6 +212,7 @@
 
 <main
 	class="FontDetail"
+	style:--description-weight={tf.descriptionWeight}
 	style="--type-font: '{tf.fontFamily}'; --page-regular: {regularWeight}; --panel-bg: {hero.panelBg}; --panel-fg: {hero.panelFg}; --block-bg: {hero.blockBg}; --block-fg: {hero.blockFg}; --tile-bg: {hero.galleryBg ?? hero.panelBg}; --tile-fg: {hero.galleryFg ?? hero.panelFg};"
 >
 	<!-- The name, prefix dropped, as wide as the page (see fitText). The h1
@@ -684,7 +685,7 @@
 		font-size: clamp(16px, 1.4vw, 20px);
 		line-height: 1.4;
 		letter-spacing: 0;
-		font-weight: var(--page-regular, var(--fw-light));
+		font-weight: var(--description-weight, var(--page-regular, var(--fw-light)));
 		color: var(--color-text);
 		max-width: none;
 		margin: 0;

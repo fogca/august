@@ -71,6 +71,9 @@ export interface Typeface {
 	description: string;
 	/** French running translation of the description (shown under the English). */
 	descriptionFr?: string;
+	/** wght of the description on the typeface page, both languages; unset, it
+	 *  takes the page's own weight (the typeface's Regular). */
+	descriptionWeight?: number;
 	/** e.g. 'Humanist Sans · 12 weights' */
 	classification: string;
 	/** Spec table shown beside the description on the typeface page. */
@@ -397,6 +400,9 @@ const HUMORIST_TESTER_LINES: TesterLine[] = [
 	{ text: aliceText(4), wght: 450, sizeDesktop: 19, sizeMobile: 16, lineHeight: 1.4, columns: 3 },
 	{ text: aliceText(6), wght: 450, sizeDesktop: 14, sizeMobile: 13, lineHeight: 1.4, columns: 3 }
 ];
+
+/** wght of the concept text on GODET's page (its Regular is 400). */
+const GODET_DESCRIPTION_WEIGHT = 350;
 
 /** The running text under Gigi Sans's opening line (2026-11-29, at the user's
  *  request — "Regularで少し小さく、デフォで少し長めの文章で記号とか通貨とかも
@@ -732,6 +738,8 @@ export const TYPEFACES: Typeface[] = [
 			'Ces capitales n’ayant pas de minuscules pour les accompagner, celles de GODET ont été dessinées à neuf. ' +
 			'En grand corps, les mots prennent la présence d’une inscription ; dans le texte courant, cette filiation se fond discrètement dans le rythme de la ligne. ' +
 			'Dessiné en sept graisses, du Thin au Black, TF GODET Sans sera proposé aux formats OTF, TTF et WOFF2.',
+		// Set a step lighter than Regular (2026-11-30, at the user's request).
+		descriptionWeight: GODET_DESCRIPTION_WEIGHT,
 		classification: 'Sans-serif · In development',
 		// A variable font since 2026-11-26 (at the user's request —
 		// "テスターもweight複数対応して"): one tester row per stop, and the menu
