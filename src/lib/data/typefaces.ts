@@ -71,8 +71,12 @@ export interface Typeface {
 	description: string;
 	/** French running translation of the description (shown under the English). */
 	descriptionFr?: string;
-	/** wght of the description on the typeface page, both languages; unset, it
-	 *  takes the page's own weight (the typeface's Regular). */
+	/** A large line above the description on the typeface page, typed as it is
+	 *  to appear; a newline breaks it. */
+	conceptLine?: string;
+	conceptLineFr?: string;
+	/** wght of the description and the line above it, both languages; unset,
+	 *  they take the page's own weight (the typeface's Regular). */
 	descriptionWeight?: number;
 	/** e.g. 'Humanist Sans · 12 weights' */
 	classification: string;
@@ -711,7 +715,13 @@ export const TYPEFACES: Typeface[] = [
 		// in the second paragraph rests on Stiff and Mardersteig (Typography
 		// Papers 6) and Unger (Typography Papers 9); check them before changing
 		// a claim. Blank lines make the paragraphs (pre-line on the page).
+		// The line and the paragraph on the name (a godet, the dressmaker's
+		// insert) went above it on 2026-11-30, agreed with the user.
+		conceptLine: 'POISED, FLUID AND\nQUIETLY DYNAMIC',
+		conceptLineFr: 'POSÉ, FLUIDE ET D’UN\nDYNAMISME DISCRET',
 		description:
+			'A godet is a wedge of cloth set into a hem, giving a skirt or a coat its sweep. ' +
+			'GODET Sans brings that idea to type: movement that is not added on, but built into the cut.\n\n' +
 			'TF GODET Sans joins the authority of inscriptional lettering with the clarity of the contemporary sans serif. ' +
 			'Long before there was type, letters were cut to last, in stone and in metal, their contours shaped by the tool and the material. ' +
 			'GODET Sans takes its sources from inscriptions that survive to this day.\n\n' +
@@ -725,6 +735,8 @@ export const TYPEFACES: Typeface[] = [
 			'At large sizes, words take on the presence of an inscription; in text, that lineage settles quietly into the rhythm of the line. ' +
 			'Drawn in seven weights, from Thin to Black, TF GODET Sans will be offered in OTF, TTF and WOFF2 formats.',
 		descriptionFr:
+			'Un godet est une pièce de tissu taillée en pointe, insérée au bas d’une jupe ou d’un manteau pour lui donner de l’ampleur. ' +
+			'GODET Sans transpose cette idée à la typographie : un mouvement qui n’est pas ajouté après coup, mais inscrit dans la coupe.\n\n' +
 			'TF GODET Sans associe l’autorité de la lettre gravée à la clarté du sans-serif contemporain. ' +
 			'Bien avant la typographie, on taillait les lettres pour qu’elles durent, dans la pierre et le métal, et l’outil comme la matière en façonnaient les contours. ' +
 			'GODET Sans prend pour sources des inscriptions parvenues jusqu’à nous.\n\n' +

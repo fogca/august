@@ -260,6 +260,12 @@
 				{#if !tf.placeholder}
 					<p class="FontIntro__tagline">{tf.tagline}</p>
 				{/if}
+				{#if tf.conceptLine}
+					<p class="FontIntro__line en">{tf.conceptLine}</p>
+				{/if}
+				{#if tf.conceptLineFr}
+					<p class="FontIntro__line fr" lang="fr">{tf.conceptLineFr}</p>
+				{/if}
 				<p class="FontIntro__description en">{tf.description}</p>
 				{#if tf.descriptionFr}
 					<p class="FontIntro__description fr" lang="fr">{tf.descriptionFr}</p>
@@ -679,6 +685,22 @@
 		color: var(--color-text);
 		opacity: 0.5;
 		margin: 0 0 12px;
+	}
+
+	/* The line above the description, sized from the text column so that its
+	   longer French form still sets in the two lines it is typed in. */
+	.FontIntro__text {
+		container-type: inline-size;
+	}
+
+	.FontIntro__line {
+		font-size: min(9.4cqi, 72px);
+		line-height: 1.08;
+		letter-spacing: 0;
+		font-weight: var(--description-weight, var(--page-regular, var(--fw-light)));
+		color: var(--color-text);
+		margin: 0 0 0.6em;
+		white-space: pre-line;
 	}
 
 	.FontIntro__description {
