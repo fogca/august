@@ -120,7 +120,8 @@ gsub = sorted({fr.FeatureTag for fr in font['GSUB'].table.FeatureList.FeatureRec
 NAMES = {'kern': 'Kerning', 'mark': 'Mark Positioning', 'mkmk': 'Mark to Mark Positioning',
          'ccmp': 'Glyph Composition', 'ss01': 'Stylistic Set 01', 'aalt': 'Access All Alternates',
          'case': 'Case-Sensitive Forms', 'tnum': 'Tabular Figures', 'liga': 'Standard Ligatures',
-         'dlig': 'Discretionary Ligatures', 'calt': 'Contextual Alternates'}
+         'dlig': 'Discretionary Ligatures', 'calt': 'Contextual Alternates',
+         'ss03': 'Stylistic Set 03'}
 features = [NAMES.get(t, t) for t in gpos + gsub]
 
 res = FontChecker(font_path).get_supported_languages(supportlevel='base', validity='verified')

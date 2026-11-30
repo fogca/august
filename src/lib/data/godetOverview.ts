@@ -20,6 +20,7 @@ export const GODET_GLYPH_GROUPS: GlyphGroup[] = [
 	{ title: 'Discretionary Ligatures', chars: '', sequences: ['EA', 'HE', 'HT', 'KA', 'LA', 'ME', 'NE', 'NT', 'OC', 'OG', 'RA', 'TH', 'THE', 'TY', 'Th'], feature: 'dlig' },
 	{ title: 'Standard Ligatures', chars: '', sequences: ['AA', 'CA', 'ET', 'FF', 'FT', 'NN', 'OO', 'TT', 'TTF', 'ff', 'ffi', 'ffl', 'fi', 'fj', 'fl'], feature: 'liga' },
 	{ title: 'Stylistic Set 01', chars: 'J', feature: 'ss01' },
+	{ title: 'Stylistic Set 03', chars: '&', feature: 'ss03' },
 	{ title: 'Tabular Figures', chars: '$+0123456789<=>¢£¥±×÷€−', feature: 'tnum' },
 ];
 
@@ -32,7 +33,7 @@ export const GODET_METRICS: MetricLine[] = [
 	{ label: 'Descender', value: -250 }
 ];
 
-export const GODET_FEATURES: string[] = ['Kerning', 'Mark Positioning', 'Mark to Mark Positioning', 'Access All Alternates', 'Contextual Alternates', 'Case-Sensitive Forms', 'Glyph Composition', 'Discretionary Ligatures', 'Standard Ligatures', 'Stylistic Set 01', 'Tabular Figures'];
+export const GODET_FEATURES: string[] = ['Kerning', 'Mark Positioning', 'Mark to Mark Positioning', 'Access All Alternates', 'Contextual Alternates', 'Case-Sensitive Forms', 'Glyph Composition', 'Discretionary Ligatures', 'Standard Ligatures', 'Stylistic Set 01', 'Stylistic Set 03', 'Tabular Figures'];
 
 export const GODET_LANGUAGES: string[] = [
 	'Afar',

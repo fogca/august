@@ -1,6 +1,6 @@
 # Time & Form Web Fonts (static/fonts)
 
-**2026-11-30 renames:** the foundry is Time & Form (prefix TF, URLs `tf-…`); Gigi Sans is GODET Sans. The shipped file is `GodetSans-VF27.woff2` (its family, full and PostScript names rewritten; outlines unchanged). Rows below keep the names they had at the time. **A new export must carry the GODET Sans family name** before it ships. Since 2026-12-01 its ™ is redrawn as a small mark at the top right: run `python3 scripts/superscript_trademark.py <woff2>` on each new export too, after `stamp_fonts.py`, until the source draws it that way.
+**2026-11-30 renames:** the foundry is Time & Form (prefix TF, URLs `tf-…`); Gigi Sans is GODET Sans. The shipped file is `GodetSans-VF29.woff2` (its family, full and PostScript names rewritten; outlines unchanged). Rows below keep the names they had at the time. **A new export must carry the GODET Sans family name** before it ships. Since 2026-12-01 its ™ is redrawn as a small mark at the top right: run `python3 scripts/superscript_trademark.py <woff2>` on each new export too, after `stamp_fonts.py`, until the source draws it that way.
 
 This note lived in `static/fonts/` until 2026-11-30; it is kept out of the
 served folder now.
