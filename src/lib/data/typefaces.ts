@@ -406,7 +406,7 @@ const HUMORIST_TESTER_LINES: TesterLine[] = [
 /** GODET's weight rows: each sets the family's name and its own weight's name
  *  (2026-12-01, at the user's request), at these sizes. */
 const GODET_TESTER_ROW_TEXTS = GODET_WEIGHTS.map((w) => `TF GODET Sans ${w.label}`);
-const GODET_TESTER_ROW_SIZE_DESKTOP = 120;
+const GODET_TESTER_ROW_SIZE_DESKTOP = 100;
 const GODET_TESTER_ROW_SIZE_MOBILE = 32;
 
 /** wght of the concept text on GODET's page (its Regular is 400). */
@@ -417,7 +417,7 @@ const GODET_DESCRIPTION_WEIGHT = 350;
  *  (©, ™, @ and four currencies) and some accented words. Rewritten 2026-12-01,
  *  at the user's request ("もっとまともな記号の少ない文章にして"); the text
  *  before it was a notice crowded with signs. Every character is in the shipped
- *  font. The face draws ™ as two full-size capitals. */
+ *  font. The ™ is a small mark at the top right (scripts/superscript_trademark.py). */
 const GODET_TESTER_TEXT =
 	'A godet is a small thing: a wedge of cloth set into a hem. When you stand still, you hardly ' +
 	'notice it. Take a step, and the skirt opens, turns and settles again. At our atelier on ' +
