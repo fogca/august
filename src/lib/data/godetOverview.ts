@@ -32,7 +32,7 @@ export const GODET_METRICS: MetricLine[] = [
 	{ label: 'Descender', value: -250 }
 ];
 
-export const GODET_FEATURES: string[] = ['Kerning', 'Mark Positioning', 'Mark to Mark Positioning', 'Access All Alternates', 'Case-Sensitive Forms', 'Glyph Composition', 'Discretionary Ligatures', 'Standard Ligatures', 'Stylistic Set 01', 'Tabular Figures'];
+export const GODET_FEATURES: string[] = ['Kerning', 'Mark Positioning', 'Mark to Mark Positioning', 'Access All Alternates', 'Contextual Alternates', 'Case-Sensitive Forms', 'Glyph Composition', 'Discretionary Ligatures', 'Standard Ligatures', 'Stylistic Set 01', 'Tabular Figures'];
 
 export const GODET_LANGUAGES: string[] = [
 	'Afar',

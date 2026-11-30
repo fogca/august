@@ -68,9 +68,10 @@ for c in chars:
         groups.setdefault(block_name(c), []).append(c)
 
 # Substitution features with no look of their own to show: they build or
-# localise glyphs behind the reader's back, or (aalt) list every alternate
-# again for an application's glyph palette.
-HIDDEN_FEATURES = {'ccmp', 'locl', 'aalt'}
+# localise glyphs behind the reader's back, (aalt) list every alternate
+# again for an application's glyph palette, or (calt, GODET Sans VF27) join a
+# run of em dashes into one rule.
+HIDDEN_FEATURES = {'ccmp', 'locl', 'aalt', 'calt'}
 SINGLE_SUBST, LIGATURE_SUBST, EXTENSION_SUBST = 1, 4, 7
 
 
@@ -119,7 +120,7 @@ gsub = sorted({fr.FeatureTag for fr in font['GSUB'].table.FeatureList.FeatureRec
 NAMES = {'kern': 'Kerning', 'mark': 'Mark Positioning', 'mkmk': 'Mark to Mark Positioning',
          'ccmp': 'Glyph Composition', 'ss01': 'Stylistic Set 01', 'aalt': 'Access All Alternates',
          'case': 'Case-Sensitive Forms', 'tnum': 'Tabular Figures', 'liga': 'Standard Ligatures',
-         'dlig': 'Discretionary Ligatures'}
+         'dlig': 'Discretionary Ligatures', 'calt': 'Contextual Alternates'}
 features = [NAMES.get(t, t) for t in gpos + gsub]
 
 res = FontChecker(font_path).get_supported_languages(supportlevel='base', validity='verified')
