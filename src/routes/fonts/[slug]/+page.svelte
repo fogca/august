@@ -389,7 +389,7 @@
 		available={isAvailable}
 		notice={tf.testerNotice}
 		defaultSizeDesktop={tf.testerRowSizeDesktop ?? (isHumorist || tf.placeholder ? TESTER_SIZE_DESKTOP : tf.slug === 'norma' ? 36 : undefined)}
-		defaultSizeMobile={tf.slug === 'norma' ? 24 : undefined}
+		defaultSizeMobile={tf.testerRowSizeMobile ?? (tf.slug === 'norma' ? 24 : undefined)}
 		selectableWeights={tf.weightMenu !== undefined}
 	/>
 	{/key}

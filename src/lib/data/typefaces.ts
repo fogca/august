@@ -106,6 +106,8 @@ export interface Typeface {
 	/** The weight rows' starting size on a 1440px desktop, when the face's
 	 *  default line would not fit the page's usual size at its widest weight. */
 	testerRowSizeDesktop?: number;
+	/** The same on a phone, where it is not the usual size */
+	testerRowSizeMobile?: number;
 	/** The notice under the Type Tester, for a face where the default ("… is in
 	 *  development. Preview shown in Norma.") isn't true — a placeholder that
 	 *  borrows a face, or a face still missing characters. */
@@ -400,6 +402,12 @@ const HUMORIST_TESTER_LINES: TesterLine[] = [
 	{ text: aliceText(4), wght: 450, sizeDesktop: 19, sizeMobile: 16, lineHeight: 1.4, columns: 3 },
 	{ text: aliceText(6), wght: 450, sizeDesktop: 14, sizeMobile: 13, lineHeight: 1.4, columns: 3 }
 ];
+
+/** GODET's weight rows: each sets the family's name and its own weight's name
+ *  (2026-12-01, at the user's request), at these sizes. */
+const GODET_TESTER_ROW_TEXTS = GODET_WEIGHTS.map((w) => `TF GODET Sans ${w.label}`);
+const GODET_TESTER_ROW_SIZE_DESKTOP = 120;
+const GODET_TESTER_ROW_SIZE_MOBILE = 32;
 
 /** wght of the concept text on GODET's page (its Regular is 400). */
 const GODET_DESCRIPTION_WEIGHT = 350;
@@ -767,7 +775,9 @@ export const TYPEFACES: Typeface[] = [
 		// day ("テスターも5weightに差し替えて"); VF03 since 11-27.
 		weights: GODET_WEIGHTS,
 		weightMenu: GODET_WEIGHTS,
-		defaultTexts: ['TF GODET Sans'],
+		defaultTexts: GODET_TESTER_ROW_TEXTS,
+		testerRowSizeDesktop: GODET_TESTER_ROW_SIZE_DESKTOP,
+		testerRowSizeMobile: GODET_TESTER_ROW_SIZE_MOBILE,
 		testerLines: GODET_TESTER_LINES,
 		// The particulars, on the page since 2026-11-29 (at the user's request —
 		// "Gigi Sansも詳細・スペック(グリフ数や対応言語数)など記載して。実際互換性の
