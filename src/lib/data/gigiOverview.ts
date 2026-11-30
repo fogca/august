@@ -18,7 +18,7 @@ export const GIGI_GLYPH_GROUPS: GlyphGroup[] = [
 	{ title: 'Alphabetic Presentation Forms', chars: 'ﬀﬁﬂﬃﬄ' },
 	{ title: 'Case-Sensitive Forms', chars: '()-:@[]{}¡«·»¿–—•‹›', feature: 'case' },
 	{ title: 'Discretionary Ligatures', chars: '', sequences: ['EA', 'HE', 'HT', 'KA', 'LA', 'ME', 'NE', 'NT', 'OC', 'OG', 'RA', 'TH', 'THE', 'TY', 'Th'], feature: 'dlig' },
-	{ title: 'Standard Ligatures', chars: '', sequences: ['AA', 'CA', 'ET', 'FF', 'FT', 'NN', 'OO', 'TT', 'ff', 'ffi', 'ffl', 'fi', 'fj', 'fl', 'gy', 'ry'], feature: 'liga' },
+	{ title: 'Standard Ligatures', chars: '', sequences: ['AA', 'CA', 'ET', 'FF', 'FT', 'NN', 'OO', 'TT', 'TTF', 'ff', 'ffi', 'ffl', 'fi', 'fj', 'fl'], feature: 'liga' },
 	{ title: 'Stylistic Set 01', chars: 'J', feature: 'ss01' },
 	{ title: 'Tabular Figures', chars: '$+0123456789<=>¢£¥±×÷€−', feature: 'tnum' },
 ];

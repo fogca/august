@@ -145,12 +145,17 @@
 			   figures, ª º, the fixed-width spaces and ligatures: standard (on
 			   by default: ff fi fl ffi ffl fj, AA CA ET FF FT NN OO TT gy ry)
 			   and discretionary (dlig). Browsers leave ligatures out where
-			   letter-spacing is not 0.
+			   letter-spacing is not 0. VF24 (11-30; VF23 was not shipped) evens
+			   out the Black lowercase fit (v w x y z were the loosest) and
+			   reworks the ligatures: gy ry dropped, TTF added (standard is now
+			   ff fi fl ffi ffl fj, AA CA ET FF FT NN OO TT TTF); ET FF FT TT
+			   TH THE stand where their letters stand unjoined, Th opened up,
+			   CA's A cut level with C's lower terminal, every join flush.
 			   Characters not drawn yet are left out of the file, so they fall
 			   through to the next face in the stack. */
 			@font-face {
 				font-family: 'Gigi Sans';
-				src: url('%sveltekit.assets%/fonts/GigiSans-VF22.woff2?v=20261130t') format('woff2-variations');
+				src: url('%sveltekit.assets%/fonts/GigiSans-VF24.woff2?v=20261130u') format('woff2-variations');
 				font-weight: 100 900;
 				font-style: normal;
 				font-display: swap;

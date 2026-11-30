@@ -739,7 +739,7 @@ export const TYPEFACES: Typeface[] = [
 		testerLines: GIGI_TESTER_LINES,
 		// The particulars, on the page since 2026-11-29 (at the user's request —
 		// "Gigi Sansも詳細・スペック(グリフ数や対応言語数)など記載して。実際互換性の
-		// とれてるグリフのみ正直に"). Measured from the shipped GigiSans-VF22: the
+		// とれてるグリフのみ正直に"). Measured from the shipped GigiSans-VF24: the
 		// 218 characters it maps (space aside; 8 are combining accents; since VF22
 		// also ª º, four fixed-width spaces and ﬀ ﬁ ﬂ ﬃ ﬄ), every one
 		// checked to change with the weight axis — a glyph the masters do not
