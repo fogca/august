@@ -119,7 +119,7 @@ export const ANGO_WEIGHTS: WeightDef[] = [
 // interpolated (the drawn stem-62 master is not a stop). Seven since VF20
 // (11-29, "Regularを中心に7weight展開に…Mediumを追加して"): ExtraLight and
 // Medium joined, Regular in the middle.
-export const GIGI_WEIGHTS: WeightDef[] = [
+export const GODET_WEIGHTS: WeightDef[] = [
 	{ id: 100, name: '10', label: 'Thin', axisValue: 100 },
 	{ id: 200, name: '20', label: 'ExtraLight', axisValue: 200 },
 	{ id: 300, name: '30', label: 'Light', axisValue: 300 },

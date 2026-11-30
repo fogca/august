@@ -92,7 +92,7 @@ export function isEnterpriseTier(tierIndex: number): boolean {
 
 // ── Package definitions ──────────────────────────────────────────────────────
 
-export type TypefaceSlug = 'norma' | 'pf-gigi-sans' | 'pf-humorist';
+export type TypefaceSlug = 'norma' | 'tf-godet-sans' | 'tf-humorist';
 
 export interface PackageDef {
 	id: string;
@@ -191,11 +191,11 @@ export const TYPEFACE_PRICING: TypefacePricing[] = [
 		// nine weights drawn so far, each upright and italic; the italics are
 		// promised, not drawn. The final family is ten weights (20 styles) —
 		// styles gets its tenth when its name is settled.
-		slug: 'pf-humorist',
+		slug: 'tf-humorist',
 		packages: [
 			{
-				id: 'pf-humorist-complete',
-				label: 'PF Humorist',
+				id: 'tf-humorist-complete',
+				label: 'TF Humorist',
 				detail: '9 weights, upright and italic',
 				styles: ['15', '25', '35', '45', '55', '65', '75', '85', '95'].flatMap((w) => [
 					w,
@@ -212,7 +212,7 @@ export const TYPEFACE_PRICING: TypefacePricing[] = [
 			}
 		]
 	}
-	// pf-gigi-sans: in development — not for sale yet (its seven weights' names
+	// tf-godet-sans: in development — not for sale yet (its seven weights' names
 	// and which are drawn are not settled)
 ];
 

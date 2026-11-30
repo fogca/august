@@ -20,10 +20,10 @@
 </script>
 
 <svelte:head>
-	<title>Contact — PLEASANT</title>
+	<title>Contact — Time & Form</title>
 	<meta
 		name="description"
-		content="Contact PLEASANT — licensing questions, enterprise scale, custom typefaces, and general enquiries."
+		content="Contact Time & Form — licensing questions, enterprise scale, custom typefaces, and general enquiries."
 	/>
 </svelte:head>
 

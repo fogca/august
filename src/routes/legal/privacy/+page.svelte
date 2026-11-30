@@ -11,17 +11,17 @@
 </script>
 
 <svelte:head>
-	<title>Privacy Policy — PLEASANT</title>
-	<meta name="description" content="How PLEASANT collects and uses personal data." />
+	<title>Privacy Policy — Time & Form</title>
+	<meta name="description" content="How Time & Form collects and uses personal data." />
 </svelte:head>
 
 <main class="Legal">
 	<PageSection title="Privacy" as="h1" subtitle="Privacy Policy — last updated November 2026" flow>
 		<p>
-			This Privacy Policy describes how Mirai Service Co., Ltd., trading as PLEASANT
-			("PLEASANT," "we," "us," or "our"), handles personal information collected through this
+			This Privacy Policy describes how Mirai Service Co., Ltd., trading as Time & Form
+			("Time & Form," "we," "us," or "our"), handles personal information collected through this
 			website and through the purchase, delivery, and support of licences for the typefaces we
-			release under the PLEASANT name. It applies whenever
+			release under the Time & Form name. It applies whenever
 			you browse the site, buy a Desktop, Web, App, or Books licence, or write to us about an
 			existing licence. It does not apply to the websites, apps, or publications you build using our
 			fonts — those are covered by your own privacy practices, not ours.
@@ -115,7 +115,7 @@
 		<p>
 			We keep the footprint small on purpose. Payment details never touch our own servers — they go
 			directly to Stripe. The site is served over HTTPS, and access to order and billing records is
-			limited to the people who need it to run PLEASANT. No system is unbreakable, but we take
+			limited to the people who need it to run Time & Form. No system is unbreakable, but we take
 			reasonable technical and organisational precautions to protect what we hold.
 		</p>
 
@@ -131,7 +131,7 @@
 
 		<h3>Children's Privacy</h3>
 		<p>
-			PLEASANT isn't directed at children, and we don't knowingly collect personal information
+			Time & Form isn't directed at children, and we don't knowingly collect personal information
 			from anyone under 16. If you believe a minor has given us personal information, contact us
 			through our <a href="/contact">contact form</a> and we'll delete it.
 		</p>
@@ -147,7 +147,7 @@
 		<p>
 			Questions about this policy, or about your own information, go to our
 			<a href="/contact">contact form</a>. You can also write to us at Mirai Service Co., Ltd.
-			(trading as PLEASANT), 1-16 Hinokuchi-cho, Nishi-ku, Nagoya, Aichi 451-0034, Japan. This
+			(trading as Time & Form), 1-16 Hinokuchi-cho, Nishi-ku, Nagoya, Aichi 451-0034, Japan. This
 			policy is governed by the laws of Japan.
 		</p>
 	</PageSection>

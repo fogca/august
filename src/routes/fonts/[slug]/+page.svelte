@@ -109,7 +109,7 @@
 	// Humorist (Ango) only has 52 letters and no OpenType features drawn yet —
 	// Glyph set / Beyond A-Z / OpenType below are swapped for a plain
 	// sample-text block on its page (see the {#if isHumorist} further down).
-	const isHumorist = $derived(tf.slug === 'pf-humorist');
+	const isHumorist = $derived(tf.slug === 'tf-humorist');
 
 	// The big name at the top: the prefix dropped, set at the face's own
 	// display weight (400 where it has none).
@@ -206,7 +206,7 @@
 </script>
 
 <svelte:head>
-	<title>{tf.name} — PLEASANT</title>
+	<title>{tf.name} — Time & Form</title>
 	<meta name="description" content="{tf.tagline} {tf.classification}." />
 </svelte:head>
 

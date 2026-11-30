@@ -195,7 +195,7 @@
 	onfocusin={onFocusIn}
 	onfocusout={onFocusOut}
 >
-	<a class="Header__logo" href="/" onclick={close} aria-label="PLEASANT — home">
+	<a class="Header__logo" href="/" onclick={close} aria-label="Time & Form — home">
 		<Logo bind:wordEls />
 		<!-- Where the two words land in the compact state (see measure()). -->
 		<span class="Header__slot Header__slot--apres" bind:this={slotEls[0]}></span>
@@ -301,8 +301,10 @@
 		   The lockup widths here and below are set for the logo's own
 		   proportions (7.25:1, the PLEASANT artwork, 2026-11-25), keeping the
 		   letters as tall as they were before it — the header's rhythm doesn't
-		   change with the artwork. */
-		--lockup-w: 89px;
+		   change with the artwork. TIME & FORM (2026-11-30) is 8.39:1 against
+		   PLEASANT's 6.8:1, so both widths grew by that ratio (89 → 110px,
+		   146 → 180px). */
+		--lockup-w: 110px;
 		--lockup-top: 34.5px;
 		/* The lockup's left edge: centred, as Figma 3:671 has it (on the page
 		   margin on PC until 2026-11-05). The second is the same in the
@@ -527,10 +529,10 @@
 	   sticky UI and the pages' content clear. */
 	@media (min-width: 1060px) {
 		.Header {
-			/* 146px wide, 20px tall: the letter height the larger lockup had
+			/* 180px wide (146px as PLEASANT), 21px tall: the letter height the larger lockup had
 			   (2026-11-13, "ロゴをSPでもPCでも大きくして"), centred on the same
 			   line — hence 7.5px from the top. */
-			--lockup-w: 146px;
+			--lockup-w: 180px;
 			--lockup-top: 7.5px;
 			--row-top: 10px;
 			--edge: 20px;
@@ -588,9 +590,9 @@
 	/* ── SP lockup sizes ── */
 	@media (max-width: 767.98px) {
 		.Header {
-			/* 125px wide, 17px tall: the letter height of the larger lockup
+			/* 154px wide (125px as PLEASANT), 18px tall: the letter height of the larger lockup
 			   (2026-11-13), on the same centre line — hence 15px from the top. */
-			--lockup-w: 125px;
+			--lockup-w: 154px;
 			--lockup-top: 15px;
 		}
 

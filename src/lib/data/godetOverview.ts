@@ -1,4 +1,4 @@
-// Generated from the shipped Gigi Sans VF (PF Gigi Sans) by
+// Generated from the shipped GODET Sans VF (TF GODET Sans) by
 // docs/gen_humorist_overview.py — the encoded characters by Unicode block, the vertical metrics and the
 // Hyperglot language list (0.7.3, base support, validity=verified: the same
 // method and thresholds as the spec table's language count). Regenerate whenever
@@ -6,7 +6,7 @@
 
 import type { GlyphGroup, MetricLine } from './humoristOverview.js';
 
-export const GIGI_GLYPH_GROUPS: GlyphGroup[] = [
+export const GODET_GLYPH_GROUPS: GlyphGroup[] = [
 	{ title: 'Basic Latin', chars: ' !"#$%&\'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~' },
 	{ title: 'Latin-1 Supplement', chars: '¡¢£¥¦§¨©ª«¬®¯°±´¶·¸º»¿ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÑÒÓÔÕÖ×ØÙÚÛÜÝßàáâãäåæçèéêëìíîïñòóôõö÷øùúûüýÿ' },
 	{ title: 'Latin Extended-A', chars: 'ıŒœŸ' },
@@ -24,7 +24,7 @@ export const GIGI_GLYPH_GROUPS: GlyphGroup[] = [
 ];
 
 /** hhea ascent / descent: what the browser sets the line box from (os/2 typo: 750 / -250). */
-export const GIGI_METRICS: MetricLine[] = [
+export const GODET_METRICS: MetricLine[] = [
 	{ label: 'Ascender', value: 950 },
 	{ label: 'Cap height', value: 700 },
 	{ label: 'x-height', value: 469 },
@@ -32,9 +32,9 @@ export const GIGI_METRICS: MetricLine[] = [
 	{ label: 'Descender', value: -250 }
 ];
 
-export const GIGI_FEATURES: string[] = ['Kerning', 'Mark Positioning', 'Mark to Mark Positioning', 'Access All Alternates', 'Case-Sensitive Forms', 'Glyph Composition', 'Discretionary Ligatures', 'Standard Ligatures', 'Stylistic Set 01', 'Tabular Figures'];
+export const GODET_FEATURES: string[] = ['Kerning', 'Mark Positioning', 'Mark to Mark Positioning', 'Access All Alternates', 'Case-Sensitive Forms', 'Glyph Composition', 'Discretionary Ligatures', 'Standard Ligatures', 'Stylistic Set 01', 'Tabular Figures'];
 
-export const GIGI_LANGUAGES: string[] = [
+export const GODET_LANGUAGES: string[] = [
 	'Afar',
 	'Afrikaans',
 	'Andaandi',

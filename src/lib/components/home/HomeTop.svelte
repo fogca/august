@@ -273,12 +273,12 @@
 	<!-- The first screen; on PC the thumbnail row runs along its foot and the
 	     scroll moves it sideways (see HomeStrip.svelte). -->
 	<HomeStrip {panels} {skipped}>
-		<h1 class="HomeLead__title">PLEASANT</h1>
+		<h1 class="HomeLead__title">Time & Form</h1>
 		<!-- The frame's own copy (it repeats twice there as filler), with the
 		     brand name updated and "from Tokyo" left out, per the user's
 		     earlier request to keep the city out of the site's copy. -->
 		<p class="HomeLead__text" bind:this={leadTextEl}>
-			PLEASANT is an independent type foundry. We draw humanist typefaces that treat the letter
+			Time & Form is an independent type foundry. We draw humanist typefaces that treat the letter
 			as the medium meaning passes through — retail families and bespoke type for those who value
 			the power of design.
 		</p>

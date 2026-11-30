@@ -23,8 +23,8 @@ export default defineConfig({
 				type: 'module'
 			},
 			manifest: {
-				name: 'PLEASANT',
-				short_name: 'PLEASANT',
+				name: 'Time & Form',
+				short_name: 'Time & Form',
 				description: 'An independent type foundry.',
 				theme_color: '#ffffff',
 				background_color: '#000000',

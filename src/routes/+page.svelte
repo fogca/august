@@ -20,7 +20,8 @@
 
 	const panels = homePanels();
 
-	// The Custom section's pile: the P of the wordmark, and only the P
+	// The Custom section's pile: the T of the wordmark since the name became
+	// TIME & FORM (2026-11-30). Before that the P, and only the P
 	// (2026-11-25, at the user's request — "テキストスタックはTではなくPにして";
 	// it was the T from 2026-11-11, and the old wordmark's A, P, G and R before),
 	// as its outline at the wordmark's own proportions.
@@ -28,17 +29,17 @@
 	// Sized off the screen rather than fixed px (2026-10, "それぞれの文字もっと
 	// 大きくして"): letter height is a share of the viewport height on PC, of
 	// its width on phones (where height would make them too wide to tumble).
-	const PILE_LETTER = WORDMARK_LETTERS.find((l) => l.char === 'P')!;
+	const PILE_LETTER = WORDMARK_LETTERS.find((l) => l.char === 'T')!;
 	const PILE_HEIGHT_OF_VH = 0.4;
 	const PILE_HEIGHT_OF_VW_SMALL = 0.5;
 	const SMALL_SCREEN = 768;
-	// Measured off the P's outline (viewBox units) — measure again if the logo
+	// Measured off the T's outline (viewBox units) — measure again if the logo
 	// artwork changes. Its ink runs from y0 to y1; the core, what the zoom
 	// dives into, is the largest circle inside the ink: where the stem meets
-	// the foot of the bowl.
-	const PILE_Y0 = 0.16;
-	const PILE_Y1 = 110.71;
-	const PILE_CORE = { x: 13.48, y: 62.04, r: 13.48 };
+	// the crossbar.
+	const PILE_Y0 = 0.56;
+	const PILE_Y1 = 110.18;
+	const PILE_CORE = { x: 41.78, y: 13.69, r: 13.12 };
 
 	function pileShapes() {
 		const target =
@@ -105,10 +106,10 @@
 </script>
 
 <svelte:head>
-	<title>PLEASANT — PF Humorist</title>
+	<title>Time & Form — TF Humorist</title>
 	<meta
 		name="description"
-		content="PLEASANT — an independent type foundry. PF Humorist, a nine-weight geometric humanist variable typeface, in development."
+		content="Time & Form — an independent type foundry. TF Humorist, a nine-weight geometric humanist variable typeface, in development."
 	/>
 </svelte:head>
 
@@ -143,7 +144,7 @@
 				<span>Custom Type</span> <span>for Corporate</span> <span>Identity</span>
 			</h2>
 			<p class="Custom__body">
-				Beyond our retail library, PLEASANT designs bespoke typefaces for brands and
+				Beyond our retail library, Time & Form designs bespoke typefaces for brands and
 				institutions — a proprietary voice, drawn from the first sketch to a fully realised family.
 				A custom typeface is the most enduring asset a brand can own: it travels across every
 				screen, surface, and language while remaining unmistakably yours.

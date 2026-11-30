@@ -1,13 +1,13 @@
 """Generate src/lib/data/humoristOverview.ts from the shipped Ango VF (the face
-sold as PF Humorist): the encoded glyphs by Unicode block and by OpenType feature, the vertical metrics and
+sold as TF Humorist): the encoded glyphs by Unicode block and by OpenType feature, the vertical metrics and
 the Hyperglot language list. Run from anywhere:
 
     python3 docs/gen_humorist_overview.py <path to Ango-VF*.woff2> <out .ts>
 
-It writes PF Gigi Sans's too, given the export prefix:
+It writes TF GODET Sans's too, given the export prefix:
 
-    python3 docs/gen_humorist_overview.py static/fonts/GigiSans-VF*.woff2 \\
-        src/lib/data/gigiOverview.ts GIGI
+    python3 docs/gen_humorist_overview.py static/fonts/GodetSans-VF*.woff2 \\
+        src/lib/data/godetOverview.ts GODET
 """
 import sys
 import unicodedata
@@ -140,7 +140,7 @@ if not humorist:
     x_height = round(pen.bounds[3])
 
 lines = []
-source = 'Ango VF (the face sold as PF Humorist)' if humorist else 'Gigi Sans VF (PF Gigi Sans)'
+source = 'Ango VF (the face sold as TF Humorist)' if humorist else 'GODET Sans VF (TF GODET Sans)'
 lines.append(f"// Generated from the shipped {source} by")
 lines.append("// docs/gen_humorist_overview.py — the encoded characters by Unicode block, the vertical metrics and the")
 lines.append("// Hyperglot language list (0.7.3, base support, validity=verified: the same")

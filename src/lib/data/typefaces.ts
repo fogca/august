@@ -2,7 +2,7 @@
 // Used by /fonts listing and /fonts/[slug] detail pages.
 
 import type { WeightDef, TesterLine } from '$lib/components/TypeTester/presets.js';
-import { WEIGHTS, ANGO_WEIGHTS, GIGI_WEIGHTS } from '$lib/components/TypeTester/presets.js';
+import { WEIGHTS, ANGO_WEIGHTS, GODET_WEIGHTS } from '$lib/components/TypeTester/presets.js';
 import type { GlyphGroup, MetricLine } from './humoristOverview.js';
 import {
 	HUMORIST_GLYPH_GROUPS,
@@ -10,7 +10,7 @@ import {
 	HUMORIST_FEATURES,
 	HUMORIST_LANGUAGES
 } from './humoristOverview.js';
-import { GIGI_GLYPH_GROUPS, GIGI_METRICS, GIGI_FEATURES, GIGI_LANGUAGES } from './gigiOverview.js';
+import { GODET_GLYPH_GROUPS, GODET_METRICS, GODET_FEATURES, GODET_LANGUAGES } from './godetOverview.js';
 
 export type { WeightDef as TypefaceWeight };
 
@@ -34,20 +34,22 @@ export type GalleryItem =
 /** The foundry's initials, the prefix of every public typeface name
  *  (2026-10-30, at the user's request — "APGRは全てつけるようにして"), the way
  *  Kontrapunkt Type's are "KP Duo Sans". Slugs follow: lowercase, hyphenated
- *  (`pf-humorist`). The big display of a name drops it — see displayName().
+ *  (`tf-humorist`). The big display of a name drops it — see displayName().
+ *  "TF" (Time & Form) since 2026-11-30, when the name changed again; the slugs
+ *  `pf-…` → `tf-…`, the old ones 301. Before it:
  *  "PF" (PLEASANT Foundry) since 2026-11-20 (at the user's request — "CFから、
  *  PFに変更", the day the name became PLEASANT; the slugs `cf-…` → `pf-…`, the
  *  old ones 301). "CF" for a week before (2026-11-13), "TTT" before that: "TTT" (Time Type Tokyo) since 2026-11-06, at the user's request ("書体名は
  *  APGR {XXX}からTTT {XXX}に変更"), and the slugs with them the same day
  *  ("リンク含めて全て変えて"): `apgr-…` → `ttt-…` → `cf-…`, the old ones 301 (LEGACY_SLUGS
  *  below and the repo-root _redirects). */
-export const NAME_PREFIX = 'PF';
+export const NAME_PREFIX = 'TF';
 
 export interface Typeface {
-	/** `pf-` + the name, lowercase and hyphenated (Norma keeps `norma`: the
+	/** `tf-` + the name, lowercase and hyphenated (Norma keeps `norma`: the
 	 *  pricing and checkout tables are keyed by it, and the face is hidden). */
 	slug: string;
-	/** Public name, prefix included (e.g. 'PF Humorist'). The CSS family
+	/** Public name, prefix included (e.g. 'TF Humorist'). The CSS family
 	 *  (`fontFamily`) and the font/image files keep their old internal names. */
 	name: string;
 	/** Display order (ascending): 1 = Norma, 2 = Humorist, 3 = Maxica, 4 = Gigi Sans, 5 = Alfred */
@@ -404,21 +406,21 @@ const HUMORIST_TESTER_LINES: TesterLine[] = [
  *  character is in VF09. Not in the face then, so kept out: Æ æ Œ œ Ø ø (in it
  *  since VF12) and ß (since VF10); the text has not been changed to use them. Nor
  *  the phonetic alphabet. No ™, which the face sets as two full-size capitals. */
-const GIGI_TESTER_TEXT =
+const GODET_TESTER_TEXT =
 	'“Très chic,” she said — «vraiment élégant». The atelier opens Monday–Saturday (10:00–19:30) ' +
 	'at No. 24, Allée des Chênes. A silk scarf is €180, a crêpe blouse £95 and the eau de parfum ' +
 	'¥18,700 / $128.50 online — 15% off for members* & free delivery to Zürich, São Paulo or ' +
 	'Málaga over $200.\n' +
 	'Refills cost just 50¢ per 10 ml: 3 × 40 ml = 120 ml, best kept below 25°C (±2°). Questions? ' +
 	'¡Hola, señorita! ¿Qué tal? Ask Zoë, José or François at desk #7, write to ' +
-	'hello@atelier.example, or see §4 [Terms] © Gigi Club®…';
+	'hello@atelier.example, or see §4 [Terms] © GODET Club®…';
 
 /** Every accented letter the face draws, capitals then lowercase, in groups by
  *  base letter (2026-11-29, "発音記号なども含めたテスターに"). The accented i's
  *  are spaced apart: set side by side, their marks run into each other. The longer capital
  *  line is 8.72em in Regular (9.17em in Black), so the four lines hold at 108px
  *  on a desktop and 40px on a 390px phone. Extend it when the font gains more. */
-const GIGI_ACCENTS =
+const GODET_ACCENTS =
 	'ÀÁÂÃÄÅ ÇÈÉÊË Ì Í Î Ï\nÑ ÒÓÔÕÖ ÙÚÛÜ ÝŸ\nàáâãäå çèéêë ì í î ï ı\nñ òóôõö ùúûü ýÿ';
 
 /** Gigi Sans's opening tester line: three centred lines in capitals, Bold.
@@ -429,7 +431,7 @@ const GIGI_ACCENTS =
  *  Black; VF20), so the three lines hold in either at 140px on a 1440px screen
  *  and at 39px on a 390px phone (150 / 42 broke it into four from VF17's
  *  wider spacing on). The seven weight rows follow. */
-const GIGI_TESTER_LINES: TesterLine[] = [
+const GODET_TESTER_LINES: TesterLine[] = [
 	{
 		text: 'CHIC, GRACEFUL\nAND EFFORTLESSLY\nREFINED',
 		wght: 700,
@@ -437,9 +439,9 @@ const GIGI_TESTER_LINES: TesterLine[] = [
 		sizeMobile: 39,
 		lineHeight: 1
 	},
-	{ text: GIGI_TESTER_TEXT, wght: 400, sizeDesktop: 48, sizeMobile: 24, lineHeight: 1.2 },
+	{ text: GODET_TESTER_TEXT, wght: 400, sizeDesktop: 48, sizeMobile: 24, lineHeight: 1.2 },
 	// 1.25: the accents on one line must clear the line above.
-	{ text: GIGI_ACCENTS, wght: 400, sizeDesktop: 108, sizeMobile: 40, lineHeight: 1.25 }
+	{ text: GODET_ACCENTS, wght: 400, sizeDesktop: 108, sizeMobile: 40, lineHeight: 1.25 }
 ];
 
 /** Running text for Maxa's Type Tester (2026-11-09, at the user's request —
@@ -538,7 +540,7 @@ export const TYPEFACES: Typeface[] = [
 		// Prefixed with the rest (2026-10-30). Its final name is still open —
 		// Linotype already sells a "Norma" — and the prose below still says
 		// "Norma": settle the name, then rewrite it (see the TODO below).
-		name: 'PF Norma',
+		name: 'TF Norma',
 		category: 'Neo humanist sans-serif',
 		order: 1,
 		status: 'available',
@@ -688,13 +690,15 @@ export const TYPEFACES: Typeface[] = [
 		// 全面的に名前をアップデート"): name, slug, CSS family, and this time the
 		// shipped font too (GigiSans-VF03.woff2: VF03 with only its name table
 		// rewritten; the build scripts name the family Gigi Sans from now on).
-		slug: 'pf-gigi-sans',
-		name: 'PF Gigi Sans',
+		// GODET Sans since 2026-11-30, at the user's request ("またGigi SansからGODET
+		// Sansに変更"): name, slug, CSS family, file and the font's own names.
+		slug: 'tf-godet-sans',
+		name: 'TF GODET Sans',
 		category: 'Sans-serif',
 		order: 4,
 		status: 'in-development',
 		placeholder: true,
-		fontFamily: 'Gigi Sans',
+		fontFamily: 'GODET Sans',
 		tagline: 'In development.',
 		// The concept text (2026-11-29, agreed line by line with the user): the
 		// lineage, with the period and place left general on purpose. The history
@@ -702,41 +706,41 @@ export const TYPEFACES: Typeface[] = [
 		// Papers 6) and Unger (Typography Papers 9); check them before changing
 		// a claim. Blank lines make the paragraphs (pre-line on the page).
 		description:
-			'PF Gigi Sans joins the authority of inscriptional lettering with the clarity of the contemporary sans serif. ' +
+			'TF GODET Sans joins the authority of inscriptional lettering with the clarity of the contemporary sans serif. ' +
 			'Long before there was type, letters were cut to last, in stone and in metal, their contours shaped by the tool and the material. ' +
-			'Gigi Sans takes its sources from inscriptions that survive to this day.\n\n' +
+			'GODET Sans takes its sources from inscriptions that survive to this day.\n\n' +
 			'Above all, it looks to the inscriptions of a moment when the Middle Ages were ending and interest in the classical world was reviving. ' +
 			'In places where old churches and ruins stood close at hand, carvers moved away from Gothic letters in search of “ancient” ones, yet what they cut was no copy of the Roman capital. ' +
 			'Coloured by memories of the Romanesque inscriptions around them, it was a new capital, part ancient, part medieval. ' +
 			'In time, classical serifs returned to inscriptional capitals, and this spare letter became a brief chapter in the history of lettering.\n\n' +
-			'Gigi Sans takes up that chapter’s restraint. ' +
+			'GODET Sans takes up that chapter’s restraint. ' +
 			'It pares the forms back further still and rebuilds them, not as a revival, but as a sans serif for the present. ' +
-			'These capitals came with no lowercase, so Gigi’s lowercase is drawn anew to stand beside them. ' +
+			'These capitals came with no lowercase, so GODET’s lowercase is drawn anew to stand beside them. ' +
 			'At large sizes, words take on the presence of an inscription; in text, that lineage settles quietly into the rhythm of the line. ' +
-			'Drawn in seven weights, from Thin to Black, PF Gigi Sans will be offered in OTF, TTF and WOFF2 formats.',
+			'Drawn in seven weights, from Thin to Black, TF GODET Sans will be offered in OTF, TTF and WOFF2 formats.',
 		descriptionFr:
-			'PF Gigi Sans associe l’autorité de la lettre gravée à la clarté du sans-serif contemporain. ' +
+			'TF GODET Sans associe l’autorité de la lettre gravée à la clarté du sans-serif contemporain. ' +
 			'Bien avant la typographie, on taillait les lettres pour qu’elles durent, dans la pierre et le métal, et l’outil comme la matière en façonnaient les contours. ' +
-			'Gigi Sans prend pour sources des inscriptions parvenues jusqu’à nous.\n\n' +
+			'GODET Sans prend pour sources des inscriptions parvenues jusqu’à nous.\n\n' +
 			'Il se tourne avant tout vers les inscriptions d’une époque où le Moyen Âge s’achevait et où renaissait l’intérêt pour l’Antiquité. ' +
 			'Sur des terres où vieilles églises et ruines restaient à portée de regard, tailleurs de pierre et sculpteurs s’éloignèrent des lettres gothiques, en quête de lettres « antiques ». ' +
 			'Pourtant, ce qu’ils gravèrent n’était pas une copie de la capitale romaine. ' +
 			'Imprégnée du souvenir des inscriptions romanes alentour, c’était une capitale nouvelle, où se mêlaient l’antique et le médiéval. ' +
 			'Avec le temps, les empattements classiques revinrent sur les capitales des inscriptions, et cette lettre dépouillée devint un bref chapitre de l’histoire de la lettre.\n\n' +
-			'Gigi Sans reprend la retenue de ce chapitre. ' +
+			'GODET Sans reprend la retenue de ce chapitre. ' +
 			'Il en épure encore les formes et les reconstruit, non comme une restitution, mais comme un sans-serif pour aujourd’hui. ' +
-			'Ces capitales n’ayant pas de minuscules pour les accompagner, celles de Gigi ont été dessinées à neuf. ' +
+			'Ces capitales n’ayant pas de minuscules pour les accompagner, celles de GODET ont été dessinées à neuf. ' +
 			'En grand corps, les mots prennent la présence d’une inscription ; dans le texte courant, cette filiation se fond discrètement dans le rythme de la ligne. ' +
-			'Dessiné en sept graisses, du Thin au Black, PF Gigi Sans sera proposé aux formats OTF, TTF et WOFF2.',
+			'Dessiné en sept graisses, du Thin au Black, TF GODET Sans sera proposé aux formats OTF, TTF et WOFF2.',
 		classification: 'Sans-serif · In development',
 		// A variable font since 2026-11-26 (at the user's request —
 		// "テスターもweight複数対応して"): one tester row per stop, and the menu
 		// to switch them, as Maxa's. Five stops Thin 100 – Black 900, the same
 		// day ("テスターも5weightに差し替えて"); VF03 since 11-27.
-		weights: GIGI_WEIGHTS,
-		weightMenu: GIGI_WEIGHTS,
-		defaultTexts: ['PF Gigi Sans'],
-		testerLines: GIGI_TESTER_LINES,
+		weights: GODET_WEIGHTS,
+		weightMenu: GODET_WEIGHTS,
+		defaultTexts: ['TF GODET Sans'],
+		testerLines: GODET_TESTER_LINES,
 		// The particulars, on the page since 2026-11-29 (at the user's request —
 		// "Gigi Sansも詳細・スペック(グリフ数や対応言語数)など記載して。実際互換性の
 		// とれてるグリフのみ正直に"). Measured from the shipped GigiSans-VF24: the
@@ -757,12 +761,12 @@ export const TYPEFACES: Typeface[] = [
 			glyphs: '218',
 			languages: '83'
 		},
-		overview: { groups: GIGI_GLYPH_GROUPS, metrics: GIGI_METRICS },
-		information: { features: GIGI_FEATURES, languages: GIGI_LANGUAGES },
+		overview: { groups: GODET_GLYPH_GROUPS, metrics: GODET_METRICS },
+		information: { features: GODET_FEATURES, languages: GODET_LANGUAGES },
 		// About a quarter of the basic set is still undrawn (? @ % $ ( ) [ ] …);
 		// the build leaves those out, so the page sets them in another face.
 		testerNotice:
-			'PF Gigi Sans is in development. Characters not drawn yet are set in another face.',
+			'TF GODET Sans is in development. Characters not drawn yet are set in another face.',
 		specimen: ['ABCDEFGHIJKLMNOP', 'QRSTUVWXYZabcdefg', 'hijklmnopqrstuvwxyz'],
 		thumbnail: '/images/fonts/gq.png',
 		theme: { bg: '#EDEAE3', fg: '#1a1a1a' },
@@ -790,8 +794,8 @@ export const TYPEFACES: Typeface[] = [
 		// pf-maxaにして"): the slug followed (`pf-maxica` and `apgr-maxica`
 		// 301 here). The CSS family ('Maxica') and the font file keep the
 		// working name, as Humorist's keep 'Ango'.
-		slug: 'pf-maxa',
-		name: 'PF Maxa',
+		slug: 'tf-maxa',
+		name: 'TF Maxa',
 		category: 'Neo-grotesque sans-serif',
 		order: 3,
 		status: 'in-development',
@@ -805,7 +809,7 @@ export const TYPEFACES: Typeface[] = [
 		// classical-roman proportions + a narrow lowercase for reading; Maxa's
 		// ascenders rise above the capitals since VF24 (cap 700, asc 720).
 		description:
-			'PF Maxa is a neo-grotesque drawn from two answers to the same mid-century question. ' +
+			'TF Maxa is a neo-grotesque drawn from two answers to the same mid-century question. ' +
 			'In Switzerland, Helvetica made the grotesque firm, dense and even. ' +
 			"In the 1960s, the book designer Gert Wunderlich drew Maxima for Typoart in Dresden as East Germany's own answer: a sans whose capitals keep the proportions of the classical roman, and whose narrow lowercase was cut for reading. " +
 			"Maxa takes Helvetica's build — level terminals, firm curves, close spacing — and Maxima's measure: capitals that are wide or narrow as their roman ancestors were, and ascenders that rise above them, so capitals sit quietly in a line of text. " +
@@ -813,7 +817,7 @@ export const TYPEFACES: Typeface[] = [
 			'That makes it useful where a neo-grotesque turns stiff: names, titles and wayfinding set in capitals; text full of capitals, such as German or lists of proper names; identities that run from a wordmark into body text in one typeface. ' +
 			'One weight axis runs from Hair for large display to Black for posters.',
 		descriptionFr:
-			'PF Maxa est une néo-grotesque née de deux réponses à une même question du milieu du XXe siècle. ' +
+			'TF Maxa est une néo-grotesque née de deux réponses à une même question du milieu du XXe siècle. ' +
 			"En Suisse, l'Helvetica a rendu la grotesque ferme, dense et régulière. " +
 			"Dans les années 1960, le graphiste du livre Gert Wunderlich a dessiné la Maxima pour Typoart à Dresde, réponse propre de l'Allemagne de l'Est : une linéale dont les capitales gardent les proportions de la romaine classique, et dont les bas-de-casse étroits ont été taillés pour la lecture. " +
 			"Maxa emprunte à l'Helvetica sa construction — terminaisons horizontales, courbes tendues, approche serrée — et à la Maxima sa mesure : des capitales larges ou étroites comme l'étaient leurs ancêtres romaines, et des ascendantes qui les dépassent, si bien que les capitales restent discrètes dans une ligne de texte. " +
@@ -832,7 +836,7 @@ export const TYPEFACES: Typeface[] = [
 		// Its ten named stops are Humorist's (Hair 50 … Regular 450 … Black 950).
 		weightMenu: ANGO_WEIGHTS,
 		testerNotice:
-			'PF Maxa is in development. Characters not drawn yet are set in another face.',
+			'TF Maxa is in development. Characters not drawn yet are set in another face.',
 		specimen: ['ABCDEFGHIJKLMNOP', 'QRSTUVWXYZabcdefg', 'hijklmnopqrstuvwxyz'],
 		specimenWeight: 500,
 		theme: { bg: '#EDEAE3', fg: '#1a1a1a' },
@@ -858,8 +862,8 @@ export const TYPEFACES: Typeface[] = [
 		// Humanist). Only the public name and slug moved: the CSS family stays
 		// 'Ango' (other projects set type in it) and so do the Ango-VF*.woff2
 		// and ango-* image files below.
-		slug: 'pf-humorist',
-		name: 'PF Humorist',
+		slug: 'tf-humorist',
+		name: 'TF Humorist',
 		category: 'Geometric humanist sans-serif',
 		order: 2,
 		status: 'in-development',
@@ -871,11 +875,11 @@ export const TYPEFACES: Typeface[] = [
 		// no longer "a sibling to Norma, in development".
 		description:
 			'In the late 1920s, Eric Gill drew a sans serif from Edward Johnston’s lettering and the capitals of Roman inscriptions, and it went on to speak for railways and paperbacks alike. ' +
-			'PF Humorist carries that humanist line forward. ' +
+			'TF Humorist carries that humanist line forward. ' +
 			'Every letter is redrawn from scratch, yet the small gestures of the original stay — a variable axis running from a hairline Hair to a blunt Black, evenly spaced across its ten weights, and set to be read on screens as comfortably as on paper.',
 		descriptionFr:
 			'À la fin des années 1920, Eric Gill dessine un sans-serif à partir des lettres d’Edward Johnston et des capitales des inscriptions romaines ; il deviendra la voix des chemins de fer comme des livres de poche. ' +
-			'PF Humorist prolonge cette lignée humaniste. ' +
+			'TF Humorist prolonge cette lignée humaniste. ' +
 			'Chaque lettre est redessinée de zéro, mais les petits gestes de l’original demeurent — un axe variable qui court d’un Hair filiforme à un Black franc, espacé avec régularité sur ses dix graisses, et pensé pour se lire à l’écran aussi confortablement que sur papier.',
 		classification: 'In development · 10 weights',
 		// Glyph/language counts here deliberately use the SOURCE repertoire
@@ -954,21 +958,21 @@ export const TYPEFACES: Typeface[] = [
 			{
 				kind: 'image',
 				src: '/images/fonts/ango-case-study-cream.jpg',
-				alt: 'A blue jar and a white box for “Facial Barrier Cream (3)” by PLEASANT, set in PF Humorist — a case study mockup',
+				alt: 'A blue jar and a white box for “Facial Barrier Cream (3)” by Time & Form, set in TF Humorist — a case study mockup',
 				width: 2000,
 				height: 1125
 			},
 			{
 				kind: 'image',
 				src: '/images/fonts/ango-case-study-mozzarella-brie.webp',
-				alt: '“Mozzarella &” in a light weight of PF Humorist above “Brie de Meaux” in a heavy one, white on blue',
+				alt: '“Mozzarella &” in a light weight of TF Humorist above “Brie de Meaux” in a heavy one, white on blue',
 				width: 2000,
 				height: 720
 			},
 			{
 				kind: 'image',
 				src: '/images/fonts/ango-case-study-extinguisher.jpg',
-				alt: 'A white fire extinguisher printed with “Fire Extinguisher” set in PF Humorist — a case study mockup',
+				alt: 'A white fire extinguisher printed with “Fire Extinguisher” set in TF Humorist — a case study mockup',
 				width: 2000,
 				height: 1333
 			},
@@ -1032,8 +1036,8 @@ export const TYPEFACES: Typeface[] = [
 		// specimen; everything below is still fully provisional (unlike Ango,
 		// no drawings at all yet). Re-shown 2026-08-29, re-hidden 2026-08-31,
 		// both at the user's request.
-		slug: 'pf-alfred',
-		name: 'PF Alfred',
+		slug: 'tf-alfred',
+		name: 'TF Alfred',
 		category: 'Neo classic',
 		order: 5,
 		status: 'in-development',
@@ -1043,10 +1047,10 @@ export const TYPEFACES: Typeface[] = [
 		fontFamily: 'Norma',
 		tagline: 'A Neo Classic in development.',
 		description:
-			'PF Alfred is a Neo Classic typeface in development at PLEASANT. ' +
+			'TF Alfred is a Neo Classic typeface in development at Time & Form. ' +
 			'Details on its design direction, weights and release schedule will follow.',
 		descriptionFr:
-			'PF Alfred est un caractère Neo Classic en cours de développement chez PLEASANT. ' +
+			'TF Alfred est un caractère Neo Classic en cours de développement chez Time & Form. ' +
 			'Les détails sur son orientation, ses graisses et son calendrier de sortie suivront.',
 		classification: 'In development',
 		// Provisional weights — same axis as Norma until the spec is finalised
@@ -1089,25 +1093,28 @@ export function getTypeface(slug: string): Typeface | undefined {
  *  (2026-11-06); `pf-maxica` for the hours before Maxa was confirmed. Alfred is left out: it is hidden, so it never had a public
  *  page to carry over. The /buy?font= parameter reads the same map. */
 export const LEGACY_SLUGS: Record<string, string> = {
-	ango: 'pf-humorist',
-	elio: 'pf-humorist',
-	gq: 'pf-gigi-sans',
-	'apgr-gq-sans': 'pf-gigi-sans',
-	'apgr-humorist': 'pf-humorist',
-	'apgr-quad-sans': 'pf-gigi-sans',
-	'apgr-maxica': 'pf-maxa',
-	'ttt-maxica': 'pf-maxa',
-	'ttt-maxa': 'pf-maxa',
-	'ttt-humorist': 'pf-humorist',
-	'ttt-quad-sans': 'pf-gigi-sans',
-	'context-maxa': 'pf-maxa',
-	'context-humorist': 'pf-humorist',
-	'context-quad-sans': 'pf-gigi-sans',
-	'cf-maxa': 'pf-maxa',
-	'cf-humorist': 'pf-humorist',
-	'cf-quad-sans': 'pf-gigi-sans',
-	'pf-quad-sans': 'pf-gigi-sans',
-	'pf-quaint-sans': 'pf-gigi-sans'
+	ango: 'tf-humorist',
+	elio: 'tf-humorist',
+	gq: 'tf-godet-sans',
+	'apgr-gq-sans': 'tf-godet-sans',
+	'apgr-humorist': 'tf-humorist',
+	'apgr-quad-sans': 'tf-godet-sans',
+	'apgr-maxica': 'tf-maxa',
+	'ttt-maxica': 'tf-maxa',
+	'ttt-maxa': 'tf-maxa',
+	'ttt-humorist': 'tf-humorist',
+	'ttt-quad-sans': 'tf-godet-sans',
+	'context-maxa': 'tf-maxa',
+	'context-humorist': 'tf-humorist',
+	'context-quad-sans': 'tf-godet-sans',
+	'cf-maxa': 'tf-maxa',
+	'cf-humorist': 'tf-humorist',
+	'cf-quad-sans': 'tf-godet-sans',
+	'pf-quad-sans': 'tf-godet-sans',
+	'pf-quaint-sans': 'tf-godet-sans',
+	'pf-humorist': 'tf-humorist',
+	'pf-maxa': 'tf-maxa',
+	'pf-gigi-sans': 'tf-godet-sans'
 };
 
 /** The name as the big display sets it: the prefix dropped ("Humorist"), as
@@ -1185,16 +1192,16 @@ const HOME_PANEL_STYLES: {
 	// Maxaのアニメーションは無しで。Humoristを黒背景にして、1番目に。Maxaを白
 	// 背景にして"): every panel still; Humorist black, Maxa white.
 	{
-		slug: 'pf-humorist',
+		slug: 'tf-humorist',
 		weight: 450,
 		bg: 'var(--black)',
 		fg: 'var(--brand-paper)',
 		motion: 'none',
 		uppercase: true
 	},
-	{ slug: 'pf-maxa', weight: 400, bg: 'var(--white)', fg: 'var(--black)', motion: 'none' },
+	{ slug: 'tf-maxa', weight: 400, bg: 'var(--white)', fg: 'var(--black)', motion: 'none' },
 	{
-		slug: 'pf-gigi-sans',
+		slug: 'tf-godet-sans',
 		weight: 400,
 		bg: 'var(--brand-blue)',
 		fg: 'var(--brand-paper)',

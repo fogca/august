@@ -40,9 +40,9 @@ OUT = ROOT / "src/lib/data/titlePaths.ts"
 # slug, font file, wght (None: not a variable font), the text as the page sets it
 # (see displayNameAsSet() and the page's titleWeight in fonts/[slug]/+page.svelte).
 TITLES = [
-    ("pf-humorist", "static/fonts/Ango-VF47.woff2", 450, "HUMORIST"),
-    ("pf-maxa", "static/fonts/Maxica-VF38.woff2", 500, "Maxa"),
-    ("pf-gigi-sans", "static/fonts/GigiSans-VF24.woff2", 400, "Gigi Sans"),
+    ("tf-humorist", "static/fonts/Ango-VF47.woff2", 450, "HUMORIST"),
+    ("tf-maxa", "static/fonts/Maxica-VF38.woff2", 500, "Maxa"),
+    ("tf-godet-sans", "static/fonts/GodetSans-VF24.woff2", 400, "GODET Sans"),
 ]
 
 DECIMALS = 1
@@ -59,8 +59,10 @@ def load(path: str, wght: int | None) -> TTFont:
     return font
 
 
-def shape(font: TTFont, text: str) -> list[tuple[str, float]]:
-    """(character, x of its origin), kerning applied."""
+def shape(font: TTFont, text: str) -> list[tuple[str, str, float]]:
+    """(the characters, the glyph that sets them, x of its origin), kerning and
+    the standard ligatures applied — one entry may stand for two characters
+    (GODET Sans joins "ET")."""
     buf = io.BytesIO()
     font.flavor = None  # HarfBuzz reads a bare sfnt, not the woff2
     font.save(buf)
@@ -69,28 +71,28 @@ def shape(font: TTFont, text: str) -> list[tuple[str, float]]:
     run.add_str(text)
     run.guess_segment_properties()
     hb.shape(hb_font, run)
+    # Where each cluster's characters end: at the next cluster's first one
+    starts = sorted({info.cluster for info in run.glyph_infos}) + [len(text)]
+    ends = dict(zip(starts, starts[1:]))
     x = 0.0
     out = []
     for info, pos in zip(run.glyph_infos, run.glyph_positions):
-        out.append((text[info.cluster], x + pos.x_offset))
+        chars = text[info.cluster : ends[info.cluster]]
+        out.append((chars, font.getGlyphName(info.codepoint), x + pos.x_offset))
         x += pos.x_advance
     return out
-
-
-def glyph_name(font: TTFont, char: str) -> str:
-    return font.getBestCmap()[ord(char)]
 
 
 def build_one(slug: str, path: str, wght: int | None, text: str) -> str:
     font = load(path, wght)
     glyphs = font.getGlyphSet()
-    placed = [(ch, x) for ch, x in shape(font, text) if ch != " "]
+    placed = [(ch, name, x) for ch, name, x in shape(font, text) if ch != " "]
 
     # The ink box, in font units (y up).
     xs0, xs1, ys0, ys1 = [], [], [], []
-    for ch, x in placed:
+    for _, name, x in placed:
         bp = BoundsPen(glyphs)
-        glyphs[glyph_name(font, ch)].draw(bp)
+        glyphs[name].draw(bp)
         gx0, gy0, gx1, gy1 = bp.bounds
         xs0.append(x + gx0)
         xs1.append(x + gx1)
@@ -100,13 +102,13 @@ def build_one(slug: str, path: str, wght: int | None, text: str) -> str:
     width, height = max_x - min_x, max_y - min_y
 
     letters = []
-    for ch, x in placed:
+    for ch, name, x in placed:
         # y down, the ink box's top-left at the origin. Overlaps are merged first:
         # a variable font's letters are often several overlapping contours (the
         # bar and the stems of an H), and the stroke would draw each one's edge
         # inside the letter.
         merged = pathops.Path()
-        glyphs[glyph_name(font, ch)].draw(
+        glyphs[name].draw(
             TransformPen(merged.getPen(glyphSet=glyphs), (1, 0, 0, -1, x - min_x, max_y))
         )
         merged.simplify(fix_winding=True, keep_starting_points=False)

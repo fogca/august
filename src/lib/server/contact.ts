@@ -19,7 +19,7 @@ import { CONTACT_EMAIL } from '$lib/data/site';
 
 const RESEND_ENDPOINT = 'https://api.resend.com/emails';
 const TO_ADDRESS = CONTACT_EMAIL;
-const FROM_ADDRESS = `PLEASANT website <${CONTACT_EMAIL}>`;
+const FROM_ADDRESS = `Time & Form website <${CONTACT_EMAIL}>`;
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 

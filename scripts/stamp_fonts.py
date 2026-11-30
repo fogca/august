@@ -5,7 +5,7 @@ and the line metrics (hhea / typo) are not touched.
 
 Run after exporting a new build, before shipping it:
 
-    python3 scripts/stamp_fonts.py static/fonts/GigiSans-VF*.woff2
+    python3 scripts/stamp_fonts.py static/fonts/GodetSans-VF*.woff2
 
 then bump the file's ?v= in src/app.html (or ship it under a new name).
 Running it again on a stamped file changes nothing. The otref-* fonts are third
@@ -22,10 +22,10 @@ HOLDER = 'Mirai Service Co., Ltd.'
 YEAR = 2026
 NAMES = {
     0: f'Copyright {YEAR} {HOLDER} All rights reserved.',
-    8: 'PLEASANT',
+    8: 'Time & Form',
     9: 'Takumi Isobe',
     13: ('This font software is licensed, not sold. It may be used only as permitted by the '
-         'PLEASANT End User Licence Agreement.'),
+         'Time & Form End User Licence Agreement.'),
 }
 # Dropped until there is something true to put there: a trademark notice (no
 # mark is registered), a description and sample text (old ones use former

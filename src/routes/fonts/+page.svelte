@@ -26,10 +26,10 @@
 </script>
 
 <svelte:head>
-	<title>Fonts — PLEASANT</title>
+	<title>Fonts — Time & Form</title>
 	<meta
 		name="description"
-		content="PLEASANT typeface catalogue — {lead} and upcoming releases."
+		content="Time & Form typeface catalogue — {lead} and upcoming releases."
 	/>
 </svelte:head>
 
