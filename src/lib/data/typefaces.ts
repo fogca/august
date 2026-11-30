@@ -442,23 +442,24 @@ const GODET_ACCENTS =
  *  tester ("こういう感じにして"); its words date from 11-27. The second, under it
  *  since 2026-11-30 ("最初のは残しておいて。その下に入れるように"), starts from the
  *  name: a godet is the wedge of cloth set into a hem to give it flare and
- *  movement. Since 12-01 it is in Regular, in two lines from the tablet up and
- *  three on a phone. In the first, AND EFFORTLESSLY, the longest line, is 9.25em
- *  in Bold (9.47em in Black; VF20), so it holds in three lines in either at
- *  140px on a 1440px screen and at 39px on a 390px phone (150 / 42 broke it into
- *  four from VF17's wider spacing on). The running text and the accents follow,
- *  then the seven weight rows. */
+ *  movement. Since 12-01 it is in Regular, in two lines on every screen.
+ *  The first is 56px on a phone since 12-01 (at the user's request; smaller
+ *  only under 390px). AND EFFORTLESSLY, its longest line, is 9.25em in Bold
+ *  (9.47em in Black; VF20): three lines hold at 140px on a 1440px screen. At
+ *  56px a phone wraps it at the spaces into five, and EFFORTLESSLY, the widest
+ *  word, still fits. The running text and the accents follow, then the seven
+ *  weight rows. */
 const GODET_TESTER_LINES: TesterLine[] = [
 	{
 		text: 'CHIC, GRACEFUL\nAND EFFORTLESSLY\nREFINED',
 		wght: 700,
 		sizeDesktop: 140,
-		sizeMobile: 39,
+		sizeMobile: 56,
+		holdSizeMobile: true,
 		lineHeight: 1
 	},
 	{
 		text: 'POISED, FLUID AND\nQUIETLY DYNAMIC',
-		textMobile: 'POISED, FLUID\nAND QUIETLY\nDYNAMIC',
 		wght: 400,
 		sizeDesktop: 140,
 		sizeMobile: 39,

@@ -100,11 +100,10 @@
 		if (!isPhone) {
 			return desktopSize(l.sizeDesktop);
 		}
-		return l.sizeMobile >= PHONE_DISPLAY_MIN_PX ? Math.floor(l.sizeMobile * phoneScale) : l.sizeMobile;
+		if (l.sizeMobile < PHONE_DISPLAY_MIN_PX) return l.sizeMobile;
+		const scale = l.holdSizeMobile ? Math.min(1, phoneScale) : phoneScale;
+		return Math.floor(l.sizeMobile * scale);
 	}
-
-	// Its starting text: a phone takes textMobile, where a line has one.
-	const lineText = (l: TesterLine) => (isPhone ? (l.textMobile ?? l.text) : l.text);
 
 	// A tester line is a weight row that sets its own size, weight and spacing.
 	// Its label is the typeface's name and the weight's name ("Medium") —
@@ -130,7 +129,7 @@
 			<WeightRow
 				weight={lineWeight(line, i)}
 				title={name ?? fontFamily}
-				defaultText={lineText(line)}
+				defaultText={line.text}
 				{fontFamily}
 				initialSize={lineSize(line)}
 				{initialAlign}
