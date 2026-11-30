@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="robots" content="noindex" />
+		<title>Coin Lab — TF GODET Sans</title>
+		<style>
+			@font-face {
+				font-family: 'GODET Sans';
+				src: url('/fonts/GodetSans-VF29.woff2') format('woff2');
+				font-weight: 100 900;
+			}
+			html,
+			body {
+				margin: 0;
+				height: 100%;
+				background: var(--bg, #050505);
+				color: var(--fg, #f2efe8);
+				font-family: 'GODET Sans', sans-serif;
+				overflow: hidden;
+			}
+			#stage {
+				position: fixed;
+				inset: 0;
+			}
+			#stage canvas {
+				position: absolute;
+				inset: 0;
+				width: 100%;
+				height: 100%;
+				display: block;
+			}
+			#overlay {
+				position: absolute;
+				inset: 0;
+				pointer-events: none;
+			}
+			#status {
+				position: fixed;
+				left: 12px;
+				bottom: 10px;
+				font:
+					12px/1.3 ui-monospace,
+					monospace;
+				color: #888;
+			}
+			body.capture #status {
+				display: none;
+			}
+		</style>
+	</head>
+	<body>
+		<div id="stage">
+			<canvas id="gl"></canvas>
+			<div id="overlay"></div>
+		</div>
+		<div id="status">loading…</div>
+		<script type="module" src="./main.ts"></script>
+	</body>
+</html>

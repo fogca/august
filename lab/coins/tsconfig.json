@@ -1,0 +1,6 @@
+{
+	"extends": "../../tsconfig.json",
+	"compilerOptions": { "noEmit": true },
+	"include": ["./**/*.ts", "../../src/lib/coins/**/*.ts"],
+	"exclude": ["./out", "./dist"]
+}
