@@ -412,30 +412,21 @@ const GODET_TESTER_ROW_SIZE_MOBILE = 32;
 /** wght of the concept text on GODET's page (its Regular is 400). */
 const GODET_DESCRIPTION_WEIGHT = 350;
 
-/** The running text under Gigi Sans's opening line (2026-11-29, at the user's
- *  request — "Regularで少し小さく、デフォで少し長めの文章で記号とか通貨とかも
- *  出るような文章"): an invented boutique's notice, full of prices, signs and
- *  punctuation, and since later that day of accented words too ("発音記号なども
- *  含めたテスターに"; VF09 added the Western European accented letters). Every
- *  character is in VF09. Not in the face then, so kept out: Æ æ Œ œ Ø ø (in it
- *  since VF12) and ß (since VF10); the text has not been changed to use them. Nor
- *  the phonetic alphabet. Longer since 2026-12-01, at the user's request ("©, ®、
- *  TMなどが入った文章があれば少し長めにして"), with two paragraphs that use ©, ®
- *  and ™. The face still draws ™ as two full-size capitals. */
+/** The running text under GODET Sans's opening lines: a short piece on an
+ *  invented atelier and its godets, with a few signs in their natural places
+ *  (©, ™, @ and four currencies) and some accented words. Rewritten 2026-12-01,
+ *  at the user's request ("もっとまともな記号の少ない文章にして"); the text
+ *  before it was a notice crowded with signs. Every character is in the shipped
+ *  font. The face draws ™ as two full-size capitals. */
 const GODET_TESTER_TEXT =
-	'“Très chic,” she said — «vraiment élégant». The atelier opens Monday–Saturday (10:00–19:30) ' +
-	'at No. 24, Allée des Chênes. A silk scarf is €180, a crêpe blouse £95 and the eau de parfum ' +
-	'¥18,700 / $128.50 online — 15% off for members* & free delivery to Zürich, São Paulo or ' +
-	'Málaga over $200.\n' +
-	'Refills cost just 50¢ per 10 ml: 3 × 40 ml = 120 ml, best kept below 25°C (±2°). Questions? ' +
-	'¡Hola, señorita! ¿Qué tal? Ask Zoë, José or François at desk #7, write to ' +
-	'hello@atelier.example, or see §4 [Terms] © GODET Club®.\n' +
-	'New this autumn: the Godet Coat™ in double-faced wool, with eight godets set into the hem ' +
-	'so that it moves with every step. Sizes 34–46 in ivory, navy & charcoal, from €640; each ' +
-	'one is cut to order in 3–4 weeks.\n' +
-	'Movement, Cut In™ and Maison Godet® are marks of GODET Club®. Photographs © 2026 ' +
-	'GODET Club — all rights reserved. Prices include 20% VAT • Returns within 14 days † ' +
-	'Gift cards never expire ‡';
+	'A godet is a small thing: a wedge of cloth set into a hem. When you stand still, you hardly ' +
+	'notice it. Take a step, and the skirt opens, turns and settles again. At our atelier on ' +
+	'Allée des Chênes we cut each one by hand, and no two fall in quite the same way.\n' +
+	'This autumn the idea returns in the Godet Coat™, made of double-faced wool in ivory, navy ' +
+	'and charcoal. Its godets give it room to move, while the shoulders stay clean and quiet. ' +
+	'Every coat is cut to order, from €640 in Paris, £560 in London, ¥98,000 in Tokyo and $690 ' +
+	'in New York.\n' +
+	'To arrange a fitting, write to hello@atelier.example. Words and photographs © 2026 GODET Club.';
 
 /** Every accented letter the face draws, capitals then lowercase, in groups by
  *  base letter (2026-11-29, "発音記号なども含めたテスターに"). The accented i's
