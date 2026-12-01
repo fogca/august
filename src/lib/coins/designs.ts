@@ -460,12 +460,15 @@ export function weightCoinSpec(weight: number): CoinSpec {
 							features: LEGEND_FEATURES
 						},
 						{
+							// Set tight (2026-12-01, at the user's request — "もっと数字詰めて"):
+							// proportional figures, closed up a little.
 							type: 'text',
 							text: String(w),
 							y: (big * CAP) / 2,
 							size: big,
 							weight: w,
-							features: "'kern' 1, 'tnum' 1"
+							tracking: -0.045,
+							features: "'kern' 1"
 						}
 					],
 					height: 0.22,

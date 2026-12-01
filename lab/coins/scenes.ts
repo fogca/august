@@ -24,7 +24,9 @@ import {
 import { environment, type EnvPreset } from '$lib/coins/studio.js';
 import { outlinePath } from '$lib/coins/shape.js';
 import { elementMarkup, svgDocument, type FontSource } from '$lib/coins/svg.js';
+import { fbmField, normalsFromHeight } from '$lib/coins/relief.js';
 import { plasterWall } from './plaster.js';
+import { woodPanel } from './wood.js';
 import type { PostOptions } from './post.js';
 
 export interface SceneContext {
@@ -251,13 +253,16 @@ export const SCENES: Record<string, Scene> = {
 
 		const wallW = Number(p.get('wall') ?? 128);
 		const wallH = (wallW * ctx.height) / ctx.width;
-		const wall = plasterWall({
+		// Wood since 2026-12-01 (the user's "木目をもっと出して"); &surface=plaster
+		// for the troweled wall it replaced.
+		const surface = {
 			width: wallW * 1.3,
 			height: wallH * 1.3,
 			px: Number(p.get('wallres') ?? 3072),
 			seed: 5,
 			hung: { radius: spec.diameter / 2 }
-		});
+		};
+		const wall = p.get('surface') === 'plaster' ? plasterWall(surface) : woodPanel(surface);
 		wall.position.z = -spec.thickness / 2 - 0.02;
 		ctx.scene.add(wall);
 
@@ -358,23 +363,40 @@ export const SCENES: Record<string, Scene> = {
 		};
 	},
 
-	/** The alphabet as a hoard of tokens, A to Z and the ampersand, from Thin
-	 *  to Black across the grid; each turns over to its lowercase. */
+	/** The alphabet as a hoard of tokens, A to Z and the ampersand, all in
+	 *  Medium (2026-12-01, at the user's request — "Mediumでウェイト固定"),
+	 *  laid out by hand on dark felt and photographed from an angle; each
+	 *  lifts off the felt and turns over to its lowercase. */
 	async hoard(ctx) {
 		const p = ctx.params;
 		const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ&';
 		const cols = Number(p.get('cols') ?? 9);
 		const rows = Math.ceil(chars.length / cols);
 		const D = 20;
-		const pitch = Number(p.get('pitch') ?? 24);
+		const pitch = Number(p.get('pitch') ?? 24.5);
 		const metals: CoinSpec['metal'][] = ['gold', 'silver', 'copper'];
 		const res = Number(p.get('res') ?? 1024);
 		const quality = (p.get('quality') as Quality) ?? 'low';
-		const finish = (p.get('finish') as CoinSpec['finish']) ?? 'artefact';
-		const tokens: { group: THREE.Group; col: number; row: number }[] = [];
+		const finish = (p.get('finish') as CoinSpec['finish']) ?? 'handled';
+		const w = Number(p.get('weight') ?? 500);
+		const T = 1.9;
+		// Laid by hand: a little off the grid, a little turned.
+		let r0 = 12345;
+		const rand = () => {
+			r0 ^= r0 << 13;
+			r0 ^= r0 >>> 17;
+			r0 ^= r0 << 5;
+			return (r0 >>> 0) / 4294967296;
+		};
+		const tokens: {
+			group: THREE.Group;
+			col: number;
+			row: number;
+			base: THREE.Vector3;
+			turn: number;
+		}[] = [];
 		for (let i = 0; i < chars.length; i++) {
 			const ch = chars[i];
-			const w = Math.round(100 + (800 * i) / (chars.length - 1));
 			const size = 9.4 / CAP;
 			const lower = ch === '&' ? '&' : ch.toLowerCase();
 			// Capitals centred on the cap height, lowercase on the x-height.
@@ -386,76 +408,141 @@ export const SCENES: Record<string, Scene> = {
 				weight: w,
 				features: ss ? "'kern' 1, 'ss03' 1" : LEGEND_FEATURES
 			});
+			const bevel = 0.032 + (0.05 * (w - 100)) / 800;
 			const spec: CoinSpec = {
 				id: `token-${i}`,
 				diameter: D,
-				thickness: 1.9,
+				thickness: T,
 				shape: { kind: 'circle' },
 				metal: metals[i % 3],
 				finish,
 				obverse: {
 					rim: { width: 0.85, height: 0.24 },
 					dish: 0.04,
-					groups: [{ elements: [glyph(ch)], height: 0.28, bevel: 0.032 + (0.05 * (w - 100)) / 800 }]
+					groups: [{ elements: [glyph(ch)], height: 0.28, bevel }]
 				},
 				reverse: {
 					rim: { width: 0.85, height: 0.24 },
 					dish: 0.04,
-					groups: [
-						{
-							elements: [glyph(lower, ch === '&')],
-							height: 0.28,
-							bevel: 0.032 + (0.05 * (w - 100)) / 800
-						}
-					]
+					groups: [{ elements: [glyph(lower, ch === '&')], height: 0.28, bevel }]
 				},
 				edge: { kind: 'reeded', count: 80, depth: 0.04 },
 				seed: 100 + i
 			};
 			ctx.setStatus(`building ${ch}…`);
 			const coin = await buildCoin(spec, { font: ctx.font, res, quality });
+			coin.group.traverse((o) => (o.castShadow = o.receiveShadow = true));
 			const col = i % cols;
 			const row = Math.floor(i / cols);
-			coin.group.position.set((col - (cols - 1) / 2) * pitch, ((rows - 1) / 2 - row) * pitch, 0);
+			const base = new THREE.Vector3(
+				(col - (cols - 1) / 2) * pitch + (rand() - 0.5) * 1.6,
+				((rows - 1) / 2 - row) * pitch + (rand() - 0.5) * 1.6,
+				0
+			);
+			coin.group.position.copy(base);
 			ctx.scene.add(coin.group);
-			tokens.push({ group: coin.group, col, row });
+			tokens.push({ group: coin.group, col, row, base, turn: (rand() - 0.5) * 0.14 });
 		}
-		ctx.scene.environment = environment(ctx.renderer, (p.get('env') as EnvPreset) ?? 'noir');
-		ctx.scene.background = p.get('bg') ? new THREE.Color(`#${p.get('bg')}`) : null;
-		const cam = ctx.camera;
-		cam.fov = 16;
-		const aspect = ctx.width / ctx.height;
-		const w = cols * pitch;
-		const h = rows * pitch;
-		const fill = Number(p.get('fill') ?? 0.92);
-		const dist = Math.max(
-			w / 2 / fill / (Math.tan(THREE.MathUtils.degToRad(cam.fov / 2)) * aspect),
-			h / 2 / fill / Math.tan(THREE.MathUtils.degToRad(cam.fov / 2))
+
+		// Dark felt under them.
+		const feltW = cols * pitch * 1.9;
+		const feltH = rows * pitch * 2.6;
+		const fpx = 2048;
+		const fph = Math.round((fpx * feltH) / feltW);
+		const fmm = feltW / fpx;
+		const fuzz = fbmField(fpx, fph, 0.22 / fmm, 3, 77, 0.6);
+		const lumps = fbmField(fpx, fph, 9 / fmm, 3, 78);
+		const fh = new Float32Array(fpx * fph);
+		const fc = new Uint8Array(fpx * fph * 4);
+		for (let i = 0; i < fh.length; i++) {
+			fh[i] = fuzz[i] * 0.06 + lumps[i] * 0.1;
+			const k = 0.9 + fuzz[i] * 0.25 + lumps[i] * 0.12;
+			fc[i * 4] = Math.round(Math.min(1, 0.03 * k) * 255);
+			fc[i * 4 + 1] = Math.round(Math.min(1, 0.028 * k) * 255);
+			fc[i * 4 + 2] = Math.round(Math.min(1, 0.026 * k) * 255);
+			fc[i * 4 + 3] = 255;
+		}
+		const ftex = (data: Uint8Array) => {
+			const t = new THREE.DataTexture(data, fpx, fph, THREE.RGBAFormat, THREE.UnsignedByteType);
+			t.colorSpace = THREE.NoColorSpace;
+			t.generateMipmaps = true;
+			t.minFilter = THREE.LinearMipmapLinearFilter;
+			t.magFilter = THREE.LinearFilter;
+			t.anisotropy = 8;
+			t.needsUpdate = true;
+			return t;
+		};
+		const felt = new THREE.Mesh(
+			new THREE.PlaneGeometry(feltW, feltH),
+			new THREE.MeshStandardMaterial({
+				map: ftex(fc),
+				normalMap: ftex(normalsFromHeight(fh, fpx, fph, fmm)),
+				roughness: 1,
+				metalness: 0
+			})
 		);
-		cam.position.set(0, 0, dist);
+		felt.position.z = -T / 2 - 0.02;
+		felt.receiveShadow = true;
+		ctx.scene.add(felt);
+
+		ctx.scene.environment = environment(ctx.renderer, (p.get('env') as EnvPreset) ?? 'noir');
+		ctx.scene.background = new THREE.Color(0x050505);
+		// One low key from beyond the tray, for long shadows on the felt; placed
+		// where its glint on the metal falls outside the picture.
+		const key = new THREE.DirectionalLight(0xfff1e0, Number(p.get('light') ?? 1.3));
+		key.position.set(-70, 250, 75);
+		key.castShadow = true;
+		key.shadow.mapSize.set(4096, 4096);
+		const sc = key.shadow.camera;
+		sc.left = -cols * pitch * 0.7;
+		sc.right = cols * pitch * 0.7;
+		sc.top = rows * pitch * 0.9;
+		sc.bottom = -rows * pitch * 0.9;
+		sc.near = 50;
+		sc.far = 800;
+		key.shadow.bias = -0.0004;
+		key.shadow.radius = 5;
+		key.shadow.blurSamples = 16;
+		ctx.scene.add(key);
+		ctx.renderer.shadowMap.enabled = true;
+		// PCF, which draws the shadow from the far side of each token: no acne on its own face.
+		ctx.renderer.shadowMap.type = THREE.PCFShadowMap;
+
+		// From an angle, as a photograph of a tray on a table.
+		const cam = ctx.camera;
+		cam.fov = 22;
+		const aspect = ctx.width / ctx.height;
+		const tilt = THREE.MathUtils.degToRad(Number(p.get('tilt') ?? 34));
+		const fill = Number(p.get('fill') ?? 0.95);
+		const dist =
+			(cols * pitch) / 2 / fill / (Math.tan(THREE.MathUtils.degToRad(cam.fov / 2)) * aspect);
+		cam.position.set(0, -dist * Math.sin(tilt), dist * Math.cos(tilt));
 		cam.near = dist / 10;
 		cam.far = dist * 10;
 		cam.lookAt(0, 0, 0);
 		cam.updateProjectionMatrix();
+
 		const duration = Number(p.get('duration') ?? 10);
 		return {
 			duration,
-			post: { bloom: 0.14, grain: 0.028, vignette: 0.2 },
+			post: {
+				bloom: 0.08,
+				grain: 0.035,
+				vignette: 0.35,
+				dof: { focus: dist, aperture: Number(p.get('aperture') ?? 0.00032), maxblur: 0.01 }
+			},
 			frame(t) {
 				for (const tok of tokens) {
-					// A wave from the top left: over, hold, and back.
+					// A wave from the top left: up off the felt, over, down; and back.
 					const delay = (tok.col + tok.row * 1.5) * 0.028 * duration;
 					const there = clamp01((t - 0.1 * duration - delay) / (0.08 * duration));
 					const back = clamp01((t - 0.58 * duration - delay) / (0.08 * duration));
 					const k = ease(there) - ease(back);
-					tok.group.rotation.set(
-						THREE.MathUtils.degToRad(-5 + Math.sin(k * Math.PI) * -10),
-						Math.PI * k,
-						0
-					);
-					tok.group.position.z = Math.sin(k * Math.PI) * 6;
+					const lift = Math.sin(Math.PI * (there < 1 ? there : back));
+					tok.group.rotation.set(0, Math.PI * k, tok.turn);
+					tok.group.position.set(tok.base.x, tok.base.y, tok.base.z + lift * 11.5);
 				}
-				ctx.scene.environmentRotation.y = Math.sin((t / duration) * Math.PI * 2) * 0.15;
+				ctx.scene.environmentRotation.y = Math.sin((t / duration) * Math.PI * 2) * 0.12;
 			}
 		};
 	},
@@ -563,6 +650,9 @@ export const SCENES: Record<string, Scene> = {
 		const p = ctx.params;
 		const spec = pickSpec(p.get('coin'));
 		if (p.get('finish')) spec.finish = p.get('finish') as CoinSpec['finish'];
+		// &metal=gold&solid=1: the same coin struck whole in one metal.
+		if (p.get('metal')) spec.metal = p.get('metal') as CoinSpec['metal'];
+		if (p.has('solid')) spec.core = undefined;
 		ctx.setStatus(`building ${spec.id}…`);
 		const coin = await buildCoin(spec, {
 			font: ctx.font,
@@ -571,6 +661,13 @@ export const SCENES: Record<string, Scene> = {
 		});
 		ctx.scene.environment = environment(ctx.renderer, (p.get('env') as EnvPreset) ?? 'cameo');
 		ctx.scene.background = p.get('bg') ? new THREE.Color(`#${p.get('bg')}`) : null;
+		// &luster=: how strongly the metal mirrors the room, as on the medal.
+		if (p.has('luster')) {
+			for (const m of coin.materials) {
+				m.envMap = ctx.scene.environment;
+				m.envMapIntensity = Number(p.get('luster'));
+			}
+		}
 		ctx.scene.add(coin.group);
 		if (p.has('normals')) {
 			// Show the shading normals as colour (red = right, green = up).
