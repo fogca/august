@@ -8,6 +8,11 @@ It writes TF GODET Sans's too, given the export prefix:
 
     python3 docs/gen_humorist_overview.py static/fonts/GodetSans-VF*.woff2 \\
         src/lib/data/godetOverview.ts GODET
+
+and TF Maxa's (2026-12-02):
+
+    python3 docs/gen_humorist_overview.py static/fonts/Maxica-VF*.woff2 \\
+        src/lib/data/maxaOverview.ts MAXA
 """
 import sys
 import unicodedata
@@ -142,7 +147,12 @@ if not humorist:
     x_height = round(pen.bounds[3])
 
 lines = []
-source = 'Ango VF (the face sold as TF Humorist)' if humorist else 'GODET Sans VF (TF GODET Sans)'
+SOURCES = {
+    'HUMORIST': 'Ango VF (the face sold as TF Humorist)',
+    'GODET': 'GODET Sans VF (TF GODET Sans)',
+    'MAXA': 'Maxica VF (the face sold as TF Maxa)',
+}
+source = SOURCES[prefix]
 lines.append(f"// Generated from the shipped {source} by")
 lines.append("// docs/gen_humorist_overview.py — the encoded characters by Unicode block, the vertical metrics and the")
 lines.append("// Hyperglot language list (0.7.3, base support, validity=verified: the same")

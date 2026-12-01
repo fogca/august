@@ -11,6 +11,7 @@ import {
 	HUMORIST_LANGUAGES
 } from './humoristOverview.js';
 import { GODET_GLYPH_GROUPS, GODET_METRICS, GODET_FEATURES, GODET_LANGUAGES } from './godetOverview.js';
+import { MAXA_GLYPH_GROUPS, MAXA_METRICS, MAXA_FEATURES, MAXA_LANGUAGES } from './maxaOverview.js';
 
 export type { WeightDef as TypefaceWeight };
 
@@ -866,6 +867,25 @@ export const TYPEFACES: Typeface[] = [
 		testerLines: MAXICA_TESTER_LINES,
 		// Its ten named stops are Humorist's (Hair 50 … Regular 450 … Black 950).
 		weightMenu: ANGO_WEIGHTS,
+		// The particulars, the Glyph Overview and the Information, as GODET
+		// Sans's (2026-12-02, at the user's request — "MaxaもGlyph Overviewと
+		// その下に詳細ーー対応言語やグリフ数なども記載して"). Measured from the
+		// shipped Maxica-VF39: the 259 characters it maps (space aside; the
+		// build ships only glyphs that match in both masters, so every one
+		// changes with the weight axis). Languages: Hyperglot 0.7.3, base
+		// support, validity=verified, as Humorist's and GODET's.
+		// With the next build: redo these, and maxaOverview.ts with
+		// docs/gen_humorist_overview.py.
+		info: {
+			design: 'Takumi Isobe',
+			release: 'TBD',
+			collection: '10 weights',
+			formats: 'OTF, TTF, WOFF2',
+			glyphs: '259',
+			languages: '93'
+		},
+		overview: { groups: MAXA_GLYPH_GROUPS, metrics: MAXA_METRICS },
+		information: { features: MAXA_FEATURES, languages: MAXA_LANGUAGES },
 		testerNotice:
 			'TF Maxa is in development. Characters not drawn yet are set in another face.',
 		specimen: ['ABCDEFGHIJKLMNOP', 'QRSTUVWXYZabcdefg', 'hijklmnopqrstuvwxyz'],
