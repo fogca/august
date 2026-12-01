@@ -2,13 +2,34 @@
 // site's build. `npx vite --config lab/coins/vite.config.ts` serves it;
 // lab/coins/render.mjs drives it frame by frame to make stills and films.
 import { defineConfig } from 'vite';
+import fs from 'node:fs';
 import path from 'node:path';
 
 const root = path.dirname(new URL(import.meta.url).pathname);
 const repo = path.resolve(root, '../..');
 
+// The newest GODET Sans the site serves (GodetSans-VF31.woff2 …): every coin
+// is struck in whichever is current when the server starts.
+const fonts = fs.readdirSync(path.join(repo, 'static/fonts'));
+const godet = fonts
+	.map((f) => /^GodetSans-VF(\d+)\.woff2$/.exec(f))
+	.filter((m): m is RegExpExecArray => m !== null)
+	.sort((a, b) => Number(b[1]) - Number(a[1]))[0]?.[0];
+if (!godet) throw new Error('No GodetSans-VF*.woff2 in static/fonts');
+
 export default defineConfig({
 	root,
+	plugins: [
+		{
+			// `import font from 'virtual:godet-font'`: the path of that newest build.
+			name: 'godet-font',
+			resolveId: (id) => (id === 'virtual:godet-font' ? '\0virtual:godet-font' : null),
+			load: (id) =>
+				id === '\0virtual:godet-font'
+					? `export default ${JSON.stringify(`/fonts/${godet}`)};`
+					: null
+		}
+	],
 	// The site's own static files: the fonts live there.
 	publicDir: path.resolve(repo, 'static'),
 	resolve: { alias: { $lib: path.resolve(repo, 'src/lib') } },

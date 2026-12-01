@@ -8,6 +8,7 @@
 import * as THREE from 'three';
 import { loadFont } from '$lib/coins/svg.js';
 import { makeRenderer } from '$lib/coins/studio.js';
+import godetFont from 'virtual:godet-font';
 import { makePost, type Post } from './post.js';
 import { SCENES, type SceneContext } from './scenes.js';
 
@@ -35,7 +36,7 @@ async function main() {
 	const canvas = document.getElementById('gl') as HTMLCanvasElement;
 	const renderer = makeRenderer(canvas, width, height, dpr);
 	renderer.toneMappingExposure = Number(params.get('exposure') ?? 1.15);
-	const font = await loadFont('GODET Sans', '/fonts/GodetSans-VF29.woff2');
+	const font = await loadFont('GODET Sans', godetFont);
 	await document.fonts.load("400 16px 'GODET Sans'");
 
 	const ctx: SceneContext = {
