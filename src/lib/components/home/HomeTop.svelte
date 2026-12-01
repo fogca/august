@@ -14,12 +14,12 @@
      staggerで上に移動"; the same day they started from the foot of the
      screen, then "画面中央から、上にするように". Before that they rose in at
      the top and stayed). The
-     lead text fades in as they arrive. That first section is a full screen: no typeface
-     hero shows until the page is scrolled (2026-11-25, at the user's request
-     — "最初の100vhには見えないようにして、first sectionを100vhにして"; until
-     then the first hero rose into the lower half as the opening's last beat).
-     On PC a row of typeface thumbnails comes in along its foot as the opening
-     ends (2026-11-27, HomeStrip.svelte); the heroes still start below it.
+     lead text fades in as they arrive, and the first typeface hero comes up
+     from below, growing as it rises, until its top rests at half the screen:
+     the first screen shows it half (2026-12-01, at the user's request —
+     "以前の最初のpjがファーストビューに半分見えてる感じにして、横スクロールで
+     3つ見せるのは完全に削除で", which brings back what the page did until
+     2026-11-25 and removes the row of thumbnails added 2026-11-27).
 
      The opening is a fixed overlay carrying its own copy of the wordmark
      (Logo.svelte, the same component and position as the Header's, one box
@@ -44,13 +44,13 @@
      (homeIntro.inApp) and a page that loads already scrolled (a restored
      position) both land straight on the resting state.
 
-     Heroes: one panel per typeface, a full screen tall (90vh on SP, at the
-     user's request). Since 2026-11-05 (the user's request, after
-     britishstandardtype.xyz/typefaces — "シンプルな背景とテキストのみ、書体
-     セクションであることをもっと分かりやすく") a panel is a flat ground with the
-     name set huge in the face itself, centred, and a caption bottom-left —
-     no picture. Every name is set at one size, the words of a longer name
-     stacked ("Quad" over "Sans"), so the panels read as one list. -->
+     Heroes: one panel per typeface (Figma "II-ii" 483:331, 2026-12-01): a
+     picture, full bleed, with the name and classification bottom-left and a
+     bar under them that opens the typeface ("Maxa | Discover"). Each typeface
+     gets its own picture (HomePanel.image — "画像は各書体で用意するように
+     する"); until it has one, the panel shows the stand-in it had since
+     2026-11-05: a flat ground with the name set huge in the face, centred,
+     every name at one size so the panels read as one list. -->
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { browser } from '$app/environment';
@@ -58,7 +58,6 @@
 	import { homeIntro } from '$lib/state/homeIntro.svelte';
 	import { initScroll, getLenis } from '$lib/scroll';
 	import Logo from '$lib/components/Logo.svelte';
-	import HomeStrip from '$lib/components/home/HomeStrip.svelte';
 
 	interface Props {
 		panels: HomePanel[];
@@ -158,21 +157,13 @@
 	const AT_TOP = 4;
 
 	/** True once the opening is over or was skipped: the overlay goes and
-	 *  the lead renders at rest with no animation. */
+	 *  the heroes and lead render at rest with no animation. */
 	let settled = $state(false);
-	/** True if it never played through: the thumbnail row, which comes in as it
-	 *  ends, then stands in place at once. */
-	let skipped = $state(false);
-	let leadTextEl: HTMLElement | undefined = $state();
+	let heroesEl: HTMLElement | undefined = $state();
 
 	function finish() {
 		settled = true;
 		homeIntro.introComplete = true;
-	}
-
-	function skip() {
-		skipped = true;
-		finish();
 	}
 
 	/** Blocks every common way to move the page (wheel, touch-drag, scroll
@@ -206,18 +197,18 @@
 		};
 	}
 
-	/** The lead text's fade-in — the opening's last beat — if it is still to
-	 *  run or running. Svelte scopes keyframe names, hence endsWith. */
-	function leadEntrance(): Animation | undefined {
-		return leadTextEl
+	/** The heroes' rise — the opening's last beat — if it is still to run or
+	 *  running. Svelte scopes keyframe names, hence endsWith. */
+	function heroesEntrance(): Animation | undefined {
+		return heroesEl
 			?.getAnimations()
-			.find((a) => 'animationName' in a && String(a.animationName).endsWith('lead-in'));
+			.find((a) => 'animationName' in a && String(a.animationName).endsWith('heroes-in'));
 	}
 
 	onMount(() => {
 		homeIntro.introComplete = false;
 
-		const entrance = leadEntrance();
+		const entrance = heroesEntrance();
 		if (
 			homeIntro.inApp ||
 			window.scrollY > AT_TOP ||
@@ -225,7 +216,7 @@
 			!entrance ||
 			entrance.playState === 'finished'
 		) {
-			skip();
+			finish();
 			return;
 		}
 
@@ -237,7 +228,7 @@
 		// the page moved out from under the lock.
 		const onExternalScroll = () => {
 			release();
-			skip();
+			finish();
 		};
 
 		function release() {
@@ -270,21 +261,20 @@
 		<div class="Opening__logo"><Logo split /></div>
 	</div>
 
-	<!-- The first screen; on PC the thumbnail row runs along its foot and the
-	     scroll moves it sideways (see HomeStrip.svelte). -->
-	<HomeStrip {panels} {skipped}>
+	<!-- The first screen's upper half; the first hero fills the rest. -->
+	<section class="HomeLead">
 		<h1 class="HomeLead__title">Time & Form</h1>
 		<!-- The frame's own copy (it repeats twice there as filler), with the
 		     brand name updated and "from Tokyo" left out, per the user's
 		     earlier request to keep the city out of the site's copy. -->
-		<p class="HomeLead__text" bind:this={leadTextEl}>
+		<p class="HomeLead__text">
 			Time & Form is an independent type foundry. We draw humanist typefaces that treat the letter
 			as the medium meaning passes through — retail families and bespoke type for those who value
 			the power of design.
 		</p>
-	</HomeStrip>
+	</section>
 
-	<div class="HomeHeroes">
+	<div class="HomeHeroes" bind:this={heroesEl}>
 		{#each panels as panel (panel.key)}
 			<!-- The ground is a plain CSS background, which is what the Header
 			     samples to pick its own colour — see Header.svelte. A name with
@@ -298,31 +288,40 @@
 				style="--panel-bg: {panel.bg}; --panel-fg: {panel.fg}; --panel-font: '{panel.fontFamily}'; --panel-weight: {panel.weight};"
 				use:inview={(isLive) => (live[panel.key] = isLive)}
 			>
-				<!-- The caption says it all to a screen reader, so the big name is
+				{#if panel.image}
+					<img class="HomeHero__image" src={panel.image} alt="" loading="lazy" />
+				{:else}
+					<!-- The caption says it all to a screen reader, so the big name is
 				     for the eye only. Its letters are spans, for the motions that
 				     work on them one by one (the weight swing, the typing). -->
-				<p class="HomeHero__name" aria-hidden="true">
-					{#each panel.lines as line, l (line)}
-						<span class="HomeHero__line">
-							{#each [...line] as ch, c (c)}
-								{@const i = lineStart(panel, l) + c}
-								{@const count = typed[panel.key] ?? Infinity}
-								<span
-									class="HomeHero__ch"
-									class:is-typed={i < count}
-									class:is-caret={count === 0 ? i === 0 : i === count - 1}
-									class:is-before={count === 0}>{ch}</span
-								>
-							{/each}
-						</span>
-					{/each}
-				</p>
-				<p class="HomeHero__caption" aria-hidden="true">
-					<span>{panel.name}</span>
-					{#each panel.meta as part (part)}
-						<span class="HomeHero__meta">{part}</span>
-					{/each}
-				</p>
+					<p class="HomeHero__name" aria-hidden="true">
+						{#each panel.lines as line, l (line)}
+							<span class="HomeHero__line">
+								{#each [...line] as ch, c (c)}
+									{@const i = lineStart(panel, l) + c}
+									{@const count = typed[panel.key] ?? Infinity}
+									<span
+										class="HomeHero__ch"
+										class:is-typed={i < count}
+										class:is-caret={count === 0 ? i === 0 : i === count - 1}
+										class:is-before={count === 0}>{ch}</span
+									>
+								{/each}
+							</span>
+						{/each}
+					</p>
+				{/if}
+				<!-- Name, then classification, in the face itself; then the bar
+				     that opens it. -->
+				<div class="HomeHero__foot" aria-hidden="true">
+					<p class="HomeHero__caption">
+						<span class="HomeHero__label">{panel.title}</span>
+						<span class="HomeHero__meta">{panel.meta.join('  ')}</span>
+					</p>
+					{#if panel.href}
+						<span class="HomeHero__discover">{panel.title}&nbsp;&nbsp;|&nbsp;&nbsp;Discover</span>
+					{/if}
+				</div>
 			</svelte:element>
 		{/each}
 	</div>
@@ -346,8 +345,12 @@
 		--travel-step: 30ms;
 		/* The last of the eight letters lands. */
 		--handover-at: calc(var(--lift-at) + 7 * var(--travel-step) + var(--travel-dur));
-		/* The last beat, as the letters arrive. It has to END after
-		   --handover-at: its end is what marks the opening over. */
+		/* The ground turns white first, then the first hero comes up into the
+		   lower half. Its rise is the last beat: it has to END after
+		   --handover-at, since its end is what marks the opening over. */
+		--hero-at: 2.25s;
+		--hero-dur: 1.6s;
+		/* The lead text, as the letters arrive. */
 		--lead-at: 3s;
 		--lead-dur: 0.8s;
 	}
@@ -355,10 +358,22 @@
 	.HomeTop {
 		--opening-ground: #4640a0;
 		--ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+		--ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
 		/* Heroes: lower than a screen since 2026-11-11 (at the user's request —
 		   "Fontsページのように高さは少し抑えて", then "もう少し高くして" from a
-		   /fonts row's ~50vh): 70vh, 60vh on SP. */
-		--hero-h: 70vh;
+		   /fonts row's ~50vh): 70vh; 85vh on PC since 2026-12-01 ("もう少し高さ
+		   あってもいい"). On SP the Figma frame's proportion (below). */
+		--hero-h: 85vh;
+		/* The lead holds the top half of the first screen; the first hero's
+		   top rests there. */
+		--lead-h: 50vh;
+		/* Where the heroes start their rise: just below the fold. */
+		--hero-from: calc(100vh - var(--lead-h));
+		/* The foot of a hero (Figma 483:331, a 395 x 700 phone frame): the
+		   name and classification, 14px above a 50px bar that sits 47px off
+		   the panel's foot. On PC the page inset. */
+		--hero-inset: var(--edge);
+		--hero-foot: var(--edge);
 		/* The page's side inset (base.css --padding). */
 		--edge: var(--padding);
 	}
@@ -459,7 +474,13 @@
 		}
 	}
 
-	/* ── Lead: the first screen, white (its box is HomeStrip's) ── */
+	/* ── Lead: the top half of the first screen, white ── */
+	.HomeLead {
+		position: relative;
+		height: var(--lead-h);
+		padding: 0;
+	}
+
 	.HomeLead__title {
 		position: absolute;
 		width: 1px;
@@ -469,16 +490,12 @@
 		white-space: nowrap;
 	}
 
-	/* Ango 11px / 1.4, 646px wide, its last line 30px above the foot of the
-	   screen. */
+	/* Ango 11px / 1.4, 646px wide, its last line 30px above the hero. */
 	.HomeLead__text {
 		--lead-foot: 30px;
 		position: absolute;
 		left: var(--edge);
-		bottom: calc(var(--strip-h, 0px) + var(--lead-foot));
-		/* With a phone's URL bar showing, the section runs on below what is
-		   visible (100lvh against 100svh; the same on a desktop). */
-		bottom: calc(100lvh - 100svh + var(--strip-h, 0px) + var(--lead-foot));
+		bottom: var(--lead-foot);
 		width: min(646px, calc(100% - 2 * var(--edge)));
 		margin: 0;
 		font-family: var(--font-ango), sans-serif;
@@ -498,6 +515,18 @@
 	}
 
 	/* ── Heroes ── */
+	.HomeHeroes {
+		/* Rises from fully below the fold, growing to full width. */
+		transform-origin: 50% 0;
+		animation: heroes-in var(--hero-dur) var(--ease-out-quint) var(--hero-at) backwards;
+	}
+
+	@keyframes heroes-in {
+		from {
+			transform: translateY(var(--hero-from)) scale(0.8);
+		}
+	}
+
 	/* --panel-bg / -fg / -font / -weight come from the panel's data. */
 	.HomeHero {
 		position: relative;
@@ -535,12 +564,11 @@
 	}
 
 	/* base.css sets font-family and color straight on every div, a, span and
-	   p, so none of it inherits: each element in the name and the caption
-	   takes the panel's own again. (Left alone, the spans set the name in the
+	   p, so none of it inherits: each element in the name takes the panel's
+	   own again. (Left alone, the spans set the name in the
 	   page's face, in black, and the panel's face is never even fetched.) */
 	.HomeHero__line,
-	.HomeHero__ch,
-	.HomeHero__caption > span {
+	.HomeHero__ch {
 		font-family: inherit;
 		color: inherit;
 	}
@@ -615,26 +643,86 @@
 		animation-play-state: running;
 	}
 
-	/* The caption, on the lead text's own grid: Ango 11px / 1.4 from the page
-	   inset, its last line 30px above the panel's foot. */
-	.HomeHero__caption {
+	/* The picture, full bleed, held to the panel's foot (the Figma frame
+	   crops it from the top). */
+	.HomeHero__image {
 		position: absolute;
-		left: var(--edge);
-		bottom: 30px;
-		width: calc(100% - 2 * var(--edge));
+		inset: 0;
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		object-position: 50% 100%;
+	}
+
+	/* The foot's colours: white on the picture, a black bar (Figma); on a
+	   stand-in ground, the panel's own ink, and a bar in that ink. */
+	.HomeHero {
+		--foot-ink: var(--panel-fg);
+		--bar-bg: var(--panel-fg);
+		--bar-ink: var(--panel-bg);
+	}
+
+	.HomeHero:has(.HomeHero__image) {
+		--foot-ink: var(--white);
+		--bar-bg: var(--black);
+		--bar-ink: var(--white);
+	}
+
+	.HomeHero__foot {
+		position: absolute;
+		left: var(--hero-inset);
+		right: var(--hero-inset);
+		bottom: var(--hero-foot);
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 14px;
+	}
+
+	/* base.css sets font-family and color straight on every div, p and span,
+	   so each piece takes the face and ink again. Regular, 10px. */
+	.HomeHero__caption,
+	.HomeHero__caption > span,
+	.HomeHero__discover {
 		margin: 0;
-		font-family: var(--font-ango), sans-serif;
-		font-size: 11px;
+		font-family: var(--panel-font), var(--font-norma), sans-serif;
 		font-weight: 400;
 		font-variation-settings: 'wght' 400;
-		line-height: 1.4;
 		letter-spacing: 0;
-		color: var(--panel-fg);
+		color: var(--foot-ink);
+	}
+
+	.HomeHero__caption {
+		font-size: 10px;
+	}
+
+	.HomeHero__caption > span {
+		display: block;
+		white-space: pre;
+	}
+
+	.HomeHero__label {
+		line-height: 1.4;
 	}
 
 	.HomeHero__meta {
-		margin-left: 0.8em;
-		opacity: 0.6;
+		line-height: 1.5;
+	}
+
+	/* 50px tall, the name and "Discover" centred in it at 16px. On a phone
+	   it spans the inset, as in the frame; on PC it keeps the frame's 329px. */
+	.HomeHero__discover {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 329px;
+		height: 50px;
+		font-size: 16px;
+		line-height: 1.2;
+		white-space: nowrap;
+		background: var(--bar-bg);
+		color: var(--bar-ink);
 	}
 
 	.HomeHero:focus-visible {
@@ -647,6 +735,7 @@
 		display: none;
 	}
 
+	.HomeTop.is-settled .HomeHeroes,
 	.HomeTop.is-settled .HomeLead__text {
 		animation: none;
 	}
@@ -656,6 +745,7 @@
 			display: none;
 		}
 
+		.HomeHeroes,
 		.HomeLead__text,
 		.HomeHero__name,
 		.HomeHero__ch,
@@ -666,15 +756,26 @@
 
 	@media (max-width: 767.98px) {
 		.HomeTop {
-			--hero-h: 60vh;
+			/* The Figma frame, 395 x 700, at the screen's width. */
+			--hero-h: calc(100vw * 700 / 395);
+			/* Small viewport: the hero's top lands at the middle of what is
+			   actually visible, URL bar and all. */
+			--lead-h: 50svh;
+			--hero-from: var(--lead-h);
+			--hero-inset: calc(100vw * 33 / 395);
+			--hero-foot: calc(100vw * 47 / 395);
 		}
 
 		.HomeLead__text {
 			--lead-foot: 32px;
 		}
 
-		.HomeHero__caption {
-			bottom: 32px;
+		.HomeHero__foot {
+			align-items: stretch;
+		}
+
+		.HomeHero__discover {
+			width: auto;
 		}
 
 		/* "HUMORIST" across the screen with the page inset either side. */

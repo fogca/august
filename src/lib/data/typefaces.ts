@@ -1166,15 +1166,19 @@ export function displayName(tf: Pick<Typeface, 'name'>): string {
  *  アニメーションもなしで"). */
 export type HomePanelMotion = 'wght' | 'typewriter' | 'none';
 
-/** One panel of the home page's typeface section: a flat ground with the name
- *  set huge in its own face, and a caption (2026-11-05, at the user's request,
- *  after britishstandardtype.xyz/typefaces — "シンプルな背景とテキストのみ"). */
+/** One panel of the home page's typeface section: its picture (or, until it
+ *  has one, a flat ground with the name set huge in its own face — 2026-11-05,
+ *  after britishstandardtype.xyz/typefaces), with the name, classification and
+ *  a Discover bar at the foot (2026-12-01, Figma "II-ii" 483:331). */
 export interface HomePanel {
 	key: string;
 	/** The page it opens; none for a name that has no page yet. */
 	href?: string;
 	/** The public name, prefix included — the caption's and the link's label. */
 	name: string;
+	/** The name without the prefix, as written ("Maxa", "Humorist") — the
+	 *  caption's first line and the Discover bar's. */
+	title: string;
 	/** The big name, one word to a line ("Quad" over "Sans"). */
 	lines: string[];
 	/** CSS font-family the big name is set in. */
@@ -1184,9 +1188,10 @@ export interface HomePanel {
 	bg: string;
 	fg: string;
 	motion: HomePanelMotion;
-	/** Thumbnail image for the home page's top row (PC). Without one the row
-	 *  shows a stand-in: this panel's ground with the name in the face. */
-	thumb?: string;
+	/** The panel's picture, full bleed (2026-12-01, Figma "II-ii" 483:331 —
+	 *  "画像は各書体で用意するようにする"). Without one the panel shows a
+	 *  stand-in: its ground with the name set huge in the face. */
+	image?: string;
 	/** What the caption says after the name, one part each ("Grotesque", "In
 	 *  development"). Set apart by space, not by a "·": Ango's middle dot sits
 	 *  on the baseline. */
@@ -1206,9 +1211,9 @@ const HOME_PANEL_STYLES: {
 	motion: HomePanelMotion;
 	/** Set the big name in capitals. */
 	uppercase?: boolean;
-	/** The top row's thumbnail (see HomePanel.thumb): put the image under
+	/** The panel's picture (see HomePanel.image): put it under
 	 *  static/images/home/ and give its path here, '/images/home/<slug>.jpg'. */
-	thumb?: string;
+	image?: string;
 }[] = [
 	// Maxa's axis is the widest (50-950) and its name the shortest, so it takes
 	// the weight wave; Quad Sans has the one weight, so it is typed.
@@ -1228,7 +1233,15 @@ const HOME_PANEL_STYLES: {
 		motion: 'none',
 		uppercase: true
 	},
-	{ slug: 'tf-maxa', weight: 400, bg: 'var(--white)', fg: 'var(--black)', motion: 'none' },
+	{
+		slug: 'tf-maxa',
+		weight: 400,
+		bg: 'var(--white)',
+		fg: 'var(--black)',
+		motion: 'none',
+		// The picture from Figma 483:331.
+		image: '/images/home/tf-maxa.jpg'
+	},
 	{
 		slug: 'tf-godet-sans',
 		weight: 400,
@@ -1255,6 +1268,7 @@ export function homePanels(): HomePanel[] {
 			key: tf.slug,
 			href: `/fonts/${tf.slug}`,
 			name: tf.name,
+			title: displayName(tf),
 			// One line, as on /fonts, now the panels are a row's height rather than
 			// a screen (2026-11-11): "Quad Sans" on two lines no longer fits.
 			lines: [uppercase ? displayName(tf).toUpperCase() : displayName(tf)],
