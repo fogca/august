@@ -17,6 +17,7 @@ import {
 	LEGEND_FEATURES,
 	coinSpec,
 	medalSpec,
+	valueWithSign,
 	weightCoinSpec,
 	type Denomination
 } from '$lib/coins/designs.js';
@@ -24,6 +25,7 @@ import { environment, type EnvPreset } from '$lib/coins/studio.js';
 import { outlinePath } from '$lib/coins/shape.js';
 import { elementMarkup, svgDocument, type FontSource } from '$lib/coins/svg.js';
 import { plasterWall } from './plaster.js';
+import type { PostOptions } from './post.js';
 
 export interface SceneContext {
 	renderer: THREE.WebGLRenderer;
@@ -41,6 +43,8 @@ export interface SceneRun {
 	duration: number;
 	fps?: number;
 	frame: (t: number) => void | Promise<void>;
+	/** The photographic finish (post.ts); left out, the frame is the bare render. */
+	post?: PostOptions;
 }
 
 export type Scene = (ctx: SceneContext) => Promise<SceneRun>;
@@ -143,6 +147,7 @@ export const SCENES: Record<string, Scene> = {
 		cam.updateMatrixWorld();
 
 		const reverse = p.get('face') === 'reverse';
+		const flip = p.has('flip');
 		if (p.get('labels') !== '0') {
 			const W = ctx.width;
 			const fg = p.get('fg') ?? '#bdb8ae';
@@ -160,15 +165,23 @@ export const SCENES: Record<string, Scene> = {
 					fontWeight: String(d.weight),
 					color: fg
 				});
-				label(ctx, reverse ? `${d.value}` : d.roman, {
-					left: `${base.x}px`,
-					top: `${base.y + W * 0.034}px`,
-					transform: 'translateX(-50%)',
-					fontSize: `${W * 0.0105}px`,
-					fontVariationSettings: `'wght' ${d.weight}`,
-					fontWeight: String(d.weight),
-					color: '#6f6b64'
-				});
+				label(
+					ctx,
+					flip
+						? `${d.roman} · ${valueWithSign(d.value)}`
+						: reverse
+							? valueWithSign(d.value)
+							: d.roman,
+					{
+						left: `${base.x}px`,
+						top: `${base.y + W * 0.034}px`,
+						transform: 'translateX(-50%)',
+						fontSize: `${W * 0.0105}px`,
+						fontVariationSettings: `'wght' ${d.weight}`,
+						fontWeight: String(d.weight),
+						color: '#6f6b64'
+					}
+				);
 			}
 			label(ctx, 'TF GODET Sans', {
 				left: `${W * 0.03}px`,
@@ -188,9 +201,9 @@ export const SCENES: Record<string, Scene> = {
 			});
 		}
 		const duration = Number(p.get('duration') ?? 10);
-		const flip = p.has('flip');
 		return {
 			duration,
+			post: { bloom: 0.16, grain: 0.028, vignette: 0.22 },
 			frame(t) {
 				const a = (t / duration) * Math.PI * 2;
 				coins.forEach(({ coin }, i) => {
@@ -238,12 +251,18 @@ export const SCENES: Record<string, Scene> = {
 
 		const wallW = Number(p.get('wall') ?? 128);
 		const wallH = (wallW * ctx.height) / ctx.width;
-		const wall = plasterWall({ width: wallW * 1.3, height: wallH * 1.3, px: 2048, seed: 5 });
+		const wall = plasterWall({
+			width: wallW * 1.3,
+			height: wallH * 1.3,
+			px: Number(p.get('wallres') ?? 3072),
+			seed: 5,
+			hung: { radius: spec.diameter / 2 }
+		});
 		wall.position.z = -spec.thickness / 2 - 0.02;
 		ctx.scene.add(wall);
 
 		ctx.scene.environment = environment(ctx.renderer, 'warm');
-		ctx.scene.environmentIntensity = Number(p.get('ambient') ?? 0.4);
+		ctx.scene.environmentIntensity = Number(p.get('ambient') ?? 0.3);
 		// The room is kept dim for the wall; the metal still mirrors all of it.
 		// (A material's own envMap is what lets its intensity differ from the scene's.)
 		const luster = Number(p.get('luster') ?? 1.6);
@@ -253,7 +272,8 @@ export const SCENES: Record<string, Scene> = {
 		}
 		ctx.scene.background = new THREE.Color(0x100403);
 
-		const spot = new THREE.SpotLight(0xffd6ae, Number(p.get('light') ?? 9), 0, 0.17, 1, 0);
+		// A narrow pool from the upper right, falling away to the lower left.
+		const spot = new THREE.SpotLight(0xffd6ae, Number(p.get('light') ?? 11), 0, 0.14, 1, 0);
 		spot.castShadow = true;
 		spot.shadow.mapSize.set(4096, 4096);
 		spot.shadow.bias = -0.0002;
@@ -264,11 +284,6 @@ export const SCENES: Record<string, Scene> = {
 		ctx.scene.add(spot, spot.target);
 		ctx.renderer.shadowMap.enabled = true;
 		ctx.renderer.shadowMap.type = THREE.PCFShadowMap;
-		// The corners fall away, as in a photograph of a lit wall.
-		const vignette = document.createElement('div');
-		vignette.style.cssText =
-			'position:absolute;inset:0;background:radial-gradient(ellipse 75% 70% at 58% 42%, rgba(0,0,0,0) 40%, rgba(8,2,2,0.55) 100%)';
-		ctx.overlay.appendChild(vignette);
 
 		const cam = ctx.camera;
 		cam.fov = 24;
@@ -284,6 +299,7 @@ export const SCENES: Record<string, Scene> = {
 		const sweep = Number(p.get('sweep') ?? 1);
 		return {
 			duration,
+			post: { bloom: 0.1, grain: 0.04, vignette: 0.55 },
 			frame(t) {
 				// The light comes from the upper right and swings a little across.
 				const a = THREE.MathUtils.degToRad(
@@ -291,7 +307,7 @@ export const SCENES: Record<string, Scene> = {
 				);
 				const r = 560;
 				spot.position.set(r * Math.cos(a), r * Math.sin(a), 300);
-				spot.target.position.set(-4, -8, 0);
+				spot.target.position.set(12, 10, 0);
 				ctx.scene.environmentRotation.z = sweep * 0.12 * Math.sin((t / duration) * Math.PI * 2);
 			}
 		};
@@ -323,6 +339,7 @@ export const SCENES: Record<string, Scene> = {
 		let struck = Math.round(wAt(0));
 		return {
 			duration,
+			post: { bloom: 0.05, grain: 0.03, vignette: 0.22 },
 			async frame(t) {
 				const w = Math.round(wAt(t));
 				if (w !== struck) {
@@ -330,9 +347,10 @@ export const SCENES: Record<string, Scene> = {
 					struck = w;
 				}
 				const a = (t / duration) * Math.PI * 2;
+				// Turned only a little, so the mirror field never flares over the figure.
 				coin.group.rotation.set(
-					THREE.MathUtils.degToRad(-6 + Math.sin(a) * 3),
-					THREE.MathUtils.degToRad(Math.sin(a * 2) * 9),
+					THREE.MathUtils.degToRad(-4 + Math.sin(a) * 2),
+					THREE.MathUtils.degToRad(Math.sin(a * 2) * 5),
 					0
 				);
 				ctx.scene.environmentRotation.y = Math.sin(a) * 0.2;
@@ -422,6 +440,7 @@ export const SCENES: Record<string, Scene> = {
 		const duration = Number(p.get('duration') ?? 10);
 		return {
 			duration,
+			post: { bloom: 0.14, grain: 0.028, vignette: 0.2 },
 			frame(t) {
 				for (const tok of tokens) {
 					// A wave from the top left: over, hold, and back.
@@ -487,7 +506,7 @@ export const SCENES: Record<string, Scene> = {
 				const el = holder.firstElementChild as SVGElement;
 				el.querySelector('g')?.setAttribute('stroke', fg);
 				ctx.overlay.appendChild(holder);
-				label(ctx, row === 0 ? `${d.roman}` : `${d.value} GODET`, {
+				label(ctx, row === 0 ? `${d.roman}` : `${valueWithSign(d.value)} GODET`, {
 					left: `${W * 0.03 + cell * i + cell / 2}px`,
 					top: `${top + row * rowGap + size + H * 0.018}px`,
 					transform: 'translateX(-50%)',
@@ -582,10 +601,25 @@ export const SCENES: Record<string, Scene> = {
 		const yaw = THREE.MathUtils.degToRad(Number(p.get('yaw') ?? 0));
 		const duration = Number(p.get('duration') ?? 8);
 		const sweep = p.has('sweep') ? Number(p.get('sweep')) : null;
+		// &dof=1: focus on the point aimed at, on the face as the coin is held.
+		const aim = new THREE.Vector3(
+			Number(p.get('cx') ?? 0),
+			Number(p.get('cy') ?? 0),
+			spec.thickness / 2
+		).applyEuler(new THREE.Euler(pitch, (reverse ? Math.PI : 0) + yaw, 0));
+		const post: PostOptions = {
+			bloom: 0.16,
+			grain: 0.035,
+			vignette: 0.25,
+			dof: p.has('dof')
+				? { focus: ctx.camera.position.distanceTo(aim), aperture: 0.00055, maxblur: 0.012 }
+				: undefined
+		};
 		if (sweep !== null) {
 			// The coin holds still and the light travels across it, once.
 			return {
 				duration,
+				post,
 				frame(t) {
 					coin.group.rotation.set(pitch, (reverse ? Math.PI : 0) + yaw, 0);
 					const k = ease(t / duration);
@@ -595,6 +629,7 @@ export const SCENES: Record<string, Scene> = {
 		}
 		return {
 			duration,
+			post,
 			frame(t) {
 				const a = (t / duration) * Math.PI * 2;
 				coin.group.rotation.set(

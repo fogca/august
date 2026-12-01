@@ -193,7 +193,13 @@ function legend(
 	};
 }
 
-function text(t: string, size: number, y: number, weight: number, tracking = 0): Element {
+function text(
+	t: string,
+	size: number,
+	y: number,
+	weight: number,
+	tracking = 0
+): Extract<Element, { type: 'text' }> {
 	return {
 		type: 'text',
 		text: t,
@@ -246,13 +252,20 @@ function obverse(d: Denomination): FaceSpec {
 	};
 }
 
+/** The value with its sign: the ampersand is the GODET's, as $ is the
+ *  dollar's (2026-12-01, at the user's request — "&を使って架空の通貨を表現する"). */
+export const valueWithSign = (value: number) => `&${value}`;
+
 function reverse(d: Denomination): FaceSpec {
 	const l = layout(d);
 	const w = d.weight;
-	const figures = String(d.value);
+	const value = valueWithSign(d.value);
+	// Width of "&" and figures, roughly, in em; the drawing shrinks it if need be.
+	const estimate = 0.78 + 0.62 * String(d.value).length;
 	if (d.hole) {
 		const h = d.hole / 2;
-		const size = ((l.legendTop - h - 2.2) / CAP) * 0.9;
+		const room = l.legendTop - h - 2.2;
+		const size = Math.min((room / CAP) * 0.9, (l.legendTop * 1.3) / estimate);
 		return {
 			rim: l.rim,
 			dish: 0.04,
@@ -260,7 +273,10 @@ function reverse(d: Denomination): FaceSpec {
 				group(
 					[
 						legend('LITTERA·SCRIPTA·MANET', l, d, 'top', 175),
-						text(figures, size, -h - 0.9, w),
+						{
+							...text(value, size, -h - 0.9, w),
+							maxWidth: l.legendTop * 1.3
+						},
 						text('GODET', l.legendSize * 1.05, h + 1.15 + l.legendSize * 1.05 * CAP, w, 0.1)
 					],
 					l
@@ -269,10 +285,14 @@ function reverse(d: Denomination): FaceSpec {
 		};
 	}
 	const inner = d.core ? d.core.diameter / 2 : l.legendTop;
-	const digits = figures.length;
-	const size = ((inner * 1.02) / CAP) * (digits === 1 ? 0.86 : digits === 2 ? 0.68 : 0.5);
 	const nameSize = l.legendSize * (d.core ? 1.2 : 1.1);
-	const top = (size * CAP) / 2 - nameSize * 0.8;
+	// The figure as tall as the room allows, and no wider than the field.
+	const maxWidth = inner * (d.core ? 1.62 : 1.5);
+	const size = Math.min(((inner * 0.98) / CAP) * 0.62, maxWidth / estimate);
+	// The figure and the name, centred together.
+	const gap = nameSize * 0.62;
+	const block = size * CAP + gap + nameSize * CAP;
+	const figureBase = -block / 2 + size * CAP;
 	return {
 		rim: l.rim,
 		dish: 0.05,
@@ -280,8 +300,8 @@ function reverse(d: Denomination): FaceSpec {
 			group(
 				[
 					legend('LITTERA·SCRIPTA·MANET', l, d, 'top', d.core ? 200 : 190),
-					text(figures, size, top, w),
-					text('GODET', nameSize, top + nameSize * 1.05 + nameSize * CAP * 0.35, w, 0.12)
+					{ ...text(value, size, figureBase, w), maxWidth },
+					text('GODET', nameSize, figureBase + gap + nameSize * CAP, w, 0.12)
 				],
 				l
 			)
@@ -403,7 +423,9 @@ export function weightCoinSpec(weight: number): CoinSpec {
 	const size = 2.5;
 	const legendR = R - rimW - 0.9 - size * CAP;
 	const w = Math.round(weight);
-	const big = 11.5;
+	// The figure a size down from the first cut (2026-12-01, at the user's
+	// request — "数字が少し大きすぎる").
+	const big = 8.8;
 	return {
 		id: 'godet-weight',
 		diameter: D,

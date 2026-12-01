@@ -26,7 +26,7 @@ export const METALS: Record<MetalName, Metal> = {
 	steel: { color: [0.62, 0.62, 0.63], dirt: [0.2, 0.2, 0.22], toning: [0.6, 0.58, 0.6] }
 };
 
-export type FinishName = 'proof' | 'mint' | 'circulated' | 'artefact' | 'antique';
+export type FinishName = 'proof' | 'mint' | 'circulated' | 'artefact' | 'handled' | 'antique';
 
 export interface Finish {
 	/** Roughness of the field and of the raised design. */
@@ -53,6 +53,14 @@ export interface Finish {
 	toning: number;
 	/** Lathe marks on the field (anisotropic highlights), 0…1. */
 	turned: number;
+	/** How unevenly the design came up in the strike: ± share of its height. */
+	uneven: number;
+	/** Hairline scratches from wiping, in parallel runs. */
+	hairlines: number;
+	/** Clouding left by handling (fingers, cloth), 0…1. */
+	smudge: number;
+	/** Small dents on the rim and on the high points. */
+	nicks: number;
 }
 
 export const FINISHES: Record<FinishName, Finish> = {
@@ -69,7 +77,11 @@ export const FINISHES: Record<FinishName, Finish> = {
 		scratches: 0,
 		ao: 0.55,
 		toning: 0,
-		turned: 0
+		turned: 0,
+		uneven: 0,
+		hairlines: 40,
+		smudge: 0.12,
+		nicks: 0
 	},
 	mint: {
 		field: 0.16,
@@ -84,7 +96,11 @@ export const FINISHES: Record<FinishName, Finish> = {
 		scratches: 24,
 		ao: 0.6,
 		toning: 0.05,
-		turned: 0.7
+		turned: 0.7,
+		uneven: 0.03,
+		hairlines: 140,
+		smudge: 0.3,
+		nicks: 6
 	},
 	circulated: {
 		field: 0.3,
@@ -99,7 +115,11 @@ export const FINISHES: Record<FinishName, Finish> = {
 		scratches: 420,
 		ao: 0.8,
 		toning: 0.45,
-		turned: 0.15
+		turned: 0.15,
+		uneven: 0.08,
+		hairlines: 420,
+		smudge: 0.5,
+		nicks: 70
 	},
 	// New metal that already looks kept: satin, a dark mottle of tarnish, the
 	// recesses darkened, the high points bright — Veda's coins.
@@ -116,7 +136,33 @@ export const FINISHES: Record<FinishName, Finish> = {
 		scratches: 140,
 		ao: 0.85,
 		toning: 0.5,
-		turned: 0.25
+		turned: 0.25,
+		uneven: 0.05,
+		hairlines: 280,
+		smudge: 0.45,
+		nicks: 26
+	},
+	// A coin that has been held: hairlines from wiping, a little clouding, a few
+	// dents in the rim, the design not quite even. For close-ups, where a
+	// perfect surface reads as rendered rather than photographed.
+	handled: {
+		field: 0.2,
+		relief: 0.3,
+		grain: 0.0009,
+		grainSize: 0.03,
+		cast: 0.0012,
+		pitting: 0,
+		dirt: 0.65,
+		polish: 0.4,
+		wear: 0.012,
+		scratches: 60,
+		ao: 0.85,
+		toning: 0.1,
+		turned: 0.1,
+		uneven: 0.06,
+		hairlines: 520,
+		smudge: 0.6,
+		nicks: 45
 	},
 	antique: {
 		field: 0.34,
@@ -131,6 +177,10 @@ export const FINISHES: Record<FinishName, Finish> = {
 		scratches: 160,
 		ao: 0.85,
 		toning: 0.4,
-		turned: 0
+		turned: 0,
+		uneven: 0.1,
+		hairlines: 150,
+		smudge: 0.4,
+		nicks: 40
 	}
 };

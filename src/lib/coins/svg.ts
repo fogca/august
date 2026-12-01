@@ -44,13 +44,17 @@ export type Element =
 			arc?: number;
 			rotate?: number;
 	  } & TextStyle)
-	/** A line of text; `y` is its baseline. */
+	/** A line of text; `y` is its baseline, or with `middle` (em) the middle
+	 *  of a band that tall above the baseline (0.7: the capitals). `maxWidth`
+	 *  (mm) shrinks the size until the line fits. */
 	| ({
 			type: 'text';
 			text: string;
 			x?: number;
 			y: number;
 			anchor?: 'start' | 'middle' | 'end';
+			maxWidth?: number;
+			middle?: number;
 	  } & TextStyle)
 	/** A band between r - width/2 and r + width/2. */
 	| { type: 'ring'; r: number; width: number }
@@ -144,8 +148,15 @@ export function elementMarkup(font: FontSource, el: Element): string {
 				`<text ${textAttrs(style)}${rot}><textPath href="#${id}" startOffset="${offset}" text-anchor="middle">${esc(el.text)}</textPath></text>`
 			);
 		}
-		case 'text':
-			return `<text x="${el.x ?? 0}" y="${el.y}" text-anchor="${el.anchor ?? 'middle'}" ${textAttrs(el)}>${esc(el.text)}</text>`;
+		case 'text': {
+			let style: TextStyle = el;
+			if (el.maxWidth) {
+				const len = measure(font, el.text, el);
+				if (len > el.maxWidth) style = { ...el, size: (el.size * el.maxWidth) / len };
+			}
+			const y = el.middle ? el.y + (style.size * el.middle) / 2 : el.y;
+			return `<text x="${el.x ?? 0}" y="${y}" text-anchor="${el.anchor ?? 'middle'}" ${textAttrs(style)}>${esc(el.text)}</text>`;
+		}
 		case 'ring':
 			return `<circle r="${el.r}" fill="none" stroke="#fff" stroke-width="${el.width}"/>`;
 		case 'disc':

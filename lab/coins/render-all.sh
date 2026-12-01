@@ -29,7 +29,7 @@ if [[ $what == stills || $what == all ]]; then
 	still medal-reverse 'scene=medal&face=reverse&res=3072&quality=high' 1280 1600 3
 	still alphabet-capitals 'scene=hoard&res=1536&quality=medium' 1920 1080 0
 	still alphabet-lowercase 'scene=hoard&res=1536&quality=medium' 1920 1080 4.8
-	still legend-macro 'scene=inspect&coin=100&env=noir&finish=mint&res=4096&quality=high&tilt=0&pitch=-12&yaw=6&fill=2.2&cy=8.6&cx=-1&sweep=0.9&duration=8' 1920 1080 3
+	still legend-macro 'scene=inspect&coin=100&env=noir&finish=handled&res=4096&quality=high&tilt=0&pitch=-30&yaw=8&fill=2.3&cy=8.4&cx=-1&sweep=0.9&duration=8&dof=1&aperture=0.004' 1920 1080 3
 	for w in 100 400 900; do
 		t=$(python3 -c "import math; print(8*math.acos(1-2*($w-100)/800)/(2*math.pi))")
 		still "weight-$w" "scene=restrike&res=2048&quality=medium" 1080 1080 "$t"
@@ -40,5 +40,5 @@ if [[ $what == films || $what == all ]]; then
 	film coinage-flip 'scene=lineup&flip=1&duration=12&res=2048&quality=medium' 1920 1080
 	film medal-light 'scene=medal&duration=10&res=3072&quality=high' 1080 1350
 	film alphabet-flip 'scene=hoard&duration=10&res=1536&quality=low' 1920 1080
-	film legend-macro 'scene=inspect&coin=100&env=noir&finish=mint&res=4096&quality=high&tilt=0&pitch=-12&yaw=6&fill=2.2&cy=8.6&cx=-1&sweep=1.1&duration=8' 1920 1080
+	film legend-macro 'scene=inspect&coin=100&env=noir&finish=handled&res=4096&quality=high&tilt=0&pitch=-30&yaw=8&fill=2.3&cy=8.4&cx=-1&sweep=1.1&duration=8&dof=1&aperture=0.004' 1920 1080
 fi

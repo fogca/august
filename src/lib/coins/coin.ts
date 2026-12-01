@@ -114,6 +114,10 @@ export interface FaceFields {
 	/** How much of a high point or an edge (0…1). */
 	ridge: Float32Array;
 	scratch: Float32Array;
+	/** Hairlines from wiping (0…1). */
+	hair: Float32Array;
+	/** Clouding from handling (0…1). */
+	smudge: Float32Array;
 	toning: Float32Array;
 	/** 0 outside the coin, 1 inside. */
 	inside: Float32Array;
@@ -174,6 +178,8 @@ export async function faceFields(
 		H[i] = h;
 	}
 
+	// The design never comes up quite evenly in the strike.
+	const uneven = fin.uneven > 0 ? fbmField(px, px, 3 / mm, 3, seed + 61) : null;
 	for (const g of face.groups) {
 		const markup = g.elements.map((e) => elementMarkup(font, e)).join('');
 		const cov = await rasterize(svgDocument(font, markup, { box, px }), px);
@@ -184,7 +190,8 @@ export async function faceFields(
 		for (let i = 0; i < n; i++) {
 			const d = sd[i] * mm;
 			if (d <= 0) continue;
-			H[i] += amp * shoulder(d / g.bevel, exp) * inside[i];
+			const k = uneven ? 1 + uneven[i] * fin.uneven * 2 : 1;
+			H[i] += amp * k * shoulder(d / g.bevel, exp) * inside[i];
 			if (frosted) frost[i] = Math.max(frost[i], Math.min(1, d / (g.bevel * 0.3)));
 		}
 	}
@@ -202,6 +209,43 @@ export async function faceFields(
 			H[i] -= p * fin.pitting * inside[i];
 		}
 	}
+	if (fin.nicks > 0) {
+		let r = (seed * 2654435761) >>> 0 || 1;
+		const rand = () => {
+			r ^= r << 13;
+			r ^= r >>> 17;
+			r ^= r << 5;
+			return (r >>> 0) / 4294967296;
+		};
+		const rimW = rim.width;
+		let placed = 0;
+		for (let tries = 0; placed < fin.nicks && tries < fin.nicks * 40; tries++) {
+			const cx = Math.floor(rand() * px);
+			const cy = Math.floor(rand() * px);
+			const c = cy * px + cx;
+			// Only the rim takes knocks: a coin lands on its edge.
+			const e = edgeDist[c] * mm;
+			if (e < 0.04 || e > rimW * 0.8) continue;
+			placed++;
+			// A short, shallow gouge, long one way and narrow the other.
+			const len = (0.06 + rand() * 0.18) / mm;
+			const wid = (0.015 + rand() * 0.03) / mm;
+			const depth = 0.003 + rand() * 0.008;
+			const ang = rand() * Math.PI;
+			const ca = Math.cos(ang);
+			const sa = Math.sin(ang);
+			const reach = Math.ceil(len);
+			for (let y = Math.max(0, cy - reach); y <= Math.min(px - 1, cy + reach); y++) {
+				for (let x = Math.max(0, cx - reach); x <= Math.min(px - 1, cx + reach); x++) {
+					const u = ((x - cx) * ca + (y - cy) * sa) / len;
+					const v = (-(x - cx) * sa + (y - cy) * ca) / wid;
+					const q = u * u + v * v;
+					if (q < 1) H[y * px + x] -= depth * (1 - q) * (1 - q) * inside[y * px + x];
+				}
+			}
+		}
+	}
+
 	let height: Float32Array = H;
 	if (fin.wear > 0) {
 		const worn = blur(H, px, px, fin.wear / mm, 2);
@@ -235,6 +279,29 @@ export async function faceFields(
 					jitter: 0.3
 				})
 			: new Float32Array(n);
+	// Hairlines from wiping: runs of fine parallel scratches.
+	const hair = new Float32Array(n);
+	if (fin.hairlines > 0) {
+		const runs = 7;
+		for (let k = 0; k < runs; k++) {
+			const run = strokes(px, px, {
+				count: Math.ceil(fin.hairlines / runs),
+				seed: seed + 71 + k,
+				length: [0.08, 0.55],
+				width: Math.max(0.6, 0.005 / mm),
+				alpha: [0.04, 0.24],
+				direction: ((seed * 0.37 + k * 1.618) % 1) * Math.PI,
+				jitter: 0.22
+			});
+			for (let i = 0; i < n; i++) if (run[i] > hair[i]) hair[i] = run[i];
+		}
+	}
+	// Clouding: soft patches where the coin was held.
+	const smudge = new Float32Array(n);
+	if (fin.smudge > 0) {
+		const blot = fbmField(px, px, 1.8 / mm, 3, seed + 81);
+		for (let i = 0; i < n; i++) smudge[i] = smooth((blot[i] - 0.05) * 3) * inside[i];
+	}
 	const toning = new Float32Array(n);
 	if (fin.toning > 0) {
 		const big = fbmField(px, px, 6 / mm, 4, seed + 31);
@@ -250,11 +317,26 @@ export async function faceFields(
 		grain[i] *= fin.grain;
 		amount[i] = (base + (1 - base) * frost[i]) * inside[i];
 	}
-	// Scratches cut a little into the normals too.
-	if (fin.scratches > 0) for (let i = 0; i < n; i++) grain[i] -= scratch[i] * 0.0012;
+	// Scratches and hairlines cut a little into the normals too.
+	// A hairline is a micron or two deep, but its walls are steep: enough to catch light.
+	for (let i = 0; i < n; i++) grain[i] -= scratch[i] * 0.0012 + hair[i] * 0.0022;
+	for (let i = 0; i < n; i++) if (hair[i] > 0) amount[i] = Math.max(amount[i], inside[i]);
 	const normal = normalsFromHeight(height, px, px, mm, { field: grain, amount });
 
-	return { size: px, mm, height, frost, cavity, ridge, scratch, toning, inside, normal };
+	return {
+		size: px,
+		mm,
+		height,
+		frost,
+		cavity,
+		ridge,
+		scratch,
+		hair,
+		smudge,
+		toning,
+		inside,
+		normal
+	};
 }
 
 /** Roughness and occlusion (shared by every metal of a face). */
@@ -267,6 +349,8 @@ function ormFrom(f: FaceFields, fin: Finish): Uint8Array {
 		r += 0.22 * fin.dirt * f.cavity[i];
 		r -= 0.18 * fin.polish * f.ridge[i];
 		r += 0.18 * f.scratch[i];
+		r += 0.16 * f.hair[i];
+		r += 0.12 * fin.smudge * f.smudge[i];
 		r += 0.05 * Math.max(0, f.toning[i]) * fin.toning;
 		out[i * 4] = Math.round(Math.min(1, Math.max(0, ao)) * 255);
 		out[i * 4 + 1] = Math.round(Math.min(1, Math.max(0.03, r)) * 255);
@@ -283,7 +367,12 @@ function albedoFrom(f: FaceFields, fin: Finish, metal: Metal): Uint8Array {
 	for (let i = 0; i < n; i++) {
 		const dirt = Math.min(1, fin.dirt * f.cavity[i] * 1.15);
 		const tone = smooth(f.toning[i] * 2.2 + 0.1) * fin.toning;
-		const lift = 1 + fin.polish * f.ridge[i] * 0.18 - f.scratch[i] * 0.06;
+		const lift =
+			1 +
+			fin.polish * f.ridge[i] * 0.18 -
+			f.scratch[i] * 0.06 -
+			f.hair[i] * 0.03 -
+			fin.smudge * f.smudge[i] * 0.04;
 		for (let c = 0; c < 3; c++) {
 			let v = 1 + (metal.dirt[c] - 1) * dirt;
 			v *= 1 + (metal.toning[c] - 1) * tone;
