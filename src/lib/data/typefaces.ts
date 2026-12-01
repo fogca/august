@@ -431,8 +431,8 @@ const GODET_TESTER_TEXT =
 /** Every accented letter the face draws, capitals then lowercase, in groups by
  *  base letter (2026-11-29, "発音記号なども含めたテスターに"). The accented i's
  *  are spaced apart: set side by side, their marks run into each other. The longer capital
- *  line is 8.72em in Regular (9.17em in Black), so the four lines hold at 108px
- *  on a desktop and 40px on a 390px phone. Extend it when the font gains more. */
+ *  line is 8.72em in Regular (9.17em in Black), so the four lines hold at 80px
+ *  on a desktop and 36px on a 390px phone (108 and 40 until 12-01). Extend it when the font gains more. */
 const GODET_ACCENTS =
 	'ÀÁÂÃÄÅ ÇÈÉÊË Ì Í Î Ï\nÑ ÒÓÔÕÖ ÙÚÛÜ ÝŸ\nàáâãäå çèéêë ì í î ï ı\nñ òóôõö ùúûü ýÿ';
 
@@ -464,9 +464,11 @@ const GODET_TESTER_LINES: TesterLine[] = [
 		sizeMobile: 39,
 		lineHeight: 1
 	},
-	{ text: GODET_TESTER_TEXT, wght: 400, sizeDesktop: 36, sizeMobile: 24, lineHeight: 1.2 },
+	// The running text 24px, 18px on a phone, and the accents 80px, 36px on a
+	// phone (2026-12-01, at the user's request).
+	{ text: GODET_TESTER_TEXT, wght: 400, sizeDesktop: 24, sizeMobile: 18, lineHeight: 1.2 },
 	// 1.25: the accents on one line must clear the line above.
-	{ text: GODET_ACCENTS, wght: 400, sizeDesktop: 108, sizeMobile: 40, lineHeight: 1.25 }
+	{ text: GODET_ACCENTS, wght: 400, sizeDesktop: 80, sizeMobile: 36, lineHeight: 1.25 }
 ];
 
 /** Running text for Maxa's Type Tester (2026-11-09, at the user's request —
