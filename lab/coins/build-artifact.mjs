@@ -69,12 +69,18 @@ const html =
 		.replace('{{STRIKE_JS}}', () => js);
 fs.writeFileSync(path.join(out, 'index.html'), html);
 
-// The media, from the renders.
+// The media, from the renders: only what the page shows, and nothing left
+// over from an earlier build.
 const media = path.join(out, 'media');
+fs.rmSync(media, { recursive: true, force: true });
 fs.mkdirSync(media, { recursive: true });
-for (const f of fs.readdirSync(path.join(root, 'out'))) {
-	if (/\.(mp4|jpg)$/.test(f)) fs.copyFileSync(path.join(root, 'out', f), path.join(media, f));
+const used = new Set([...html.matchAll(/media\/([\w.-]+\.(?:mp4|jpg))/g)].map((m) => m[1]));
+for (const f of used) {
+	const from = path.join(root, 'out', f);
+	if (!fs.existsSync(from))
+		throw new Error(`The page shows media/${f}, but out/${f} is not rendered`);
+	fs.copyFileSync(from, path.join(media, f));
 }
 console.log(
-	`wrote ${path.relative(repo, out)}/index.html (${(html.length / 1024).toFixed(0)} KB, ${godet})`
+	`wrote ${path.relative(repo, out)}/index.html (${(html.length / 1024).toFixed(0)} KB, ${godet}) and ${used.size} media files`
 );
