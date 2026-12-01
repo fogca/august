@@ -37,9 +37,9 @@
 	// artwork changes. Its ink runs from y0 to y1; the core, what the zoom
 	// dives into, is the largest circle inside the ink: where the stem meets
 	// the crossbar.
-	const PILE_Y0 = 1.02;
-	const PILE_Y1 = 110.24;
-	const PILE_CORE = { x: 41.22, y: 11.48, r: 10.46 };
+	const PILE_Y0 = 1.64;
+	const PILE_Y1 = 110.36;
+	const PILE_CORE = { x: 41.05, y: 12.1, r: 10.44 };
 
 	function pileShapes() {
 		const target =
