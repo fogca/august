@@ -48,7 +48,7 @@
      picture, full bleed, with the name and classification bottom-left and a
      bar under them that opens the typeface ("Maxa | Discover"). Each typeface
      gets its own picture (HomePanel.image — "画像は各書体で用意するように
-     する"); until it has one, the panel shows the stand-in it had since
+     する"), and may have a landscape one for PC (HomePanel.imagePc); until it has one, the panel shows the stand-in it had since
      2026-11-05: a flat ground with the name set huge in the face, centred,
      every name at one size so the panels read as one list. -->
 <script lang="ts">
@@ -289,7 +289,15 @@
 				use:inview={(isLive) => (live[panel.key] = isLive)}
 			>
 				{#if panel.image}
-					<img class="HomeHero__image" src={panel.image} alt="" loading="lazy" />
+					<!-- PC takes the landscape picture when there is one; the phone
+					     (and PC, until then) the portrait one. The width matches the
+					     SP breakpoint below. -->
+					<picture>
+						{#if panel.imagePc}
+							<source media="(min-width: 768px)" srcset={panel.imagePc} />
+						{/if}
+						<img class="HomeHero__image" src={panel.image} alt="" loading="lazy" />
+					</picture>
 				{:else}
 					<!-- The caption says it all to a screen reader, so the big name is
 				     for the eye only. Its letters are spans, for the motions that

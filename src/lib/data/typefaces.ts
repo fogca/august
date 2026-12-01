@@ -1192,6 +1192,10 @@ export interface HomePanel {
 	 *  "画像は各書体で用意するようにする"). Without one the panel shows a
 	 *  stand-in: its ground with the name set huge in the face. */
 	image?: string;
+	/** A landscape version of the picture for PC (2026-12-01, at the user's
+	 *  request — "PCとSPで画像を出し分けられるようにして"). `image` is the
+	 *  phone's portrait one and stands in on PC until this is set. */
+	imagePc?: string;
 	/** What the caption says after the name, one part each ("Grotesque", "In
 	 *  development"). Set apart by space, not by a "·": Ango's middle dot sits
 	 *  on the baseline. */
@@ -1214,6 +1218,9 @@ const HOME_PANEL_STYLES: {
 	/** The panel's picture (see HomePanel.image): put it under
 	 *  static/images/home/ and give its path here, '/images/home/<slug>.jpg'. */
 	image?: string;
+	/** Its landscape version for PC (see HomePanel.imagePc),
+	 *  '/images/home/<slug>-pc.jpg'. */
+	imagePc?: string;
 }[] = [
 	// Maxa's axis is the widest (50-950) and its name the shortest, so it takes
 	// the weight wave; Quad Sans has the one weight, so it is typed.
