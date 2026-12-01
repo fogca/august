@@ -13,6 +13,9 @@ export interface NavItem {
 
 export const SITE_NAV: NavItem[] = [
 	{ label: 'Fonts', href: '/fonts' },
+	// The case studies (2026-12-01, at the user's request — "ポートフォリオとして
+	// サイトで掲載できるようにして"): $lib/data/works.ts, /works.
+	{ label: 'Works', href: '/works' },
 	{ label: 'Custom', href: '/custom' },
 	{ label: 'License', href: '/licensing' },
 	{ label: 'About', href: '/about' },

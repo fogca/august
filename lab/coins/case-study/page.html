@@ -1,0 +1,597 @@
+<title>The GODET Coinage</title>
+<meta name="claude:viewport-fit-sides" content="cover" />
+<style>
+	@font-face {
+		font-family: 'GODET Sans';
+		src: url(data:font/woff2;base64,{{FONT_B64}}) format('woff2');
+		font-weight: 100 900;
+		font-display: block;
+	}
+	/* Layout: one dark column of pictures and films, the text set beside each
+	   in a narrow measure; a struck-to-order coin at the end. One deliberate
+	   dark look: the metal reads best on near-black. */
+	:root {
+		color-scheme: dark;
+		--bg: #0a0908;
+		--fg: #ede7db;
+		--muted: #958d80;
+		--faint: #5c564e;
+		--line: #26221e;
+		--panel: #12100e;
+		--brass: #c8a66c;
+		/* The interface film's paper white, so its panels sit flush. */
+		--paper: #f6f6f6;
+		--type: 'GODET Sans', 'Gill Sans', 'Optima', 'Helvetica Neue', sans-serif;
+		--step-0: 16px;
+		--step-1: 19px;
+		--step-2: clamp(22px, 2.4vw, 30px);
+		--step-3: clamp(44px, 10vw, 150px);
+		--gutter-l: max(16px, env(safe-area-inset-left, 0px));
+		--gutter-r: max(16px, env(safe-area-inset-right, 0px));
+	}
+	* {
+		box-sizing: border-box;
+	}
+	[hidden] {
+		display: none !important;
+	}
+	body {
+		background: var(--bg);
+		color: var(--fg);
+		font-family: var(--type);
+		font-weight: 400;
+		font-size: var(--step-0);
+		line-height: 1.5;
+		font-feature-settings: 'kern' 1, 'liga' 1;
+		-webkit-font-smoothing: antialiased;
+	}
+	.page {
+		max-width: 1440px;
+		margin: 0 auto;
+		padding-left: var(--gutter-l);
+		padding-right: var(--gutter-r);
+		padding-block: 0 96px;
+	}
+	@media (min-width: 720px) {
+		.page {
+			--gutter-l: max(40px, env(safe-area-inset-left, 0px));
+			--gutter-r: max(40px, env(safe-area-inset-right, 0px));
+		}
+	}
+	a {
+		color: inherit;
+	}
+	.masthead {
+		display: flex;
+		justify-content: space-between;
+		gap: 16px;
+		padding-block: 22px 0;
+		font-size: 14px;
+		color: var(--muted);
+	}
+	.masthead b {
+		font-weight: 500;
+		color: var(--fg);
+	}
+	.hero {
+		display: grid;
+		gap: 28px;
+		padding-block: clamp(48px, 9vw, 120px) 28px;
+	}
+	.hero h1 {
+		margin: 0;
+		font-size: var(--step-3);
+		font-weight: 300;
+		line-height: 0.95;
+		letter-spacing: -0.01em;
+		text-wrap: balance;
+	}
+	.hero h1 span {
+		font-weight: 900;
+	}
+	.dek {
+		margin: 0;
+		max-width: 34ch;
+		font-size: var(--step-2);
+		line-height: 1.25;
+		font-weight: 350;
+		color: var(--fg);
+	}
+	figure {
+		margin: 0;
+	}
+	.media {
+		display: block;
+		width: 100%;
+		max-width: 100%;
+		height: auto;
+		background: #050505;
+	}
+	.media.light {
+		background: var(--paper);
+	}
+	figcaption {
+		margin-top: 10px;
+		font-size: 13px;
+		color: var(--muted);
+		font-variant-numeric: tabular-nums;
+	}
+	section {
+		display: grid;
+		gap: 28px;
+		padding-block: clamp(56px, 8vw, 112px) 0;
+		border-top: 1px solid var(--line);
+		margin-top: clamp(56px, 8vw, 112px);
+	}
+	section.first {
+		border-top: 0;
+		margin-top: 0;
+		padding-top: 0;
+	}
+	.lead {
+		display: grid;
+		gap: 12px 40px;
+		grid-template-columns: minmax(0, 1fr);
+	}
+	@media (min-width: 900px) {
+		.lead {
+			grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+		}
+	}
+	.lead h2 {
+		margin: 0;
+		font-size: var(--step-2);
+		font-weight: 500;
+		line-height: 1.15;
+		text-wrap: balance;
+	}
+	.lead p {
+		margin: 0;
+		max-width: 62ch;
+		font-size: var(--step-1);
+		line-height: 1.45;
+		color: var(--fg);
+	}
+	.lead p + p {
+		margin-top: 0.8em;
+	}
+	.caps {
+		letter-spacing: 0.06em;
+		font-feature-settings: 'kern' 1, 'liga' 1, 'dlig' 1, 'case' 1;
+	}
+	.two,
+	.three {
+		display: grid;
+		gap: 12px;
+		grid-template-columns: minmax(0, 1fr);
+	}
+	@media (min-width: 720px) {
+		.two {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+		.three {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+	}
+	.square {
+		width: 100%;
+		max-width: 760px;
+		margin-inline: auto;
+	}
+	.three {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+	.table-wrap {
+		overflow-x: auto;
+	}
+	table {
+		width: 100%;
+		min-width: 640px;
+		border-collapse: collapse;
+		font-size: 15px;
+		font-variant-numeric: tabular-nums;
+	}
+	th,
+	td {
+		text-align: left;
+		padding: 11px 16px 11px 0;
+		border-bottom: 1px solid var(--line);
+		vertical-align: baseline;
+	}
+	th {
+		font-weight: 400;
+		color: var(--muted);
+		font-size: 13px;
+	}
+	td.num {
+		font-size: 22px;
+		line-height: 1;
+	}
+	td.roman {
+		font-feature-settings: 'kern' 1, 'case' 1;
+		letter-spacing: 0.04em;
+	}
+	/* Strike your own */
+	.strike {
+		display: grid;
+		gap: 24px;
+		grid-template-columns: minmax(0, 1fr);
+	}
+	@media (min-width: 900px) {
+		.strike {
+			grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+			align-items: stretch;
+		}
+	}
+	.strike-stage {
+		position: relative;
+		aspect-ratio: 1 / 1;
+		max-width: 100%;
+		background: radial-gradient(circle at 50% 45%, #15120f 0%, #070606 70%);
+		border-radius: 2px;
+		overflow: hidden;
+		touch-action: pan-y;
+	}
+	.strike-stage canvas {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		cursor: grab;
+	}
+	.strike-stage canvas:active {
+		cursor: grabbing;
+	}
+	.strike-status {
+		position: absolute;
+		left: 16px;
+		bottom: 12px;
+		margin: 0;
+		font-size: 12px;
+		color: var(--muted);
+		font-variant-numeric: tabular-nums;
+		pointer-events: none;
+	}
+	.strike-turn {
+		position: absolute;
+		right: 12px;
+		bottom: 10px;
+	}
+	.strike-panel {
+		display: grid;
+		gap: 18px;
+		align-content: start;
+	}
+	.strike-row {
+		display: grid;
+		gap: 8px;
+	}
+	.strike-label {
+		font-size: 13px;
+		color: var(--muted);
+	}
+	.strike input[type='text'] {
+		width: 100%;
+		min-width: 0;
+		padding: 10px 12px;
+		font: inherit;
+		font-size: 18px;
+		letter-spacing: 0.05em;
+		font-feature-settings: 'kern' 1, 'liga' 1, 'dlig' 1, 'case' 1;
+		color: var(--fg);
+		background: var(--panel);
+		border: 1px solid var(--line);
+		border-radius: 2px;
+	}
+	.strike-weight {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto;
+		gap: 14px;
+		align-items: center;
+	}
+	.strike-weight output {
+		min-width: 9.5em;
+		text-align: right;
+		font-size: 18px;
+		font-variant-numeric: tabular-nums;
+	}
+	.strike input[type='range'] {
+		width: 100%;
+		accent-color: var(--brass);
+	}
+	.strike-seg {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 6px;
+	}
+	button {
+		font: inherit;
+		font-size: 14px;
+		color: var(--fg);
+		background: transparent;
+		border: 1px solid var(--line);
+		border-radius: 999px;
+		padding: 7px 14px;
+		cursor: pointer;
+	}
+	button:hover {
+		border-color: var(--faint);
+	}
+	button[aria-checked='true'] {
+		background: var(--fg);
+		color: var(--bg);
+		border-color: var(--fg);
+	}
+	button:focus-visible,
+	input:focus-visible {
+		outline: 2px solid var(--brass);
+		outline-offset: 2px;
+	}
+	.strike-hint {
+		margin: 0;
+		font-size: 13px;
+		color: var(--muted);
+	}
+	.colophon {
+		display: grid;
+		gap: 12px 40px;
+		grid-template-columns: minmax(0, 1fr);
+		font-size: 15px;
+		color: var(--muted);
+	}
+	@media (min-width: 900px) {
+		.colophon {
+			grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+		}
+	}
+	.colophon p {
+		margin: 0;
+		max-width: 66ch;
+	}
+	.colophon h2 {
+		margin: 0;
+		font-size: var(--step-1);
+		font-weight: 500;
+		color: var(--fg);
+	}
+	@media (prefers-reduced-motion: reduce) {
+		video[autoplay] {
+			display: none;
+		}
+		video[autoplay] + img {
+			display: block !important;
+		}
+	}
+</style>
+
+<div class="page">
+	<header class="masthead">
+		<span><b>TF GODET Sans</b> &nbsp;A case study in metal</span>
+		<span>Time &amp; Form</span>
+	</header>
+
+	<div class="hero">
+		<h1>The <span>GODET</span> Coinage</h1>
+		<p class="dek">
+			A fictional currency struck in TF GODET Sans. Seven denominations for the typeface’s
+			seven weights, from &amp;1 in Thin to &amp;100 in Black. Its sign is the ampersand.
+		</p>
+		<figure>
+			<video class="media" src="media/coinage-flip.mp4" poster="media/coinage-obverse.jpg" width="1920" height="1080" autoplay muted loop playsinline preload="auto" aria-label="The seven coins in a row, turning over one after another"></video>
+			<img class="media" src="media/coinage-obverse.jpg" alt="The seven coins in a row" width="2400" height="1350" hidden />
+		</figure>
+	</div>
+
+	<section class="first">
+		<div class="lead">
+			<h2>Why coins</h2>
+			<div>
+				<p>
+					GODET Sans takes its sources from inscriptions that survive to this day, letters cut
+					to last in stone and in metal. A coin is the smallest of those inscriptions. Its
+					legend runs round a rim, its figure fits in a few square millimetres, and both have to
+					survive decades of handling.
+				</p>
+				<p>We struck a currency to see the typeface back in metal.</p>
+			</div>
+		</div>
+	</section>
+
+	<section>
+		<div class="lead">
+			<h2>Seven denominations, seven weights</h2>
+			<div>
+				<p>
+					Each coin is struck in one weight, front and back. The heavier the coin, the heavier
+					the type.
+				</p>
+				<p>
+					The obverse gives the value in Roman numerals, with the issuer’s name in Latin,
+					<span class="caps">TEMPVS·ET·FORMA</span>, and the year. The reverse gives it in
+					figures after the currency’s sign, the ampersand drawn for this version of the font,
+					with the name GODET and the motto <span class="caps">LITTERA·SCRIPTA·MANET</span>,
+					the written letter remains.
+				</p>
+			</div>
+		</div>
+		<figure>
+			<img class="media" src="media/coinage-obverse.jpg" alt="Obverses: I, II, V, X, XX, L and C, in Thin to Black" width="2400" height="1350" loading="lazy" />
+			<figcaption>Obverses. I in Thin to C in Black.</figcaption>
+		</figure>
+		<figure>
+			<img class="media" src="media/coinage-reverse.jpg" alt="Reverses: &amp;1, &amp;2, &amp;5, &amp;10, &amp;20, &amp;50 and &amp;100" width="2400" height="1350" loading="lazy" />
+			<figcaption>Reverses. &amp;1 to &amp;100.</figcaption>
+		</figure>
+		<div class="table-wrap">
+			<table>
+				<thead>
+					<tr><th>Value</th><th>Numeral</th><th>Weight</th><th>Metal</th><th>Shape</th><th>Diameter</th></tr>
+				</thead>
+				<tbody>
+					<tr><td class="num" style="font-weight: 100">&amp;1</td><td class="roman" style="font-weight: 100">I</td><td style="font-weight: 100">Thin 100</td><td>Copper</td><td>Round</td><td>16.25 mm</td></tr>
+					<tr><td class="num" style="font-weight: 200">&amp;2</td><td class="roman" style="font-weight: 200">II</td><td style="font-weight: 200">ExtraLight 200</td><td>Copper</td><td>Round, reeded edge</td><td>18.75 mm</td></tr>
+					<tr><td class="num" style="font-weight: 300">&amp;5</td><td class="roman" style="font-weight: 300">V</td><td style="font-weight: 300">Light 300</td><td>Bronze</td><td>Round, holed</td><td>21.25 mm</td></tr>
+					<tr><td class="num" style="font-weight: 400">&amp;10</td><td class="roman" style="font-weight: 400">X</td><td style="font-weight: 400">Regular 400</td><td>Nordic gold</td><td>Seven-lobed flower</td><td>21.50 mm</td></tr>
+					<tr><td class="num" style="font-weight: 500">&amp;20</td><td class="roman" style="font-weight: 500">XX</td><td style="font-weight: 500">Medium 500</td><td>Nordic gold</td><td>Octagon</td><td>23.25 mm</td></tr>
+					<tr><td class="num" style="font-weight: 700">&amp;50</td><td class="roman" style="font-weight: 700">L</td><td style="font-weight: 700">Bold 700</td><td>Cupronickel</td><td>Heptagon of constant width</td><td>24.25 mm</td></tr>
+					<tr><td class="num" style="font-weight: 900">&amp;100</td><td class="roman" style="font-weight: 900">C</td><td style="font-weight: 900">Black 900</td><td>Cupronickel ring, Nordic gold centre</td><td>Round, lettered edge</td><td>25.75 mm</td></tr>
+				</tbody>
+			</table>
+		</div>
+	</section>
+
+	<section>
+		<div class="lead">
+			<h2>Drawn, then struck</h2>
+			<p>
+				Every face starts as a drawing set in the font: the legend on its circle, the figure, the
+				rim and the outline of the blank. The same drawing becomes the relief, so what is struck
+				is what was set.
+			</p>
+		</div>
+		<figure>
+			<img class="media" src="media/coinage-drawings.jpg" alt="Outline drawings of all fourteen faces of the coinage" width="2400" height="1350" loading="lazy" />
+			<figcaption>The drawings for the dies, obverse and reverse.</figcaption>
+		</figure>
+	</section>
+
+	<section>
+		<div class="lead">
+			<h2>The legend, up close</h2>
+			<p>
+				On a crowded rim the medallists joined letters to save room. GODET Sans keeps the habit
+				in its ligatures, among them ET, NE, NT, TH and LA. Every legend here is
+				set by the browser’s own text engine, with kerning, ligatures and the raised interpunct,
+				and then struck.
+			</p>
+		</div>
+		<figure>
+			<video class="media" src="media/legend-macro.mp4" poster="media/legend-macro.jpg" width="1920" height="1080" autoplay muted loop playsinline preload="metadata" aria-label="Light passing across the legend of the &amp;100 coin"></video>
+			<img class="media" src="media/legend-macro.jpg" alt="The legend of the &amp;100 coin, close up" width="2400" height="1350" hidden />
+			<figcaption>&amp;100, Black, struck in gold. The ET of TEMPVS·ET·FORMA is one ligature.</figcaption>
+		</figure>
+	</section>
+
+	<section>
+		<div class="lead">
+			<h2>Struck again</h2>
+			<p>
+				One coin, struck at every point of the weight axis from 100 to 900 and back. The figure
+				in the middle reads its own weight. A Thin stem rises to a sharp ridge, a Black one to a
+				plateau with sloping sides, as a punch would leave it.
+			</p>
+		</div>
+		<figure class="square">
+			<video class="media" src="media/restrike.mp4" poster="media/weight-400.jpg" width="1080" height="1080" autoplay muted loop playsinline preload="metadata" aria-label="A proof coin whose figure thickens from 100 to 900 and back"></video>
+			<img class="media" src="media/weight-400.jpg" alt="The weight coin at 400" width="1350" height="1350" hidden />
+		</figure>
+		<div class="three">
+			<figure><img class="media" src="media/weight-100.jpg" alt="Struck at 100" width="1350" height="1350" loading="lazy" /><figcaption>100 Thin</figcaption></figure>
+			<figure><img class="media" src="media/weight-400.jpg" alt="Struck at 400" width="1350" height="1350" loading="lazy" /><figcaption>400 Regular</figcaption></figure>
+			<figure><img class="media" src="media/weight-900.jpg" alt="Struck at 900" width="1350" height="1350" loading="lazy" /><figcaption>900 Black</figcaption></figure>
+		</div>
+	</section>
+
+	<section>
+		<div class="lead">
+			<h2>Letters cut to last</h2>
+			<p>
+				A cast medal, 62 millimetres across, hung on a board of red wood under one warm light.
+				The obverse borrows a line from the typeface’s own story. The reverse sets the alphabet
+				round the ampersand drawn for this version of the font.
+			</p>
+		</div>
+		<div class="two">
+			<figure>
+				<video class="media" src="media/medal-light.mp4" poster="media/medal-obverse.jpg" width="1080" height="1350" autoplay muted loop playsinline preload="metadata" aria-label="The medal on a wooden board, the light moving across it"></video>
+				<img class="media" src="media/medal-obverse.jpg" alt="The medal: LETTERS CUT TO LAST" width="1600" height="2000" hidden />
+				<figcaption>Obverse. GODET·SANS·TIME·&amp;·FORM, set in Medium.</figcaption>
+			</figure>
+			<figure>
+				<img class="media" src="media/medal-reverse.jpg" alt="The medal's reverse: the alphabet round the ampersand" width="1600" height="2000" loading="lazy" />
+				<figcaption>Reverse. A to Z round the ampersand.</figcaption>
+			</figure>
+		</div>
+	</section>
+
+	<section>
+		<div class="lead">
+			<h2>A hoard of letters</h2>
+			<p>
+				Twenty-seven tokens, A to Z and the ampersand, struck in Medium in Nordic gold,
+				cupronickel and copper, and photographed square on against black under one large
+				softbox, close enough that each token catches it at its own angle. Each turns over to
+				its lowercase; the ampersand, to the earlier design, refined and kept as Stylistic Set
+				03.
+			</p>
+		</div>
+		<figure>
+			<video class="media" src="media/alphabet-flip.mp4" poster="media/alphabet-capitals.jpg" width="1920" height="1080" autoplay muted loop playsinline preload="metadata" aria-label="Twenty-seven letter tokens on black, turning over to their lowercase"></video>
+			<img class="media" src="media/alphabet-capitals.jpg" alt="Twenty-seven letter tokens" width="2400" height="1350" hidden />
+		</figure>
+		<div class="two">
+			<figure><img class="media" src="media/alphabet-capitals.jpg" alt="Capitals A to Z and the ampersand" width="2400" height="1350" loading="lazy" /><figcaption>Capitals, in Medium.</figcaption></figure>
+			<figure><img class="media" src="media/alphabet-lowercase.jpg" alt="Lowercase a to z and the alternate ampersand" width="2400" height="1350" loading="lazy" /><figcaption>Lowercase, on the reverse.</figcaption></figure>
+		</div>
+	</section>
+
+	<section>
+		<div class="lead">
+			<h2>Small change</h2>
+			<p>
+				On paper white, the coinage as the parts of an app. A coin in a viewfinder turns over,
+				and a scan line leaves its die drawing behind. Around it, a coin is authenticated, a
+				weight is picked, the ampersand joins letters, a legend orbits, and a wallet counts in
+				its own sign. The lines are the violet of the Time &amp; Form site.
+			</p>
+		</div>
+		<div class="two">
+			<figure>
+				<video class="media light" src="media/interface.mp4" poster="media/interface-grid.jpg" width="1080" height="1350" autoplay muted loop playsinline preload="metadata" aria-label="A coin in a viewfinder is scanned into its drawing, then the view pulls back to nine interface panels built from coins"></video>
+				<img class="media light" src="media/interface-grid.jpg" alt="Nine interface panels built from the coins" width="1350" height="1688" hidden />
+				<figcaption>Nine panels, one coinage.</figcaption>
+			</figure>
+			<figure>
+				<img class="media light" src="media/interface-scan.jpg" alt="The &amp;100 half struck metal, half die drawing, under a violet scan line" width="1350" height="1688" loading="lazy" />
+				<figcaption>The scan. Metal below the line, the die drawing above.</figcaption>
+			</figure>
+		</div>
+	</section>
+
+	<section>
+		<div class="lead">
+			<h2>Strike your own</h2>
+			<p>
+				Type a legend and a figure, then choose a weight, a metal, a finish and a shape. The coin
+				is struck again in your browser each time you change it.
+			</p>
+		</div>
+		<div id="strike"></div>
+	</section>
+
+	<section class="colophon">
+		<h2>How it is made</h2>
+		<div>
+			<p>
+				Each face is drawn as SVG and set with the font. A distance transform measures how far
+				every point lies from the edge of a letter, and the height follows that distance up a
+				rounded shoulder. The height becomes displaced geometry, normals and a finish: a proof’s
+				mirror field and frosted letters, a satin strike with lathe marks, metal kept for years,
+				or a cast. The studio is brought close: each reflected ray is followed out to a sphere
+				round the coin, so a row of tokens catches one softbox at as many angles. Rendered with
+				three.js; the interface panels are SVG drawn over the render.
+			</p>
+			<p style="margin-top: 0.8em">TF GODET Sans is in development at Time &amp; Form.</p>
+		</div>
+	</section>
+</div>
+
+<script>
+	window.GODET_FONT_B64 = '{{FONT_B64}}';
+</script>
+<script type="importmap">
+	{ "imports": { "three": "{{THREE_URL}}" } }
+</script>
+<script type="module">
+	{{STRIKE_JS}}
+</script>

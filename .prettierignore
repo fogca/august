@@ -7,3 +7,6 @@ bun.lockb
 
 # Miscellaneous
 /static/
+
+# A template with placeholders, filled by lab/coins/build-artifact.mjs
+lab/coins/case-study/page.html
