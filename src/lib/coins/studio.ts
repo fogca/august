@@ -7,7 +7,15 @@
 
 import * as THREE from 'three';
 
-export type EnvPreset = 'noir' | 'tray' | 'atelier' | 'warm' | 'cameo' | 'debug' | 'debugTop';
+export type EnvPreset =
+	| 'noir'
+	| 'tray'
+	| 'paper'
+	| 'atelier'
+	| 'warm'
+	| 'cameo'
+	| 'debug'
+	| 'debugTop';
 
 export function makeRenderer(
 	canvas: HTMLCanvasElement,
@@ -123,6 +131,27 @@ const PRESETS: Record<EnvPreset, { room: number; floor?: number; panels: Panel[]
 			{ size: [5, 46], at: [-43, 5, 12], intensity: 2.6, color: 0xffecd8 },
 			{ size: [4, 36], at: [42, -8, 12], intensity: 0.6, color: 0xe4ecff },
 			{ size: [44, 4], at: [-4, 43, 9], intensity: 1.2, color: 0xfff6ee }
+		]
+	},
+	// Metal on paper white (the interface film): a pale grey room, one big
+	// soft light above and to the left, a black flag to the right — so every
+	// face shades from bright to dark across it and every edge has a dark side
+	// — a white strip at the left and one along the top for the walls.
+	paper: {
+		room: 0x34322f,
+		panels: [
+			{
+				kind: 'glow',
+				size: [120, 100],
+				at: [-14, 22, 36],
+				intensity: 4.2,
+				color: 0xfffaf2,
+				power: 1.2
+			},
+			{ size: [34, 70], at: [40, -6, 14], intensity: 0, color: 0x000000 },
+			{ size: [30, 40], at: [16, -34, 22], intensity: 0, color: 0x000000 },
+			{ size: [8, 50], at: [-42, 0, 14], intensity: 2.4 },
+			{ size: [50, 6], at: [0, 42, 10], intensity: 1.4 }
 		]
 	},
 	// A ring light round the lens, nothing on its axis: a mirror field stays

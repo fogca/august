@@ -27,6 +27,7 @@ import { elementMarkup, svgDocument, type FontSource } from '$lib/coins/svg.js';
 import { plasterWall } from './plaster.js';
 import { woodPanel } from './wood.js';
 import type { PostOptions } from './post.js';
+import { ui } from './ui.js';
 
 export interface SceneContext {
 	renderer: THREE.WebGLRenderer;
@@ -94,6 +95,9 @@ function label(
 }
 
 export const SCENES: Record<string, Scene> = {
+	/** The coinage as an interface, on paper white (ui.ts). */
+	ui,
+
 	/** The face as drawn (the SVG behind the relief), for checking type. */
 	async svg(ctx) {
 		const spec = pickSpec(ctx.params.get('coin'));

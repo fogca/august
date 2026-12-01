@@ -26,6 +26,7 @@ if [[ $what == stills || $what == all ]]; then
 	still coinage-obverse 'scene=lineup&res=2048&quality=medium' 1920 1080
 	still coinage-reverse 'scene=lineup&face=reverse&res=2048&quality=medium' 1920 1080
 	still coinage-drawings 'scene=plates' 1920 1080
+	still interface-grid 'scene=ui&res=1536&quality=medium' 1080 1350 6.0
 	still medal-obverse 'scene=medal&res=3072&quality=high' 1280 1600 3
 	still medal-reverse 'scene=medal&face=reverse&res=3072&quality=high' 1280 1600 3
 	still alphabet-capitals 'scene=hoard&res=1536&quality=medium' 1920 1080 0
@@ -41,5 +42,6 @@ if [[ $what == films || $what == all ]]; then
 	film coinage-flip 'scene=lineup&flip=1&duration=12&res=2048&quality=medium' 1920 1080
 	film medal-light 'scene=medal&duration=10&res=3072&quality=high' 1080 1350
 	film alphabet-flip 'scene=hoard&duration=10&res=1536&quality=low' 1920 1080
+	film interface 'scene=ui&duration=10&res=1536&quality=medium' 1080 1350
 	film legend-macro 'scene=inspect&coin=100&metal=gold&solid=1&env=warm&luster=1.0&bg=0b0605&finish=antique&res=4096&quality=high&tilt=0&pitch=-30&yaw=8&fill=2.3&cy=8.4&cx=-1&sweep=1.1&duration=8&dof=1&aperture=0.004&bloom=0.05&exposure=1.0' 1920 1080
 fi
