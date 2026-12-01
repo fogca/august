@@ -1184,10 +1184,9 @@ export interface HomePanel {
 	bg: string;
 	fg: string;
 	motion: HomePanelMotion;
-	/** The panel's picture, full bleed (2026-12-01, Figma "II-ii" 483:331 —
-	 *  "画像は各書体で用意するようにする"). Without one the panel shows a
-	 *  stand-in: its ground with the name set huge in the face. */
-	image?: string;
+	/** Thumbnail image for the home page's top row (PC). Without one the row
+	 *  shows a stand-in: this panel's ground with the name in the face. */
+	thumb?: string;
 	/** What the caption says after the name, one part each ("Grotesque", "In
 	 *  development"). Set apart by space, not by a "·": Ango's middle dot sits
 	 *  on the baseline. */
@@ -1207,9 +1206,9 @@ const HOME_PANEL_STYLES: {
 	motion: HomePanelMotion;
 	/** Set the big name in capitals. */
 	uppercase?: boolean;
-	/** The panel's picture (see HomePanel.image): put it under
+	/** The top row's thumbnail (see HomePanel.thumb): put the image under
 	 *  static/images/home/ and give its path here, '/images/home/<slug>.jpg'. */
-	image?: string;
+	thumb?: string;
 }[] = [
 	// Maxa's axis is the widest (50-950) and its name the shortest, so it takes
 	// the weight wave; Quad Sans has the one weight, so it is typed.
@@ -1229,15 +1228,7 @@ const HOME_PANEL_STYLES: {
 		motion: 'none',
 		uppercase: true
 	},
-	{
-		slug: 'tf-maxa',
-		weight: 400,
-		bg: 'var(--white)',
-		fg: 'var(--black)',
-		motion: 'none',
-		// The picture from Figma 483:331.
-		image: '/images/home/tf-maxa.jpg'
-	},
+	{ slug: 'tf-maxa', weight: 400, bg: 'var(--white)', fg: 'var(--black)', motion: 'none' },
 	{
 		slug: 'tf-godet-sans',
 		weight: 400,
