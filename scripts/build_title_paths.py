@@ -42,7 +42,7 @@ OUT = ROOT / "src/lib/data/titlePaths.ts"
 TITLES = [
     ("tf-humorist", "static/fonts/Ango-VF47.woff2", 450, "HUMORIST"),
     ("tf-maxa", "static/fonts/Maxica-VF38.woff2", 500, "Maxa"),
-    ("tf-godet-sans", "static/fonts/GodetSans-VF31.woff2", 400, "GODET Sans"),
+    ("tf-godet-sans", "static/fonts/GodetSans-VF32.woff2", 400, "GODET Sans"),
 ]
 
 DECIMALS = 1
