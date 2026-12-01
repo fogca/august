@@ -7,7 +7,7 @@
 
 import * as THREE from 'three';
 
-export type EnvPreset = 'noir' | 'atelier' | 'warm' | 'cameo' | 'debug' | 'debugTop';
+export type EnvPreset = 'noir' | 'tray' | 'atelier' | 'warm' | 'cameo' | 'debug' | 'debugTop';
 
 export function makeRenderer(
 	canvas: HTMLCanvasElement,
@@ -39,6 +39,17 @@ type Panel =
 			at: [number, number, number];
 			intensity: number;
 			color?: number;
+	  }
+	| {
+			/** A softbox as it really glows: hottest at its centre, fading
+			 *  smoothly to nothing at its edges (added over what is behind). */
+			kind: 'glow';
+			size: [number, number];
+			at: [number, number, number];
+			intensity: number;
+			color?: number;
+			/** How quickly it fades from the centre (1: linearly). */
+			power?: number;
 	  }
 	| {
 			kind: 'arc';
@@ -80,6 +91,38 @@ const PRESETS: Record<EnvPreset, { room: number; floor?: number; panels: Panel[]
 			// Behind the coin, either side: the walls of the relief catch these.
 			{ size: [6, 40], at: [-40, 14, -16], intensity: 2, color: 0xfff0e0 },
 			{ size: [6, 40], at: [40, 4, -20], intensity: 1 }
+		]
+	},
+	// Tokens laid flat and seen square on, against black (the hoard): one big
+	// diffuser above the lens, hottest up and to the left and fading smoothly
+	// to nothing just below the axis, so each face shades from light to dark
+	// and the tray from one corner to the other; black under the lens; low
+	// strips at either side and along the top, for the walls of the letters and
+	// the rims — the left one warm and strong, the right one cool and faint —
+	// so every stroke has a lit side and a dark one.
+	tray: {
+		room: 0x000000,
+		panels: [
+			{
+				kind: 'glow',
+				size: [120, 90],
+				at: [-17, 25, 34],
+				intensity: 3.2,
+				color: 0xfff2e4,
+				power: 1.6
+			},
+			// A white card opposite, low and to the right, to lift the far side.
+			{
+				kind: 'glow',
+				size: [110, 90],
+				at: [17, -13, 40],
+				intensity: 0.45,
+				color: 0xf2f4ff,
+				power: 1.4
+			},
+			{ size: [5, 46], at: [-43, 5, 12], intensity: 2.6, color: 0xffecd8 },
+			{ size: [4, 36], at: [42, -8, 12], intensity: 0.6, color: 0xe4ecff },
+			{ size: [44, 4], at: [-4, 43, 9], intensity: 1.2, color: 0xfff6ee }
 		]
 	},
 	// A ring light round the lens, nothing on its axis: a mirror field stays
@@ -143,7 +186,16 @@ export function environment(renderer: THREE.WebGLRenderer, preset: EnvPreset): T
 			color: new THREE.Color(panel.color ?? 0xffffff).multiplyScalar(panel.intensity),
 			side: THREE.DoubleSide
 		});
-		if (panel.kind === 'arc') {
+		if (panel.kind === 'glow') {
+			material.map = glowTexture(panel.power ?? 1.5);
+			material.transparent = true;
+			material.blending = THREE.AdditiveBlending;
+			material.depthWrite = false;
+			const m = new THREE.Mesh(new THREE.PlaneGeometry(...panel.size), material);
+			m.position.set(...panel.at);
+			m.lookAt(0, 0, 0);
+			scene.add(m);
+		} else if (panel.kind === 'arc') {
 			// A flat ring at distance D in front, spanning the angles off the axis.
 			const z = D * Math.cos(THREE.MathUtils.degToRad((panel.from + panel.to) / 2));
 			const r0 = z * Math.tan(THREE.MathUtils.degToRad(panel.from));
@@ -168,8 +220,73 @@ export function environment(renderer: THREE.WebGLRenderer, preset: EnvPreset): T
 		const mesh = o as THREE.Mesh;
 		if (mesh.isMesh) {
 			mesh.geometry.dispose();
-			(mesh.material as THREE.Material).dispose();
+			const m = mesh.material as THREE.MeshBasicMaterial;
+			m.map?.dispose();
+			m.dispose();
 		}
 	});
 	return rt.texture;
+}
+
+/** A softbox's face: 1 at the centre, falling smoothly to 0 at the edge of
+ *  the ellipse it fills. Linear light. */
+function glowTexture(power: number, size = 128): THREE.DataTexture {
+	const data = new Float32Array(size * size * 4);
+	for (let y = 0; y < size; y++) {
+		for (let x = 0; x < size; x++) {
+			const u = ((x + 0.5) / size) * 2 - 1;
+			const v = ((y + 0.5) / size) * 2 - 1;
+			const d = Math.min(1, Math.sqrt(u * u + v * v));
+			const k = Math.pow(1 - d * d * (3 - 2 * d), power);
+			const i = (y * size + x) * 4;
+			data[i] = data[i + 1] = data[i + 2] = k;
+			data[i + 3] = 1;
+		}
+	}
+	const t = new THREE.DataTexture(data, size, size, THREE.RGBAFormat, THREE.FloatType);
+	t.magFilter = THREE.LinearFilter;
+	t.minFilter = THREE.LinearFilter;
+	t.needsUpdate = true;
+	return t;
+}
+
+/** The studio brought close. An environment is infinitely far away, so it
+ *  lights every coin in a row alike — the mark of a render. Here the
+ *  reflected ray of each point is followed out to a sphere of `radius` mm
+ *  round `centre`, and the environment is read where it meets it: a coin at
+ *  the left sees the softbox from further right than one at the right does,
+ *  and the light falls off across a tray as it does under a real one. */
+export function nearStudio(
+	materials: THREE.Material[],
+	radius: number,
+	centre = new THREE.Vector3()
+): { radius: { value: number }; centre: { value: THREE.Vector3 } } {
+	const uniforms = { studioRadius: { value: radius }, studioCentre: { value: centre } };
+	const chunk = THREE.ShaderChunk.envmap_physical_pars_fragment;
+	const lookup = 'envMapRotation * reflectVec';
+	if (!chunk.includes(lookup)) throw new Error('nearStudio: three.js envmap chunk changed');
+	const near = /* glsl */ `
+		uniform float studioRadius;
+		uniform vec3 studioCentre;
+		vec3 studioDirection( const in vec3 r ) {
+			vec3 p = cameraPosition + transformDirectionByInverseViewMatrix( - vViewPosition, viewMatrix ) * length( vViewPosition );
+			vec3 o = p - studioCentre;
+			float b = dot( o, r );
+			float c = dot( o, o ) - studioRadius * studioRadius;
+			return normalize( o + r * ( - b + sqrt( max( b * b - c, 0.0 ) ) ) );
+		}
+		${chunk.replace(lookup, 'envMapRotation * studioDirection( reflectVec )')}`;
+	for (const m of materials) {
+		m.onBeforeCompile = (shader) => {
+			shader.uniforms.studioRadius = uniforms.studioRadius;
+			shader.uniforms.studioCentre = uniforms.studioCentre;
+			shader.fragmentShader = shader.fragmentShader.replace(
+				'#include <envmap_physical_pars_fragment>',
+				near
+			);
+		};
+		m.customProgramCacheKey = () => 'near-studio';
+		m.needsUpdate = true;
+	}
+	return { radius: uniforms.studioRadius, centre: uniforms.studioCentre };
 }

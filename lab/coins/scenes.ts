@@ -21,10 +21,9 @@ import {
 	weightCoinSpec,
 	type Denomination
 } from '$lib/coins/designs.js';
-import { environment, type EnvPreset } from '$lib/coins/studio.js';
+import { environment, nearStudio, type EnvPreset } from '$lib/coins/studio.js';
 import { outlinePath } from '$lib/coins/shape.js';
 import { elementMarkup, svgDocument, type FontSource } from '$lib/coins/svg.js';
-import { fbmField, normalsFromHeight } from '$lib/coins/relief.js';
 import { plasterWall } from './plaster.js';
 import { woodPanel } from './wood.js';
 import type { PostOptions } from './post.js';
@@ -364,36 +363,56 @@ export const SCENES: Record<string, Scene> = {
 	},
 
 	/** The alphabet as a hoard of tokens, A to Z and the ampersand, all in
-	 *  Medium (2026-12-01, at the user's request — "Mediumでウェイト固定"),
-	 *  laid out by hand on dark felt and photographed from an angle; each
-	 *  lifts off the felt and turns over to its lowercase. */
+	 *  Medium ("Mediumでウェイト固定"), photographed square on against black
+	 *  (2026-12-01, round 4: "正面から撮影してほしい。また背景は真っ黒でいい。
+	 *  ライティングもう少しこだわってほしい"). The light is a studio's: a long
+	 *  softbox close above the tray, so that each token sees it from its own
+	 *  angle and the tray falls away from light to dark across the frame; low
+	 *  strips at the sides for the walls of the letters and the rims; and the
+	 *  tokens not quite flat, as laid tokens never are. Each turns over to its
+	 *  lowercase in a wave, and back. */
 	async hoard(ctx) {
 		const p = ctx.params;
 		const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ&';
-		const cols = Number(p.get('cols') ?? 9);
+		const cols = Number(p.get('cols') ?? 7);
 		const rows = Math.ceil(chars.length / cols);
 		const D = 20;
-		const pitch = Number(p.get('pitch') ?? 24.5);
+		const T = 1.9;
+		const pitch = Number(p.get('pitch') ?? 23.5);
 		const metals: CoinSpec['metal'][] = ['gold', 'silver', 'copper'];
 		const res = Number(p.get('res') ?? 1024);
 		const quality = (p.get('quality') as Quality) ?? 'low';
-		const finish = (p.get('finish') as CoinSpec['finish']) ?? 'handled';
+		const finish = (p.get('finish') as CoinSpec['finish']) ?? 'token';
 		const w = Number(p.get('weight') ?? 500);
-		const T = 1.9;
-		// Laid by hand: a little off the grid, a little turned.
-		let r0 = 12345;
+		const deg = THREE.MathUtils.degToRad;
+		let r0 = 4242;
 		const rand = () => {
 			r0 ^= r0 << 13;
 			r0 ^= r0 >>> 17;
 			r0 ^= r0 << 5;
 			return (r0 >>> 0) / 4294967296;
 		};
+
+		const env = environment(ctx.renderer, (p.get('env') as EnvPreset) ?? 'tray');
+		ctx.scene.environment = env;
+		ctx.scene.background = new THREE.Color(p.get('bg') ? `#${p.get('bg')}` : 0x000000);
+		// The studio is close (nearStudio): each token sees the big diffuser from
+		// its own place, and the light falls away across the tray. A little more
+		// falloff on top, where the softbox points.
+		const near = Number(p.get('near') ?? 600);
+		const poolX = Number(p.get('poolx') ?? -30);
+		const poolY = Number(p.get('pooly') ?? 25);
+		const falloff = Number(p.get('falloff') ?? 0.12);
+		const luster = Number(p.get('luster') ?? 1);
+		const smooth = (a: number, b: number, x: number) => ease(clamp01((x - a) / (b - a)));
+
 		const tokens: {
 			group: THREE.Group;
+			materials: THREE.MeshPhysicalMaterial[];
 			col: number;
 			row: number;
 			base: THREE.Vector3;
-			turn: number;
+			tilt: THREE.Vector3;
 		}[] = [];
 		for (let i = 0; i < chars.length; i++) {
 			const ch = chars[i];
@@ -409,6 +428,11 @@ export const SCENES: Record<string, Scene> = {
 				features: ss ? "'kern' 1, 'ss03' 1" : LEGEND_FEATURES
 			});
 			const bevel = 0.032 + (0.05 * (w - 100)) / 800;
+			const face = (t: string, ss = false) => ({
+				rim: { width: 0.85, height: 0.24 },
+				dish: 0.04,
+				groups: [{ elements: [glyph(t, ss)], height: 0.28, bevel }]
+			});
 			const spec: CoinSpec = {
 				id: `token-${i}`,
 				diameter: D,
@@ -416,133 +440,88 @@ export const SCENES: Record<string, Scene> = {
 				shape: { kind: 'circle' },
 				metal: metals[i % 3],
 				finish,
-				obverse: {
-					rim: { width: 0.85, height: 0.24 },
-					dish: 0.04,
-					groups: [{ elements: [glyph(ch)], height: 0.28, bevel }]
-				},
-				reverse: {
-					rim: { width: 0.85, height: 0.24 },
-					dish: 0.04,
-					groups: [{ elements: [glyph(lower, ch === '&')], height: 0.28, bevel }]
-				},
+				obverse: face(ch),
+				reverse: face(lower, ch === '&'),
 				edge: { kind: 'reeded', count: 80, depth: 0.04 },
 				seed: 100 + i
 			};
 			ctx.setStatus(`building ${ch}…`);
 			const coin = await buildCoin(spec, { font: ctx.font, res, quality });
-			coin.group.traverse((o) => (o.castShadow = o.receiveShadow = true));
-			const col = i % cols;
+			// In rows, the last (V to &) centred under the rest.
 			const row = Math.floor(i / cols);
+			const col = i % cols;
+			const inRow = Math.min(cols, chars.length - row * cols);
 			const base = new THREE.Vector3(
-				(col - (cols - 1) / 2) * pitch + (rand() - 0.5) * 1.6,
-				((rows - 1) / 2 - row) * pitch + (rand() - 0.5) * 1.6,
+				(col - (inRow - 1) / 2) * pitch,
+				((rows - 1) / 2 - row) * pitch,
 				0
 			);
+			const lit =
+				luster * (1 - falloff * smooth(25, 120, Math.hypot(base.x - poolX, base.y - poolY)));
+			for (const m of coin.materials) {
+				m.envMap = env;
+				m.envMapIntensity = lit;
+			}
+			nearStudio(coin.materials, near);
 			coin.group.position.copy(base);
 			ctx.scene.add(coin.group);
-			tokens.push({ group: coin.group, col, row, base, turn: (rand() - 0.5) * 0.14 });
+			tokens.push({
+				group: coin.group,
+				materials: coin.materials,
+				col,
+				row,
+				base,
+				// Not quite flat, not quite square: a degree or so either way.
+				tilt: new THREE.Vector3(
+					(rand() - 0.5) * deg(2.4),
+					(rand() - 0.5) * deg(2.4),
+					(rand() - 0.5) * deg(2.2)
+				)
+			});
 		}
 
-		// Dark felt under them.
-		const feltW = cols * pitch * 1.9;
-		const feltH = rows * pitch * 2.6;
-		const fpx = 2048;
-		const fph = Math.round((fpx * feltH) / feltW);
-		const fmm = feltW / fpx;
-		const fuzz = fbmField(fpx, fph, 0.22 / fmm, 3, 77, 0.6);
-		const lumps = fbmField(fpx, fph, 9 / fmm, 3, 78);
-		const fh = new Float32Array(fpx * fph);
-		const fc = new Uint8Array(fpx * fph * 4);
-		for (let i = 0; i < fh.length; i++) {
-			fh[i] = fuzz[i] * 0.06 + lumps[i] * 0.1;
-			const k = 0.9 + fuzz[i] * 0.25 + lumps[i] * 0.12;
-			fc[i * 4] = Math.round(Math.min(1, 0.03 * k) * 255);
-			fc[i * 4 + 1] = Math.round(Math.min(1, 0.028 * k) * 255);
-			fc[i * 4 + 2] = Math.round(Math.min(1, 0.026 * k) * 255);
-			fc[i * 4 + 3] = 255;
-		}
-		const ftex = (data: Uint8Array) => {
-			const t = new THREE.DataTexture(data, fpx, fph, THREE.RGBAFormat, THREE.UnsignedByteType);
-			t.colorSpace = THREE.NoColorSpace;
-			t.generateMipmaps = true;
-			t.minFilter = THREE.LinearMipmapLinearFilter;
-			t.magFilter = THREE.LinearFilter;
-			t.anisotropy = 8;
-			t.needsUpdate = true;
-			return t;
-		};
-		const felt = new THREE.Mesh(
-			new THREE.PlaneGeometry(feltW, feltH),
-			new THREE.MeshStandardMaterial({
-				map: ftex(fc),
-				normalMap: ftex(normalsFromHeight(fh, fpx, fph, fmm)),
-				roughness: 1,
-				metalness: 0
-			})
-		);
-		felt.position.z = -T / 2 - 0.02;
-		felt.receiveShadow = true;
-		ctx.scene.add(felt);
-
-		ctx.scene.environment = environment(ctx.renderer, (p.get('env') as EnvPreset) ?? 'noir');
-		ctx.scene.background = new THREE.Color(0x050505);
-		// One low key from beyond the tray, for long shadows on the felt; placed
-		// where its glint on the metal falls outside the picture.
-		const key = new THREE.DirectionalLight(0xfff1e0, Number(p.get('light') ?? 1.3));
-		key.position.set(-70, 250, 75);
-		key.castShadow = true;
-		key.shadow.mapSize.set(4096, 4096);
-		const sc = key.shadow.camera;
-		sc.left = -cols * pitch * 0.7;
-		sc.right = cols * pitch * 0.7;
-		sc.top = rows * pitch * 0.9;
-		sc.bottom = -rows * pitch * 0.9;
-		sc.near = 50;
-		sc.far = 800;
-		key.shadow.bias = -0.0004;
-		key.shadow.radius = 5;
-		key.shadow.blurSamples = 16;
-		ctx.scene.add(key);
-		ctx.renderer.shadowMap.enabled = true;
-		// PCF, which draws the shadow from the far side of each token: no acne on its own face.
-		ctx.renderer.shadowMap.type = THREE.PCFShadowMap;
-
-		// From an angle, as a photograph of a tray on a table.
+		// Square on, from far enough that the outer tokens show only a sliver of rim.
 		const cam = ctx.camera;
-		cam.fov = 22;
+		cam.fov = Number(p.get('fov') ?? 18);
 		const aspect = ctx.width / ctx.height;
-		const tilt = THREE.MathUtils.degToRad(Number(p.get('tilt') ?? 34));
-		const fill = Number(p.get('fill') ?? 0.95);
-		const dist =
-			(cols * pitch) / 2 / fill / (Math.tan(THREE.MathUtils.degToRad(cam.fov / 2)) * aspect);
-		cam.position.set(0, -dist * Math.sin(tilt), dist * Math.cos(tilt));
+		const tan = Math.tan(deg(cam.fov / 2));
+		const fill = Number(p.get('fill') ?? 0.9);
+		const dist = Math.max(
+			(cols * pitch) / 2 / fill / (tan * aspect),
+			(rows * pitch) / 2 / fill / tan
+		);
+		cam.position.set(0, 0, dist);
 		cam.near = dist / 10;
 		cam.far = dist * 10;
 		cam.lookAt(0, 0, 0);
 		cam.updateProjectionMatrix();
 
 		const duration = Number(p.get('duration') ?? 10);
+		const e = new THREE.Euler();
 		return {
 			duration,
 			post: {
-				bloom: 0.08,
-				grain: 0.035,
-				vignette: 0.35,
-				dof: { focus: dist, aperture: Number(p.get('aperture') ?? 0.00032), maxblur: 0.01 }
+				bloom: 0.05,
+				grain: 0.03,
+				vignette: 0.22,
+				floor: 0.025,
+				// A token lifting as it turns comes a little out of focus.
+				dof: { focus: dist, aperture: Number(p.get('aperture') ?? 0.0005), maxblur: 0.008 }
 			},
 			frame(t) {
+				// The light drifts a little through the film.
+				e.set(0, Math.sin((t / duration) * Math.PI * 2) * 0.05, 0);
 				for (const tok of tokens) {
-					// A wave from the top left: up off the felt, over, down; and back.
+					// A wave from the top left: over, hold, and back.
 					const delay = (tok.col + tok.row * 1.5) * 0.028 * duration;
 					const there = clamp01((t - 0.1 * duration - delay) / (0.08 * duration));
 					const back = clamp01((t - 0.58 * duration - delay) / (0.08 * duration));
 					const k = ease(there) - ease(back);
-					const lift = Math.sin(Math.PI * (there < 1 ? there : back));
-					tok.group.rotation.set(0, Math.PI * k, tok.turn);
-					tok.group.position.set(tok.base.x, tok.base.y, tok.base.z + lift * 11.5);
+					const up = Math.sin(Math.PI * k);
+					tok.group.rotation.set(tok.tilt.x - deg(9) * up, tok.tilt.y + Math.PI * k, tok.tilt.z);
+					tok.group.position.set(tok.base.x, tok.base.y, tok.base.z + up * 6);
+					for (const m of tok.materials) m.envMapRotation.copy(e);
 				}
-				ctx.scene.environmentRotation.y = Math.sin((t / duration) * Math.PI * 2) * 0.12;
 			}
 		};
 	},

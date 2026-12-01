@@ -26,7 +26,14 @@ export const METALS: Record<MetalName, Metal> = {
 	steel: { color: [0.62, 0.62, 0.63], dirt: [0.2, 0.2, 0.22], toning: [0.6, 0.58, 0.6] }
 };
 
-export type FinishName = 'proof' | 'mint' | 'circulated' | 'artefact' | 'handled' | 'antique';
+export type FinishName =
+	| 'proof'
+	| 'mint'
+	| 'circulated'
+	| 'artefact'
+	| 'handled'
+	| 'token'
+	| 'antique';
 
 export interface Finish {
 	/** Roughness of the field and of the raised design. */
@@ -163,6 +170,29 @@ export const FINISHES: Record<FinishName, Finish> = {
 		hairlines: 520,
 		smudge: 0.32,
 		nicks: 45
+	},
+	// New tokens, struck and wiped and laid out for a photograph: a satin
+	// field with a little cartwheel, letters frosted a shade rougher, fine
+	// hairlines and a few dents, but almost no clouding — under a big soft
+	// light, clouding reads as camouflage rather than as fingers.
+	token: {
+		field: 0.18,
+		relief: 0.33,
+		grain: 0.0009,
+		grainSize: 0.03,
+		cast: 0.001,
+		pitting: 0,
+		dirt: 0.6,
+		polish: 0.35,
+		wear: 0.01,
+		scratches: 40,
+		ao: 0.85,
+		toning: 0.04,
+		turned: 0.16,
+		uneven: 0.05,
+		hairlines: 420,
+		smudge: 0.06,
+		nicks: 30
 	},
 	antique: {
 		field: 0.34,

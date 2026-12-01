@@ -18,7 +18,8 @@ still() { # name query w h [t]
 }
 film() { # name query w h
 	if [[ -n $only && $1 != $only* ]]; then return; fi
-	$R film "$2" "$OUT/$1.mp4" --w "$3" --h "$4" --fps 25 --resume 1
+	# CRF 20 keeps a 10-second 1080p film under the page host's 15 MB a file.
+	$R film "$2" "$OUT/$1.mp4" --w "$3" --h "$4" --fps 25 --resume 1 --crf 20
 }
 
 if [[ $what == stills || $what == all ]]; then

@@ -18,6 +18,8 @@ export interface PostOptions {
 	grain?: number;
 	/** How much the corners darken, 0…1. */
 	vignette?: number;
+	/** Below this luminance the grain fades out, so a black ground stays black. */
+	floor?: number;
 	/** Depth of field: the distance in focus, and the blur per mm away from it. */
 	dof?: { focus: number; aperture: number; maxblur?: number };
 }
@@ -28,6 +30,7 @@ const GrainVignette = {
 		amount: { value: 0.03 },
 		vignette: { value: 0.2 },
 		seed: { value: 0 },
+		blackFloor: { value: 0 },
 		resolution: { value: new THREE.Vector2(1, 1) }
 	},
 	vertexShader: /* glsl */ `
@@ -41,6 +44,7 @@ const GrainVignette = {
 		uniform float amount;
 		uniform float vignette;
 		uniform float seed;
+		uniform float blackFloor;
 		uniform vec2 resolution;
 		varying vec2 vUv;
 		float hash(vec2 p) {
@@ -55,6 +59,7 @@ const GrainVignette = {
 			float n = hash(px) + hash(px + 17.0) - 1.0;
 			float l = dot(c.rgb, vec3(0.2126, 0.7152, 0.0722));
 			float mid = 0.35 + 0.65 * smoothstep(0.0, 0.45, l) * (1.0 - smoothstep(0.55, 1.0, l));
+			if (blackFloor > 0.0) mid *= smoothstep(0.0, blackFloor, l);
 			c.rgb += n * amount * mid;
 			vec2 d = vUv - 0.5;
 			d.x *= resolution.x / resolution.y;
@@ -100,6 +105,7 @@ export function makePost(
 	const grain = new ShaderPass(GrainVignette);
 	grain.uniforms.amount.value = o.grain ?? 0.03;
 	grain.uniforms.vignette.value = o.vignette ?? 0.2;
+	grain.uniforms.blackFloor.value = o.floor ?? 0;
 	grain.uniforms.resolution.value.set(width * dpr, height * dpr);
 	composer.addPass(grain);
 	return {
