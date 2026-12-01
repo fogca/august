@@ -34,6 +34,7 @@
 	import { getPackage, packageStage, stageFactor, STAGE_LABELS } from '$lib/data/pricing.js';
 	import type { TypefaceSlug } from '$lib/data/pricing.js';
 	import { displayNameAsSet } from '$lib/data/typefaces.js';
+	import { worksFor } from '$lib/data/works.js';
 	import type { GalleryItem } from '$lib/data/typefaces.js';
 	import type { PageData } from './$types.js';
 
@@ -92,7 +93,9 @@
 	// a typeface still in development never gets a way to pay, even if a price
 	// has been drawn up for it.
 	const buyPackage = $derived(getPackage(tf.slug as TypefaceSlug, `${tf.slug}-complete`));
-	const canBuy = $derived((isAvailable || buyPackage?.preview === true) && buyPackage !== undefined);
+	const canBuy = $derived(
+		(isAvailable || buyPackage?.preview === true) && buyPackage !== undefined
+	);
 	// The purchase opens on this typeface (/buy?font=<slug>).
 	const buyHref = $derived(`${resolve('/buy')}?font=${tf.slug}`);
 	// Same "from" price as the /fonts catalogue's own fromPrice() — the
@@ -135,6 +138,10 @@
 			? tf.weights.filter((w) => w.axisValue === nameWeight).slice(0, 1)
 			: tf.weights
 	);
+
+	// The case studies that show this typeface (Works), linked under the spec
+	// lines (2026-12-01, the GODET coinage).
+	const works = $derived(worksFor(tf.slug));
 
 	// The spec lines, in two columns. Only what the data holds: a line with
 	// nothing behind it is left out, never filled in. Styles are upright only
@@ -213,16 +220,13 @@
 <main
 	class="FontDetail"
 	style:--description-weight={tf.descriptionWeight}
-	style="--type-font: '{tf.fontFamily}'; --page-regular: {regularWeight}; --panel-bg: {hero.panelBg}; --panel-fg: {hero.panelFg}; --block-bg: {hero.blockBg}; --block-fg: {hero.blockFg}; --tile-bg: {hero.galleryBg ?? hero.panelBg}; --tile-fg: {hero.galleryFg ?? hero.panelFg};"
+	style="--type-font: '{tf.fontFamily}'; --page-regular: {regularWeight}; --panel-bg: {hero.panelBg}; --panel-fg: {hero.panelFg}; --block-bg: {hero.blockBg}; --block-fg: {hero.blockFg}; --tile-bg: {hero.galleryBg ??
+		hero.panelBg}; --tile-fg: {hero.galleryFg ?? hero.panelFg};"
 >
 	<!-- The name, prefix dropped, as wide as the page (see fitText). The h1
 	     says the full name to a screen reader. -->
-	<section class="FontTitle" aria-label="{tf.name}">
-		<h1
-			class="FontTitle__name"
-			class:FontTitle__name--outline={titlePath}
-			aria-label={tf.name}
-		>
+	<section class="FontTitle" aria-label={tf.name}>
+		<h1 class="FontTitle__name" class:FontTitle__name--outline={titlePath} aria-label={tf.name}>
 			{#if titlePath}
 				{#key tf.slug}
 					<TitleOutline path={titlePath} />
@@ -250,7 +254,8 @@
 							class="FontStyles__item"
 							style="font-variation-settings: 'wght' {w.axisValue}; font-weight: {w.axisValue};"
 						>
-							{tf.name} {w.label}
+							{tf.name}
+							{w.label}
 						</li>
 					{/each}
 				</ul>
@@ -281,88 +286,103 @@
 						</dl>
 					{/each}
 				</div>
+				{#if works.length}
+					<dl class="FontSpec FontWorks" aria-label="Case studies">
+						{#each works as w (w.slug)}
+							<div class="FontSpec__line">
+								<dt>Case study:</dt>
+								<dd>
+									<a class="FontWorks__link" href={resolve('/works/[slug]', { slug: w.slug })}
+										>{w.title}</a
+									>
+								</dd>
+							</div>
+						{/each}
+					</dl>
+				{/if}
 			</div>
 		</div>
 
 		{#if !tf.placeholder}
-
-		<!-- The gallery: one strip, scrolling sideways when its items don't fit
+			<!-- The gallery: one strip, scrolling sideways when its items don't fit
 		     (Figma: three tiles, 306 / 489 / 489 wide, all 391 tall — that is
 		     what an untouched typeface still gets). It has to be reachable from
 		     the keyboard (focusable, then arrow keys scroll it), hence the
 		     tabindex on a non-interactive group. -->
-		<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
-		<div
-			class="FontGallery"
-			role="group"
-			aria-label="{tf.name} — scroll sideways for more"
-			tabindex="0"
-			use:dragScroll
-		>
-			{#each galleryItems as item, i (i)}
-				{#if item.kind === 'glyphs'}
-					<div class="FontGallery__block FontGallery__block--glyphs">
-						<!-- .FontDetail :global(*) already forces --type-font onto every
+			<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+			<div
+				class="FontGallery"
+				role="group"
+				aria-label="{tf.name} — scroll sideways for more"
+				tabindex="0"
+				use:dragScroll
+			>
+				{#each galleryItems as item, i (i)}
+					{#if item.kind === 'glyphs'}
+						<div class="FontGallery__block FontGallery__block--glyphs">
+							<!-- .FontDetail :global(*) already forces --type-font onto every
 						     descendant (see this file's own font-family rule) — no need to
 						     restate it here. -->
-						<span class="FontGallery__glyph FontGallery__glyph--cycle"
-							>{GLYPHS[galleryLetterIndex]}</span
-						>
-					</div>
-				{:else if item.kind === 'image'}
-					<!-- Only the first picture is lazy: one clipped by the sideways
+							<span class="FontGallery__glyph FontGallery__glyph--cycle"
+								>{GLYPHS[galleryLetterIndex]}</span
+							>
+						</div>
+					{:else if item.kind === 'image'}
+						<!-- Only the first picture is lazy: one clipped by the sideways
 					     scroller never counts as near the viewport, so a lazy later
 					     one would stay blank until it was already swiped into view.
 					     The rest load up front at low priority. -->
-					<img
-						class="FontGallery__image"
-						src={item.src}
-						alt={item.alt}
-						width={item.width}
-						height={item.height}
-						draggable="false"
-						loading={i === firstImageIndex ? 'lazy' : 'eager'}
-						fetchpriority={i === firstImageIndex ? undefined : 'low'}
-						decoding="async"
-					/>
-				{:else if item.kind === 'video' && tf.heroVideo}
-					<div class="FontGallery__block FontGallery__block--wide FontGallery__block--b has-video">
-						<video
-							class="FontGallery__video"
-							src={tf.heroVideo}
-							muted
-							loop
-							autoplay
-							playsinline
-							preload="auto"
-							disablepictureinpicture
-							aria-label="{tf.name} variable weight axis specimen"
-						></video>
-					</div>
-				{:else if item.kind === 'tagline'}
-					<div class="FontGallery__block FontGallery__block--wide FontGallery__block--b">
-						<p
-							class="FontGallery__tagline"
-							style="font-variation-settings: 'wght' {lightestWeight}; font-weight: {lightestWeight};"
+						<img
+							class="FontGallery__image"
+							src={item.src}
+							alt={item.alt}
+							width={item.width}
+							height={item.height}
+							draggable="false"
+							loading={i === firstImageIndex ? 'lazy' : 'eager'}
+							fetchpriority={i === firstImageIndex ? undefined : 'low'}
+							decoding="async"
+						/>
+					{:else if item.kind === 'video' && tf.heroVideo}
+						<div
+							class="FontGallery__block FontGallery__block--wide FontGallery__block--b has-video"
 						>
-							{tf.tagline}
-						</p>
-					</div>
-				{:else if item.kind === 'specimen'}
-					<div class="FontGallery__block FontGallery__block--wide FontGallery__block--c">
-						{#if tf.specimen}
-							<p class="FontGallery__specimen">
-								{#each tf.specimen as line (line)}
-									<span class="FontGallery__specimen-line">{line}</span>
-								{/each}
+							<video
+								class="FontGallery__video"
+								src={tf.heroVideo}
+								muted
+								loop
+								autoplay
+								playsinline
+								preload="auto"
+								disablepictureinpicture
+								aria-label="{tf.name} variable weight axis specimen"
+							></video>
+						</div>
+					{:else if item.kind === 'tagline'}
+						<div class="FontGallery__block FontGallery__block--wide FontGallery__block--b">
+							<p
+								class="FontGallery__tagline"
+								style="font-variation-settings: 'wght' {lightestWeight}; font-weight: {lightestWeight};"
+							>
+								{tf.tagline}
 							</p>
-						{:else}
-							<span class="FontGallery__glyph">{tf.name}</span>
-						{/if}
-					</div>
-				{/if}
-			{/each}
-		</div>
+						</div>
+					{:else if item.kind === 'specimen'}
+						<div class="FontGallery__block FontGallery__block--wide FontGallery__block--c">
+							{#if tf.specimen}
+								<p class="FontGallery__specimen">
+									{#each tf.specimen as line (line)}
+										<span class="FontGallery__specimen-line">{line}</span>
+									{/each}
+								</p>
+							{:else}
+								<span class="FontGallery__glyph">{tf.name}</span>
+							{/if}
+						</div>
+					{/if}
+				{/each}
+			</div>
 		{/if}
 	</section>
 
@@ -378,65 +398,65 @@
 	     component, and the tester rows read their text and size once, so
 	     without it the previous typeface's texts carried over (2026-11-10). -->
 	{#key tf.slug}
-	<TypeTester
-		weights={testerWeights}
-		fontFamily={tf.fontFamily}
-		name={tf.name}
-		defaultTexts={tf.defaultTexts}
-		defaultNotes={tf.defaultNotes}
-		weightScale={tf.weightMenu ?? tf.weights}
-		lines={tf.testerLines}
-		available={isAvailable}
-		notice={tf.testerNotice}
-		defaultSizeDesktop={tf.testerRowSizeDesktop ?? (isHumorist || tf.placeholder ? TESTER_SIZE_DESKTOP : tf.slug === 'norma' ? 36 : undefined)}
-		defaultSizeMobile={tf.testerRowSizeMobile ?? (tf.slug === 'norma' ? 24 : undefined)}
-		selectableWeights={tf.weightMenu !== undefined}
-	/>
+		<TypeTester
+			weights={testerWeights}
+			fontFamily={tf.fontFamily}
+			name={tf.name}
+			defaultTexts={tf.defaultTexts}
+			defaultNotes={tf.defaultNotes}
+			weightScale={tf.weightMenu ?? tf.weights}
+			lines={tf.testerLines}
+			available={isAvailable}
+			notice={tf.testerNotice}
+			defaultSizeDesktop={tf.testerRowSizeDesktop ??
+				(isHumorist || tf.placeholder ? TESTER_SIZE_DESKTOP : tf.slug === 'norma' ? 36 : undefined)}
+			defaultSizeMobile={tf.testerRowSizeMobile ?? (tf.slug === 'norma' ? 24 : undefined)}
+			selectableWeights={tf.weightMenu !== undefined}
+		/>
 	{/key}
 
 	{#if !tf.placeholder}
-
-	<!-- The Weights list and Humorist's Sample text that stood here were
+		<!-- The Weights list and Humorist's Sample text that stood here were
 	     removed from every typeface page 2026-11-08, at the user's request
 	     ("WeightsとSample Textセクションは全ての書体ページから削除。そのまま
 	     Glyph Overviewで") — the Type Tester runs straight into Glyph Overview. -->
 
-	{#if tf.inspiration}
-		<!-- Inspiration — reference imagery + a short passage on a specific
+		{#if tf.inspiration}
+			<!-- Inspiration — reference imagery + a short passage on a specific
 		     design influence. Genuinely optional (see the field's own comment
 		     in typefaces.ts) — skipped entirely rather than shown empty. -->
-		<section class="FontInspiration" aria-label="Inspiration">
-			<p class="FontDetail__spec-title">Inspiration</p>
-			<div class="FontInspiration__row">
-				{#each tf.inspiration.images as img, i (i)}
-					<div class="FontInspiration__cell">
-						{#if img.src}
-							<img src={img.src} alt={img.alt} loading="lazy" />
-						{:else}
-							<span class="FontInspiration__placeholder">Reference photo</span>
-						{/if}
-					</div>
-				{/each}
-			</div>
-			<p class="FontInspiration__text en">{tf.inspiration.paragraph}</p>
-			{#if tf.inspiration.paragraphFr}
-				<p class="FontInspiration__text fr" lang="fr">{tf.inspiration.paragraphFr}</p>
-			{/if}
-		</section>
-	{/if}
+			<section class="FontInspiration" aria-label="Inspiration">
+				<p class="FontDetail__spec-title">Inspiration</p>
+				<div class="FontInspiration__row">
+					{#each tf.inspiration.images as img, i (i)}
+						<div class="FontInspiration__cell">
+							{#if img.src}
+								<img src={img.src} alt={img.alt} loading="lazy" />
+							{:else}
+								<span class="FontInspiration__placeholder">Reference photo</span>
+							{/if}
+						</div>
+					{/each}
+				</div>
+				<p class="FontInspiration__text en">{tf.inspiration.paragraph}</p>
+				{#if tf.inspiration.paragraphFr}
+					<p class="FontInspiration__text fr" lang="fr">{tf.inspiration.paragraphFr}</p>
+				{/if}
+			</section>
+		{/if}
 
-	{#if !isHumorist}
-		<!-- Glyph set: full A-Z inspector -->
-		<GlyphSet fontFamily={tf.fontFamily} name={tf.name} title="Glyph set" weights={tf.weights} />
+		{#if !isHumorist}
+			<!-- Glyph set: full A-Z inspector -->
+			<GlyphSet fontFamily={tf.fontFamily} name={tf.name} title="Glyph set" weights={tf.weights} />
 
-		<!-- Specimen: currency / punctuation / symbols / fractions, each set
+			<!-- Specimen: currency / punctuation / symbols / fractions, each set
 		     large on its own row. -->
-		<GlyphShowcase fontFamily={tf.fontFamily} />
+			<GlyphShowcase fontFamily={tf.fontFamily} />
 
-		<!-- OpenType features (live OFF → ON demos) — hidden 2026-08-31 at the
+			<!-- OpenType features (live OFF → ON demos) — hidden 2026-08-31 at the
 		     user's request (temporary, "一旦"). Re-add
 		     <OpenTypeFeatures fontFamily={tf.fontFamily} /> here when ready. -->
-	{/if}
+		{/if}
 	{/if}
 
 	<!-- Glyph Overview and Information sit outside that guard: they show wherever
@@ -471,8 +491,9 @@
 				<p class="FontBuy__eyebrow">License</p>
 				<h2 class="FontBuy__heading">{tf.name}</h2>
 				<p class="FontBuy__price">
-					{fromPriceEur !== null ? `From €${fromPriceEur}` : 'Price on request'}{buyPackage?.licensing ===
-					'toppings'
+					{fromPriceEur !== null
+						? `From €${fromPriceEur}`
+						: 'Price on request'}{buyPackage?.licensing === 'toppings'
 						? ' a style · pay once, every update yours for good'
 						: ' · pay once, every license included'}
 				</p>
@@ -735,6 +756,17 @@
 	.FontSpec__line dt {
 		flex: none;
 		opacity: 0.5;
+	}
+
+	/* The case studies, under the spec lines. */
+	.FontWorks {
+		margin-top: 28px;
+	}
+
+	.FontWorks__link {
+		text-decoration: underline;
+		text-underline-offset: 0.15em;
+		text-decoration-thickness: 1px;
 	}
 
 	/* Small caveat under the spec lines — a typeface still in development. */

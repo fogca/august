@@ -1,6 +1,6 @@
 // The case study page's script: the font, then the coin to strike.
 import { fontFromBytes } from '$lib/coins/svg.js';
-import { mountStrike } from '../strike.js';
+import { mountStrike } from '$lib/coins/strike.js';
 
 declare global {
 	interface Window {

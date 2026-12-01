@@ -71,6 +71,16 @@ export default defineConfig({
 				// and in Mokuseki from the start.)
 				navigateFallback: undefined,
 				cleanupOutdatedCaches: true,
+				// The Works page's coin striker brings three.js (about 570 KB),
+				// loaded only when a visitor scrolls to it: keep it out of the
+				// precache every visitor's service worker downloads. (The one
+				// script that large; its file name is a bare hash.)
+				manifestTransforms: [
+					(entries) => ({
+						manifest: entries.filter((e) => !(e.url.endsWith('.js') && e.size > 300 * 1024)),
+						warnings: []
+					})
+				],
 				runtimeCaching: [
 					/* Page HTML — cache after first visit so offline browsing works
 					   for the informational pages (home, fonts, about, contact, ...).
