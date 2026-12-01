@@ -270,12 +270,13 @@ export async function ui(ctx: SceneContext): Promise<SceneRun> {
 				);
 				// Down the face first (metal → drawing), later back up (drawing → metal).
 				let scan = Infinity;
-				let line = 0;
 				if (t >= 2.2 && t < 3.1) scan = lerp(heroR, -heroR, inOut(span(t, 2.2, 3.1)));
 				else if (t >= 3.1 && t < 4.4) scan = -heroR;
 				else if (t >= 4.4 && t < 6.3) scan = lerp(-heroR, heroR, inOut(span(t, 4.4, 6.3)));
-				if (t < 4) line = ease(span(t, 2.05, 2.2)) * (1 - ease(span(t, 3.15, 3.4)));
-				else line = ease(span(t, 4.2, 4.4)) * (1 - ease(span(t, 6.35, 6.6)));
+				const line =
+					t < 4
+						? ease(span(t, 2.05, 2.2)) * (1 - ease(span(t, 3.15, 3.4)))
+						: ease(span(t, 4.2, 4.4)) * (1 - ease(span(t, 6.35, 6.6)));
 				scanPlane.constant = Number.isFinite(scan) ? scan : 1e6;
 				brackets(0, 0);
 				if (Number.isFinite(scan) && scan < heroR + 1) {
