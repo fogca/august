@@ -423,9 +423,9 @@ export function weightCoinSpec(weight: number): CoinSpec {
 	const size = 2.5;
 	const legendR = R - rimW - 0.9 - size * CAP;
 	const w = Math.round(weight);
-	// The figure a size down from the first cut (2026-12-01, at the user's
-	// request — "数字が少し大きすぎる").
-	const big = 8.8;
+	// The figure two sizes down from the first cut (2026-12-01, at the user's
+	// requests — "数字が少し大きすぎる", then "数字もっと小さく").
+	const big = 6.9;
 	return {
 		id: 'godet-weight',
 		diameter: D,
