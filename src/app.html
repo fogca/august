@@ -169,11 +169,22 @@
 			   the c whose foot runs out to the right as a straight arm, crossing
 			   it. ss03 is now the original ampersand with its head opened into
 			   a hook and its falling stroke an even band. M is redrawn too.
+			   VF33 (12-01) evens out the capitals: the round ones (O C G Q S U J)
+			   overshoot the cap height and baseline by the same amount, B's stem
+			   is as heavy as D's and its foot is D's, and the flat tops and feet
+			   that stood a unit off sit on the cap height and baseline.
+			   Since VF33 the same font also ships as TrueType (.ttf, identical
+			   tables, only uncompressed), listed after the woff2 for browsers
+			   that cannot read woff2.
+			   VF34 (12-01) mends % and ‰: their rings are as heavy as the figures
+			   allow (Black's a little larger, its % wider to keep the gaps even),
+			   and the stroke's ends are cut level in every weight.
 			   Characters not drawn yet are left out of the file, so they fall
 			   through to the next face in the stack. */
 			@font-face {
 				font-family: 'GODET Sans';
-				src: url('%sveltekit.assets%/fonts/GodetSans-VF32.woff2?v=20261201f') format('woff2-variations');
+				src: url('%sveltekit.assets%/fonts/GodetSans-VF34.woff2?v=20261201h') format('woff2-variations'),
+					url('%sveltekit.assets%/fonts/GodetSans-VF34.ttf?v=20261201h') format('truetype-variations');
 				font-weight: 100 900;
 				font-style: normal;
 				font-display: swap;
