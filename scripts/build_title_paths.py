@@ -41,7 +41,7 @@ OUT = ROOT / "src/lib/data/titlePaths.ts"
 # (see displayNameAsSet() and the page's titleWeight in fonts/[slug]/+page.svelte).
 TITLES = [
     ("tf-humorist", "static/fonts/Ango-VF47.woff2", 450, "HUMORIST"),
-    ("tf-maxa", "static/fonts/Maxica-VF38.woff2", 500, "Maxa"),
+    ("tf-maxa", "static/fonts/Maxica-VF39.woff2", 500, "Maxa"),
     ("tf-godet-sans", "static/fonts/GodetSans-VF43.woff2", 400, "GODET Sans"),
 ]
 
