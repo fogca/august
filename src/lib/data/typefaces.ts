@@ -417,7 +417,7 @@ const GODET_DESCRIPTION_WEIGHT = 350;
  *  (©, ™, @ and four currencies) and some accented words. Rewritten 2026-12-01,
  *  at the user's request ("もっとまともな記号の少ない文章にして"); the text
  *  before it was a notice crowded with signs. Every character is in the shipped
- *  font. The ™ is a small mark at the top right (scripts/superscript_trademark.py). */
+ *  font. The ™ is a small mark at the top right. */
 const GODET_TESTER_TEXT =
 	'A godet is a small thing: a wedge of cloth set into a hem. When you stand still, you hardly ' +
 	'notice it. Take a step, and the skirt opens, turns and settles again. At our atelier on ' +
@@ -772,7 +772,7 @@ export const TYPEFACES: Typeface[] = [
 		testerLines: GODET_TESTER_LINES,
 		// The particulars, on the page since 2026-11-29 (at the user's request —
 		// "Gigi Sansも詳細・スペック(グリフ数や対応言語数)など記載して。実際互換性の
-		// とれてるグリフのみ正直に"). Measured from the shipped GodetSans-VF29: the
+		// とれてるグリフのみ正直に"). Measured from the shipped GodetSans-VF31: the
 		// 218 characters it maps (space aside; 8 are combining accents; since VF22
 		// also ª º, four fixed-width spaces and ﬀ ﬁ ﬂ ﬃ ﬄ), every one
 		// checked to change with the weight axis — a glyph the masters do not
