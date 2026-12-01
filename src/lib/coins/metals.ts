@@ -161,7 +161,7 @@ export const FINISHES: Record<FinishName, Finish> = {
 		turned: 0.1,
 		uneven: 0.06,
 		hairlines: 520,
-		smudge: 0.6,
+		smudge: 0.32,
 		nicks: 45
 	},
 	antique: {
