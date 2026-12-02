@@ -18,6 +18,8 @@ export const MAXA_GLYPH_GROUPS: GlyphGroup[] = [
 	{ title: 'Letterlike Symbols', chars: '™' },
 	{ title: 'Arrows', chars: '←↑→↓↖↗↘↙' },
 	{ title: 'Mathematical Operators', chars: '−∞≈≠≤≥' },
+	{ title: 'Case-Sensitive Forms', chars: '()-[]{}¡«»¿–—‹›', feature: 'case' },
+	{ title: 'Tabular Figures', chars: '0123456789', feature: 'tnum' },
 ];
 
 /** hhea ascent / descent: what the browser sets the line box from (os/2 typo: 800 / -200). */
@@ -29,7 +31,7 @@ export const MAXA_METRICS: MetricLine[] = [
 	{ label: 'Descender', value: -200 }
 ];
 
-export const MAXA_FEATURES: string[] = ['Kerning', 'Mark Positioning'];
+export const MAXA_FEATURES: string[] = ['Kerning', 'Mark Positioning', 'Case-Sensitive Forms', 'Tabular Figures'];
 
 export const MAXA_LANGUAGES: string[] = [
 	'Afar',
