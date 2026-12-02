@@ -41,6 +41,7 @@
 		scopeBlurb,
 		stageFactor,
 		stagedPrice,
+		type StyleSelection,
 		STAGE_LABELS,
 		COMPLETE_EXTRA,
 		SUB_LICENSE_RATE,
@@ -213,24 +214,62 @@
 	// ── Prices ─────────────────────────────────────────────────
 	const usesFor = (pkg: FlatPackage, list: Use[]) => (pkg.licensing === 'toppings' ? list : []);
 
-	/** What `count` styles of `pkg` cost on their own, at the stage the family is at. */
-	function optionPrice(pkg: FlatPackage, count: number): number | null {
+	/** What these styles of `pkg` cost on their own, at the stage the family is at. */
+	function optionPrice(pkg: FlatPackage, styles: StyleSelection): number | null {
 		if (tier === null) return null;
-		const price = getPrice(pkg, tier, count, usesFor(pkg, usesList));
+		const price = getPrice(pkg, tier, styles, usesFor(pkg, usesList));
 		return price === null ? null : stagedPrice(pkg, price);
 	}
 
-	/** The price before the package discount, when one applies: shown struck
-	 *  through beside the price (the discount is also a line in the total). */
-	function optionWas(pkg: FlatPackage, count: number): { was: string; off: number } | null {
-		if (tier === null) return null;
+	/** The price before any discount, and the percentage off it (to the nearest 5),
+	 *  for a `price` of `count` styles — shown struck through beside the price. */
+	function wasOf(
+		pkg: FlatPackage,
+		count: number,
+		price: number | null
+	): { was: string; off: number } | null {
+		if (tier === null || price === null) return null;
 		const gross = getGrossPrice(pkg, tier, count, usesFor(pkg, usesList));
-		const net = optionPrice(pkg, count);
-		if (gross === null || net === null || gross <= net) return null;
-		return {
-			was: formatPrice(stagedPrice(pkg, gross)),
-			off: Math.round(((1 - net / gross) * 100) / 5) * 5
-		};
+		if (gross === null) return null;
+		const was = stagedPrice(pkg, gross);
+		if (was <= price) return null;
+		return { was: formatPrice(was), off: Math.round(((1 - price / was) * 100) / 5) * 5 };
+	}
+
+	/** The style's weight/italic partner is already picked. */
+	function isPartnerPicked(pkg: FlatPackage, id: string, current: string[]): boolean {
+		if (!pkg.italic) return false;
+		const partner = isItalicStyle(id) ? id.slice(0, -ITALIC_SUFFIX.length) : id + ITALIC_SUFFIX;
+		return current.includes(partner);
+	}
+
+	/** A package row (Complete, Essentials): what it costs on its own. A style or a
+	 *  pair: what it costs once added — its weight/italic partner at half price, and
+	 *  each style cheaper the more are picked — or, once picked, its share (the
+	 *  average of what is picked). */
+	function cellFor(pkg: FlatPackage, ids: string[], row: boolean) {
+		const current = selectedOf(pkg);
+		let price: number | null;
+		if (!row || isComplete(pkg) || current.length === 0) {
+			price = optionPrice(pkg, ids);
+		} else if (ids.every((id) => current.includes(id))) {
+			const total = optionPrice(pkg, current);
+			price = total === null ? null : Math.round((total * ids.length) / current.length);
+		} else {
+			const union = [...new Set([...current, ...ids])];
+			const after = optionPrice(pkg, union);
+			const before = optionPrice(pkg, current);
+			// The partner of a picked weight/italic costs its half; any other style,
+			// its price once added (the unit price of the larger selection).
+			const partner = ids.length === 1 && isPartnerPicked(pkg, ids[0], current);
+			price =
+				after === null || before === null
+					? null
+					: partner || ids.length > 1
+						? after - before
+						: Math.round(after / union.length);
+		}
+		return { price, was: wasOf(pkg, ids.length, price) };
 	}
 
 	/** The whole order, priced, for a given set of toppings and subcontractors —
@@ -239,10 +278,10 @@
 		if (tier === null) return null;
 		const items: CartItem[] = [];
 		for (const pkg of orderPackages) {
-			const count = selectedOf(pkg).length;
-			if (count === 0) continue;
-			const price = getPrice(pkg, tier, count, usesFor(pkg, list));
-			const gross = getGrossPrice(pkg, tier, count, usesFor(pkg, list));
+			const styles = selectedOf(pkg);
+			if (styles.length === 0) continue;
+			const price = getPrice(pkg, tier, styles, usesFor(pkg, list));
+			const gross = getGrossPrice(pkg, tier, styles, usesFor(pkg, list));
 			if (price === null || gross === null) return null;
 			items.push({
 				kind: 'tier',
@@ -344,11 +383,11 @@
 	{/if}
 </svelte:head>
 
-{#snippet priceCell(pkg: FlatPackage, count: number)}
-	{@const was = optionWas(pkg, count)}
+{#snippet priceCell(pkg: FlatPackage, ids: string[], row: boolean)}
+	{@const cell = cellFor(pkg, ids, row)}
 	<span class="Option__price">
-		{#if was}<s class="Option__was">{was.was}</s>{' '}{/if}{formatPrice(optionPrice(pkg, count))}
-		{#if was}<span class="Option__off">−{was.off}%</span>{/if}
+		{#if cell.was}<s class="Option__was">{cell.was.was}</s>{' '}{/if}{formatPrice(cell.price)}
+		{#if cell.was}<span class="Option__off">−{cell.was.off}%</span>{/if}
 	</span>
 {/snippet}
 
@@ -591,7 +630,7 @@
 										>
 									{/each}
 								</span>
-								{@render priceCell(pkg, allStyles(pkg).length)}
+								{@render priceCell(pkg, allStyles(pkg), false)}
 							</button>
 
 							{#if pkg.essentials}
@@ -613,7 +652,7 @@
 											<span style={sampleStyle(pkg, id)}>{pkg.label} {styleName(pkg, id)}</span>
 										{/each}
 									</span>
-									{@render priceCell(pkg, essentials.length)}
+									{@render priceCell(pkg, essentials, false)}
 								</button>
 							{/if}
 
@@ -634,12 +673,22 @@
 												<span style={sampleStyle(pkg, id)}>{pkg.label} {styleName(pkg, id)}</span>
 											{/each}
 										</span>
-										{@render priceCell(pkg, 2)}
+										{@render priceCell(pkg, pair, true)}
 									</button>
 								{/each}
 							{/if}
 
 							<h3 class="Face__group">Single Styles</h3>
+							{#if !isComplete(pkg) && selectedOf(pkg).length > 0}
+								{@const picked = selectedOf(pkg)}
+								{@const total = optionPrice(pkg, picked)}
+								{@const cut = wasOf(pkg, picked.length, total)}
+								<p class="Face__stage">
+									{picked.length} style{picked.length === 1 ? '' : 's'}{total !== null
+										? ` — ${formatPrice(Math.round(total / picked.length))} each`
+										: ''}{cut ? ` · −${cut.off}%` : ''}. Each style you add costs less.
+								</p>
+							{/if}
 							{#each allStyles(pkg) as id (id)}
 								{@const soon = toCome.includes(id)}
 								<button
@@ -657,9 +706,8 @@
 										><span style={sampleStyle(pkg, id)}>{pkg.label} {styleName(pkg, id)}</span
 										></span
 									>
-									<span class="Option__price"
-										>{soon ? 'With Complete' : formatPrice(optionPrice(pkg, 1))}</span
-									>
+									{#if soon}<span class="Option__price">With Complete</span
+										>{:else}{@render priceCell(pkg, [id], true)}{/if}
 								</button>
 							{/each}
 						</section>

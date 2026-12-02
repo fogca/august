@@ -199,8 +199,8 @@ export function buildOrder(
 		// The toppings ride on a typeface sold with them; one sold bundled
 		// already covers web and app, so they don't touch its price.
 		const lineUses = pkg.licensing === 'toppings' ? uses : [];
-		const price = getPrice(pkg, tier, styles.length, lineUses);
-		const gross = getGrossPrice(pkg, tier, styles.length, lineUses);
+		const price = getPrice(pkg, tier, styles, lineUses);
+		const gross = getGrossPrice(pkg, tier, styles, lineUses);
 		if (price === null || gross === null) {
 			// Global tier — handled via /contact, not self-serve checkout
 			return refuse(CUSTOM_QUOTE);

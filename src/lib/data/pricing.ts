@@ -462,8 +462,8 @@ export function normalizeDomain(input: string): string | null {
 //
 // One ladder for every typeface (2026-12-02, at the user's request — "ブランド全体で
 // 共通にしよう"), the same whatever the family's size: a style on its own pays the
-// rate; the Essentials (PackageDef.essentials) and anything above them, short of
-// the whole family, take 30% off; the Complete Collection takes 50% off, and it
+// rate; the Essentials (PackageDef.essentials) take 30% off, and what lies between
+// is in even steps (see ladderRate); the Complete Collection takes 50% off, and it
 // alone carries the variable font (the user's: "Completeの付加価値はVF"). The
 // steps depend on the package's own Essentials count, not on a fraction of the
 // family, so a seven-style and a twenty-style family read alike.
@@ -474,62 +474,99 @@ export const COMPLETE_DISCOUNT = 0.5;
 /** What the Complete Collection has that nothing short of it does. */
 export const COMPLETE_EXTRA = 'Includes the variable font';
 
-// The discount rate for a given package × selected style count.
-function discountRateFor(pkg: PackageDef, styleCount: number): number {
+/** The second of a weight/italic pair costs half (2026-12-02, after Edito Type's
+ *  license page, at the user's request): pick the Regular and its Italic is half
+ *  price, and the other way round. */
+export const PAIR_DISCOUNT = 0.5;
+
+/** A style count, or the styles themselves (which also lets weight/italic pairs
+ *  count). */
+export type StyleSelection = number | string[];
+
+const countOf = (styles: StyleSelection) => (Array.isArray(styles) ? styles.length : styles);
+
+/** How many weights have both their upright and their italic in `styles`. */
+function pairsIn(pkg: PackageDef, styles: StyleSelection): number {
+	if (!pkg.italic || !Array.isArray(styles)) return 0;
+	const set = new Set(styles);
+	return styles.filter((s) => !isItalicStyle(s) && set.has(s + ITALIC_SUFFIX)).length;
+}
+
+// The discount rate falls as styles are added (2026-12-02, the user's request —
+// "選択していくと、どんどん単価が落ちていくのがわかる"): from nothing at one style,
+// in even steps to the Essentials' 30% at the Essentials' count, then in even
+// steps to the Complete Collection's 50% at the whole family. A family with no
+// Essentials has no steps in between.
+export function ladderRate(pkg: PackageDef, styleCount: number): number {
 	const total = pkg.styles?.length ?? 0;
 	if (total === 0 || styleCount <= 0) return 0;
 	if (styleCount >= total) return COMPLETE_DISCOUNT;
 	const essentials = pkg.essentials?.length ?? 0;
-	if (essentials > 0 && styleCount >= essentials) return ESSENTIALS_DISCOUNT;
-	return 0;
+	if (essentials < 2 || essentials >= total) return 0;
+	if (styleCount <= essentials) return (ESSENTIALS_DISCOUNT * (styleCount - 1)) / (essentials - 1);
+	return (
+		ESSENTIALS_DISCOUNT +
+		((COMPLETE_DISCOUNT - ESSENTIALS_DISCOUNT) * (styleCount - essentials)) / (total - essentials)
+	);
 }
 
-// Gross EUR for a given package × tier × selected style count (× the toppings,
-// for a package sold with them), before any volume discount — the "was" price
-// shown struck through when a discount applies. Returns null for the Global
-// tier (no self-serve rate).
+// The discount rate for a given package × selection: the steeper of the ladder and
+// what the pairs come to (they don't stack, so a package's own rates stay what
+// they were set to).
+function discountRateFor(pkg: PackageDef, styles: StyleSelection): number {
+	const count = countOf(styles);
+	if (count <= 0) return 0;
+	const pairRate = (PAIR_DISCOUNT * pairsIn(pkg, styles)) / count;
+	return Math.max(ladderRate(pkg, count), pairRate);
+}
+
+// Gross EUR for a given package × tier × selected styles (× the toppings, for a
+// package sold with them), before any volume discount — the "was" price shown
+// struck through when a discount applies. Returns null for the Global tier (no
+// self-serve rate).
 export function computeGrossEur(
 	pkg: PackageDef,
 	tierIndex: number,
-	styleCount: number,
+	styles: StyleSelection,
 	uses: Use[] = []
 ): Price {
 	const tier = getTierDef(tierIndex);
+	const styleCount = countOf(styles);
 	if (!tier || tier.perStyleEur === null || styleCount <= 0) return null;
 	const perStyle = pkg.licensing === 'toppings' ? 1 + usesRatio(uses) : 1;
 	return roundTen(tier.perStyleEur * perStyle * styleCount);
 }
 
-// Final EUR — the gross price, reduced by whichever volume discount the
-// selected style count qualifies for (see discountRateFor).
+// Final EUR — the gross price, reduced by whichever discount the selection
+// qualifies for (see discountRateFor).
 export function computeEur(
 	pkg: PackageDef,
 	tierIndex: number,
-	styleCount: number,
+	styles: StyleSelection,
 	uses: Use[] = []
 ): Price {
-	const gross = computeGrossEur(pkg, tierIndex, styleCount, uses);
+	const gross = computeGrossEur(pkg, tierIndex, styles, uses);
 	if (gross === null) return null;
-	const rate = discountRateFor(pkg, styleCount);
+	const rate = discountRateFor(pkg, styles);
 	return rate > 0 ? roundTen(gross * (1 - rate)) : gross;
 }
 
 export function getPrice(
 	pkg: PackageDef,
 	tierIndex: number,
-	styleCount: number,
+	styles: StyleSelection,
 	uses: Use[] = []
 ): Price {
-	return computeEur(pkg, tierIndex, styleCount, uses);
+	return computeEur(pkg, tierIndex, styles, uses);
 }
 
 export function getGrossPrice(
 	pkg: PackageDef,
 	tierIndex: number,
-	styleCount: number,
+	styles: StyleSelection,
 	uses: Use[] = []
 ): Price {
-	return computeGrossEur(pkg, tierIndex, styleCount, uses);
+	return computeGrossEur(pkg, tierIndex, styles, uses);
 }
 
 // The per-style rate alone (no count, no discount) — what Step 1's intake
