@@ -92,7 +92,7 @@ export function isEnterpriseTier(tierIndex: number): boolean {
 
 // ── Package definitions ──────────────────────────────────────────────────────
 
-export type TypefaceSlug = 'norma' | 'tf-godet-sans' | 'tf-humorist';
+export type TypefaceSlug = 'norma' | 'tf-godet-sans' | 'tf-humorist' | 'tf-maxa';
 
 export interface PackageDef {
 	id: string;
@@ -210,6 +210,29 @@ export const TYPEFACE_PRICING: TypefacePricing[] = [
 				// Regular, Medium and Bold, each upright and italic (6 styles).
 				essentials: ['45', '55', '75'].flatMap((w) => [w, `${w}${ITALIC_SUFFIX}`]),
 				italic: true,
+				selectable: true,
+				stage: 'early',
+				licensing: 'toppings',
+				preview: true,
+				baseEur: 30
+			}
+		]
+	},
+	{
+		// Maxa, for review (2026-12-02, at the user's request — the Coming soon
+		// button opens the purchase): ten weights, upright only, sold on the
+		// brand-wide ladder (see discountRateFor), early access, with toppings.
+		slug: 'tf-maxa',
+		packages: [
+			{
+				id: 'tf-maxa-complete',
+				label: 'TF Maxa',
+				detail: '10 weights, Hair to Black, and the variable font',
+				styles: ['5', '15', '25', '35', '45', '55', '65', '75', '85', '95'],
+				defaultStyle: '45', // Regular
+				// Regular, Medium and Bold.
+				essentials: ['45', '55', '75'],
+				italic: false,
 				selectable: true,
 				stage: 'early',
 				licensing: 'toppings',

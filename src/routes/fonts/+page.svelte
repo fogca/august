@@ -11,6 +11,7 @@
 <script lang="ts">
 	import { TYPEFACES, displayName, displayNameAsSet } from '$lib/data/typefaces.js';
 	import type { Typeface } from '$lib/data/typefaces.js';
+	import { getPackage, type TypefaceSlug } from '$lib/data/pricing.js';
 
 	// Sort by order (ascending) to guarantee display sequence
 	const typefaces = TYPEFACES.filter((f) => !f.hidden).sort((a, b) => a.order - b.order);
@@ -55,7 +56,7 @@
 						<span class="FontRow__title">{tf.name}</span>
 						<span class="FontRow__count">{caption(tf)}</span>
 					</div>
-					<span class="FontRow__pill">{tf.status === 'available' ? 'Buy' : 'Coming soon'}</span>
+					<span class="FontRow__pill">{tf.status === 'available' || getPackage(tf.slug as TypefaceSlug, `${tf.slug}-complete`)?.preview ? 'Buy' : 'Coming soon'}</span>
 				</div>
 			</a>
 		{/each}
