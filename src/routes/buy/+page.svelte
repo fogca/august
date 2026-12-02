@@ -220,6 +220,19 @@
 		return price === null ? null : stagedPrice(pkg, price);
 	}
 
+	/** The price before the package discount, when one applies: shown struck
+	 *  through beside the price (the discount is also a line in the total). */
+	function optionWas(pkg: FlatPackage, count: number): { was: string; off: number } | null {
+		if (tier === null) return null;
+		const gross = getGrossPrice(pkg, tier, count, usesFor(pkg, usesList));
+		const net = optionPrice(pkg, count);
+		if (gross === null || net === null || gross <= net) return null;
+		return {
+			was: formatPrice(stagedPrice(pkg, gross)),
+			off: Math.round(((1 - net / gross) * 100) / 5) * 5
+		};
+	}
+
 	/** The whole order, priced, for a given set of toppings and subcontractors —
 	 *  the order itself, and what each row on the left adds to it. */
 	function priceOrder(list: Use[], subs: number) {
@@ -330,6 +343,14 @@
 		<meta name="description" content="Licences go on sale soon." />
 	{/if}
 </svelte:head>
+
+{#snippet priceCell(pkg: FlatPackage, count: number)}
+	{@const was = optionWas(pkg, count)}
+	<span class="Option__price">
+		{#if was}<s class="Option__was">{was.was}</s>{' '}{/if}{formatPrice(optionPrice(pkg, count))}
+		{#if was}<span class="Option__off">−{was.off}%</span>{/if}
+	</span>
+{/snippet}
 
 <main class="Buy">
 	{#if data.checkoutOpen && selectedPackage}
@@ -570,9 +591,7 @@
 										>
 									{/each}
 								</span>
-								<span class="Option__price"
-									>{formatPrice(optionPrice(pkg, allStyles(pkg).length))}</span
-								>
+								{@render priceCell(pkg, allStyles(pkg).length)}
 							</button>
 
 							{#if pkg.essentials}
@@ -594,9 +613,7 @@
 											<span style={sampleStyle(pkg, id)}>{pkg.label} {styleName(pkg, id)}</span>
 										{/each}
 									</span>
-									<span class="Option__price"
-										>{formatPrice(optionPrice(pkg, essentials.length))}</span
-									>
+									{@render priceCell(pkg, essentials.length)}
 								</button>
 							{/if}
 
@@ -617,7 +634,7 @@
 												<span style={sampleStyle(pkg, id)}>{pkg.label} {styleName(pkg, id)}</span>
 											{/each}
 										</span>
-										<span class="Option__price">{formatPrice(optionPrice(pkg, 2))}</span>
+										{@render priceCell(pkg, 2)}
 									</button>
 								{/each}
 							{/if}
@@ -1251,6 +1268,17 @@
 	.Option__samples .is-soon,
 	.Option.is-soon {
 		opacity: 0.45;
+	}
+
+	.Option__was {
+		color: var(--mute) !important;
+		font-size: 13px;
+	}
+
+	.Option__off {
+		display: block;
+		font-size: 12px;
+		color: var(--mute) !important;
 	}
 
 	.Option__price {
