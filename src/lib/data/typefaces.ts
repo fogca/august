@@ -64,6 +64,9 @@ export interface Typeface {
 	 *  Tester and "Coming soon" — no weights or glyphs to show, and none are
 	 *  invented. */
 	placeholder?: boolean;
+	/** A placeholder that still lists its styles beside the description, each set
+	 *  in itself (Maxa, 2026-12-02 — as Humorist's page does). */
+	styleList?: boolean;
 	/** What kind of typeface it is, for the spec lines ("Classification:").
 	 *  Only what the foundry has said about it. */
 	category?: string;
@@ -833,6 +836,9 @@ export const TYPEFACES: Typeface[] = [
 		order: 3,
 		status: 'in-development',
 		placeholder: true,
+		// Its weight list beside the description, as Humorist's (2026-12-02, at the
+		// user's request — "HUMORISTページみたいにweight一覧を本文の横に").
+		styleList: true,
 		fontFamily: 'Maxica',
 		tagline: 'In development.',
 		// Concept text agreed 2026-11-09 (built like Unica's story, without

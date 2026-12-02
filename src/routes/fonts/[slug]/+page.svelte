@@ -198,7 +198,7 @@
 	// and notes) is set in this typeface at its "Regular" — 400 on most scales,
 	// 450 on Humorist's. The site's body weights (260/320) read thin in a
 	// typeface with a real weight axis (2026-11-05, at the user's request).
-	const regularWeight = $derived(tf.weights.find((w) => w.label === 'Regular')?.axisValue ?? 400);
+	const regularWeight = $derived(tf.weights.find((w) => /(^| )Regular$/.test(w.label))?.axisValue ?? 400);
 
 	// The gallery, left to right — the typeface's own list, else the default
 	// three (glyphs, then the video or the tagline, then the specimen).
@@ -245,7 +245,7 @@
 	<!-- Spec lines (two columns) and the description, under a rule -->
 	<section class="FontIntro" aria-label="About {tf.name}">
 		<div class="FontIntro__cols">
-			{#if !tf.placeholder}
+			{#if !tf.placeholder || tf.styleList}
 				<!-- Styles, each set in itself at its own weight (Kontrapunkt Type's
 				     "KP Duo Sans Light, Italic ..." list), top left; upright only. -->
 				<ul class="FontStyles" aria-label="Styles">

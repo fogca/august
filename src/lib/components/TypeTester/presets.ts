@@ -121,7 +121,8 @@ export const ANGO_WEIGHTS: WeightDef[] = [
 // 650's stem matches Unica77 / Helvetica Bold).
 export const MAXA_WEIGHTS: WeightDef[] = ANGO_WEIGHTS.map((w) => ({
 	...w,
-	label: ({ 650: 'Bold', 750: 'Black', 850: 'Super', 950: 'Ultra' } as Record<number, string>)[w.id] ?? w.label
+	// numbered, as the font names them (2026-12-02, "45 Regular, 95 Ultraみたいに")
+	label: `${w.name} ${({ 650: 'Bold', 750: 'Black', 850: 'Super', 950: 'Ultra' } as Record<number, string>)[w.id] ?? w.label}`
 }));
 
 // Gigi Sans (Quad Sans until 2026-11-26, Quaint Sans until 11-27): five weights (at the user's
