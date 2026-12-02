@@ -787,7 +787,7 @@
 		transform: translateX(-50%);
 		z-index: 1000;
 		padding: 8px 16px;
-		border-radius: 999px;
+		border-radius: 0;
 		background: #000;
 		color: #fff;
 		/* A hairline in the page's own light, so the pill still reads on a black

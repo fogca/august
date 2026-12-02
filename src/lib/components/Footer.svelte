@@ -340,7 +340,7 @@
 			align-items: center;
 			padding: 5px 14px;
 			border: 1px solid currentColor;
-			border-radius: 999px;
+			border-radius: 0;
 			font-size: 14px;
 			line-height: 1.3;
 			opacity: 1;

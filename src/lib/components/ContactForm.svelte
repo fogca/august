@@ -364,7 +364,7 @@
 		color: var(--field-fg);
 		background: transparent;
 		border: 1px solid var(--field-line);
-		border-radius: 999px;
+		border-radius: 0;
 		padding: 10px 22px;
 		cursor: pointer;
 		transition: opacity 0.15s ease;

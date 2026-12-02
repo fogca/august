@@ -287,7 +287,7 @@
 		color: var(--color-text-mute);
 		background: transparent;
 		border: var(--border-line);
-		border-radius: 999px;
+		border-radius: 0;
 		padding: 6px 16px;
 		cursor: pointer;
 		transition:

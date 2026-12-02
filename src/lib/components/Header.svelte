@@ -775,7 +775,7 @@
 		align-items: center;
 		padding: 5px 14px;
 		border: 1px solid var(--menu-ink);
-		border-radius: 999px;
+		border-radius: 0;
 		background: var(--menu-ground);
 		color: var(--menu-ink);
 		font-family: var(--font-ango), sans-serif;
