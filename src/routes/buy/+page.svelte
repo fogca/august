@@ -384,8 +384,7 @@
 
 				{#if tier !== null && isCustomQuote}
 					<p class="Buy__note">
-						Above 500 people, we make the license with you —
-						<a href={resolve('/contact')}>contact us</a>.
+						Let’s make a custom plan — please <a href={resolve('/contact')}>contact us</a>.
 					</p>
 				{:else if tier !== null}
 					<!-- 2 — The toppings, one compact list: name, volume at the right. -->
@@ -527,7 +526,7 @@
 				{#if tier === null}
 					<p class="Cart__hint">Choose your company size to see the prices.</p>
 				{:else if isCustomQuote}
-					<p class="Cart__hint">The license for more than 500 people is made with you.</p>
+					<p class="Cart__hint">Let’s make a custom plan — please contact us.</p>
 				{:else}
 					{#each orderPackages as pkg (pkg.id)}
 						{@const toCome = unavailableStyles(pkg)}

@@ -43,7 +43,7 @@ export const TIER_DEFS: TierDef[] = [
 	{ index: 4, name: 'Agency', label: 'Up to 50', maxHeadcount: 50, perStyleEur: 130 },
 	{ index: 5, name: 'Brand', label: 'Up to 100', maxHeadcount: 100, perStyleEur: 210 },
 	{ index: 6, name: 'Firm', label: 'Up to 500', maxHeadcount: 500, perStyleEur: 340 },
-	{ index: 7, name: 'Global', label: '500+', maxHeadcount: null, perStyleEur: null }
+	{ index: 7, name: 'Custom', label: '500+', maxHeadcount: null, perStyleEur: null }
 ];
 
 // Individual is the one tier scoped to desktop-only use (print, PDF, locally
