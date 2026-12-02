@@ -393,6 +393,15 @@
 						<h2 class="Block__title">Add to your license</h2>
 						<p class="Block__info">{scopeBlurb(tier, selectedPackage.licensing)}</p>
 						<ul class="List">
+							<!-- Desktop is the license itself: always in, nothing added. -->
+							<li class="Item" title="Installed on your computers — print, PDF, design work.">
+								<span class="Item__lead Item__lead--fixed">
+									<span class="Dot is-on" aria-hidden="true"></span>
+									<span class="Item__name">Desktop</span>
+								</span>
+								<span class="Item__volume">Included</span>
+								<span class="Item__price"></span>
+							</li>
 							{#if hasToppings}
 								{#each TOPPINGS as topping (topping.id)}
 									{@const on = uses[topping.id] !== undefined}
@@ -903,6 +912,10 @@
 		font-size: 15px;
 		text-align: left;
 		cursor: pointer;
+	}
+
+	.Item__lead--fixed {
+		cursor: default;
 	}
 
 	.Item__volume {
