@@ -116,6 +116,14 @@ export const ANGO_WEIGHTS: WeightDef[] = [
 	{ id: 950, name: '95', label: 'Black', axisValue: 950 }
 ];
 
+// Maxa: the same ten positions as Ango, its own names (2026-12-02, at the user's request —
+// "650 Semibold => Bold, 750 Bold => Black, 850 Extrabold => Super, 950 Black => Ultra";
+// 650's stem matches Unica77 / Helvetica Bold).
+export const MAXA_WEIGHTS: WeightDef[] = ANGO_WEIGHTS.map((w) => ({
+	...w,
+	label: ({ 650: 'Bold', 750: 'Black', 850: 'Super', 950: 'Ultra' } as Record<number, string>)[w.id] ?? w.label
+}));
+
 // Gigi Sans (Quad Sans until 2026-11-26, Quaint Sans until 11-27): five weights (at the user's
 // request, 2026-11-26 — "Thin Light Regular Bold Black"). Thin 100 and Black
 // 900 are drawn masters; since VF03 (11-27) the ones in between are all

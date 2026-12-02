@@ -19,6 +19,10 @@ export const MAXA_GLYPH_GROUPS: GlyphGroup[] = [
 	{ title: 'Arrows', chars: '←↑→↓↖↗↘↙' },
 	{ title: 'Mathematical Operators', chars: '−∞≈≠≤≥' },
 	{ title: 'Case-Sensitive Forms', chars: '()-[]{}¡«»¿–—‹›', feature: 'case' },
+	{ title: 'Stylistic Set 01', chars: 'R', feature: 'ss01' },
+	{ title: 'Stylistic Set 02', chars: 'yýÿ', feature: 'ss02' },
+	{ title: 'Stylistic Set 03', chars: 't', feature: 'ss03' },
+	{ title: 'Stylistic Set 04', chars: 't', feature: 'ss04' },
 	{ title: 'Tabular Figures', chars: '0123456789', feature: 'tnum' },
 ];
 
@@ -31,7 +35,7 @@ export const MAXA_METRICS: MetricLine[] = [
 	{ label: 'Descender', value: -200 }
 ];
 
-export const MAXA_FEATURES: string[] = ['Kerning', 'Mark Positioning', 'Case-Sensitive Forms', 'Tabular Figures'];
+export const MAXA_FEATURES: string[] = ['Kerning', 'Mark Positioning', 'Case-Sensitive Forms', 'Stylistic Set 01', 'Stylistic Set 02', 'Stylistic Set 03', 'Stylistic Set 04', 'Tabular Figures'];
 
 export const MAXA_LANGUAGES: string[] = [
 	'Afar',

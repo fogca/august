@@ -126,7 +126,7 @@ NAMES = {'kern': 'Kerning', 'mark': 'Mark Positioning', 'mkmk': 'Mark to Mark Po
          'ccmp': 'Glyph Composition', 'ss01': 'Stylistic Set 01', 'aalt': 'Access All Alternates',
          'case': 'Case-Sensitive Forms', 'tnum': 'Tabular Figures', 'liga': 'Standard Ligatures',
          'dlig': 'Discretionary Ligatures', 'calt': 'Contextual Alternates',
-         'ss03': 'Stylistic Set 03'}
+         'ss02': 'Stylistic Set 02', 'ss03': 'Stylistic Set 03', 'ss04': 'Stylistic Set 04'}
 features = [NAMES.get(t, t) for t in gpos + gsub]
 
 res = FontChecker(font_path).get_supported_languages(supportlevel='base', validity='verified')

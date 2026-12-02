@@ -2,7 +2,7 @@
 // Used by /fonts listing and /fonts/[slug] detail pages.
 
 import type { WeightDef, TesterLine } from '$lib/components/TypeTester/presets.js';
-import { WEIGHTS, ANGO_WEIGHTS, GODET_WEIGHTS } from '$lib/components/TypeTester/presets.js';
+import { WEIGHTS, ANGO_WEIGHTS, GODET_WEIGHTS, MAXA_WEIGHTS } from '$lib/components/TypeTester/presets.js';
 import type { GlyphGroup, MetricLine } from './humoristOverview.js';
 import {
 	HUMORIST_GLYPH_GROUPS,
@@ -862,16 +862,17 @@ export const TYPEFACES: Typeface[] = [
 		// all on the same line as Humorist's (2026-11-09, at the user's request
 		// — "Humoristのように同じサイズのweight違いを全て並べる"). AaBbCcDdEeFfGg is
 		// 8.64em in Black, so the rows start at 152px (97% of 1360px), not 160.
-		weights: ANGO_WEIGHTS,
+		weights: MAXA_WEIGHTS,
 		defaultTexts: ANGO_TESTER_TEXTS.alphabet,
 		testerRowSizeDesktop: 152,
 		testerLines: MAXICA_TESTER_LINES,
-		// Its ten named stops are Humorist's (Hair 50 … Regular 450 … Black 950).
-		weightMenu: ANGO_WEIGHTS,
+		// Its ten named stops sit where Humorist's do, named its own way (2026-12-02):
+		// 45 Regular … 65 Bold, 75 Black, 85 Super, 95 Ultra.
+		weightMenu: MAXA_WEIGHTS,
 		// The particulars, the Glyph Overview and the Information, as GODET
 		// Sans's (2026-12-02, at the user's request — "MaxaもGlyph Overviewと
 		// その下に詳細ーー対応言語やグリフ数なども記載して"). Measured from the
-		// shipped Maxica-VF39 (re-checked on VF40-VF43: unchanged): the 259 characters it maps (space aside; the
+		// shipped Maxica-VF39 (re-checked on VF40-VF44: unchanged): the 259 characters it maps (space aside; the
 		// build ships only glyphs that match in both masters, so every one
 		// changes with the weight axis). Languages: Hyperglot 0.7.3, base
 		// support, validity=verified, as Humorist's and GODET's.
