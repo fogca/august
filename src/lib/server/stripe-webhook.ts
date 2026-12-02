@@ -14,7 +14,10 @@
 // `checkout.session.async_payment_succeeded`; copy its signing secret into
 // STRIPE_WEBHOOK_SECRET (see .env.example).
 import Stripe from 'stripe';
-import { buildOrderNotice } from './order-notice';
+import { buildOrderNotice, type DeliveryInfo } from './order-notice';
+import { downloadUrl, ensureOrder } from './fulfilment/order';
+import { sendDownloadMail } from './fulfilment/mail';
+import type { FulfilmentStore } from './fulfilment/store';
 import { CONTACT_EMAIL } from '../data/site';
 
 const RESEND_ENDPOINT = 'https://api.resend.com/emails';
@@ -33,9 +36,10 @@ function reply(status: number, body: string): Response {
 async function sendOwnerNotice(
 	session: Stripe.Checkout.Session,
 	env: WebhookEnv,
-	dev: boolean
+	dev: boolean,
+	delivery: DeliveryInfo | null
 ): Promise<boolean> {
-	const notice = buildOrderNotice(session);
+	const notice = buildOrderNotice(session, delivery);
 
 	const apiKey = env.RESEND_API_KEY;
 	if (!apiKey) {
@@ -79,7 +83,7 @@ async function sendOwnerNotice(
 export async function handleStripeWebhook(
 	request: Request,
 	env: WebhookEnv,
-	options: { dev: boolean }
+	options: { dev: boolean; store?: FulfilmentStore | null }
 ): Promise<Response> {
 	const secretKey = env.STRIPE_SECRET_KEY;
 	const webhookSecret = env.STRIPE_WEBHOOK_SECRET;
@@ -121,7 +125,25 @@ export async function handleStripeWebhook(
 		// A delayed payment method completes the session before the money arrives;
 		// the later async_payment_succeeded event is the one that means "paid".
 		if (session.payment_status === 'paid') {
-			const sent = await sendOwnerNotice(session, env, options.dev);
+			// Automatic delivery, when there is a store: the buyer's download page,
+			// and an email to them the first time. Never fatal — the owner's notice
+			// below says what still has to be done by hand.
+			let delivery: DeliveryInfo | null = null;
+			if (options.store) {
+				try {
+					const ensured = await ensureOrder(session, options.store);
+					if (ensured) {
+						const origin = new URL(request.url).origin;
+						const emailed = ensured.created
+							? await sendDownloadMail(ensured.record, origin, env, options.dev)
+							: true;
+						delivery = { url: downloadUrl(origin, ensured.record.token), emailed };
+					}
+				} catch (err) {
+					console.error('[stripe-webhook] delivery record failed', err);
+				}
+			}
+			const sent = await sendOwnerNotice(session, env, options.dev, delivery);
 			// A non-2xx makes Stripe retry later, so a temporary Resend outage
 			// doesn't lose the notice.
 			if (!sent) return reply(500, 'Notice not sent');

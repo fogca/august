@@ -40,7 +40,7 @@
 	}
 </script>
 
-{#if open && !page.url.pathname.startsWith('/buy')}
+{#if open && !page.url.pathname.startsWith('/buy') && !page.url.pathname.startsWith('/download')}
 	<div class="Pop" role="dialog" aria-modal="true" aria-label="First purchase offer">
 		<div class="Pop__card">
 			<p class="Pop__big">30% off</p>

@@ -8,6 +8,8 @@ import { redirect } from '@sveltejs/kit';
 import Stripe from 'stripe';
 import { env } from '$env/dynamic/private';
 import { dev } from '$app/environment';
+import { getStore } from '$lib/server/fulfilment/store';
+import { downloadUrl, ensureOrder } from '$lib/server/fulfilment/order';
 import type { PageServerLoad } from './$types';
 
 export interface SuccessOrder {
@@ -21,13 +23,13 @@ export interface SuccessOrder {
 	clientName: string | null;
 }
 
-export const load: PageServerLoad = async ({ url }) => {
+export const load: PageServerLoad = async ({ url, platform }) => {
 	const sessionId = url.searchParams.get('session_id');
 	const secretKey = env.STRIPE_SECRET_KEY;
 
 	// Dev stub checkout redirects here without a session — render the generic page.
 	if (!sessionId || !secretKey) {
-		if (dev) return { order: null };
+		if (dev) return { order: null, download: null };
 		throw redirect(303, '/buy');
 	}
 
@@ -54,8 +56,7 @@ export const load: PageServerLoad = async ({ url }) => {
 	// The payment intent id (pi_…) is directly searchable in the Stripe dashboard,
 	// so it makes the best support-quotable reference. Session-id tail as fallback.
 	const pi = session.payment_intent;
-	const reference =
-		typeof pi === 'string' ? pi : (pi?.id ?? session.id.slice(-10));
+	const reference = typeof pi === 'string' ? pi : (pi?.id ?? session.id.slice(-10));
 
 	const order: SuccessOrder = {
 		reference,
@@ -70,7 +71,18 @@ export const load: PageServerLoad = async ({ url }) => {
 		clientName: session.metadata?.client_name || null
 	};
 
-	return { order };
+	// The download page, when delivery is automatic: made here too if the webhook
+	// hasn't got there first (the same session always gives the same page).
+	let download: string | null = null;
+	try {
+		const store = await getStore(platform, dev);
+		const ensured = store ? await ensureOrder(session, store) : null;
+		if (ensured) download = downloadUrl(url.origin, ensured.record.token);
+	} catch (err) {
+		console.error('Could not prepare the download page:', err);
+	}
+
+	return { order, download };
 };
 
 // t•••@example.com — recognizable to the owner, useless to a stranger.

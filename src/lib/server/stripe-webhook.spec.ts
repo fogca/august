@@ -1,6 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import Stripe from 'stripe';
 import { handleStripeWebhook, type WebhookEnv } from './stripe-webhook';
+import { encodeFulfilmentMeta } from './fulfilment/order';
+import { memoryStore } from './fulfilment/store';
 
 const WEBHOOK_SECRET = 'whsec_test_secret';
 const ENV: WebhookEnv = {
@@ -76,6 +78,32 @@ describe('handleStripeWebhook', () => {
 		const sent = JSON.parse(init.body);
 		expect(sent.to).toEqual(['hi@august.tf']);
 		expect(sent.subject).toContain('Studio X');
+	});
+
+	it('with a store: makes the download page once, emails the buyer once, and tells the owner', async () => {
+		const store = memoryStore();
+		const event = checkoutEvent('checkout.session.completed', {
+			metadata: {
+				licensee_name: 'Studio X',
+				fulfilment: encodeFulfilmentMeta({ p: { 'tf-godet-sans-complete': ['40'] }, web: false })
+			}
+		});
+		const run = async () =>
+			handleStripeWebhook(await signedRequest(event), ENV, { dev: false, store });
+
+		expect((await run()).status).toBe(200);
+		// The buyer's email, then the owner's notice.
+		expect(fetchMock).toHaveBeenCalledTimes(2);
+		const [buyer, owner] = fetchMock.mock.calls.map(([, init]) => JSON.parse(init.body));
+		expect(buyer.to).toEqual(['buyer@example.com']);
+		expect(buyer.text).toMatch(/https:\/\/example\.com\/download\/[\w-]+/);
+		expect(owner.text).toContain('Download:');
+		expect(owner.text).toContain('The buyer was emailed their download link.');
+
+		// Stripe retries: the same page, no second email to the buyer.
+		fetchMock.mockClear();
+		expect((await run()).status).toBe(200);
+		expect(fetchMock).toHaveBeenCalledTimes(1);
 	});
 
 	it('also notifies when a delayed payment method finally succeeds', async () => {

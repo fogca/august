@@ -39,7 +39,17 @@ function line(label: string, value: string | null | undefined): string | null {
 	return value ? `${label.padEnd(13)}${value}` : null;
 }
 
-export function buildOrderNotice(session: Stripe.Checkout.Session): OrderNotice {
+/** The automatic delivery, when the store is set up: the buyer's page and whether
+ *  the email to them went out. */
+export interface DeliveryInfo {
+	url: string;
+	emailed: boolean;
+}
+
+export function buildOrderNotice(
+	session: Stripe.Checkout.Session,
+	delivery?: DeliveryInfo | null
+): OrderNotice {
 	const currency = (session.currency ?? 'eur').toUpperCase();
 	const total = formatMoney(session.amount_total ?? 0, currency);
 	const tax = session.total_details?.amount_tax;
@@ -79,7 +89,8 @@ export function buildOrderNotice(session: Stripe.Checkout.Session): OrderNotice 
 		),
 		line('Invoice:', invoice),
 		line('Reference:', pi ?? session.id),
-		line('Dashboard:', dashboardUrl)
+		line('Dashboard:', dashboardUrl),
+		line('Download:', delivery?.url)
 	].filter((row): row is string => row !== null);
 
 	const text = [
@@ -87,7 +98,11 @@ export function buildOrderNotice(session: Stripe.Checkout.Session): OrderNotice 
 		'',
 		...rows,
 		'',
-		'To do: email the buyer their download link within 24 hours (Legal Notice).'
+		delivery
+			? delivery.emailed
+				? 'The buyer was emailed their download link.'
+				: 'To do: the email to the buyer did NOT go out — send them the download link above.'
+			: 'To do: email the buyer their download link within 24 hours (Legal Notice).'
 	].join('\n');
 
 	return { subject, text };

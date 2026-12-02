@@ -17,6 +17,7 @@ import {
 	orderProductName,
 	orderStylesSummary
 } from '$lib/server/checkout-order';
+import { encodeFulfilmentMeta } from '$lib/server/fulfilment/order';
 import { getPackage, getTierLabel, type TypefaceSlug } from '$lib/data/pricing';
 import {
 	checkoutFeatureParams,
@@ -122,6 +123,11 @@ export const actions: Actions = {
 					// What to actually deliver — the Sales Receipt's fulfilment record,
 					// not just a headcount tier, now that style count drives price.
 					selected_styles: orderStylesSummary(order).slice(0, 490),
+					// What to deliver, machine-readable: the download page is made from it.
+					fulfilment: encodeFulfilmentMeta({
+						p: Object.fromEntries(order.lines.map((l) => [l.pkg.id, l.styles])),
+						web: order.uses.some((u) => u.topping === 'web')
+					}),
 					// The licence's toppings, the domains its Web topping is registered for and
 					// the subcontractors the fonts are shared with — all part of the licence.
 					uses: describeUses(order.uses).slice(0, 490),

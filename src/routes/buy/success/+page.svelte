@@ -47,16 +47,24 @@
 			</dl>
 		{/if}
 
-		<p class="Success__body">
-			Thank you for purchasing Norma.
-			{#if order?.email}
-				Your fonts, EULA, and license certificate will be delivered to
-				<strong>{order.email}</strong> within 24 hours.
-			{:else}
-				Your fonts, EULA, and license certificate will be delivered by email within 24 hours.
-			{/if}
-			A Stripe receipt has been sent separately as immediate proof of purchase.
-		</p>
+		{#if data.download}
+			<p class="Success__body">
+				Thank you. Your fonts, the license and the EULA are ready — we have also emailed the link to
+				you.
+			</p>
+			<a class="Success__home" href={data.download}>Go to your download →</a>
+		{:else}
+			<p class="Success__body">
+				Thank you for purchasing Norma.
+				{#if order?.email}
+					Your fonts, EULA, and license certificate will be delivered to
+					<strong>{order.email}</strong> within 24 hours.
+				{:else}
+					Your fonts, EULA, and license certificate will be delivered by email within 24 hours.
+				{/if}
+				A Stripe receipt has been sent separately as immediate proof of purchase.
+			</p>
+		{/if}
 
 		<p class="Success__support">
 			Questions, or nothing arrived? <a href="/contact">Get in touch</a>{#if order}, quoting your
