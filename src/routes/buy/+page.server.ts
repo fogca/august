@@ -51,9 +51,13 @@ export const load: PageServerLoad = ({ url }) => {
 const PREVIEW_MESSAGE = 'This typeface is shown for review — checkout opens when the sale does.';
 
 export const actions: Actions = {
-	checkout: async ({ request, url }) => {
+	checkout: async ({ request, url, cookies }) => {
 		// ── Parse, validate and price the order (server-side) ──
-		const built = buildOrder(await request.formData());
+		const built = buildOrder(
+			await request.formData(),
+			undefined,
+			cookies.get('tf_first30') === '1'
+		);
 		if (!built.ok) return fail(built.status, { message: built.message });
 		const { order } = built;
 
@@ -70,7 +74,9 @@ export const actions: Actions = {
 			// local dev stub is allowed to skip Stripe.
 			if (!dev) {
 				console.error('STRIPE_SECRET_KEY missing in production — refusing checkout.');
-				return fail(503, { message: 'Checkout is temporarily unavailable. Please try again later.' });
+				return fail(503, {
+					message: 'Checkout is temporarily unavailable. Please try again later.'
+				});
 			}
 			console.warn('STRIPE_SECRET_KEY not set — dev stub, redirecting to success.');
 			throw redirect(303, '/buy/success');
@@ -98,7 +104,10 @@ export const actions: Actions = {
 							product_data: {
 								name: orderProductName(order),
 								description:
-									`Licenses: ${licensesSummary}${order.isStudent ? ' · Educational' : ''}`.slice(0, 900)
+									`Licenses: ${licensesSummary}${order.isStudent ? ' · Educational' : ''}`.slice(
+										0,
+										900
+									)
 							}
 						}
 					}

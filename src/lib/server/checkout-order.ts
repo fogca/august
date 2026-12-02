@@ -138,7 +138,8 @@ export function describeUses(uses: Use[]): string {
 
 export function buildOrder(
 	data: FormData,
-	catalogue: PackageDef[] = getFlatPackages()
+	catalogue: PackageDef[] = getFlatPackages(),
+	firstPurchase = false
 ): OrderResult {
 	const isStudent = data.get('educational') === '1';
 	// Not asked on the page for now (2026-12-02, the user's request); kept if sent.
@@ -251,7 +252,7 @@ export function buildOrder(
 
 	const pkgs = lines.map((l) => l.pkg);
 	const priced = computeOrder(
-		{ items, isStudent, packageDef: pkgs[0], packageDefs: pkgs },
+		{ items, isStudent, firstPurchase, packageDef: pkgs[0], packageDefs: pkgs },
 		subcontractors
 	);
 	if (priced.total <= 0) return refuse('Invalid order total.');

@@ -103,6 +103,9 @@
 	let domainDraft = $state('');
 	let domainError = $state('');
 	let eula = $state(false);
+	// Claimed from the first-visit popup (cookie, also read by the server).
+	let firstPurchase = $state(false);
+	onMount(() => (firstPurchase = document.cookie.includes('tf_first30=1')));
 
 	const isCustomQuote = $derived(tier !== null && getTierDef(tier)?.perStyleEur === null);
 	const usesList = $derived<Use[]>(
@@ -238,7 +241,7 @@
 		}
 		const pkgs = orderPackages.filter((pkg) => selectedOf(pkg).length > 0);
 		return computeOrder(
-			{ items, isStudent: false, packageDef: pkgs[0] ?? null, packageDefs: pkgs },
+			{ items, isStudent: false, firstPurchase, packageDef: pkgs[0] ?? null, packageDefs: pkgs },
 			subs
 		);
 	}

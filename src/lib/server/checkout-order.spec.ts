@@ -310,6 +310,16 @@ describe('buildOrder — app, game and book are toppings of their own', () => {
 	});
 });
 
+describe('buildOrder — first purchase', () => {
+	it('takes 30% off when claimed', () => {
+		// €200 → half off €100 → ×0.4 = €40 → −30% = €28.
+		expect(buildOrder(gamma(ALL_GAMMA), CATALOGUE, true)).toMatchObject({
+			ok: true,
+			order: { total: 28 }
+		});
+	});
+});
+
 describe('buildOrder — subcontractors', () => {
 	it('adds a share of the licence each, after its discounts', () => {
 		// Licence €200 → half off €100 → early access ×0.4 = €40; 2 × 10% of it is €8.

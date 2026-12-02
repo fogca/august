@@ -6,6 +6,7 @@
 	import PageTransition from '$lib/stock/PageTransition.svelte';
 	import Header from '$lib/components/Header.svelte';
 	import Footer from '$lib/components/Footer.svelte';
+	import FirstPurchasePopup from '$lib/components/FirstPurchasePopup.svelte';
 	import { initScroll, destroyScroll, getLenis, refreshTriggers } from '$lib/scroll';
 	import { lang } from '$lib/state/lang.svelte';
 	import { homeIntro } from '$lib/state/homeIntro.svelte';
@@ -93,6 +94,7 @@
 </svelte:head>
 
 <Header />
+<FirstPurchasePopup />
 
 <PageTransition
 	panelColor={panelColorFor}

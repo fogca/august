@@ -44,6 +44,8 @@ export interface CartItem {
 
 export interface CartState {
 	items: CartItem[];
+	// First-purchase offer (2026-12-02): claimed from the first-visit popup.
+	firstPurchase?: boolean;
 	isStudent: boolean;
 	// Selected packages info for display (supports multiple selections)
 	packageDef: PackageDef | null;
@@ -149,12 +151,13 @@ export function computeTotal(cart: CartState): {
 		});
 	}
 
-	// Early Bird: −30% on post-package subtotal
-	if (EARLY_BIRD_ACTIVE) {
+	// First purchase: −30% on post-package subtotal (the Early Bird rule, now
+	// claimed per order by the popup instead of a global toggle)
+	if (EARLY_BIRD_ACTIVE || cart.firstPurchase) {
 		const amount = Math.round((base - stageAmount) * EARLY_BIRD_RATE);
 		discounts.push({
 			id: 'early-bird',
-			label: labelFor(Math.round(EARLY_BIRD_RATE * 100), 'Early Bird'),
+			label: labelFor(Math.round(EARLY_BIRD_RATE * 100), 'First Purchase'),
 			rate: EARLY_BIRD_RATE,
 			amount
 		});

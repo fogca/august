@@ -211,7 +211,6 @@ export const TYPEFACE_PRICING: TypefacePricing[] = [
 				essentials: ['45', '55', '75'].flatMap((w) => [w, `${w}${ITALIC_SUFFIX}`]),
 				italic: true,
 				selectable: true,
-				stage: 'early',
 				licensing: 'toppings',
 				preview: true,
 				baseEur: 30
@@ -234,7 +233,6 @@ export const TYPEFACE_PRICING: TypefacePricing[] = [
 				essentials: ['45', '55', '75'],
 				italic: false,
 				selectable: true,
-				stage: 'early',
 				licensing: 'toppings',
 				preview: true,
 				baseEur: 30
@@ -258,7 +256,6 @@ export const TYPEFACE_PRICING: TypefacePricing[] = [
 				essentials: ['30', '40', '70'],
 				italic: false,
 				selectable: true,
-				stage: 'early',
 				licensing: 'toppings',
 				preview: true,
 				baseEur: 30
