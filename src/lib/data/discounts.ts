@@ -11,7 +11,7 @@
 // | Early Bird      | −30% | Package (on top)    |
 // | Educational     | −30% | Package (on top)    |
 
-import { packageStage, stageFactor, STAGE_LABELS, subLicenseEur } from './pricing';
+import { packageStage, roundTen, stageFactor, STAGE_LABELS, subLicenseEur } from './pricing';
 import type { PackageDef } from './pricing';
 
 export type DiscountId = 'early-bird' | 'educational' | 'early-access';
@@ -154,7 +154,7 @@ export function computeTotal(cart: CartState): {
 	// First purchase: −30% on post-package subtotal (the Early Bird rule, now
 	// claimed per order by the popup instead of a global toggle)
 	if (EARLY_BIRD_ACTIVE || cart.firstPurchase) {
-		const amount = Math.round((base - stageAmount) * EARLY_BIRD_RATE);
+		const amount = roundTen((base - stageAmount) * EARLY_BIRD_RATE);
 		discounts.push({
 			id: 'early-bird',
 			label: labelFor(Math.round(EARLY_BIRD_RATE * 100), 'First Purchase'),

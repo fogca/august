@@ -7,6 +7,11 @@ export type Price = number | null;
 
 // ── Formatting ───────────────────────────────────────────────────────────────
 
+/** Prices are kept to whole tens of euros (2026-12-02, the user's request). */
+export function roundTen(eur: number): number {
+	return Math.round(eur / 10) * 10;
+}
+
 export function formatPrice(price: Price): string {
 	if (price === null) return 'Contact';
 	return `€${price.toLocaleString('de-DE')}`;
@@ -29,20 +34,17 @@ export interface TierDef {
 	perStyleEur: number | null;
 }
 
-// Per-style rate curve: 30, 50, 80, 130, 210, 340 — each step is the sum of
-// the previous two (Fibonacci-style), given as three anchor points (30/50/80
-// for Individual/Team/Studio) and continued in that same rhythm for
-// Agency/Brand/Firm. Convex like the old multiplier curve was: small buyers
-// stay close to the Individual rate, large organisations carry the revenue.
-// Not a precise derivation — no real sales-mix data exists yet to calibrate
-// against; revisit once purchases accumulate.
+// Per-style rate curve (2026-12-02: ×1.5 of the earlier 30/50/80/130/210/340,
+// at the user's request, then settled on round tens: 45/75/120/195/315/510 →
+// 50/80/120/200/320/510). Every price shown or charged is also rounded to €10
+// (roundTen), so the rates need not be tidy multiples of one another.
 export const TIER_DEFS: TierDef[] = [
-	{ index: 1, name: 'Individual', label: '1 person', maxHeadcount: 1, perStyleEur: 30 },
-	{ index: 2, name: 'Team', label: 'Up to 5', maxHeadcount: 5, perStyleEur: 50 },
-	{ index: 3, name: 'Studio', label: 'Up to 10', maxHeadcount: 10, perStyleEur: 80 },
-	{ index: 4, name: 'Agency', label: 'Up to 50', maxHeadcount: 50, perStyleEur: 130 },
-	{ index: 5, name: 'Brand', label: 'Up to 100', maxHeadcount: 100, perStyleEur: 210 },
-	{ index: 6, name: 'Firm', label: 'Up to 500', maxHeadcount: 500, perStyleEur: 340 },
+	{ index: 1, name: 'Individual', label: '1 person', maxHeadcount: 1, perStyleEur: 50 },
+	{ index: 2, name: 'Team', label: 'Up to 5', maxHeadcount: 5, perStyleEur: 80 },
+	{ index: 3, name: 'Studio', label: 'Up to 10', maxHeadcount: 10, perStyleEur: 120 },
+	{ index: 4, name: 'Agency', label: 'Up to 50', maxHeadcount: 50, perStyleEur: 200 },
+	{ index: 5, name: 'Brand', label: 'Up to 100', maxHeadcount: 100, perStyleEur: 320 },
+	{ index: 6, name: 'Firm', label: 'Up to 500', maxHeadcount: 500, perStyleEur: 510 },
 	{ index: 7, name: 'Custom', label: '500+', maxHeadcount: null, perStyleEur: null }
 ];
 
@@ -429,7 +431,7 @@ export function usesRatio(uses: Use[]): number {
 /** Sharing the fonts with a subcontractor (a freelancer, a printer): a share of
  *  the licence's price for each — not a flat fee (2026-12-02, the user's
  *  request), so it follows the licensee's size and the package. */
-export const SUB_LICENSE_RATE = 0.1;
+export const SUB_LICENSE_RATE = 0.2;
 export const MAX_SUBCONTRACTORS = 5;
 export const SUB_OPTIONS = [1, 2, 3, 4, 5];
 
@@ -437,7 +439,7 @@ export const SUB_OPTIONS = [1, 2, 3, 4, 5];
  *  once its discounts are taken off (early access included, so a family still in
  *  development costs its subcontractors less too). */
 export function subLicenseEur(licenceEur: number, count: number): number {
-	return count > 0 ? Math.round(licenceEur * SUB_LICENSE_RATE * count) : 0;
+	return count > 0 ? roundTen(licenceEur * SUB_LICENSE_RATE * count) : 0;
 }
 
 /** How many website domains one Web topping can register. */
@@ -495,7 +497,7 @@ export function computeGrossEur(
 	const tier = getTierDef(tierIndex);
 	if (!tier || tier.perStyleEur === null || styleCount <= 0) return null;
 	const perStyle = pkg.licensing === 'toppings' ? 1 + usesRatio(uses) : 1;
-	return Math.round(tier.perStyleEur * perStyle * styleCount);
+	return roundTen(tier.perStyleEur * perStyle * styleCount);
 }
 
 // Final EUR — the gross price, reduced by whichever volume discount the
@@ -509,7 +511,7 @@ export function computeEur(
 	const gross = computeGrossEur(pkg, tierIndex, styleCount, uses);
 	if (gross === null) return null;
 	const rate = discountRateFor(pkg, styleCount);
-	return rate > 0 ? Math.round(gross * (1 - rate)) : gross;
+	return rate > 0 ? roundTen(gross * (1 - rate)) : gross;
 }
 
 export function getPrice(
