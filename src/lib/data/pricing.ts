@@ -332,7 +332,15 @@ export function isItalicStyle(style: string): boolean {
 // purchase page starts with none (2026-12-02, the user's flow: the licensee's
 // size first, then the toppings one by one); each is added from there.
 
-export type ToppingId = 'logo' | 'web' | 'social' | 'app' | 'game' | 'book' | 'broadcast';
+export type ToppingId =
+	| 'logo'
+	| 'web'
+	| 'social'
+	| 'youtube'
+	| 'app'
+	| 'game'
+	| 'book'
+	| 'broadcast';
 
 export interface ToppingOption {
 	id: string;
@@ -346,6 +354,10 @@ export interface ToppingDef {
 	label: string;
 	/** What it covers, in a line — the row's tooltip. */
 	blurb: string;
+	/** Priced once for the license (ratio × the size's rate), not on every style:
+	 *  a logo costs the same whether it's set in one weight or in all of them
+	 *  (2026-12-02, the user's request). The package discounts don't touch it. */
+	fixed?: boolean;
 	/** The volume it is bought at; a topping with several lists them in a select,
 	 *  one with a single option shows it as the row's note. */
 	options: ToppingOption[];
@@ -358,6 +370,7 @@ export const TOPPINGS: ToppingDef[] = [
 		id: 'logo',
 		label: 'Logo',
 		blurb: 'Your logo or wordmark, set in the font or drawn from it.',
+		fixed: true,
 		options: [
 			{ id: 'logo-1', label: '1 logo', ratio: 2 },
 			{ id: 'logo-3', label: 'Up to 3 logos', ratio: 4 }
@@ -367,13 +380,29 @@ export const TOPPINGS: ToppingDef[] = [
 		id: 'web',
 		label: 'Web',
 		blurb: 'Your own website(s), by web font, registered by domain.',
-		options: [{ id: 'web-100k', label: 'Up to 100K views / month', ratio: 0.3 }]
+		options: [
+			{ id: 'web-100k', label: 'Up to 100K views / month', ratio: 0.3 },
+			{ id: 'web-500k', label: 'Up to 500K views / month', ratio: 0.6 },
+			{ id: 'web-1m', label: 'Up to 1M views / month', ratio: 1 }
+		]
 	},
 	{
 		id: 'social',
 		label: 'Social',
 		blurb: 'Your social media posts and profiles.',
-		options: [{ id: 'social', label: 'Your accounts', ratio: 0.2 }]
+		options: [
+			{ id: 'social', label: 'Up to 3 accounts', ratio: 0.2 },
+			{ id: 'social-10', label: 'Up to 10 accounts', ratio: 0.4 }
+		]
+	},
+	{
+		id: 'youtube',
+		label: 'YouTube',
+		blurb: 'Your YouTube channel — thumbnails, titles and captions in your videos.',
+		options: [
+			{ id: 'youtube', label: '1 channel', ratio: 0.2 },
+			{ id: 'youtube-3', label: 'Up to 3 channels', ratio: 0.4 }
+		]
 	},
 	{
 		id: 'app',
@@ -419,13 +448,14 @@ export function getToppingOption(
 	return topping && option ? { topping, option } : undefined;
 }
 
-/** The toppings' ratios, summed (unknown ones count for nothing — the order
- *  check refuses them before a price is taken). */
-export function usesRatio(uses: Use[]): number {
-	return uses.reduce(
-		(sum, use) => sum + (getToppingOption(use.topping, use.option)?.option.ratio ?? 0),
-		0
-	);
+/** The ratios of the toppings that are priced on every style, or (with `fixed`)
+ *  of those priced once for the license; unknown ones count for nothing — the
+ *  order check refuses them before a price is taken. */
+export function usesRatio(uses: Use[], fixed = false): number {
+	return uses.reduce((sum, use) => {
+		const found = getToppingOption(use.topping, use.option);
+		return found && (found.topping.fixed === true) === fixed ? sum + found.option.ratio : sum;
+	}, 0);
 }
 
 /** Sharing the fonts with a subcontractor (a freelancer, a printer): a share of
@@ -520,6 +550,14 @@ function discountRateFor(pkg: PackageDef, styles: StyleSelection): number {
 	return Math.max(ladderRate(pkg, count), pairRate);
 }
 
+// The part of a price that doesn't follow the styles: the fixed toppings (the
+// logo), once for the license.
+function fixedEur(pkg: PackageDef, tierIndex: number, uses: Use[]): number {
+	const rate = getTierDef(tierIndex)?.perStyleEur;
+	if (!rate || pkg.licensing !== 'toppings') return 0;
+	return roundTen(rate * usesRatio(uses, true));
+}
+
 // Gross EUR for a given package × tier × selected styles (× the toppings, for a
 // package sold with them), before any volume discount — the "was" price shown
 // struck through when a discount applies. Returns null for the Global tier (no
@@ -534,11 +572,12 @@ export function computeGrossEur(
 	const styleCount = countOf(styles);
 	if (!tier || tier.perStyleEur === null || styleCount <= 0) return null;
 	const perStyle = pkg.licensing === 'toppings' ? 1 + usesRatio(uses) : 1;
-	return roundTen(tier.perStyleEur * perStyle * styleCount);
+	return roundTen(tier.perStyleEur * perStyle * styleCount) + fixedEur(pkg, tierIndex, uses);
 }
 
-// Final EUR — the gross price, reduced by whichever discount the selection
-// qualifies for (see discountRateFor).
+// Final EUR — the styles' gross price reduced by whichever discount the
+// selection qualifies for (see discountRateFor), plus the fixed toppings, which
+// no discount touches.
 export function computeEur(
 	pkg: PackageDef,
 	tierIndex: number,
@@ -547,8 +586,9 @@ export function computeEur(
 ): Price {
 	const gross = computeGrossEur(pkg, tierIndex, styles, uses);
 	if (gross === null) return null;
+	const fixed = fixedEur(pkg, tierIndex, uses);
 	const rate = discountRateFor(pkg, styles);
-	return rate > 0 ? roundTen(gross * (1 - rate)) : gross;
+	return rate > 0 ? roundTen((gross - fixed) * (1 - rate)) + fixed : gross;
 }
 
 export function getPrice(

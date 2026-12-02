@@ -221,10 +221,11 @@ describe('buildOrder — early access', () => {
 });
 
 describe('buildOrder — toppings', () => {
-	it('adds each topping’s ratio to every style, under the package and early discounts', () => {
-		// €50 × (1 + 2 + 0.3 + 0.2) × 4 = €700 → Complete 50% = €350 → early ×0.4 = €140.
+	it('adds each topping’s ratio to every style, the logo once, under the package and early discounts', () => {
+		// Styles: €80 × (1 + 0.3 + 0.2) × 4 = €480 → Complete 50% = €240; the logo is €160 on its own
+		// (2 × €80, whatever the styles) → €400 → early-access fixture ×0.4 = €160.
 		const result = buildOrder(gamma(ALL_GAMMA, withUses(PRESET_USES)), CATALOGUE);
-		expect(result).toMatchObject({ ok: true, order: { total: 224 } });
+		expect(result).toMatchObject({ ok: true, order: { total: 160 } });
 		if (result.ok) expect(result.order.descriptions.join(' | ')).toContain('Logo (1 logo)');
 	});
 
@@ -248,7 +249,7 @@ describe('buildOrder — toppings', () => {
 			CATALOGUE
 		);
 		// Alpha €70 + Gamma €140.
-		expect(result).toMatchObject({ ok: true, order: { total: 334 } });
+		expect(result).toMatchObject({ ok: true, order: { total: 270 } });
 	});
 
 	it('refuses toppings on an order with nothing sold with them', () => {
@@ -288,6 +289,37 @@ describe('buildOrder — toppings', () => {
 		const noWeb = gamma(ALL_GAMMA, withUses([PRESET_USES[0]]));
 		noWeb.append('web_domain', 'acme.com');
 		expect(buildOrder(noWeb, CATALOGUE)).toMatchObject({ ok: true, order: { webDomains: [] } });
+	});
+});
+
+describe('buildOrder — the logo is priced once, not on every style', () => {
+	it('costs the same on one style as on the whole family, outside the package discount', () => {
+		const logo = (option: string) => withUses([{ topping: 'logo', option }]);
+		const bare = (styles: string[]) => {
+			const r = buildOrder(gamma(styles), CATALOGUE);
+			return r.ok ? r.order.total : NaN;
+		};
+		const withLogo = (styles: string[], option = 'logo-1') => {
+			const r = buildOrder(gamma(styles, logo(option)), CATALOGUE);
+			return r.ok ? r.order.total : NaN;
+		};
+		// Team: 2 × €80 = €160 for one logo, 4 × €80 = €320 for up to three — the
+		// early-access fixture takes its ×0.4 off the lot.
+		expect(withLogo(['10']) - bare(['10'])).toBe(64);
+		expect(withLogo(ALL_GAMMA) - bare(ALL_GAMMA)).toBe(64);
+		expect(withLogo(ALL_GAMMA, 'logo-3') - bare(ALL_GAMMA)).toBe(128);
+	});
+
+	it('knows the volumes of Web, Social and YouTube', () => {
+		const uses = [
+			{ topping: 'web', option: 'web-1m' },
+			{ topping: 'social', option: 'social-10' },
+			{ topping: 'youtube', option: 'youtube-3' }
+		];
+		expect(buildOrder(gamma(['10'], withUses(uses)), CATALOGUE)).toMatchObject({ ok: true });
+		expect(
+			buildOrder(gamma(['10'], withUses([{ topping: 'web', option: 'web-9z' }])), CATALOGUE)
+		).toMatchObject({ ok: false });
 	});
 });
 

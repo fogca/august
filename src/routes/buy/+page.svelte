@@ -32,6 +32,7 @@
 		getFlatPackages,
 		getGrossPrice,
 		getPrice,
+		getTopping,
 		getTierDef,
 		isItalicStyle,
 		ITALIC_SUFFIX,
@@ -213,11 +214,15 @@
 
 	// ── Prices ─────────────────────────────────────────────────
 	const usesFor = (pkg: FlatPackage, list: Use[]) => (pkg.licensing === 'toppings' ? list : []);
+	/** The cart's rows are priced on the styles alone: a fixed topping (the logo)
+	 *  is one line of the license, not part of any style's price. */
+	const rowUsesFor = (pkg: FlatPackage) =>
+		usesFor(pkg, usesList).filter((u) => !getTopping(u.topping)?.fixed);
 
 	/** What these styles of `pkg` cost on their own, at the stage the family is at. */
 	function optionPrice(pkg: FlatPackage, styles: StyleSelection): number | null {
 		if (tier === null) return null;
-		const price = getPrice(pkg, tier, styles, usesFor(pkg, usesList));
+		const price = getPrice(pkg, tier, styles, rowUsesFor(pkg));
 		return price === null ? null : stagedPrice(pkg, price);
 	}
 
@@ -229,7 +234,7 @@
 		price: number | null
 	): { was: string; off: number } | null {
 		if (tier === null || price === null) return null;
-		const gross = getGrossPrice(pkg, tier, count, usesFor(pkg, usesList));
+		const gross = getGrossPrice(pkg, tier, count, rowUsesFor(pkg));
 		if (gross === null) return null;
 		const was = stagedPrice(pkg, gross);
 		if (was <= price) return null;
