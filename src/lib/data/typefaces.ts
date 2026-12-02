@@ -854,7 +854,7 @@ export const TYPEFACES: Typeface[] = [
 			"Maxa takes Helvetica's build — level terminals, firm curves, close spacing — and Maxima's measure: capitals that are wide or narrow as their roman ancestors were, and ascenders that rise above them, so capitals sit quietly in a line of text. " +
 			'At a glance it is as plain as any grotesque; its capitals keep a rhythm that grotesques usually give up. ' +
 			'That makes it useful where a neo-grotesque turns stiff: names, titles and wayfinding set in capitals; text full of capitals, such as German or lists of proper names; identities that run from a wordmark into body text in one typeface. ' +
-			'One weight axis runs from Hair for large display to Black for posters.',
+			'One weight axis runs from Hair for large display to Ultra for posters.',
 		descriptionFr:
 			'TF Maxa est une néo-grotesque née de deux réponses à une même question du milieu du XXe siècle. ' +
 			"En Suisse, l'Helvetica a rendu la grotesque ferme, dense et régulière. " +
