@@ -871,7 +871,7 @@ export const TYPEFACES: Typeface[] = [
 		// The particulars, the Glyph Overview and the Information, as GODET
 		// Sans's (2026-12-02, at the user's request — "MaxaもGlyph Overviewと
 		// その下に詳細ーー対応言語やグリフ数なども記載して"). Measured from the
-		// shipped Maxica-VF39 (re-checked on VF40 and VF41: unchanged): the 259 characters it maps (space aside; the
+		// shipped Maxica-VF39 (re-checked on VF40-VF42: unchanged): the 259 characters it maps (space aside; the
 		// build ships only glyphs that match in both masters, so every one
 		// changes with the weight axis). Languages: Hyperglot 0.7.3, base
 		// support, validity=verified, as Humorist's and GODET's.
