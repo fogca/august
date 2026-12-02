@@ -1098,12 +1098,13 @@
 	@media (min-width: 1060px) {
 		.Cart {
 			position: sticky;
-			top: var(--header-bar-h);
-			height: calc(100dvh - var(--header-bar-h) - var(--padding));
-			margin: 0 var(--padding) var(--padding) 0;
+			top: 0;
+			height: 100vh;
+			border-radius: 0;
+			margin: 0;
 			overflow-y: auto;
 			overscroll-behavior: contain;
-			padding: 28px 32px 40px;
+			padding: 80px 32px 40px;
 			box-sizing: border-box;
 		}
 	}
