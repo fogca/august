@@ -108,7 +108,10 @@
 		<div class="Masthead" aria-hidden="true"></div>
 	{/if}
 	{@render children()}
-	<Footer />
+	<!-- No Footer on the purchase page (2026-12-02, the user's request). -->
+	{#if page.url.pathname !== '/buy'}
+		<Footer />
+	{/if}
 </PageTransition>
 
 <style>
