@@ -639,14 +639,14 @@
 		padding: 0 var(--padding) clamp(56px, 8.4vh, 76px);
 	}
 
-	/* The rule, then the styles (top left, across the first two columns) and the
+	/* The styles (top left, across the first two columns) and the
 	   description with the spec lines under it (right), at 1 : 1 : 2
 	   (Kontrapunkt's own proportions). One column on a phone. */
 	.FontIntro__cols {
 		display: grid;
 		gap: 28px;
 		padding-top: 18px;
-		border-top: var(--border-line);
+		/* No rule between the title and the text (2026-12-02, at the user's request). */
 	}
 
 	@media (min-width: 768px) {
