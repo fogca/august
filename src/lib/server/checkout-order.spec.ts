@@ -176,20 +176,22 @@ describe('buildOrder — a tampered or incomplete form', () => {
 		});
 	});
 
-	it('refuses an empty order, an unknown kind, no licensee and no EULA', () => {
+	it('refuses an empty order, an unknown kind and no EULA', () => {
 		expect(buildOrder(form([]), CATALOGUE)).toMatchObject({ ok: false });
 		expect(
 			buildOrder(form([{ pkg: ALPHA.id, tier: TEAM, styles: ['10'], kind: 'free' }]), CATALOGUE)
 		).toMatchObject({ ok: false });
 		expect(
-			buildOrder(
-				form([{ pkg: ALPHA.id, tier: TEAM, styles: ['10'] }], { licensee_name: ' ' }),
-				CATALOGUE
-			)
-		).toMatchObject({ ok: false, message: expect.stringContaining('licensee') });
-		expect(
 			buildOrder(form([{ pkg: ALPHA.id, tier: TEAM, styles: ['10'] }], { eula: '' }), CATALOGUE)
 		).toMatchObject({ ok: false, message: expect.stringContaining('EULA') });
+	});
+
+	it('takes an order with no licensee: the page does not ask for one (2026-12-02)', () => {
+		const data = form([{ pkg: ALPHA.id, tier: TEAM, styles: ['10'] }], { licensee_name: ' ' });
+		expect(buildOrder(data, CATALOGUE)).toMatchObject({
+			ok: true,
+			order: { licenseeName: '', descriptions: [expect.not.stringContaining(' — Acme')] }
+		});
 	});
 
 	it('sends the Global tier to a custom quote, never to a price', () => {
@@ -289,13 +291,40 @@ describe('buildOrder — toppings', () => {
 	});
 });
 
-describe('buildOrder — subcontractors', () => {
-	it('adds a flat fee each, outside the early-access factor', () => {
-		// Licence €100 × 0.4 = €40, plus 2 × €50 untouched.
-		expect(buildOrder(gamma(ALL_GAMMA, { subcontractors: '2' }), CATALOGUE)).toMatchObject({
+describe('buildOrder — app, game and book are toppings of their own', () => {
+	it('prices each on its own ratio, not as one add-on', () => {
+		const all = [
+			{ topping: 'app', option: 'app' },
+			{ topping: 'game', option: 'game' },
+			{ topping: 'book', option: 'book' }
+		];
+		// €50 × (1 + 1 + 1 + 0.5) × 4 = €700 → half off €350 → ×0.4 = €140.
+		expect(buildOrder(gamma(ALL_GAMMA, withUses(all)), CATALOGUE)).toMatchObject({
 			ok: true,
 			order: { total: 140 }
 		});
+		// The book alone: €50 × 1.5 × 4 = €300 → €150 → €60.
+		expect(
+			buildOrder(gamma(ALL_GAMMA, withUses([{ topping: 'book', option: 'book' }])), CATALOGUE)
+		).toMatchObject({ ok: true, order: { total: 60 } });
+	});
+});
+
+describe('buildOrder — subcontractors', () => {
+	it('adds a share of the licence each, after its discounts', () => {
+		// Licence €200 → half off €100 → early access ×0.4 = €40; 2 × 10% of it is €8.
+		expect(buildOrder(gamma(ALL_GAMMA, { subcontractors: '2' }), CATALOGUE)).toMatchObject({
+			ok: true,
+			order: { total: 48 }
+		});
+	});
+
+	it('follows the licence: the same two cost more on a bigger one', () => {
+		const studio = form([{ pkg: GAMMA.id, tier: STUDIO, styles: ALL_GAMMA }], {
+			subcontractors: '2'
+		});
+		// €320 → €160 → ×0.4 = €64; plus 2 × 10% = €13 (12.8 rounded).
+		expect(buildOrder(studio, CATALOGUE)).toMatchObject({ ok: true, order: { total: 77 } });
 	});
 
 	it('refuses a negative, fractional or absurd count', () => {

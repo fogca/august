@@ -71,7 +71,7 @@ export function scopeBlurb(tierIndex: number, licensing: PackageDef['licensing']
 }
 
 export const TOPPING_SCOPE_BLURB =
-	'Ordinary design work — print, packaging, signage, presentations. Your logo, website, social media and add-ons are added to it.';
+	'Ordinary design work — print, packaging, signage, presentations. Add what else you use the fonts for.';
 
 export function getTierDef(tierIndex: number): TierDef | undefined {
 	return TIER_DEFS.find((t) => t.index === tierIndex);
@@ -329,11 +329,11 @@ export function isItalicStyle(style: string): boolean {
 // media and the add-ons are toppings on that licence: each adds its ratio of the
 // per-style rate to every style's price, so a style costs
 //     rate at the licensee's size × (1 + the toppings' ratios)
-// and the package discounts (Complete, half the set) apply to that whole. The
-// purchase page opens on a preset (LICENCE_PRESET) — what most licensees need —
-// and every topping can be taken off: the price only goes down from there.
+// and the package discounts (Complete, the Essentials) apply to that whole. The
+// purchase page starts with none (2026-12-02, the user's flow: the licensee's
+// size first, then the toppings one by one); each is added from there.
 
-export type ToppingId = 'logo' | 'web' | 'social' | 'app' | 'broadcast';
+export type ToppingId = 'logo' | 'web' | 'social' | 'app' | 'game' | 'book' | 'broadcast';
 
 export interface ToppingOption {
 	id: string;
@@ -345,22 +345,20 @@ export interface ToppingOption {
 export interface ToppingDef {
 	id: ToppingId;
 	label: string;
-	/** The question its row asks. */
-	question: string;
-	/** What it covers — the row's Info. */
+	/** What it covers, in a line — the row's tooltip. */
 	blurb: string;
-	/** A row of its own, or one of the add-ons listed together. */
-	group: 'main' | 'addon';
+	/** The volume it is bought at; a topping with several lists them in a select,
+	 *  one with a single option shows it as the row's note. */
 	options: ToppingOption[];
 }
 
+// One row each on the purchase page (2026-12-02, the user's request): the app,
+// the game and the book are no longer one add-on, each is priced for itself.
 export const TOPPINGS: ToppingDef[] = [
 	{
 		id: 'logo',
 		label: 'Logo',
-		question: 'Use the fonts in your logo',
 		blurb: 'Your logo or wordmark, set in the font or drawn from it.',
-		group: 'main',
 		options: [
 			{ id: 'logo-1', label: '1 logo', ratio: 2 },
 			{ id: 'logo-3', label: 'Up to 3 logos', ratio: 4 }
@@ -369,33 +367,37 @@ export const TOPPINGS: ToppingDef[] = [
 	{
 		id: 'web',
 		label: 'Web',
-		question: 'Embed the fonts on your website',
 		blurb: 'Your own website(s), by web font, registered by domain.',
-		group: 'main',
 		options: [{ id: 'web-100k', label: 'Up to 100K views / month', ratio: 0.3 }]
 	},
 	{
 		id: 'social',
 		label: 'Social',
-		question: 'Use the fonts on social media',
 		blurb: 'Your social media posts and profiles.',
-		group: 'main',
-		options: [{ id: 'social', label: 'Your social media accounts', ratio: 0.2 }]
+		options: [{ id: 'social', label: 'Your accounts', ratio: 0.2 }]
 	},
 	{
 		id: 'app',
 		label: 'App',
-		question: 'App, game, e-book or server',
-		blurb: 'Embedded in an app, a game, an e-book, or software that sets text on a server.',
-		group: 'addon',
-		options: [{ id: 'app', label: 'App / embedding', ratio: 1 }]
+		blurb: 'Embedded in an app, or in software that sets text on a server.',
+		options: [{ id: 'app', label: 'Apps and server software', ratio: 1 }]
+	},
+	{
+		id: 'game',
+		label: 'Game',
+		blurb: 'Embedded in a game.',
+		options: [{ id: 'game', label: 'Games', ratio: 1 }]
+	},
+	{
+		id: 'book',
+		label: 'Book',
+		blurb: 'Embedded in an e-book. Printed books are ordinary print work, already covered.',
+		options: [{ id: 'book', label: 'E-books', ratio: 0.5 }]
 	},
 	{
 		id: 'broadcast',
 		label: 'Broadcast',
-		question: 'Film, TV, streaming and advertising',
 		blurb: 'Film, television, streaming and paid advertising.',
-		group: 'addon',
 		options: [{ id: 'broadcast', label: 'Film, TV and advertising', ratio: 1.5 }]
 	}
 ];
@@ -427,11 +429,19 @@ export function usesRatio(uses: Use[]): number {
 	);
 }
 
-/** Sharing the fonts with a subcontractor (a freelancer, a printer): flat, per
- *  subcontractor, whatever the styles — the early-access factor leaves it alone. */
-export const SUB_LICENSE_EUR = 50;
+/** Sharing the fonts with a subcontractor (a freelancer, a printer): a share of
+ *  the licence's price for each — not a flat fee (2026-12-02, the user's
+ *  request), so it follows the licensee's size and the package. */
+export const SUB_LICENSE_RATE = 0.1;
 export const MAX_SUBCONTRACTORS = 5;
 export const SUB_OPTIONS = [1, 2, 3, 4, 5];
+
+/** What `count` subcontractors cost on a licence that comes to `licenceEur`
+ *  once its discounts are taken off (early access included, so a family still in
+ *  development costs its subcontractors less too). */
+export function subLicenseEur(licenceEur: number, count: number): number {
+	return count > 0 ? Math.round(licenceEur * SUB_LICENSE_RATE * count) : 0;
+}
 
 /** How many website domains one Web topping can register. */
 export const MAX_WEB_DOMAINS = 10;
@@ -448,18 +458,6 @@ export function normalizeDomain(input: string): string | null {
 		? host
 		: null;
 }
-
-/** Where the purchase page starts (2026-11-06, the user's preset): the Complete
- *  Collection, 5 people, one subcontractor, one logo, one website, social media. */
-export const LICENCE_PRESET: { tierIndex: number; uses: Use[]; subcontractors: number } = {
-	tierIndex: 2,
-	uses: [
-		{ topping: 'logo', option: 'logo-1' },
-		{ topping: 'web', option: 'web-100k' },
-		{ topping: 'social', option: 'social' }
-	],
-	subcontractors: 1
-};
 
 // ── Price calculation ────────────────────────────────────────────────────────
 //

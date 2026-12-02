@@ -5,9 +5,9 @@
 // is one licence — one licensee, one size — over one or more typefaces, each
 // with its own selected styles (2026-11-05). For a typeface sold with toppings
 // (2026-11-06) the licence also carries the licensee's uses beyond ordinary
-// design work (logo, web, social, add-ons), priced into every style, the
+// design work (logo, web, social, app, game, book …), priced into every style, the
 // website domains the Web topping is registered for, and the subcontractors the
-// fonts are shared with.
+// fonts are shared with (a share of the licence's price).
 // Pure function of the form data so it unit-tests without any network.
 import {
 	getFlatPackages,
@@ -20,12 +20,12 @@ import {
 	MAX_SUBCONTRACTORS,
 	MAX_WEB_DOMAINS,
 	normalizeDomain,
-	SUB_LICENSE_EUR,
+	SUB_LICENSE_RATE,
 	unavailableStyles,
 	type PackageDef,
 	type Use
 } from '$lib/data/pricing';
-import { computeTotal } from '$lib/data/discounts';
+import { computeOrder } from '$lib/data/discounts';
 import type { CartItem } from '$lib/data/discounts';
 
 const MAX_NAME_LENGTH = 200;
@@ -124,7 +124,7 @@ function parseDomains(values: string[]): string[] | null {
 function describeLine(line: OrderLine, tierIndex: number, licensee: string, several: boolean) {
 	const count = line.styles.length;
 	const base = `${getTierName(tierIndex)} (${getTierLabel(tierIndex)}) — ${count} style${count === 1 ? '' : 's'}`;
-	return `${several ? `${line.pkg.label} — ` : ''}${base} — ${licensee}`;
+	return `${several ? `${line.pkg.label} — ` : ''}${base}${licensee ? ` — ${licensee}` : ''}`;
 }
 
 /** The licence's toppings, for Stripe and the fulfilment record. */
@@ -141,9 +141,8 @@ export function buildOrder(
 	catalogue: PackageDef[] = getFlatPackages()
 ): OrderResult {
 	const isStudent = data.get('educational') === '1';
+	// Not asked on the page for now (2026-12-02, the user's request); kept if sent.
 	const licenseeName = clean(data.get('licensee_name'));
-	if (!licenseeName)
-		return refuse('Please enter the licensee — the company or person the licence is for.');
 	if (data.get('eula') !== '1') return refuse('Please accept the EULA to complete your purchase.');
 
 	const kinds = data.getAll('item_kind').map(String);
@@ -245,19 +244,22 @@ export function buildOrder(
 		return refuse(INVALID_LICENSE);
 	}
 	if (subcontractors > 0) {
-		const flat = subcontractors * SUB_LICENSE_EUR;
-		items.push({ kind: 'sub', tierIndex: null, basePrice: flat, grossPrice: flat, packageId: '' });
-		descriptions.push(`Subcontractors — ${subcontractors} × €${SUB_LICENSE_EUR}`);
+		descriptions.push(
+			`Subcontractors — ${subcontractors} × ${Math.round(SUB_LICENSE_RATE * 100)}% of the licence`
+		);
 	}
 
 	const pkgs = lines.map((l) => l.pkg);
-	const { total } = computeTotal({ items, isStudent, packageDef: pkgs[0], packageDefs: pkgs });
-	if (total <= 0) return refuse('Invalid order total.');
+	const priced = computeOrder(
+		{ items, isStudent, packageDef: pkgs[0], packageDefs: pkgs },
+		subcontractors
+	);
+	if (priced.total <= 0) return refuse('Invalid order total.');
 
 	return {
 		ok: true,
 		order: {
-			items,
+			items: priced.items,
 			lines,
 			uses,
 			webDomains,
@@ -266,7 +268,7 @@ export function buildOrder(
 			isStudent,
 			licenseeName,
 			tierIndex,
-			total
+			total: priced.total
 		}
 	};
 }

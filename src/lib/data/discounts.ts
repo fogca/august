@@ -11,7 +11,7 @@
 // | Early Bird      | −30% | Package (on top)    |
 // | Educational     | −30% | Package (on top)    |
 
-import { packageStage, stageFactor, STAGE_LABELS } from './pricing';
+import { packageStage, stageFactor, STAGE_LABELS, subLicenseEur } from './pricing';
 import type { PackageDef } from './pricing';
 
 export type DiscountId = 'early-bird' | 'educational' | 'early-access';
@@ -29,7 +29,8 @@ export const EDUCATIONAL_RATE = 0.3;
 
 // 'tier' = a typeface's licence at the buyer's company size (tierIndex set) —
 //   with its toppings (logo, web …) in the price, for a typeface sold with them.
-// 'sub' = a subcontractor licence: flat, no typeface (packageId '').
+// 'sub' = the subcontractor licences: a share of the licence's price, no typeface
+//   (packageId '') — see computeOrder.
 // (The flat-priced 'project' kind was retired 2026-11-06 — see TOPPINGS.)
 export type CartItemKind = 'tier' | 'sub';
 
@@ -162,4 +163,31 @@ export function computeTotal(cart: CartState): {
 	const totalDiscount = discounts.reduce((s, d) => s + d.amount, 0);
 	const total = Math.max(0, gross - totalDiscount);
 	return { subtotal: gross, discounts, total };
+}
+
+/**
+ * The whole order: the licence (computeTotal over the typefaces' items), plus
+ * the subcontractors, each a share of what the licence comes to after its
+ * discounts (2026-12-02, at the user's request — it was a flat fee). The sub item
+ * carries no package, so no discount is taken off it a second time.
+ *
+ * `items` comes back with the sub item added, for the page's rows and Stripe.
+ */
+export function computeOrder(
+	cart: CartState,
+	subcontractors: number
+): {
+	items: CartItem[];
+	subtotal: number;
+	discounts: AppliedDiscount[];
+	total: number;
+} {
+	const licence = computeTotal(cart);
+	if (cart.items.length === 0 || subcontractors <= 0) return { items: cart.items, ...licence };
+	const fee = subLicenseEur(licence.total, subcontractors);
+	const items: CartItem[] = [
+		...cart.items,
+		{ kind: 'sub', tierIndex: null, basePrice: fee, grossPrice: fee, packageId: '' }
+	];
+	return { items, ...computeTotal({ ...cart, items }) };
 }

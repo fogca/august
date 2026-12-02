@@ -10,7 +10,7 @@
 		formatPrice,
 		getTierName,
 		scopeBlurb,
-		SUB_LICENSE_EUR
+		SUB_LICENSE_RATE
 	} from '$lib/data/pricing';
 	import type { PackageDef } from '$lib/data/pricing';
 	import type { CartItem, AppliedDiscount } from '$lib/data/discounts';
@@ -200,10 +200,10 @@
 							<li class="CartSummary__package-row">
 								<span class="CartSummary__package-name">Subcontractors</span>
 								<span class="CartSummary__package-detail"
-									>{subcontractors} × {formatPrice(SUB_LICENSE_EUR)}</span
+									>{subcontractors} × {Math.round(SUB_LICENSE_RATE * 100)}%</span
 								>
 								<span class="CartSummary__licence-price"
-									>{formatPrice(subcontractors * SUB_LICENSE_EUR)}</span
+									>{formatPrice(items.find((i) => i.kind === 'sub')?.basePrice ?? 0)}</span
 								>
 							</li>
 						{/if}

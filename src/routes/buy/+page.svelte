@@ -1,23 +1,26 @@
 <script lang="ts">
 	// /buy — the license purchase page (rebuilt 2026-11-06, at the user's request,
-	// after Kontrapunkt Type's checkout and Rellence's cart).
+	// after Kontrapunkt Type's checkout and Rellence's cart; the license flow
+	// reworked 2026-12-02).
 	//
 	// Entry point is a typeface's own page: /buy?font=<TypefaceSlug>. PC is two
-	// columns: on the left, the license — 1 Licensee (name and size), 2 Sub,
-	// 3 Logo, 4 Web (with its domains), 5 Social, 6 Add-ons; on the right, the
-	// cart — each typeface's packages, pairs and single styles with their
-	// prices, the summary, the EULA and the checkout. SP stacks the two.
+	// columns: on the left, the license — the licensee's size, picked from a list
+	// (nothing else is shown until it is), then the toppings as one compact list:
+	// Logo, Web, Social, App, Game, Book, Broadcast and the subcontractors, each
+	// with its volume in a small select at the right; on the right, the cart —
+	// each typeface's packages, pairs and single styles with their prices, the
+	// summary, the EULA and the checkout. SP stacks the two.
 	//
-	// Nothing is gated: the page opens on a preset (LICENCE_PRESET — the
-	// Complete Collection, 5 people, one subcontractor, one logo, one website,
-	// social media) with its price already shown, and every choice only changes
-	// it from there; the licensee's name is asked for at checkout, not first.
+	// The licensee's name is not asked for now (the user's request). The cart's
+	// styles start on each typeface's Complete Collection, and every topping starts
+	// off: a license for ordinary design work, to which each use is added.
 	//
 	// Toppings (logo, web …) exist for a typeface sold with them (`licensing:
 	// 'toppings'`): each adds its ratio of the per-style rate to every style. A
 	// typeface sold bundled (Norma) already covers web and app, so its rows are
-	// left out. Every price shown is the one the server will charge: it
-	// recomputes the order from the same functions (see $lib/server/checkout-order).
+	// left out. The subcontractors are a share of the license's price, each, for
+	// either. Every price shown is the one the server will charge: it recomputes
+	// the order from the same functions (see $lib/server/checkout-order).
 
 	import { onMount } from 'svelte';
 	import { enhance } from '$app/forms';
@@ -32,7 +35,6 @@
 		getTierDef,
 		isItalicStyle,
 		ITALIC_SUFFIX,
-		LICENCE_PRESET,
 		MAX_WEB_DOMAINS,
 		normalizeDomain,
 		packageStage,
@@ -41,7 +43,7 @@
 		stagedPrice,
 		STAGE_LABELS,
 		COMPLETE_EXTRA,
-		SUB_LICENSE_EUR,
+		SUB_LICENSE_RATE,
 		SUB_OPTIONS,
 		TIER_DEFS,
 		TOPPINGS,
@@ -52,7 +54,7 @@
 	} from '$lib/data/pricing';
 	import { TYPEFACES as CATALOGUE, LEGACY_SLUGS, getTypeface } from '$lib/data/typefaces';
 	import type { CartItem } from '$lib/data/discounts';
-	import { computeTotal } from '$lib/data/discounts';
+	import { computeOrder } from '$lib/data/discounts';
 	import PageSection from '$lib/components/PageSection.svelte';
 	import type { ActionData, PageData } from './$types';
 
@@ -91,25 +93,22 @@
 	);
 	const hasToppings = $derived(orderPackages.some((p) => p.licensing === 'toppings'));
 
-	// ── The license (left) — starts on the preset ───────────────
-	let licenseeName = $state('');
-	let tier = $state(String(LICENCE_PRESET.tierIndex));
-	let uses = $state<Record<string, string>>(
-		Object.fromEntries(LICENCE_PRESET.uses.map((u) => [u.topping, u.option]))
-	);
-	let subcontractors = $state(LICENCE_PRESET.subcontractors);
+	// ── The license (left) — the size first, then the toppings ──────
+	// `tier` is null until the licensee picks a size: nothing else is shown, and
+	// nothing priced, before that.
+	let tier = $state<number | null>(null);
+	let uses = $state<Record<string, string>>({});
+	let subcontractors = $state(0);
 	let domains = $state<string[]>([]);
 	let domainDraft = $state('');
 	let domainError = $state('');
 	let eula = $state(false);
 
-	const tierIndex = $derived(Number(tier));
-	const isCustomQuote = $derived(getTierDef(tierIndex)?.perStyleEur === null);
+	const isCustomQuote = $derived(tier !== null && getTierDef(tier)?.perStyleEur === null);
 	const usesList = $derived<Use[]>(
 		Object.entries(uses).map(([topping, option]) => ({ topping, option }) as Use)
 	);
-	const MAIN_TOPPINGS = TOPPINGS.filter((t) => t.group === 'main');
-	const ADDONS = TOPPINGS.filter((t) => t.group === 'addon');
+	const SUB_PERCENT = Math.round(SUB_LICENSE_RATE * 100);
 
 	function toggleTopping(topping: ToppingDef) {
 		if (uses[topping.id]) delete uses[topping.id];
@@ -213,46 +212,39 @@
 
 	/** What `count` styles of `pkg` cost on their own, at the stage the family is at. */
 	function optionPrice(pkg: FlatPackage, count: number): number | null {
-		const price = getPrice(pkg, tierIndex, count, usesFor(pkg, usesList));
+		if (tier === null) return null;
+		const price = getPrice(pkg, tier, count, usesFor(pkg, usesList));
 		return price === null ? null : stagedPrice(pkg, price);
 	}
 
 	/** The whole order, priced, for a given set of toppings and subcontractors —
 	 *  the order itself, and what each row on the left adds to it. */
 	function priceOrder(list: Use[], subs: number) {
+		if (tier === null) return null;
 		const items: CartItem[] = [];
 		for (const pkg of orderPackages) {
 			const count = selectedOf(pkg).length;
 			if (count === 0) continue;
-			const price = getPrice(pkg, tierIndex, count, usesFor(pkg, list));
-			const gross = getGrossPrice(pkg, tierIndex, count, usesFor(pkg, list));
+			const price = getPrice(pkg, tier, count, usesFor(pkg, list));
+			const gross = getGrossPrice(pkg, tier, count, usesFor(pkg, list));
 			if (price === null || gross === null) return null;
 			items.push({
 				kind: 'tier',
-				tierIndex,
+				tierIndex: tier,
 				basePrice: price,
 				grossPrice: gross,
 				packageId: pkg.id
 			});
 		}
-		if (items.length > 0 && subs > 0) {
-			const flat = subs * SUB_LICENSE_EUR;
-			items.push({
-				kind: 'sub',
-				tierIndex: null,
-				basePrice: flat,
-				grossPrice: flat,
-				packageId: ''
-			});
-		}
 		const pkgs = orderPackages.filter((pkg) => selectedOf(pkg).length > 0);
-		return {
-			items,
-			...computeTotal({ items, isStudent: false, packageDef: pkgs[0] ?? null, packageDefs: pkgs })
-		};
+		return computeOrder(
+			{ items, isStudent: false, packageDef: pkgs[0] ?? null, packageDefs: pkgs },
+			subs
+		);
 	}
 
 	const order = $derived(priceOrder(usesList, subcontractors));
+	const subOn = $derived(subcontractors > 0);
 
 	/** What a row adds to the total: with it on, against without it. */
 	function rowDelta(id: string): number | null {
@@ -272,6 +264,8 @@
 		return a && b ? a.total - b.total : null;
 	}
 
+	const subDelta = $derived(rowDelta('sub'));
+
 	const lines = $derived(
 		orderPackages
 			.map((pkg) => ({ pkg, styles: selectedOf(pkg) }))
@@ -279,7 +273,7 @@
 	);
 	const usesJson = $derived(JSON.stringify(hasToppings ? usesList : []));
 	const sizeLabel = $derived(
-		tierIndex === 1 ? '1 person' : `${getTierDef(tierIndex)?.label ?? ''} people`
+		tier === null ? '' : tier === 1 ? '1 person' : `${getTierDef(tier)?.label ?? ''} people`
 	);
 
 	// A typeface shown for review on a deployment whose Stripe key is live: the
@@ -290,7 +284,6 @@
 	let submitting = $state(false);
 	const missing = $derived(
 		[
-			!licenseeName.trim() && 'Enter the licensee',
 			!eula && 'Accept the EULA',
 			lines.length === 0 && 'Choose at least one style',
 			isCustomQuote && 'Above 500 people, contact us for a quote'
@@ -335,24 +328,6 @@
 	{/if}
 </svelte:head>
 
-<!-- A left-hand row's label: its on/off dot, its name, and what it adds. -->
-{#snippet rowHead(id: string, label: string, on: boolean | null, toggle?: () => void)}
-	<div class="Row__label">
-		{#if on === null}
-			<span class="Row__name">{label}</span>
-		{:else}
-			<button type="button" class="Row__switch" aria-pressed={on} onclick={toggle}>
-				<span class="Dot" class:is-on={on} aria-hidden="true"></span>
-				<span class="Row__name">{label}</span>
-			</button>
-			{@const delta = rowDelta(id)}
-			{#if delta !== null && delta > 0}
-				<span class="Row__delta">{on ? '' : '+'}{formatPrice(delta)}</span>
-			{/if}
-		{/if}
-	</div>
-{/snippet}
-
 <main class="Buy">
 	{#if data.checkoutOpen && selectedPackage}
 		<div class="Buy__grid">
@@ -370,169 +345,166 @@
 					</p>
 				{/if}
 
-				<!-- 1 — Licensee -->
-				<section class="Row" aria-label="Licensee">
-					{@render rowHead('licensee', 'Licensee', null)}
-					<div class="Row__body">
-						<label class="Field">
-							<span class="Field__q">The company or person the license is for</span>
-							<input
-								class="Field__input"
-								type="text"
-								bind:value={licenseeName}
-								placeholder="Enter license holder"
-								autocomplete="organization"
-							/>
-						</label>
-						<label class="Field">
-							<span class="Field__q">How many people work for it?</span>
-							<span class="Field__row">
-								<select class="Field__input" bind:value={tier}>
-									{#each TIER_DEFS as t (t.index)}
-										<option value={String(t.index)}
-											>{t.index === 1 ? '1 person' : `${t.label} people`}</option
+				<!-- 1 — The size: picked from a list; nothing else shows until it is. -->
+				<section class="Block" aria-label="Company size">
+					<h2 class="Block__title">How many people work for your company?</h2>
+					<p class="Block__info">
+						The size of the whole licensing company, not only the people who use the fonts.
+					</p>
+					<ul class="List" role="radiogroup" aria-label="Company size">
+						{#each TIER_DEFS as t (t.index)}
+							{@const on = tier === t.index}
+							<li>
+								<button
+									type="button"
+									class="Item Item--pick"
+									role="radio"
+									aria-checked={on}
+									onclick={() => (tier = t.index)}
+								>
+									<span class="Item__lead">
+										<span class="Dot" class:is-on={on} aria-hidden="true"></span>
+										<span class="Item__name">{t.name}</span>
+									</span>
+									<span class="Item__volume"
+										>{t.index === 7
+											? 'Over 500 people'
+											: t.index === 1
+												? '1 person'
+												: `${t.label} people`}</span
+									>
+								</button>
+							</li>
+						{/each}
+					</ul>
+				</section>
+
+				{#if tier !== null && isCustomQuote}
+					<p class="Buy__note">
+						Above 500 people, we make the license with you —
+						<a href={resolve('/contact')}>contact us</a>.
+					</p>
+				{:else if tier !== null}
+					<!-- 2 — The toppings, one compact list: name, volume at the right. -->
+					<section class="Block" aria-label="Add to your license">
+						<h2 class="Block__title">Add to your license</h2>
+						<p class="Block__info">{scopeBlurb(tier, selectedPackage.licensing)}</p>
+						<ul class="List">
+							{#if hasToppings}
+								{#each TOPPINGS as topping (topping.id)}
+									{@const on = uses[topping.id] !== undefined}
+									{@const delta = rowDelta(topping.id)}
+									<li class="Item" class:is-off={!on} title={topping.blurb}>
+										<button
+											type="button"
+											class="Item__lead"
+											aria-pressed={on}
+											onclick={() => toggleTopping(topping)}
 										>
-									{/each}
-								</select>
-							</span>
-						</label>
-						<p class="Row__info">
-							The size of the whole licensing company, not only the people who use the fonts.
-							{scopeBlurb(tierIndex, selectedPackage.licensing)}
-						</p>
-						{#if isCustomQuote}
-							<p class="Row__info">
-								Above 500 people, we make the license with you —
-								<a href={resolve('/contact')}>contact us</a>.
-							</p>
-						{/if}
-					</div>
-				</section>
-
-				<!-- 2 — Sub -->
-				<section class="Row" class:is-off={subcontractors === 0} aria-label="Subcontractors">
-					{@render rowHead(
-						'sub',
-						'Sub',
-						subcontractors > 0,
-						() => (subcontractors = subcontractors > 0 ? 0 : 1)
-					)}
-					<div class="Row__body">
-						<span class="Field__q">Share the fonts with subcontractors</span>
-						<span class="Field__row">
-							<select
-								class="Field__input"
-								value={String(subcontractors)}
-								onchange={(e) => (subcontractors = Number(e.currentTarget.value))}
-							>
-								<option value="0">No subcontractor</option>
-								{#each SUB_OPTIONS as n (n)}
-									<option value={String(n)}>{n} subcontractor{n === 1 ? '' : 's'}</option>
+											<span class="Dot" class:is-on={on} aria-hidden="true"></span>
+											<span class="Item__name">{topping.label}</span>
+										</button>
+										<span class="Item__volume">
+											{#if on && topping.options.length > 1}
+												<select
+													class="Mini"
+													aria-label="{topping.label} volume"
+													bind:value={uses[topping.id]}
+												>
+													{#each topping.options as option (option.id)}
+														<option value={option.id}>{option.label}</option>
+													{/each}
+												</select>
+											{:else}
+												{topping.options[0].label}
+											{/if}
+										</span>
+										<span class="Item__price"
+											>{delta !== null && delta > 0 ? `+${formatPrice(delta)}` : ''}</span
+										>
+									</li>
+									{#if topping.id === 'web' && on}
+										<!-- The Web license's domains -->
+										<li class="Domains">
+											<span class="Field__row">
+												<input
+													class="Field__input"
+													type="text"
+													inputmode="url"
+													placeholder="Register your website — https://"
+													aria-label="Register your website"
+													bind:value={domainDraft}
+													onkeydown={(e) => {
+														if (e.key === 'Enter') {
+															e.preventDefault();
+															addDomain();
+														}
+													}}
+												/>
+												<button type="button" class="Field__add" onclick={addDomain}>Add</button>
+											</span>
+											{#if domainError}<p class="Info Info--error">{domainError}</p>{/if}
+											{#if domains.length > 0}
+												<ul class="Domains__list">
+													{#each domains as host (host)}
+														<li>
+															{host}
+															<button
+																type="button"
+																aria-label="Remove {host}"
+																onclick={() => (domains = domains.filter((d) => d !== host))}
+																>×</button
+															>
+														</li>
+													{/each}
+												</ul>
+											{:else}
+												<p class="Info">You can also register it later.</p>
+											{/if}
+										</li>
+									{/if}
 								{/each}
-							</select>
-						</span>
-						<p class="Row__info">
-							A freelancer or a printer may use the fonts to produce your work —
-							{formatPrice(SUB_LICENSE_EUR)} each, for any styles.
-						</p>
-					</div>
-				</section>
+							{/if}
 
-				{#if hasToppings}
-					<!-- 3–5 — Logo, Web, Social -->
-					{#each MAIN_TOPPINGS as topping (topping.id)}
-						{@const on = uses[topping.id] !== undefined}
-						<section class="Row" class:is-off={!on} aria-label={topping.label}>
-							{@render rowHead(topping.id, topping.label, on, () => toggleTopping(topping))}
-							<div class="Row__body">
-								<span class="Field__q">{topping.question}</span>
-								<span class="Field__row">
-									{#if on}
-										<select class="Field__input" bind:value={uses[topping.id]}>
-											{#each topping.options as option (option.id)}
-												<option value={option.id}>{option.label}</option>
+							<!-- Sub — each subcontractor is a share of the license's price. -->
+							<li
+								class="Item"
+								class:is-off={!subOn}
+								title="A freelancer or a printer who uses the fonts to produce your work."
+							>
+								<button
+									type="button"
+									class="Item__lead"
+									aria-pressed={subOn}
+									onclick={() => (subcontractors = subOn ? 0 : 1)}
+								>
+									<span class="Dot" class:is-on={subOn} aria-hidden="true"></span>
+									<span class="Item__name">Sub</span>
+								</button>
+								<span class="Item__volume">
+									{#if subOn}
+										<select
+											class="Mini"
+											aria-label="Subcontractors"
+											value={String(subcontractors)}
+											onchange={(e) => (subcontractors = Number(e.currentTarget.value))}
+										>
+											{#each SUB_OPTIONS as n (n)}
+												<option value={String(n)}
+													>{n} subcontractor{n === 1 ? '' : 's'} · +{n * SUB_PERCENT}%</option
+												>
 											{/each}
 										</select>
 									{:else}
-										<button
-											type="button"
-											class="Field__input Field__off"
-											onclick={() => toggleTopping(topping)}>Not included — add</button
-										>
+										+{SUB_PERCENT}% each
 									{/if}
 								</span>
-								<p class="Row__info">{topping.blurb}</p>
-								{#if topping.id === 'web' && on}
-									<!-- 4 — the Web license's domains -->
-									<div class="Domains">
-										<span class="Field__q">Register your website</span>
-										<span class="Field__row">
-											<input
-												class="Field__input"
-												type="text"
-												inputmode="url"
-												placeholder="https://"
-												bind:value={domainDraft}
-												onkeydown={(e) => {
-													if (e.key === 'Enter') {
-														e.preventDefault();
-														addDomain();
-													}
-												}}
-											/>
-											<button type="button" class="Field__add" onclick={addDomain}>Add</button>
-										</span>
-										{#if domainError}<p class="Row__info Row__info--error">{domainError}</p>{/if}
-										{#if domains.length > 0}
-											<ul class="Domains__list">
-												{#each domains as host (host)}
-													<li>
-														{host}
-														<button
-															type="button"
-															aria-label="Remove {host}"
-															onclick={() => (domains = domains.filter((d) => d !== host))}
-															>×</button
-														>
-													</li>
-												{/each}
-											</ul>
-										{:else}
-											<p class="Row__info">You can also register it later.</p>
-										{/if}
-									</div>
-								{/if}
-							</div>
-						</section>
-					{/each}
-
-					<!-- 6 — Add-ons -->
-					<section class="Row" aria-label="Add-ons">
-						<div class="Row__label"><span class="Row__name">Add-on</span></div>
-						<div class="Row__body">
-							{#each ADDONS as topping (topping.id)}
-								{@const on = uses[topping.id] !== undefined}
-								{@const delta = rowDelta(topping.id)}
-								<button
-									type="button"
-									class="Addon"
-									aria-pressed={on}
-									onclick={() => toggleTopping(topping)}
+								<span class="Item__price"
+									>{subDelta !== null && subDelta > 0 ? `+${formatPrice(subDelta)}` : ''}</span
 								>
-									<span class="Dot" class:is-on={on} aria-hidden="true"></span>
-									<span class="Addon__text">
-										<span class="Addon__name">{topping.question}</span>
-										<span class="Addon__blurb">{topping.blurb}</span>
-									</span>
-									{#if delta !== null && delta > 0}
-										<span class="Row__delta">{on ? '' : '+'}{formatPrice(delta)}</span>
-									{/if}
-								</button>
-							{/each}
-						</div>
+							</li>
+						</ul>
 					</section>
-				{:else}
-					<p class="Buy__note">{scopeBlurb(tierIndex, selectedPackage.licensing)}</p>
 				{/if}
 			</div>
 
@@ -540,243 +512,249 @@
 			<aside class="Cart" aria-label="Cart" data-lenis-prevent={isWide ? '' : undefined}>
 				<h2 class="Cart__title">Cart</h2>
 
-				{#each orderPackages as pkg (pkg.id)}
-					{@const toCome = unavailableStyles(pkg)}
-					{@const pairs = pairsOf(pkg)}
-					<section class="Face" aria-label={pkg.label}>
-						<header class="Face__head">
-							<span class="Face__pill">{pkg.label}</span>
-							{#if pkg.id !== selectedPackage.id}
-								<button type="button" class="Face__remove" onclick={() => removeTypeface(pkg)}
-									>Remove</button
-								>
-							{/if}
-						</header>
-						{#if stageFactor(pkg) < 1}
-							<p class="Face__stage">
-								{STAGE_LABELS[packageStage(pkg)]}{pkg.version ? ` v${pkg.version}` : ''} — not finished
-								yet, so it costs less; the price rises as it is completed, and every update is yours.
-							</p>
-						{/if}
-
-						<h3 class="Face__group">Packages</h3>
-						<button
-							type="button"
-							class="Option"
-							class:is-on={isComplete(pkg)}
-							aria-pressed={isComplete(pkg)}
-							onclick={() => chooseComplete(pkg)}
-						>
-							<span class="Dot" class:is-on={isComplete(pkg)} aria-hidden="true"></span>
-							<span class="Option__name"
-								>Complete Family<span class="Option__sub"
-									>{allStyles(pkg).length} styles{toCome.length > 0
-										? `, ${toCome.length} still to come`
-										: ''} · {COMPLETE_EXTRA}</span
-								></span
-							>
-							<span class="Option__samples">
-								{#each allStyles(pkg) as id (id)}
-									<span style={sampleStyle(pkg, id)} class:is-soon={toCome.includes(id)}
-										>{pkg.label} {styleName(pkg, id)}</span
+				{#if tier === null}
+					<p class="Cart__hint">Choose your company size to see the prices.</p>
+				{:else if isCustomQuote}
+					<p class="Cart__hint">The license for more than 500 people is made with you.</p>
+				{:else}
+					{#each orderPackages as pkg (pkg.id)}
+						{@const toCome = unavailableStyles(pkg)}
+						{@const pairs = pairsOf(pkg)}
+						<section class="Face" aria-label={pkg.label}>
+							<header class="Face__head">
+								<span class="Face__pill">{pkg.label}</span>
+								{#if pkg.id !== selectedPackage.id}
+									<button type="button" class="Face__remove" onclick={() => removeTypeface(pkg)}
+										>Remove</button
 									>
-								{/each}
-							</span>
-							<span class="Option__price"
-								>{formatPrice(optionPrice(pkg, allStyles(pkg).length))}</span
-							>
-						</button>
+								{/if}
+							</header>
+							{#if stageFactor(pkg) < 1}
+								<p class="Face__stage">
+									{STAGE_LABELS[packageStage(pkg)]}{pkg.version ? ` v${pkg.version}` : ''} — not finished
+									yet, so it costs less; the price rises as it is completed, and every update is yours.
+								</p>
+							{/if}
 
-						{#if pkg.essentials}
-							{@const essentials = pkg.essentials}
+							<h3 class="Face__group">Packages</h3>
 							<button
 								type="button"
 								class="Option"
-								class:is-on={isChosen(pkg, essentials)}
-								aria-pressed={isChosen(pkg, essentials)}
-								onclick={() => choose(pkg, essentials)}
+								class:is-on={isComplete(pkg)}
+								aria-pressed={isComplete(pkg)}
+								onclick={() => chooseComplete(pkg)}
 							>
-								<span class="Dot" class:is-on={isChosen(pkg, essentials)} aria-hidden="true"></span>
+								<span class="Dot" class:is-on={isComplete(pkg)} aria-hidden="true"></span>
 								<span class="Option__name"
-									>Essentials<span class="Option__sub">{essentials.length} styles</span></span
+									>Complete Family<span class="Option__sub"
+										>{allStyles(pkg).length} styles{toCome.length > 0
+											? `, ${toCome.length} still to come`
+											: ''} · {COMPLETE_EXTRA}</span
+									></span
 								>
 								<span class="Option__samples">
-									{#each essentials as id (id)}
-										<span style={sampleStyle(pkg, id)}>{pkg.label} {styleName(pkg, id)}</span>
+									{#each allStyles(pkg) as id (id)}
+										<span style={sampleStyle(pkg, id)} class:is-soon={toCome.includes(id)}
+											>{pkg.label} {styleName(pkg, id)}</span
+										>
 									{/each}
 								</span>
-								<span class="Option__price">{formatPrice(optionPrice(pkg, essentials.length))}</span>
+								<span class="Option__price"
+									>{formatPrice(optionPrice(pkg, allStyles(pkg).length))}</span
+								>
 							</button>
-						{/if}
 
-						{#if pairs.length > 0}
-							<h3 class="Face__group">Pairs</h3>
-							{#each pairs as pair (pair[0])}
+							{#if pkg.essentials}
+								{@const essentials = pkg.essentials}
 								<button
 									type="button"
 									class="Option"
-									class:is-on={isChosen(pkg, pair)}
-									aria-pressed={isChosen(pkg, pair)}
-									onclick={() => choose(pkg, pair)}
+									class:is-on={isChosen(pkg, essentials)}
+									aria-pressed={isChosen(pkg, essentials)}
+									onclick={() => choose(pkg, essentials)}
 								>
-									<span class="Dot" class:is-on={isChosen(pkg, pair)} aria-hidden="true"></span>
-									<span class="Option__name">{styleName(pkg, pair[0])} + Italic</span>
+									<span class="Dot" class:is-on={isChosen(pkg, essentials)} aria-hidden="true"
+									></span>
+									<span class="Option__name"
+										>Essentials<span class="Option__sub">{essentials.length} styles</span></span
+									>
 									<span class="Option__samples">
-										{#each pair as id (id)}
+										{#each essentials as id (id)}
 											<span style={sampleStyle(pkg, id)}>{pkg.label} {styleName(pkg, id)}</span>
 										{/each}
 									</span>
-									<span class="Option__price">{formatPrice(optionPrice(pkg, 2))}</span>
+									<span class="Option__price"
+										>{formatPrice(optionPrice(pkg, essentials.length))}</span
+									>
+								</button>
+							{/if}
+
+							{#if pairs.length > 0}
+								<h3 class="Face__group">Pairs</h3>
+								{#each pairs as pair (pair[0])}
+									<button
+										type="button"
+										class="Option"
+										class:is-on={isChosen(pkg, pair)}
+										aria-pressed={isChosen(pkg, pair)}
+										onclick={() => choose(pkg, pair)}
+									>
+										<span class="Dot" class:is-on={isChosen(pkg, pair)} aria-hidden="true"></span>
+										<span class="Option__name">{styleName(pkg, pair[0])} + Italic</span>
+										<span class="Option__samples">
+											{#each pair as id (id)}
+												<span style={sampleStyle(pkg, id)}>{pkg.label} {styleName(pkg, id)}</span>
+											{/each}
+										</span>
+										<span class="Option__price">{formatPrice(optionPrice(pkg, 2))}</span>
+									</button>
+								{/each}
+							{/if}
+
+							<h3 class="Face__group">Single Styles</h3>
+							{#each allStyles(pkg) as id (id)}
+								{@const soon = toCome.includes(id)}
+								<button
+									type="button"
+									class="Option"
+									class:is-on={isChosen(pkg, [id])}
+									class:is-soon={soon}
+									aria-pressed={isChosen(pkg, [id])}
+									disabled={soon}
+									onclick={() => choose(pkg, [id])}
+								>
+									<span class="Dot" class:is-on={isChosen(pkg, [id])} aria-hidden="true"></span>
+									<span class="Option__name">{styleName(pkg, id)}</span>
+									<span class="Option__samples"
+										><span style={sampleStyle(pkg, id)}>{pkg.label} {styleName(pkg, id)}</span
+										></span
+									>
+									<span class="Option__price"
+										>{soon ? 'With Complete' : formatPrice(optionPrice(pkg, 1))}</span
+									>
 								</button>
 							{/each}
+						</section>
+					{/each}
+
+					{#if addablePackages.some((p) => !addedIds.includes(p.id)) || upcomingTypefaces.length > 0}
+						<section class="More" aria-label="Add another typeface">
+							<h3 class="Face__group">Add another typeface</h3>
+							<ul>
+								{#each addablePackages.filter((p) => !addedIds.includes(p.id)) as pkg (pkg.id)}
+									<li>
+										<span>{pkg.label}</span>
+										<button type="button" class="More__add" onclick={() => addTypeface(pkg)}
+											>Add</button
+										>
+									</li>
+								{/each}
+								{#each upcomingTypefaces as tf (tf.slug)}
+									<li class="is-soon"><span>{tf.name}</span><span>Coming soon</span></li>
+								{/each}
+							</ul>
+						</section>
+					{/if}
+
+					<!-- Totals and checkout -->
+					<section class="Total" aria-live="polite">
+						{#if order && order.items.length > 0}
+							<div class="Total__row">
+								<span>Subtotal</span><span>{formatPrice(order.subtotal)}</span>
+							</div>
+							{#each order.discounts as d (d.id + d.label)}
+								<div class="Total__row Total__row--mute">
+									<span>{d.label}</span><span>−{formatPrice(d.amount)}</span>
+								</div>
+							{/each}
 						{/if}
 
-						<h3 class="Face__group">Single Styles</h3>
-						{#each allStyles(pkg) as id (id)}
-							{@const soon = toCome.includes(id)}
-							<button
-								type="button"
-								class="Option"
-								class:is-on={isChosen(pkg, [id])}
-								class:is-soon={soon}
-								aria-pressed={isChosen(pkg, [id])}
-								disabled={soon}
-								onclick={() => choose(pkg, [id])}
-							>
-								<span class="Dot" class:is-on={isChosen(pkg, [id])} aria-hidden="true"></span>
-								<span class="Option__name">{styleName(pkg, id)}</span>
-								<span class="Option__samples"
-									><span style={sampleStyle(pkg, id)}>{pkg.label} {styleName(pkg, id)}</span></span
-								>
-								<span class="Option__price"
-									>{soon ? 'With Complete' : formatPrice(optionPrice(pkg, 1))}</span
-								>
-							</button>
-						{/each}
-					</section>
-				{/each}
-
-				{#if addablePackages.some((p) => !addedIds.includes(p.id)) || upcomingTypefaces.length > 0}
-					<section class="More" aria-label="Add another typeface">
-						<h3 class="Face__group">Add another typeface</h3>
-						<ul>
-							{#each addablePackages.filter((p) => !addedIds.includes(p.id)) as pkg (pkg.id)}
+						<ul class="Summary">
+							<li>{sizeLabel}</li>
+							{#if subcontractors > 0}
+								<li>{subcontractors} subcontractor{subcontractors === 1 ? '' : 's'}</li>
+							{/if}
+							{#if hasToppings}
+								{#each usesList as use (use.topping)}
+									<li>
+										{TOPPINGS.find((t) => t.id === use.topping)?.label}{use.topping === 'web' &&
+										domains.length > 0
+											? ` — ${domains.join(', ')}`
+											: ''}
+									</li>
+								{/each}
+							{/if}
+							{#each lines as line (line.pkg.id)}
 								<li>
-									<span>{pkg.label}</span>
-									<button type="button" class="More__add" onclick={() => addTypeface(pkg)}
-										>Add</button
-									>
+									{line.pkg.label} ({isComplete(line.pkg)
+										? 'Complete'
+										: `${line.styles.length} style${line.styles.length === 1 ? '' : 's'}`})
 								</li>
-							{/each}
-							{#each upcomingTypefaces as tf (tf.slug)}
-								<li class="is-soon"><span>{tf.name}</span><span>Coming soon</span></li>
 							{/each}
 						</ul>
+
+						<label class="Eula">
+							<input type="checkbox" bind:checked={eula} />
+							<span
+								>By completing your purchase, you agree to the <a href={resolve('/legal/eula')}
+									>EULA</a
+								>.</span
+							>
+						</label>
+
+						<div class="Total__row Total__row--total">
+							<span>Total <small>(incl. VAT)</small></span>
+							<span>{order ? formatPrice(order.total) : '—'}</span>
+						</div>
+
+						{#if form?.message}<p class="Total__error" role="alert">{form.message}</p>{/if}
+
+						<form
+							method="POST"
+							action="?/checkout"
+							use:enhance={() => {
+								submitting = true;
+								return async ({ update }) => {
+									// On failure the `form` prop updates in place — the cart survives.
+									// On success SvelteKit follows the redirect to Stripe.
+									await update({ reset: false });
+									submitting = false;
+								};
+							}}
+						>
+							<input type="hidden" name="eula" value={eula ? '1' : ''} />
+							<input type="hidden" name="uses" value={usesJson} />
+							<input type="hidden" name="subcontractors" value={subcontractors} />
+							{#if uses.web}
+								{#each domains as host (host)}
+									<input type="hidden" name="web_domain" value={host} />
+								{/each}
+							{/if}
+							{#each lines as line (line.pkg.id)}
+								<input type="hidden" name="item_kind" value="tier" />
+								<input type="hidden" name="item_tier" value={tier} />
+								<input type="hidden" name="item_package" value={line.pkg.id} />
+								{#each line.styles as style (style)}
+									<input
+										type="hidden"
+										name="selected_style"
+										value={encodeStyleField(line.pkg.id, style)}
+									/>
+								{/each}
+							{/each}
+							<button type="submit" class="Checkout" disabled={!canCheckout}>
+								{checkoutLocked
+									? 'Checkout opens with the sale'
+									: submitting
+										? 'Redirecting…'
+										: 'Checkout'}
+							</button>
+						</form>
+						{#if missing.length > 0 && !checkoutLocked}
+							<p class="Total__hint">{missing.join(' · ')}</p>
+						{/if}
 					</section>
 				{/if}
-
-				<!-- Totals and checkout -->
-				<section class="Total" aria-live="polite">
-					{#if order && order.items.length > 0}
-						<div class="Total__row">
-							<span>Subtotal</span><span>{formatPrice(order.subtotal)}</span>
-						</div>
-						{#each order.discounts as d (d.id + d.label)}
-							<div class="Total__row Total__row--mute">
-								<span>{d.label}</span><span>−{formatPrice(d.amount)}</span>
-							</div>
-						{/each}
-					{/if}
-
-					<ul class="Summary">
-						<li class:is-missing={!licenseeName.trim()}>
-							{licenseeName.trim() || 'Enter license holder'}
-						</li>
-						<li>{sizeLabel}</li>
-						{#if subcontractors > 0}
-							<li>{subcontractors} subcontractor{subcontractors === 1 ? '' : 's'}</li>
-						{/if}
-						{#if hasToppings}
-							{#each usesList as use (use.topping)}
-								<li>
-									{TOPPINGS.find((t) => t.id === use.topping)?.label}{use.topping === 'web' &&
-									domains.length > 0
-										? ` — ${domains.join(', ')}`
-										: ''}
-								</li>
-							{/each}
-						{/if}
-						{#each lines as line (line.pkg.id)}
-							<li>
-								{line.pkg.label} ({isComplete(line.pkg)
-									? 'Complete'
-									: `${line.styles.length} style${line.styles.length === 1 ? '' : 's'}`})
-							</li>
-						{/each}
-					</ul>
-
-					<label class="Eula">
-						<input type="checkbox" bind:checked={eula} />
-						<span
-							>By completing your purchase, you agree to the <a href={resolve('/legal/eula')}
-								>EULA</a
-							>.</span
-						>
-					</label>
-
-					<div class="Total__row Total__row--total">
-						<span>Total <small>(incl. VAT)</small></span>
-						<span>{order && !isCustomQuote ? formatPrice(order.total) : '—'}</span>
-					</div>
-
-					{#if form?.message}<p class="Total__error" role="alert">{form.message}</p>{/if}
-
-					<form
-						method="POST"
-						action="?/checkout"
-						use:enhance={() => {
-							submitting = true;
-							return async ({ update }) => {
-								// On failure the `form` prop updates in place — the cart survives.
-								// On success SvelteKit follows the redirect to Stripe.
-								await update({ reset: false });
-								submitting = false;
-							};
-						}}
-					>
-						<input type="hidden" name="licensee_name" value={licenseeName} />
-						<input type="hidden" name="eula" value={eula ? '1' : ''} />
-						<input type="hidden" name="uses" value={usesJson} />
-						<input type="hidden" name="subcontractors" value={subcontractors} />
-						{#if uses.web}
-							{#each domains as host (host)}
-								<input type="hidden" name="web_domain" value={host} />
-							{/each}
-						{/if}
-						{#each lines as line (line.pkg.id)}
-							<input type="hidden" name="item_kind" value="tier" />
-							<input type="hidden" name="item_tier" value={tierIndex} />
-							<input type="hidden" name="item_package" value={line.pkg.id} />
-							{#each line.styles as style (style)}
-								<input
-									type="hidden"
-									name="selected_style"
-									value={encodeStyleField(line.pkg.id, style)}
-								/>
-							{/each}
-						{/each}
-						<button type="submit" class="Checkout" disabled={!canCheckout}>
-							{checkoutLocked
-								? 'Checkout opens with the sale'
-								: submitting
-									? 'Redirecting…'
-									: 'Checkout'}
-						</button>
-					</form>
-					{#if missing.length > 0 && !checkoutLocked}
-						<p class="Total__hint">{missing.join(' · ')}</p>
-					{/if}
-				</section>
 			</aside>
 		</div>
 	{:else}
@@ -855,75 +833,123 @@
 		line-height: 1.5;
 	}
 
-	/* ── A license row (after Rellence's): the label on the left, the question
-	   and its control on the right, a rule between rows. ── */
-	.Row {
-		display: grid;
-		grid-template-columns: 9.5em 1fr;
-		gap: 12px 20px;
-		padding: 22px 0;
+	/* ── A block of the license: a heading, a line of what it is, then a compact
+	   list (2026-12-02) — each row a dot and a name at the left, its volume in
+	   small type at the right, and what it adds to the price. ── */
+	.Block {
+		/* base.css pads every <section> with the page inset. */
+		padding: 0;
+		margin-bottom: 40px;
+	}
+
+	.Block__title {
+		margin: 0 0 6px;
+		font-size: 18px;
+		line-height: 1.3;
+		font-weight: 450;
+		font-variation-settings: 'wght' 450;
+	}
+
+	.Block__info {
+		margin: 0 0 14px;
+		font-size: 12px;
+		line-height: 1.5;
+		color: var(--color-text-mute) !important;
+	}
+
+	.List {
+		list-style: none;
+		margin: 0;
+		padding: 0;
 		border-top: var(--border-line);
 	}
 
-	@media (max-width: 767.98px) {
-		.Row {
-			grid-template-columns: 1fr;
-		}
+	.Item {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto 76px;
+		align-items: center;
+		gap: 4px 16px;
+		padding: 9px 0;
+		border-bottom: var(--border-line);
 	}
 
-	.Row__label {
-		display: flex;
-		flex-direction: column;
-		gap: 4px;
+	/* A size: the whole row is the radio. */
+	.Item--pick {
+		grid-template-columns: minmax(0, 1fr) auto;
+		width: 100%;
+		background: transparent;
+		border-top: 0;
+		border-left: 0;
+		border-right: 0;
+		border-radius: 0;
+		font: inherit;
+		text-align: left;
+		cursor: pointer;
+		box-sizing: border-box;
 	}
 
-	.Row__switch {
+	.Item__lead {
 		display: inline-flex;
 		align-items: center;
 		gap: 10px;
+		min-width: 0;
 		background: transparent;
 		border: 0;
 		padding: 0;
 		font: inherit;
-		cursor: pointer;
-		text-align: left;
-	}
-
-	.Row__name {
 		font-size: 15px;
+		text-align: left;
+		cursor: pointer;
 	}
 
-	.Row__delta {
-		font-size: 12px;
+	.Item__volume {
+		font-size: 13px;
+		text-align: right;
 		color: var(--color-text-mute) !important;
+	}
+
+	.Item__price {
+		font-size: 13px;
+		text-align: right;
 		font-variant-numeric: tabular-nums;
-		margin-left: 24px;
 	}
 
-	.Row.is-off .Row__body {
-		opacity: 0.5;
+	.Item.is-off .Item__price {
+		color: var(--color-text-mute) !important;
 	}
 
-	.Row__body {
-		display: flex;
-		flex-direction: column;
-		gap: 10px;
-		min-width: 0;
+	@media (max-width: 767.98px) {
+		/* The volume drops under the name, in line with it (past the dot). */
+		.Item:not(.Item--pick) {
+			grid-template-columns: minmax(0, 1fr) auto;
+		}
+
+		.Item:not(.Item--pick) .Item__volume {
+			grid-column: 1;
+			grid-row: 2;
+			text-align: left;
+			padding-left: 26px;
+		}
+
+		.Item:not(.Item--pick) .Item__price {
+			grid-column: 2;
+			grid-row: 1;
+		}
 	}
 
-	.Row__info {
+	.Info {
 		margin: 0;
 		font-size: 12px;
 		line-height: 1.5;
 		color: var(--color-text-mute) !important;
 	}
 
-	.Row__info a {
-		text-decoration: underline;
+	.Info--error {
+		color: #c4361e !important;
 	}
 
-	.Row__info--error {
-		color: #c4361e !important;
+	.Buy__note a {
+		text-decoration: underline;
 	}
 
 	/* The on/off dot — one radio for the whole page (2026-11-06, the user's
@@ -957,14 +983,22 @@
 		background: var(--dot-inner);
 	}
 
-	.Field {
-		display: flex;
-		flex-direction: column;
-		gap: 8px;
-	}
-
-	.Field__q {
+	/* A volume's select, small: its arrow is drawn, with room to its right. */
+	.Mini {
+		appearance: none;
+		-webkit-appearance: none;
+		background-color: var(--color-bg);
+		background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23000' stroke-width='1.4'/%3E%3C/svg%3E");
+		background-repeat: no-repeat;
+		background-position: right 10px center;
+		background-size: 10px 6px;
+		border: 1px solid var(--color-text);
+		border-radius: 0;
+		padding: 3px 30px 3px 10px;
+		font: inherit;
 		font-size: 13px;
+		color: var(--color-text);
+		cursor: pointer;
 	}
 
 	.Field__row {
@@ -980,29 +1014,10 @@
 		background: var(--color-bg);
 		border: 1px solid var(--color-text);
 		border-radius: 0;
-		padding: 10px 16px;
+		padding: 8px 14px;
 		font: inherit;
 		font-size: 14px;
 		color: var(--color-text);
-	}
-
-	/* A select's own arrow sits hard against the pill's edge and can't be moved:
-	   draw it instead, with room to its right. */
-	select.Field__input {
-		appearance: none;
-		-webkit-appearance: none;
-		padding-right: 48px;
-		background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23000' stroke-width='1.4'/%3E%3C/svg%3E");
-		background-repeat: no-repeat;
-		background-position: right 20px center;
-		background-size: 12px 8px;
-		cursor: pointer;
-	}
-
-	.Field__off {
-		text-align: left;
-		cursor: pointer;
-		border-style: dashed;
 	}
 
 	.Field__add {
@@ -1011,17 +1026,19 @@
 		color: var(--color-bg) !important;
 		border: 0;
 		border-radius: 0;
-		padding: 10px 18px;
+		padding: 8px 18px;
 		font: inherit;
 		font-size: 14px;
 		cursor: pointer;
 	}
 
+	/* The Web row's domains, under it and in line with its name. */
 	.Domains {
 		display: flex;
 		flex-direction: column;
 		gap: 8px;
-		margin-top: 6px;
+		padding: 4px 0 14px 26px;
+		border-bottom: var(--border-line);
 	}
 
 	.Domains__list {
@@ -1050,42 +1067,6 @@
 		cursor: pointer;
 	}
 
-	.Addon {
-		display: grid;
-		grid-template-columns: 16px 1fr auto;
-		align-items: start;
-		gap: 10px;
-		background: transparent;
-		border: 0;
-		padding: 0;
-		font: inherit;
-		text-align: left;
-		cursor: pointer;
-	}
-
-	.Addon .Dot {
-		margin-top: 2px;
-	}
-
-	.Addon__text {
-		display: flex;
-		flex-direction: column;
-		gap: 2px;
-	}
-
-	.Addon__name {
-		font-size: 14px;
-	}
-
-	.Addon__blurb {
-		font-size: 12px;
-		color: var(--color-text-mute) !important;
-	}
-
-	.Addon .Row__delta {
-		margin-left: 0;
-	}
-
 	/* ── The cart (after Kontrapunkt's): a black column. ── */
 	.Cart {
 		background: #000;
@@ -1109,6 +1090,13 @@
 			padding: 28px 32px 40px;
 			box-sizing: border-box;
 		}
+	}
+
+	.Cart__hint {
+		margin: 0;
+		font-size: 14px;
+		line-height: 1.5;
+		color: var(--mute) !important;
 	}
 
 	.Cart__title {
@@ -1326,11 +1314,6 @@
 
 	.Summary li::before {
 		content: '· ';
-	}
-
-	.Summary li.is-missing {
-		font-style: italic;
-		color: var(--mute) !important;
 	}
 
 	.Eula {
