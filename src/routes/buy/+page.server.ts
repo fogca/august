@@ -17,7 +17,7 @@ import {
 	orderProductName,
 	orderStylesSummary
 } from '$lib/server/checkout-order';
-import { getTierLabel } from '$lib/data/pricing';
+import { getPackage, getTierLabel, type TypefaceSlug } from '$lib/data/pricing';
 import {
 	checkoutFeatureParams,
 	isCheckoutOpen,
@@ -34,10 +34,19 @@ function toStripeAmount(amount: number): number {
 // shows COMING SOON rather than a flow that could only end in a 503 at checkout.
 // previewLocked: the key would take real money, so a typeface shown for review
 // (PackageDef.preview) can't be checked out here — see PREVIEW_MESSAGE.
-export const load: PageServerLoad = () => ({
-	checkoutOpen: isCheckoutOpen(env, dev),
-	previewLocked: isLiveStripeKey(env)
-});
+// A typeface shown for review (PackageDef.preview) opens the page even with no
+// key (2026-12-02, at the user's request — "一旦購入ページにアクセスできるように"): it
+// can be looked at, never paid for — with no key the action refuses (503), and
+// previewLocked says so on the page.
+export const load: PageServerLoad = ({ url }) => {
+	const font = url.searchParams.get('font') ?? '';
+	const preview = getPackage(font as TypefaceSlug, `${font}-complete`)?.preview === true;
+	const open = isCheckoutOpen(env, dev);
+	return {
+		checkoutOpen: open || preview,
+		previewLocked: isLiveStripeKey(env) || !open
+	};
+};
 
 const PREVIEW_MESSAGE = 'This typeface is shown for review — checkout opens when the sale does.';
 
