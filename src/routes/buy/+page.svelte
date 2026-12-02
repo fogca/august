@@ -40,6 +40,7 @@
 		stageFactor,
 		stagedPrice,
 		STAGE_LABELS,
+		COMPLETE_EXTRA,
 		SUB_LICENSE_EUR,
 		SUB_OPTIONS,
 		TIER_DEFS,
@@ -571,7 +572,7 @@
 								>Complete Family<span class="Option__sub"
 									>{allStyles(pkg).length} styles{toCome.length > 0
 										? `, ${toCome.length} still to come`
-										: ''}</span
+										: ''} · {COMPLETE_EXTRA}</span
 								></span
 							>
 							<span class="Option__samples">
@@ -585,6 +586,28 @@
 								>{formatPrice(optionPrice(pkg, allStyles(pkg).length))}</span
 							>
 						</button>
+
+						{#if pkg.essentials}
+							{@const essentials = pkg.essentials}
+							<button
+								type="button"
+								class="Option"
+								class:is-on={isChosen(pkg, essentials)}
+								aria-pressed={isChosen(pkg, essentials)}
+								onclick={() => choose(pkg, essentials)}
+							>
+								<span class="Dot" class:is-on={isChosen(pkg, essentials)} aria-hidden="true"></span>
+								<span class="Option__name"
+									>Essentials<span class="Option__sub">{essentials.length} styles</span></span
+								>
+								<span class="Option__samples">
+									{#each essentials as id (id)}
+										<span style={sampleStyle(pkg, id)}>{pkg.label} {styleName(pkg, id)}</span>
+									{/each}
+								</span>
+								<span class="Option__price">{formatPrice(optionPrice(pkg, essentials.length))}</span>
+							</button>
+						{/if}
 
 						{#if pairs.length > 0}
 							<h3 class="Face__group">Pairs</h3>

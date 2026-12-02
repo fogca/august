@@ -125,6 +125,10 @@ export interface PackageDef {
 	availableStyles?: string[];
 	// The family's Regular — the one style a brand starts with (see TOPPINGS).
 	defaultStyle?: string;
+	// Essentials (2026-12-02, the brand-wide ladder — see discountRateFor): the
+	// few styles most work needs, offered as a package of their own. From this
+	// many styles up, short of the whole family, the Essentials discount applies.
+	essentials?: string[];
 	// 'bundled' (the default, Norma): one licence covers desktop, web, app and
 	// book. 'toppings': the licence is for ordinary design work (desktop,
 	// print); a brand's logo, web, social … are bought per brand and style.
@@ -203,6 +207,8 @@ export const TYPEFACE_PRICING: TypefacePricing[] = [
 				]),
 				availableStyles: ['15', '25', '35', '45', '55', '65', '75', '85', '95'],
 				defaultStyle: '45', // Regular
+				// Regular, Medium and Bold, each upright and italic (6 styles).
+				essentials: ['45', '55', '75'].flatMap((w) => [w, `${w}${ITALIC_SUFFIX}`]),
 				italic: true,
 				selectable: true,
 				stage: 'early',
@@ -211,9 +217,31 @@ export const TYPEFACE_PRICING: TypefacePricing[] = [
 				baseEur: 30
 			}
 		]
+	},
+	{
+		// GODET Sans, for review (2026-12-02): seven weights, upright only, all
+		// drawn (VF43). Sold on the brand-wide ladder (see discountRateFor) — the
+		// variable font comes with the Complete Collection alone. Early access,
+		// sold with toppings, checkout closed until the sale opens.
+		slug: 'tf-godet-sans',
+		packages: [
+			{
+				id: 'tf-godet-sans-complete',
+				label: 'TF GODET Sans',
+				detail: '7 weights, Thin to Black, and the variable font',
+				styles: ['10', '20', '30', '40', '50', '70', '90'],
+				defaultStyle: '40', // Regular
+				// Light, Regular and Bold.
+				essentials: ['30', '40', '70'],
+				italic: false,
+				selectable: true,
+				stage: 'early',
+				licensing: 'toppings',
+				preview: true,
+				baseEur: 30
+			}
+		]
 	}
-	// tf-godet-sans: in development — not for sale yet (its seven weights' names
-	// and which are drawn are not settled)
 ];
 
 export function getTypefacePricing(slug: TypefaceSlug): TypefacePricing | undefined {
@@ -412,26 +440,27 @@ export const LICENCE_PRESET: { tierIndex: number; uses: Use[]; subcontractors: n
 
 // ── Price calculation ────────────────────────────────────────────────────────
 //
-// Two-step volume discount off the tier's per-style rate: buying every
-// style (Complete Collection) earns 50% off; buying at least half the set
-// (a hand-picked subset of 10+) earns 25% off; anything less pays the rate
-// straight. 25% is deliberately the midpoint of 0% and 50%, not a separate
-// number pulled from nowhere — a plain, common discount step buyers already
-// read as "a real bulk discount" without a new number to explain. Same
-// total price either way buys you either all 20 styles or 10 of them at
-// the full-set tier — a deliberate nudge toward Complete, not a coincidence.
+// One ladder for every typeface (2026-12-02, at the user's request — "ブランド全体で
+// 共通にしよう"), the same whatever the family's size: a style on its own pays the
+// rate; the Essentials (PackageDef.essentials) and anything above them, short of
+// the whole family, take 30% off; the Complete Collection takes 50% off, and it
+// alone carries the variable font (the user's: "Completeの付加価値はVF"). The
+// steps depend on the package's own Essentials count, not on a fraction of the
+// family, so a seven-style and a twenty-style family read alike.
 
-const FULL_SET_DISCOUNT = 0.5;
-const HALF_SET_DISCOUNT = 0.25;
+export const ESSENTIALS_DISCOUNT = 0.3;
+export const COMPLETE_DISCOUNT = 0.5;
 
-// The discount rate for a given package × selected style count — 0 below
-// half the set, HALF_SET_DISCOUNT from half up to (not including) the full
-// set, FULL_SET_DISCOUNT at the full set.
+/** What the Complete Collection has that nothing short of it does. */
+export const COMPLETE_EXTRA = 'Includes the variable font';
+
+// The discount rate for a given package × selected style count.
 function discountRateFor(pkg: PackageDef, styleCount: number): number {
 	const total = pkg.styles?.length ?? 0;
 	if (total === 0 || styleCount <= 0) return 0;
-	if (styleCount >= total) return FULL_SET_DISCOUNT;
-	if (styleCount >= total / 2) return HALF_SET_DISCOUNT;
+	if (styleCount >= total) return COMPLETE_DISCOUNT;
+	const essentials = pkg.essentials?.length ?? 0;
+	if (essentials > 0 && styleCount >= essentials) return ESSENTIALS_DISCOUNT;
 	return 0;
 }
 

@@ -7,6 +7,7 @@ const ALPHA: PackageDef = {
 	label: 'Alpha',
 	detail: '4 weights',
 	styles: ['10', '20', '30', '40'],
+	essentials: ['10', '20'],
 	baseEur: 30
 };
 const BETA: PackageDef = {
@@ -24,6 +25,7 @@ const GAMMA: PackageDef = {
 	styles: ['10', '20', '30', '40'],
 	availableStyles: ['10', '20'],
 	defaultStyle: '10',
+	essentials: ['10', '20'],
 	stage: 'early',
 	version: '0.3',
 	licensing: 'toppings',
@@ -71,8 +73,8 @@ const withUses = (uses: unknown, extra: Record<string, string> = {}) => ({
 describe('buildOrder — one typeface', () => {
 	it('prices tier × styles, with the full-set discount at every style', () => {
 		const half = buildOrder(form([{ pkg: ALPHA.id, tier: TEAM, styles: ['10', '20'] }]), CATALOGUE);
-		// 2 of 4 styles = half the set: 25% off €100.
-		expect(half.ok && half.order.total).toBe(75);
+		// 2 of 4 styles = its Essentials: 30% off €100.
+		expect(half.ok && half.order.total).toBe(70);
 		const full = buildOrder(form([{ pkg: ALPHA.id, tier: TEAM, styles: ALL_GAMMA }]), CATALOGUE);
 		// every style: 50% off €200.
 		expect(full.ok && full.order.total).toBe(100);
@@ -97,7 +99,7 @@ describe('buildOrder — one typeface', () => {
 		data.append('selected_style', '10'); // no "<package>:" prefix
 		data.append('selected_style', '20');
 		const result = buildOrder(data, CATALOGUE);
-		expect(result.ok && result.order.total).toBe(75);
+		expect(result.ok && result.order.total).toBe(70);
 	});
 
 	it('counts a repeated style once', () => {
@@ -118,8 +120,8 @@ describe('buildOrder — several typefaces', () => {
 			]),
 			CATALOGUE
 		);
-		// Alpha: 2 of 4 → 25% off €160 = €120. Beta: every style → 50% off €160 = €80.
-		expect(result.ok && result.order.total).toBe(200);
+		// Alpha: its Essentials → 30% off €160 = €112. Beta: every style → 50% off €160 = €80.
+		expect(result.ok && result.order.total).toBe(192);
 	});
 
 	it('keeps each typeface’s styles apart (the same style name may be in both)', () => {
@@ -208,10 +210,10 @@ describe('buildOrder — early access', () => {
 
 	it('sells a style not drawn yet only as part of the Complete Collection', () => {
 		expect(buildOrder(gamma(['10', '30']), CATALOGUE)).toMatchObject({ ok: false });
-		// The drawn styles alone: 2 of 4 = half the set, 25% off €100 = €75 → ×0.4.
+		// The drawn styles alone: 2 of 4 = its Essentials, 30% off €100 = €70 → ×0.4 = €28.
 		expect(buildOrder(gamma(['10', '20']), CATALOGUE)).toMatchObject({
 			ok: true,
-			order: { total: 30 }
+			order: { total: 28 }
 		});
 	});
 });
@@ -243,8 +245,8 @@ describe('buildOrder — toppings', () => {
 			),
 			CATALOGUE
 		);
-		// Alpha €75 + Gamma €140.
-		expect(result).toMatchObject({ ok: true, order: { total: 215 } });
+		// Alpha €70 + Gamma €140.
+		expect(result).toMatchObject({ ok: true, order: { total: 210 } });
 	});
 
 	it('refuses toppings on an order with nothing sold with them', () => {
