@@ -28,6 +28,7 @@ Stripe アカウントは販売主体 Mirai Service Co., Ltd.（Apres Guerre）�
 |---|---|---|
 | Webhook（注文通知メール） | `src/routes/api/stripe/webhook` → `$lib/server/stripe-webhook.ts` | `STRIPE_WEBHOOK_SECRET` と `RESEND_API_KEY` を設定し、Stripe にエンドポイントを登録 |
 | Stripe Tax | `$lib/server/stripe-options.ts`（`automatic_tax`・住所必須・税ID収集・`tax_behavior: inclusive`） | `STRIPE_AUTOMATIC_TAX=1` |
+| プロモーションコード | `src/routes/buy/+page.server.ts`（`allow_promotion_codes: true`、常時ON） | Stripe ダッシュボード → Products → Coupons でクーポンとプロモーションコードを作る |
 | 請求書PDF | 同上（`invoice_creation`） | `STRIPE_INVOICE_CREATION=1`（Stripe 側の請求書手数料を要確認） |
 
 ### Webhook の登録手順

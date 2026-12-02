@@ -130,6 +130,9 @@ export const actions: Actions = {
 				},
 				success_url: `${url.origin}/buy/success?session_id={CHECKOUT_SESSION_ID}`,
 				cancel_url: `${url.origin}/buy`,
+				// A promotion-code field on Stripe's page (2026-12-02, the user's request);
+				// the codes themselves are made in the Stripe dashboard.
+				allow_promotion_codes: true,
 				// Stripe Tax / invoices — each behind an env flag, see stripe-options.ts
 				...checkoutFeatureParams(env)
 			});
