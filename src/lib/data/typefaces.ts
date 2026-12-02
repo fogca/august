@@ -53,7 +53,8 @@ export interface Typeface {
 	/** Public name, prefix included (e.g. 'TF Humorist'). The CSS family
 	 *  (`fontFamily`) and the font/image files keep their old internal names. */
 	name: string;
-	/** Display order (ascending): 1 = Norma, 2 = Humorist, 3 = Maxica, 4 = Gigi Sans, 5 = Alfred */
+	/** Display order (ascending): 1 = Norma, 2 = GODET Sans, 3 = Maxa, 4 = Humorist, 5 = Alfred
+	 *  (GODET, Maxa, Humorist since 2026-12-02, at the user's request) */
 	order: number;
 	status: TypefaceStatus;
 	/** Temporarily hide from all listings (top page, /fonts, header menu) */
@@ -723,7 +724,7 @@ export const TYPEFACES: Typeface[] = [
 		slug: 'tf-godet-sans',
 		name: 'TF GODET Sans',
 		category: 'Sans-serif',
-		order: 4,
+		order: 2,
 		status: 'in-development',
 		placeholder: true,
 		fontFamily: 'GODET Sans',
@@ -916,7 +917,7 @@ export const TYPEFACES: Typeface[] = [
 		slug: 'tf-humorist',
 		name: 'TF Humorist',
 		category: 'Geometric humanist sans-serif',
-		order: 2,
+		order: 4,
 		status: 'in-development',
 		hidden: false,
 		fontFamily: 'Ango',
@@ -1225,7 +1226,7 @@ export interface HomePanel {
 }
 
 /** How each typeface shows in the home section. The order here is the order
- *  on the page (Maxa, Humorist, Quad Sans; Quad Serif's panel was removed
+ *  on the page (GODET Sans, Maxa, Humorist since 2026-12-02; Quad Serif's panel was removed
  *  2026-11-09, at the user's request — "Quad Serifはなしで"): kept
  *  apart from `Typeface.order`, which the menus and /fonts follow. A typeface
  *  that is hidden is left out, as everywhere else. */
@@ -1254,13 +1255,14 @@ const HOME_PANEL_STYLES: {
 	// 2026-11-11 (at the user's request — "Quad Sansのタイプアニメーションと、
 	// Maxaのアニメーションは無しで。Humoristを黒背景にして、1番目に。Maxaを白
 	// 背景にして"): every panel still; Humorist black, Maxa white.
+	// GODET Sans, Maxa, Humorist (2026-12-02, at the user's request — "順番を
+	// GODET > Maxa > HUMORISTとして").
 	{
-		slug: 'tf-humorist',
-		weight: 450,
-		bg: 'var(--black)',
+		slug: 'tf-godet-sans',
+		weight: 400,
+		bg: 'var(--brand-blue)',
 		fg: 'var(--brand-paper)',
-		motion: 'none',
-		uppercase: true
+		motion: 'none'
 	},
 	{
 		slug: 'tf-maxa',
@@ -1272,11 +1274,12 @@ const HOME_PANEL_STYLES: {
 		image: '/images/home/tf-maxa.jpg'
 	},
 	{
-		slug: 'tf-godet-sans',
-		weight: 400,
-		bg: 'var(--brand-blue)',
+		slug: 'tf-humorist',
+		weight: 450,
+		bg: 'var(--black)',
 		fg: 'var(--brand-paper)',
-		motion: 'none'
+		motion: 'none',
+		uppercase: true
 	}
 ];
 
