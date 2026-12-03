@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
-import { getPrice, ladderRate, type PackageDef } from './pricing';
+import { getPrice, getTierDef, ladderRate, type PackageDef } from './pricing';
 
+const DUO = 1; // €60 a style
 const TEAM = 2; // €80 a style
 
 // Three weights, each upright and italic; the Essentials are the first two.
@@ -66,5 +67,13 @@ describe('a weight and its italic', () => {
 
 	it('still prices by count alone, as before (no pairs known)', () => {
 		expect(getPrice(FAMILY, TEAM, 2)).toBe(140);
+	});
+});
+
+describe('the first tier is Duo', () => {
+	it('is for 2 people and costs €60 for one style, less than Team', () => {
+		expect(getTierDef(DUO)).toMatchObject({ name: 'Duo', label: '2 people', maxHeadcount: 2 });
+		expect(getPrice(UPRIGHT, DUO, 1)).toBe(60);
+		expect(getPrice(UPRIGHT, DUO, 1)).toBeLessThan(getPrice(UPRIGHT, TEAM, 1) ?? 0);
 	});
 });

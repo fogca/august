@@ -99,7 +99,7 @@
 	// The purchase opens on this typeface (/buy?font=<slug>).
 	const buyHref = $derived(`${resolve('/buy')}?font=${tf.slug}`);
 	// Same "from" price as the /fonts catalogue's own fromPrice() — the
-	// Individual tier's per-style rate, not the full-collection price — at the
+	// first tier's (Duo) per-style rate, not the full-collection price — at the
 	// stage the family is at (early access costs its stage's share).
 	const fromPriceEur = $derived(
 		buyPackage ? Math.round(buyPackage.baseEur * stageFactor(buyPackage)) : null

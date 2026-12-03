@@ -21,11 +21,10 @@ export function formatPrice(price: Price): string {
 
 export interface TierDef {
 	index: number; // 1–7
-	name: string; // Individual / Team / Studio / Agency / Brand / Firm / Global
+	name: string; // Duo / Team / Studio / Agency / Brand / Firm / Custom
 	label: string; // company-size range shown to buyers
 	// Machine-readable headcount ceiling for this tier — null only for
-	// Individual (not headcount-derived, see getTierScope) and Global
-	// (uncapped/Contact).
+	// Custom (uncapped/Contact).
 	maxHeadcount: number | null;
 	// EUR per style, at this tier. The actual charge is this × however many
 	// styles are selected (see computeEur) — buying the full set earns a 50%
@@ -36,10 +35,11 @@ export interface TierDef {
 
 // Per-style rate curve (2026-12-02: ×1.5 of the earlier 30/50/80/130/210/340,
 // at the user's request, then settled on round tens: 45/75/120/195/315/510 →
-// 50/80/120/200/320/510). Every price shown or charged is also rounded to €10
+// 50/80/120/200/320/510). 2026-12-03: the first tier became Duo (2 people)
+// and went from 50 to 60, at the user's request. Every price shown or charged is also rounded to €10
 // (roundTen), so the rates need not be tidy multiples of one another.
 export const TIER_DEFS: TierDef[] = [
-	{ index: 1, name: 'Individual', label: '1 person', maxHeadcount: 1, perStyleEur: 50 },
+	{ index: 1, name: 'Duo', label: '2 people', maxHeadcount: 2, perStyleEur: 60 },
 	{ index: 2, name: 'Team', label: 'Up to 5', maxHeadcount: 5, perStyleEur: 80 },
 	{ index: 3, name: 'Studio', label: 'Up to 10', maxHeadcount: 10, perStyleEur: 120 },
 	{ index: 4, name: 'Agency', label: 'Up to 50', maxHeadcount: 50, perStyleEur: 200 },
@@ -48,7 +48,7 @@ export const TIER_DEFS: TierDef[] = [
 	{ index: 7, name: 'Custom', label: '500+', maxHeadcount: null, perStyleEur: null }
 ];
 
-// Individual is the one tier scoped to desktop-only use (print, PDF, locally
+// Duo (the first tier) is the one tier scoped to desktop-only use (print, PDF, locally
 // installed applications) — same narrow scope as before. Team and above
 // bundle full commercial use — web embedding, app/game embedding, and
 // broadcast/streaming — into that same per-style rate; there is no separate
@@ -110,7 +110,7 @@ export interface PackageDef {
 	// Buyer selects individual styles. The StyleList renders as toggleable chips.
 	selectable?: boolean;
 	// Reference-only "from" price for marketing teasers (fonts list / detail
-	// pages) — the cheapest real entry point: Individual tier's own
+	// pages) — the cheapest real entry point: the first tier's (Duo) own
 	// per-style rate, for a single style (no collection discount applied).
 	// Not used in the actual checkout computation (see computeEur), which
 	// always derives from tier × selected style count.
@@ -186,9 +186,9 @@ export const TYPEFACE_PRICING: TypefacePricing[] = [
 				styles: STEINER_WEIGHTS,
 				italic: false,
 				selectable: true,
-				// Individual tier's own per-style rate — the cheapest single entry
+				// The first tier's (Duo) own per-style rate — the cheapest single entry
 				// point, before any collection discount.
-				baseEur: 30
+				baseEur: 60
 			}
 		]
 	},
@@ -215,7 +215,7 @@ export const TYPEFACE_PRICING: TypefacePricing[] = [
 				selectable: true,
 				licensing: 'toppings',
 				preview: true,
-				baseEur: 30
+				baseEur: 60
 			}
 		]
 	},
@@ -237,7 +237,7 @@ export const TYPEFACE_PRICING: TypefacePricing[] = [
 				selectable: true,
 				licensing: 'toppings',
 				preview: true,
-				baseEur: 30
+				baseEur: 60
 			}
 		]
 	},
@@ -260,7 +260,7 @@ export const TYPEFACE_PRICING: TypefacePricing[] = [
 				selectable: true,
 				licensing: 'toppings',
 				preview: true,
-				baseEur: 30
+				baseEur: 60
 			}
 		]
 	}

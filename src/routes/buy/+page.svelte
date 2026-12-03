@@ -333,7 +333,11 @@
 	);
 	const usesJson = $derived(JSON.stringify(hasToppings ? usesList : []));
 	const sizeLabel = $derived(
-		tier === null ? '' : tier === 1 ? '1 person' : `${getTierDef(tier)?.label ?? ''} people`
+		tier === null
+			? ''
+			: tier === 1
+				? (getTierDef(1)?.label ?? '')
+				: `${getTierDef(tier)?.label ?? ''} people`
 	);
 
 	// A typeface shown for review on a deployment whose Stripe key is live: the
@@ -438,7 +442,7 @@
 										>{t.index === 7
 											? 'Over 500 people'
 											: t.index === 1
-												? '1 person'
+												? t.label
 												: `${t.label} people`}</span
 									>
 								</button>
