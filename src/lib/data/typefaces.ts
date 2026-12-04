@@ -490,11 +490,13 @@ const GODET_DISPLAY_WEIGHTS: WeightDef[] = [
 ];
 
 /** GODET Display's tester: the whole alphabet it has, four lines in its
- *  Regular. The widest line, N–Z, is 8.94em in Ultra (8.64em in Regular), so
- *  140px holds it in 97% of 1360px and 40px in 380px at any weight. */
+ *  Regular, and the figures as a fifth (VF02, 2026-12-04, at the user's
+ *  request — "数字の行も足して"; 5.35em in Ultra). The widest line, N–Z, is
+ *  8.94em in Ultra (8.64em in Regular), so 140px holds it in 97% of 1360px and
+ *  40px in 380px at any weight. */
 const GODET_DISPLAY_TESTER_LINES: TesterLine[] = [
 	{
-		text: 'ABCDEFGHIJKLM\nNOPQRSTUVWXYZ\nabcdefghijklm\nnopqrstuvwxyz',
+		text: 'ABCDEFGHIJKLM\nNOPQRSTUVWXYZ\nabcdefghijklm\nnopqrstuvwxyz\n0123456789',
 		wght: GODET_DISPLAY_REGULAR_WGHT,
 		sizeDesktop: 140,
 		sizeMobile: 40,
