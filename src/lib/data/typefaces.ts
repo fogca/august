@@ -476,11 +476,11 @@ const GODET_TESTER_LINES: TesterLine[] = [
 	{ text: GODET_ACCENTS, wght: 400, sizeDesktop: 80, sizeMobile: 36, lineHeight: 1.25 }
 ];
 
-/** wght of the Glyphs "Regular" (axis 62 of 25-160) in VF01, where the axis
+/** wght of the Glyphs "Regular" (axis 62 of 25-160) in VF02, where the axis
  *  maps linearly onto 100-900. */
 const GODET_DISPLAY_REGULAR_WGHT = 319;
 
-/** GODET Display's stops (VF01): the two masters, Hair at wght 100 and Ultra
+/** GODET Display's stops (VF02): the two masters, Hair at wght 100 and Ultra
  *  at 900, and between them the Regular the display rules are tuned for. A
  *  tester line snaps to the nearest stop, so the Regular has to be one. */
 const GODET_DISPLAY_WEIGHTS: WeightDef[] = [
@@ -847,10 +847,10 @@ export const TYPEFACES: Typeface[] = [
 		// GODET Display (2026-12-04, at the user's request — "サイト上で、新規に書体
 		// ページ作成して"): GODET Sans's sibling, the same skeleton and proportions
 		// with flared stem ends, beaked arms and more contrast between thick and
-		// thin. Drawn so far: A–Z, a–z and & in two masters, Hair and Ultra
-		// (GodetDisplay-VF01 = display rules v1.2.1), so it is a placeholder
-		// with those two stops and the Regular between them; no space or figures yet, which fall
-		// through to the next face. order 2.5 sets it right after GODET Sans.
+		// thin. Drawn so far: A–Z, a–z, &, figures, punctuation and symbols in two
+		// masters, Hair and Ultra (GodetDisplay-VF02 = display rules v1.6), so it is a
+		// placeholder with those two stops and the Regular between them; accented letters
+		// fall through to the next face. order 2.5 sets it right after GODET Sans.
 		// The description is Sam's first draft, approved as it is by the user
 		// (2026-12-04, "下書きでOK").
 		slug: 'tf-godet-display',
