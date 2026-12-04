@@ -285,7 +285,8 @@
 				class:is-live={live[panel.key]}
 				href={panel.href}
 				aria-label="{panel.name}, {panel.meta.join(', ')}"
-				style="--panel-bg: {panel.bg}; --panel-fg: {panel.fg}; --panel-font: '{panel.fontFamily}'; --panel-weight: {panel.weight};"
+				style="--panel-bg: {panel.bg}; --panel-fg: {panel.fg}; --panel-font: '{panel.fontFamily}'; --panel-weight: {panel.weight}; --panel-name-scale: {panel.nameScale ??
+					1};"
 				use:inview={(isLive) => (live[panel.key] = isLive)}
 			>
 				{#if panel.image}
@@ -535,7 +536,7 @@
 		}
 	}
 
-	/* --panel-bg / -fg / -font / -weight come from the panel's data. */
+	/* --panel-bg / -fg / -font / -weight / -name-scale come from the panel's data. */
 	.HomeHero {
 		position: relative;
 		display: block;
@@ -551,7 +552,9 @@
 	   still sits well inside a short, wide screen. The widest is "HUMORIST" in
 	   capitals and Regular since 2026-11-09 (5.28em; it was "Humorist" in
 	   Light, 4.05em, at 20vw / 21vw), so the size came down to keep the same
-	   share of the width: 81% (85% on a phone). */
+	   share of the width: 81% (85% on a phone). A name wider than that (GODET
+	   Display, 2026-12-05) scales itself down by --panel-name-scale to the same
+	   share. */
 	.HomeHero__name {
 		--name-size: min(15.3vw, 34vh);
 		position: absolute;
@@ -562,7 +565,7 @@
 		justify-content: center;
 		margin: 0;
 		font-family: var(--panel-font), var(--font-norma), sans-serif;
-		font-size: var(--name-size);
+		font-size: calc(var(--name-size) * var(--panel-name-scale, 1));
 		font-weight: var(--panel-weight);
 		font-variation-settings: 'wght' var(--panel-weight);
 		line-height: 1;

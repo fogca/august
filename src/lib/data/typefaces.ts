@@ -53,8 +53,9 @@ export interface Typeface {
 	/** Public name, prefix included (e.g. 'TF Humorist'). The CSS family
 	 *  (`fontFamily`) and the font/image files keep their old internal names. */
 	name: string;
-	/** Display order (ascending): 1 = Norma, 2 = GODET Sans, 3 = Maxa, 4 = Humorist, 5 = Alfred
-	 *  (GODET, Maxa, Humorist since 2026-12-02, at the user's request) */
+	/** Display order (ascending): 1 = Norma (hidden), 1.5 = GODET Display, 2 = GODET Sans,
+	 *  3 = Maxa, 4 = Humorist, 5 = Alfred (GODET, Maxa, Humorist since 2026-12-02, at the
+	 *  user's request; GODET Display first of the shown since 2026-12-05) */
 	order: number;
 	status: TypefaceStatus;
 	/** Temporarily hide from all listings (top page, /fonts, header menu) */
@@ -852,13 +853,16 @@ export const TYPEFACES: Typeface[] = [
 		// thin. Drawn so far: A–Z, a–z, &, figures, punctuation and symbols in two
 		// masters, Hair and Ultra (GodetDisplay-VF03 = display rules v1.6), so it is a
 		// placeholder with those two stops and the Regular between them; accented letters
-		// fall through to the next face. order 2.5 sets it right after GODET Sans.
+		// fall through to the next face. order 2.5 set it right after GODET Sans;
+		// 1.5 puts it first of the shown ones, ahead of GODET Sans (2026-12-05, at
+		// the user's request — "topにもDisplayを入れて、また順番は一番最初が
+		// Displayになるように"; Norma, order 1, is hidden).
 		// The description is Sam's first draft, approved as it is by the user
 		// (2026-12-04, "下書きでOK").
 		slug: 'tf-godet-display',
 		name: 'TF GODET Display',
 		category: 'Display serif',
-		order: 2.5,
+		order: 1.5,
 		status: 'in-development',
 		placeholder: true,
 		fontFamily: 'GODET Display',
@@ -1289,6 +1293,9 @@ export interface HomePanel {
 	fontFamily: string;
 	/** wght of the big name. */
 	weight: number;
+	/** A share of the common name size, for a name too wide to sit in the panel
+	 *  at it ("GODET Display" runs 6.5em to HUMORIST's 5.3em): 1 where absent. */
+	nameScale?: number;
 	bg: string;
 	fg: string;
 	motion: HomePanelMotion;
@@ -1307,13 +1314,16 @@ export interface HomePanel {
 }
 
 /** How each typeface shows in the home section. The order here is the order
- *  on the page (GODET Sans, Maxa, Humorist since 2026-12-02; Quad Serif's panel was removed
+ *  on the page (GODET Display, GODET Sans, Maxa, Humorist since 2026-12-05; GODET Sans,
+ *  Maxa, Humorist since 2026-12-02; Quad Serif's panel was removed
  *  2026-11-09, at the user's request — "Quad Serifはなしで"): kept
  *  apart from `Typeface.order`, which the menus and /fonts follow. A typeface
  *  that is hidden is left out, as everywhere else. */
 const HOME_PANEL_STYLES: {
 	slug: string;
 	weight: number;
+	/** See HomePanel.nameScale. */
+	nameScale?: number;
 	bg: string;
 	fg: string;
 	motion: HomePanelMotion;
@@ -1338,6 +1348,21 @@ const HOME_PANEL_STYLES: {
 	// 背景にして"): every panel still; Humorist black, Maxa white.
 	// GODET Sans, Maxa, Humorist (2026-12-02, at the user's request — "順番を
 	// GODET > Maxa > HUMORISTとして").
+	// GODET Display in front of them (2026-12-05, at the user's request —
+	// "topにもDisplayを入れて、また順番は一番最初がDisplayになるように"): on
+	// its own page's ground, set in the Regular the display rules are tuned for.
+	{
+		slug: 'tf-godet-display',
+		weight: GODET_DISPLAY_REGULAR_WGHT,
+		// "GODET Display" is 6.53em wide in the Regular where the widest of the others,
+		// HUMORIST, is 5.28em, so it takes 5.28 / 6.53 of the common size and sits at
+		// the same share of the width (about 81%). Measure again if the face's
+		// spacing changes.
+		nameScale: 0.81,
+		bg: '#EDEAE3',
+		fg: '#1a1a1a',
+		motion: 'none'
+	},
 	{
 		slug: 'tf-godet-sans',
 		weight: 400,
