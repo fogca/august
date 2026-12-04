@@ -206,12 +206,17 @@
 			   cap and descender ending on one line (700 / -250), diagonals at one
 			   angle whatever the weight (z with Z, w with W), Black's X rebuilt,
 			   and a Windows clipping box that holds every glyph.
+			   VF44 (12-02) redraws % and ‰: rings about a tenth larger, cut from o
+			   (the same slightly tall oval and its thick-thin stroke), overshooting
+			   as the other round letters do; the slash leans 50 / 52 / 54 degrees
+			   from Thin to Black and ends level on 0 and 700; % is wider so the
+			   gaps stay as they were.
 			   Characters not drawn yet are left out of the file, so they fall
 			   through to the next face in the stack. */
 			@font-face {
 				font-family: 'GODET Sans';
-				src: url('%sveltekit.assets%/fonts/GodetSans-VF43.woff2?v=20261201j') format('woff2-variations'),
-					url('%sveltekit.assets%/fonts/GodetSans-VF43.ttf?v=20261201j') format('truetype-variations');
+				src: url('%sveltekit.assets%/fonts/GodetSans-VF44.woff2?v=20261204a') format('woff2-variations'),
+					url('%sveltekit.assets%/fonts/GodetSans-VF44.ttf?v=20261204a') format('truetype-variations');
 				font-weight: 100 900;
 				font-style: normal;
 				font-display: swap;
