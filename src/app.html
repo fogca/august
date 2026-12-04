@@ -211,12 +211,34 @@
 			   as the other round letters do; the slash leans 50 / 52 / 54 degrees
 			   from Thin to Black and ends level on 0 and 700; % is wider so the
 			   gaps stay as they were.
+			   VF48 (12-04) adds Latin Extended-A (Central and Eastern European
+			   letters, Đ Ħ Ł Þ ẞ ȷ, the accents ˇ ˘ ˙ ˛ ˝ and the comma below,
+			   ¹ ² ³ ¼ ½ ¾ µ ¤ ƒ ℗ ℠, locl and onum) and four more rules: C and G
+			   take O's left arc and stroke, the bowls of D B P R O's top and
+			   bottom; straight bars one thickness per master; diagonals 0.95 of
+			   the stem (W's inner 0.85, X 0.92); the middle bars of H E F B P R
+			   at the height that keeps 62's white above and below.
 			   Characters not drawn yet are left out of the file, so they fall
 			   through to the next face in the stack. */
 			@font-face {
 				font-family: 'GODET Sans';
-				src: url('%sveltekit.assets%/fonts/GodetSans-VF44.woff2?v=20261204a') format('woff2-variations'),
-					url('%sveltekit.assets%/fonts/GodetSans-VF44.ttf?v=20261204a') format('truetype-variations');
+				src: url('%sveltekit.assets%/fonts/GodetSans-VF48.woff2?v=20261204b') format('woff2-variations'),
+					url('%sveltekit.assets%/fonts/GodetSans-VF48.ttf?v=20261204b') format('truetype-variations');
+				font-weight: 100 900;
+				font-style: normal;
+				font-display: swap;
+			}
+
+			/* GODET Display — GODET Sans's sibling with flared serifs and more
+			   contrast (2026-12-04, its page added at the user's request).
+			   VF01 is the display rules v1.2.1 build: two masters, Hair (wght 100)
+			   and Ultra (900); the Glyphs axis 25-160 maps to it linearly, so the
+			   Glyphs "Regular" 62 is wght 319. A-Z, a-z and & only (no space or
+			   figures yet): everything else falls through to the next face. */
+			@font-face {
+				font-family: 'GODET Display';
+				src: url('%sveltekit.assets%/fonts/GodetDisplay-VF01.woff2?v=20261204a') format('woff2-variations'),
+					url('%sveltekit.assets%/fonts/GodetDisplay-VF01.ttf?v=20261204a') format('truetype-variations');
 				font-weight: 100 900;
 				font-style: normal;
 				font-display: swap;

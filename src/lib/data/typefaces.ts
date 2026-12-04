@@ -476,6 +476,32 @@ const GODET_TESTER_LINES: TesterLine[] = [
 	{ text: GODET_ACCENTS, wght: 400, sizeDesktop: 80, sizeMobile: 36, lineHeight: 1.25 }
 ];
 
+/** wght of the Glyphs "Regular" (axis 62 of 25-160) in VF01, where the axis
+ *  maps linearly onto 100-900. */
+const GODET_DISPLAY_REGULAR_WGHT = 319;
+
+/** GODET Display's stops (VF01): the two masters, Hair at wght 100 and Ultra
+ *  at 900, and between them the Regular the display rules are tuned for. A
+ *  tester line snaps to the nearest stop, so the Regular has to be one. */
+const GODET_DISPLAY_WEIGHTS: WeightDef[] = [
+	{ id: 100, name: '1', label: 'Hair', axisValue: 100 },
+	{ id: GODET_DISPLAY_REGULAR_WGHT, name: '32', label: 'Regular', axisValue: GODET_DISPLAY_REGULAR_WGHT },
+	{ id: 900, name: '90', label: 'Ultra', axisValue: 900 }
+];
+
+/** GODET Display's tester: the whole alphabet it has, four lines in its
+ *  Regular. The widest line, N–Z, is 8.94em in Ultra (8.64em in Regular), so
+ *  140px holds it in 97% of 1360px and 40px in 380px at any weight. */
+const GODET_DISPLAY_TESTER_LINES: TesterLine[] = [
+	{
+		text: 'ABCDEFGHIJKLM\nNOPQRSTUVWXYZ\nabcdefghijklm\nnopqrstuvwxyz',
+		wght: GODET_DISPLAY_REGULAR_WGHT,
+		sizeDesktop: 140,
+		sizeMobile: 40,
+		lineHeight: 1.1
+	}
+];
+
 /** Running text for Maxa's Type Tester (2026-11-09, at the user's request —
  *  "ワイン系ではなくて、世界的古典とかの文章に"; it was ten stanzas about a
  *  vineyard): the opening of Jane Austen's Pride and Prejudice (1813, public
@@ -779,14 +805,15 @@ export const TYPEFACES: Typeface[] = [
 		testerLines: GODET_TESTER_LINES,
 		// The particulars, on the page since 2026-11-29 (at the user's request —
 		// "Gigi Sansも詳細・スペック(グリフ数や対応言語数)など記載して。実際互換性の
-		// とれてるグリフのみ正直に"). Measured from the shipped GodetSans-VF43: the
-		// 218 characters it maps (space aside; 8 are combining accents; since VF22
+		// とれてるグリフのみ正直に"). Measured from the shipped GodetSans-VF48: the
+		// 371 characters it maps (space aside; 15 are combining accents; since VF22
 		// also ª º, four fixed-width spaces and ﬀ ﬁ ﬂ ﬃ ﬄ), every one
 		// checked to change with the weight axis — a glyph the masters do not
 		// agree on is left out of the build, so is not counted. Languages:
 		// Hyperglot 0.7.3, base support, validity=verified, as Humorist's.
 		// German counts since VF10 (ß); French, Danish and Norwegian since VF12
-		// (Æ Ø Œ æ ø œ).
+		// (Æ Ø Œ æ ø œ). Latin Extended-A since VF45 (shipped as VF48): Polish,
+		// Czech, Hungarian, Romanian, Slovak, Icelandic and 19 more (83 -> 108).
 		// With the next build: redo these, and gigiOverview.ts with
 		// docs/gen_humorist_overview.py.
 		info: {
@@ -794,8 +821,8 @@ export const TYPEFACES: Typeface[] = [
 			release: 'TBD',
 			collection: '7 weights',
 			formats: 'OTF, TTF, WOFF2',
-			glyphs: '218',
-			languages: '83'
+			glyphs: '371',
+			languages: '108'
 		},
 		overview: { groups: GODET_GLYPH_GROUPS, metrics: GODET_METRICS },
 		information: { features: GODET_FEATURES, languages: GODET_LANGUAGES },
@@ -813,6 +840,51 @@ export const TYPEFACES: Typeface[] = [
 			debut: 'Coming Soon',
 			comingSoon: true,
 			intro: 'A sans-serif in development.',
+			statement: 'Coming soon.'
+		}
+	},
+	{
+		// GODET Display (2026-12-04, at the user's request — "サイト上で、新規に書体
+		// ページ作成して"): GODET Sans's sibling, the same skeleton and proportions
+		// with flared stem ends, beaked arms and more contrast between thick and
+		// thin. Drawn so far: A–Z, a–z and & in two masters, Hair and Ultra
+		// (GodetDisplay-VF01 = display rules v1.2.1), so it is a placeholder
+		// with those two stops and the Regular between them; no space or figures yet, which fall
+		// through to the next face. order 2.5 sets it right after GODET Sans.
+		// The description is Sam's first draft, approved as it is by the user
+		// (2026-12-04, "下書きでOK").
+		slug: 'tf-godet-display',
+		name: 'TF GODET Display',
+		category: 'Display serif',
+		order: 2.5,
+		status: 'in-development',
+		placeholder: true,
+		fontFamily: 'GODET Display',
+		tagline: 'In development.',
+		description:
+			'TF GODET Display is the display companion to TF GODET Sans. ' +
+			'It keeps the sans’s skeleton and proportions, and gives each stroke end a small flared serif ' +
+			'and the letters a stronger contrast between thick and thin. ' +
+			'In the Hair the flares are fine and sharp; in the Ultra they grow into broad, curved feet. ' +
+			'One weight axis runs from Hair to Ultra.',
+		classification: 'Display serif · In development',
+		weights: GODET_DISPLAY_WEIGHTS,
+		weightMenu: GODET_DISPLAY_WEIGHTS,
+		defaultTexts: GODET_DISPLAY_WEIGHTS.map((w) => `TF GODET Display ${w.label}`),
+		testerRowSizeDesktop: GODET_TESTER_ROW_SIZE_DESKTOP,
+		testerRowSizeMobile: GODET_TESTER_ROW_SIZE_MOBILE,
+		testerLines: GODET_DISPLAY_TESTER_LINES,
+		testerNotice:
+			'TF GODET Display is in development. Characters not drawn yet are set in another face.',
+		specimen: ['ABCDEFGHIJKLM', 'NOPQRSTUVWXYZ', 'abcdefghijklm', 'nopqrstuvwxyz'],
+		theme: { bg: '#EDEAE3', fg: '#1a1a1a' },
+		hero: {
+			label: 'In development',
+			vol: 'vol.05',
+			subtitle: '(Coming Soon)',
+			debut: 'Coming Soon',
+			comingSoon: true,
+			intro: 'A display serif in development.',
 			statement: 'Coming soon.'
 		}
 	},
