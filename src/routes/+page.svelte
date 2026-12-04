@@ -36,10 +36,11 @@
 	// Measured off the T's outline (viewBox units) — measure again if the logo
 	// artwork changes. Its ink runs from y0 to y1; the core, what the zoom
 	// dives into, is the largest circle inside the ink: where the stem meets
-	// the crossbar.
-	const PILE_Y0 = 1.64;
-	const PILE_Y1 = 110.36;
-	const PILE_CORE = { x: 41.05, y: 12.1, r: 10.44 };
+	// the crossbar in a heavy cut, and in the T's flared foot in GODET Display
+	// Regular (2026-12-05), whose stem is thin and whose foot is its widest part.
+	const PILE_Y0 = 1.42;
+	const PILE_Y1 = 110.58;
+	const PILE_CORE = { x: 41.65, y: 104.55, r: 6.02 };
 
 	function pileShapes() {
 		const target =
