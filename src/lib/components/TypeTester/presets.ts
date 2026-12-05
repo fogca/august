@@ -130,10 +130,13 @@ export const MAXA_WEIGHTS: WeightDef[] = ANGO_WEIGHTS.map((w) => ({
 // 900 are drawn masters; since VF03 (11-27) the ones in between are all
 // interpolated (the drawn stem-62 master is not a stop). Seven since VF20
 // (11-29, "Regularを中心に7weight展開に…Mediumを追加して"): ExtraLight and
-// Medium joined, Regular in the middle.
+// Medium joined, Regular in the middle. Renamed 2026-12-05 (at the user's request —
+// "SansもDisplayもHair, Thin, Light, Regular, Medium, Bold, Blackにして"): Thin is
+// Hair and ExtraLight is Thin, the same stops; GODET Display uses them too. The
+// font files still carry the old names until the next GODET Sans build.
 export const GODET_WEIGHTS: WeightDef[] = [
-	{ id: 100, name: '10', label: 'Thin', axisValue: 100 },
-	{ id: 200, name: '20', label: 'ExtraLight', axisValue: 200 },
+	{ id: 100, name: '10', label: 'Hair', axisValue: 100 },
+	{ id: 200, name: '20', label: 'Thin', axisValue: 200 },
 	{ id: 300, name: '30', label: 'Light', axisValue: 300 },
 	{ id: 400, name: '40', label: 'Regular', axisValue: 400 },
 	{ id: 500, name: '50', label: 'Medium', axisValue: 500 },

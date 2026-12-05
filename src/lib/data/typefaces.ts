@@ -414,6 +414,10 @@ const HUMORIST_TESTER_LINES: TesterLine[] = [
 const GODET_TESTER_ROW_TEXTS = GODET_WEIGHTS.map((w) => `TF GODET Sans ${w.label}`);
 const GODET_TESTER_ROW_SIZE_DESKTOP = 100;
 const GODET_TESTER_ROW_SIZE_MOBILE = 32;
+/** GODET Display's weight rows on a phone: "TF GODET Display Medium" is
+ *  367px at 32px, wider than a 375px screen's 365px row, so its rows run at
+ *  30px (344px; fits a 360px screen too). */
+const GODET_DISPLAY_TESTER_ROW_SIZE_MOBILE = 30;
 
 /** wght of the concept text on GODET's page (its Regular is 400). */
 const GODET_DESCRIPTION_WEIGHT = 350;
@@ -477,24 +481,19 @@ const GODET_TESTER_LINES: TesterLine[] = [
 	{ text: GODET_ACCENTS, wght: 400, sizeDesktop: 80, sizeMobile: 36, lineHeight: 1.25 }
 ];
 
-/** wght of the Glyphs "Regular" (axis 62 of 25-160) in VF03, where the axis
- *  maps linearly onto 100-900. */
-const GODET_DISPLAY_REGULAR_WGHT = 319;
+/** wght of GODET Display's Regular. Since VF04 (2026-12-05, at the user's
+ *  request — "Sans同様7ウェイト展開にして、テスターなどもそれに合わせて") it has
+ *  GODET Sans's seven stops (GODET_WEIGHTS, Hair to Black) at Sans's stems, so its
+ *  Regular is Sans's, stem 90 at wght 400. Until VF03 it had Hair 100, Ultra 900
+ *  and the Glyphs "Regular" 62 at wght 319 on a linear axis. */
+const GODET_DISPLAY_REGULAR_WGHT = 400;
 
-/** GODET Display's stops (VF03): the two masters, Hair at wght 100 and Ultra
- *  at 900, and between them the Regular the display rules are tuned for. A
- *  tester line snaps to the nearest stop, so the Regular has to be one. */
-const GODET_DISPLAY_WEIGHTS: WeightDef[] = [
-	{ id: 100, name: '1', label: 'Hair', axisValue: 100 },
-	{ id: GODET_DISPLAY_REGULAR_WGHT, name: '32', label: 'Regular', axisValue: GODET_DISPLAY_REGULAR_WGHT },
-	{ id: 900, name: '90', label: 'Ultra', axisValue: 900 }
-];
-
-/** GODET Display's tester: the whole alphabet it has, four lines in its
- *  Regular, and the figures as a fifth (VF02, 2026-12-04, at the user's
- *  request — "数字の行も足して"; 5.35em in Ultra). The widest line, N–Z, is
- *  8.94em in Ultra (8.64em in Regular), so 140px holds it in 97% of 1360px and
- *  40px in 380px at any weight. */
+/** GODET Display's tester: the whole alphabet, four lines in its Regular, the
+ *  figures as a fifth (VF02, 2026-12-04, at the user's request — "数字の行も足して"),
+ *  and since VF04 the accents, as GODET Sans's. The widest alphabet line, N–Z, is
+ *  9.23em in Black (8.82em in Regular), so 140px holds it in 95% of 1360px and
+ *  40px in 380px at any weight; the accents' widest line is 9.30em in Black
+ *  (9.20em in Regular), 744px at 80px and 335px at 36px. */
 const GODET_DISPLAY_TESTER_LINES: TesterLine[] = [
 	{
 		text: 'ABCDEFGHIJKLM\nNOPQRSTUVWXYZ\nabcdefghijklm\nnopqrstuvwxyz\n0123456789',
@@ -502,7 +501,8 @@ const GODET_DISPLAY_TESTER_LINES: TesterLine[] = [
 		sizeDesktop: 140,
 		sizeMobile: 40,
 		lineHeight: 1.1
-	}
+	},
+	{ text: GODET_ACCENTS, wght: GODET_DISPLAY_REGULAR_WGHT, sizeDesktop: 80, sizeMobile: 36, lineHeight: 1.25 }
 ];
 
 /** Running text for Maxa's Type Tester (2026-11-09, at the user's request —
@@ -778,7 +778,7 @@ export const TYPEFACES: Typeface[] = [
 			'It pares the forms back further still and rebuilds them, not as a revival, but as a sans serif for the present. ' +
 			'These capitals came with no lowercase, so GODET’s lowercase is drawn anew to stand beside them. ' +
 			'At large sizes, words take on the presence of an inscription; in text, that lineage settles quietly into the rhythm of the line. ' +
-			'Drawn in seven weights, from Thin to Black, TF GODET Sans will be offered in OTF, TTF and WOFF2 formats.',
+			'Drawn in seven weights, from Hair to Black, TF GODET Sans will be offered in OTF, TTF and WOFF2 formats.',
 		descriptionFr:
 			'TF GODET Sans associe l’autorité de la lettre gravée à la clarté du sans-serif contemporain. ' +
 			'Bien avant la typographie, on taillait les lettres pour qu’elles durent, dans la pierre et le métal, et l’outil comme la matière en façonnaient les contours. ' +
@@ -792,7 +792,7 @@ export const TYPEFACES: Typeface[] = [
 			'Il en épure encore les formes et les reconstruit, non comme une restitution, mais comme un sans-serif pour aujourd’hui. ' +
 			'Ces capitales n’ayant pas de minuscules pour les accompagner, celles de GODET ont été dessinées à neuf. ' +
 			'En grand corps, les mots prennent la présence d’une inscription ; dans le texte courant, cette filiation se fond discrètement dans le rythme de la ligne. ' +
-			'Dessiné en sept graisses, du Thin au Black, TF GODET Sans sera proposé aux formats OTF, TTF et WOFF2.',
+			'Dessiné en sept graisses, du Hair au Black, TF GODET Sans sera proposé aux formats OTF, TTF et WOFF2.',
 		// Set a step lighter than Regular (2026-11-30, at the user's request).
 		descriptionWeight: GODET_DESCRIPTION_WEIGHT,
 		classification: 'Sans-serif · In development',
@@ -850,10 +850,10 @@ export const TYPEFACES: Typeface[] = [
 		// GODET Display (2026-12-04, at the user's request — "サイト上で、新規に書体
 		// ページ作成して"): GODET Sans's sibling, the same skeleton and proportions
 		// with flared stem ends, beaked arms and more contrast between thick and
-		// thin. Drawn so far: A–Z, a–z, &, figures, punctuation and symbols in two
-		// masters, Hair and Ultra (GodetDisplay-VF03 = display rules v1.6), so it is a
-		// placeholder with those two stops and the Regular between them; accented letters
-		// fall through to the next face. order 2.5 set it right after GODET Sans;
+		// thin. Since GodetDisplay-VF04 (display rules v2.0, 2026-12-05) it has GODET
+		// Sans's whole character set and OpenType features, and its seven weights, Hair
+		// to Black (GODET_WEIGHTS; Hair, Regular and Ultra until VF03, when it had
+		// A–Z, a–z, &, figures, punctuation and symbols). order 2.5 set it right after GODET Sans;
 		// 1.5 puts it first of the shown ones, ahead of GODET Sans (2026-12-05, at
 		// the user's request — "topにもDisplayを入れて、また順番は一番最初が
 		// Displayになるように"; Norma, order 1, is hidden).
@@ -871,14 +871,17 @@ export const TYPEFACES: Typeface[] = [
 			'TF GODET Display is the display companion to TF GODET Sans. ' +
 			'It keeps the sans’s skeleton and proportions, and gives each stroke end a small flared serif ' +
 			'and the letters a stronger contrast between thick and thin. ' +
-			'In the Hair the flares are fine and sharp; in the Ultra they grow into broad, curved feet. ' +
-			'One weight axis runs from Hair to Ultra.',
+			'In the Hair the flares are fine and sharp; in the Black they grow into broad, curved feet. ' +
+			'One weight axis runs from Hair to Black.',
 		classification: 'Display serif · In development',
-		weights: GODET_DISPLAY_WEIGHTS,
-		weightMenu: GODET_DISPLAY_WEIGHTS,
-		defaultTexts: GODET_DISPLAY_WEIGHTS.map((w) => `TF GODET Display ${w.label}`),
+		// The weight names follow the stops' (Ultra was renamed Black with VF04, at
+		// the user's request — "SansもDisplayもHair, Thin, Light, Regular, Medium,
+		// Bold, Blackにして"; the description says so too).
+		weights: GODET_WEIGHTS,
+		weightMenu: GODET_WEIGHTS,
+		defaultTexts: GODET_WEIGHTS.map((w) => `TF GODET Display ${w.label}`),
 		testerRowSizeDesktop: GODET_TESTER_ROW_SIZE_DESKTOP,
-		testerRowSizeMobile: GODET_TESTER_ROW_SIZE_MOBILE,
+		testerRowSizeMobile: GODET_DISPLAY_TESTER_ROW_SIZE_MOBILE,
 		testerLines: GODET_DISPLAY_TESTER_LINES,
 		testerNotice:
 			'TF GODET Display is in development. Characters not drawn yet are set in another face.',
@@ -1350,15 +1353,15 @@ const HOME_PANEL_STYLES: {
 	// GODET > Maxa > HUMORISTとして").
 	// GODET Display in front of them (2026-12-05, at the user's request —
 	// "topにもDisplayを入れて、また順番は一番最初がDisplayになるように"): on
-	// its own page's ground, set in the Regular the display rules are tuned for.
+	// its own page's ground, set in its Regular (wght 319 until VF03, 400 since VF04).
 	{
 		slug: 'tf-godet-display',
 		weight: GODET_DISPLAY_REGULAR_WGHT,
-		// "GODET Display" is 6.53em wide in the Regular where the widest of the others,
-		// HUMORIST, is 5.28em, so it takes 5.28 / 6.53 of the common size and sits at
-		// the same share of the width (about 81%). Measure again if the face's
-		// spacing changes.
-		nameScale: 0.81,
+		// "GODET Display" is 6.47em wide in the Regular (VF04, wght 400; 6.53em at
+		// VF03's 319) where the widest of the others, HUMORIST, is 5.28em, so it takes
+		// 5.28 / 6.47 of the common size and sits at the same share of the width
+		// (about 81%). Measure again if the face's spacing changes.
+		nameScale: 0.82,
 		bg: '#EDEAE3',
 		fg: '#1a1a1a',
 		motion: 'none'

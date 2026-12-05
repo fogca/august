@@ -231,16 +231,20 @@
 
 			/* GODET Display — GODET Sans's sibling with flared serifs and more
 			   contrast (2026-12-04, its page added at the user's request).
-			   VF03 is the display rules v1.6 build (later edits to $ G M R S ® ℠ ™): two masters, Hair (wght 100)
-			   and Ultra (900); the Glyphs axis 25-160 maps to it linearly, so the
-			   Glyphs "Regular" 62 is wght 319. A-Z, a-z, & and, since VF02 (12-04),
-			   space, figures, punctuation and symbols, with the stem flares drawn
-			   1.6x longer and GODET Sans's corrected S s u a. Accented letters are
-			   not drawn yet: they fall through to the next face. */
+			   VF04 (2026-12-05) is the display rules v2.0 build: GODET Sans's whole
+			   character set (accented letters, Latin Extended-A, symbols) and its
+			   OpenType features (case, tnum, onum, fractions, superiors, ordinals,
+			   ss01, ss03, locl, liga, dlig), at GODET Sans's R8 widths. Two masters,
+			   Hair (stem 25) and Black (stem 160), and seven weights as GODET Sans:
+			   Hair 100, Thin 200, Light 300, Regular 400 (stem 90), Medium 500,
+			   Bold 700, Black 900, the axis mapped onto the stems as Sans's. Pairs
+			   whose flares touched in the Black are opened in its own kerning.
+			   VF03 (12-04) had A-Z, a-z, &, figures, punctuation and symbols on a
+			   linear axis (Glyphs "Regular" 62 at wght 319). */
 			@font-face {
 				font-family: 'GODET Display';
-				src: url('%sveltekit.assets%/fonts/GodetDisplay-VF03.woff2?v=20261204c') format('woff2-variations'),
-					url('%sveltekit.assets%/fonts/GodetDisplay-VF03.ttf?v=20261204c') format('truetype-variations');
+				src: url('%sveltekit.assets%/fonts/GodetDisplay-VF04.woff2?v=20261205a') format('woff2-variations'),
+					url('%sveltekit.assets%/fonts/GodetDisplay-VF04.ttf?v=20261205a') format('truetype-variations');
 				font-weight: 100 900;
 				font-style: normal;
 				font-display: swap;
