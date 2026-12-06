@@ -63,8 +63,9 @@ export interface Showcase {
 	blocks: ShowcaseBlock[];
 }
 
-/** GODET Display's showcase. The words are Tokyo's, the studio's — or a godet's,
- *  the piece of cloth let into a seam that the face is named for. */
+/** GODET Display's showcase. The words are France's — "godet" is a French sewing
+ *  term, the piece of cloth let into a seam that the face is named for — and the
+ *  studio's own. */
 export const GODET_DISPLAY_SHOWCASE: Showcase = {
 	blocks: [
 		{ kind: 'styles' },
@@ -88,19 +89,19 @@ export const GODET_DISPLAY_SHOWCASE: Showcase = {
 			kind: 'posters',
 			items: [
 				{
-					text: 'Nihonbashi\nKuramae\nAsakusa\nYanaka\nTsukiji\nGinza\nUeno',
+					text: 'Montmartre\nBelleville\nBatignolles\nPigalle\nBastille\nMarais\nAuteuil',
 					weight: 300,
 					bg: 'var(--brand-blue)',
 					fg: 'var(--brand-paper)'
 				},
 				{
-					text: 'Daikanyama\nNakameguro\nHarajuku\nShibuya\nShirokane\nEbisu\nHiroo',
+					text: 'Saint-Tropez\nCarcassonne\nMarseille\nAvignon\nAntibes\nCassis\nMenton',
 					weight: 400,
 					bg: '#edeae3',
 					fg: '#1a1a1a'
 				},
 				{
-					text: 'Shinonome\nKachidoki\nEtchujima\nKiyosumi\nToyosu\nTsukuda\nSumida',
+					text: 'Ouistreham\nDeauville\nTrouville\nHonfleur\nÉtretat\nCabourg\nDinard',
 					weight: 700,
 					bg: '#111',
 					fg: 'var(--brand-paper)'
@@ -124,7 +125,7 @@ export const GODET_DISPLAY_SHOWCASE: Showcase = {
 		},
 		{
 			kind: 'word',
-			text: 'Ginza\nAoyama\nKuramae\nAsakusa',
+			text: 'Bordeaux\nBiarritz\nChamonix\nMarseille',
 			weight: 900,
 			leading: 0.86,
 			tracking: -0.02
