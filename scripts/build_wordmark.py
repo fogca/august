@@ -38,6 +38,11 @@ Regular (wght 400) has GODET Sans's Regular stem, 90 — much heavier than the
 logo. The user chose to keep the logo's weight ("今と同じ太さ（ステム 62）"),
 so WEIGHT is the wght where VF04's avar puts stem 62: 310, between Light (300,
 stem 59) and Regular.
+
+2026-12-06, at the user's request ("ロゴもVF08で作り直して"): from VF08, the build
+on the site. Its Black straight capitals have stems of 180 (E F I M R T among
+them), and P R Y K raised counters and joins; at wght 310 (still stem 62) these
+move the letters by about a unit.
 """
 
 import io
@@ -53,7 +58,7 @@ from fontTools.varLib import instancer
 ROOT = Path(__file__).resolve().parent.parent
 # A copy kept out of static/, so the wordmark stays reproducible when the site's
 # font moves on. Point FONT at a newer build to follow the face.
-FONT = ROOT / "scripts/fonts/GodetDisplay-VF05.woff2"
+FONT = ROOT / "scripts/fonts/GodetDisplay-VF08.woff2"
 OUT = ROOT / "src/lib/data/wordmark.ts"
 
 WORDMARK_TEXT = "TIME & FORM"

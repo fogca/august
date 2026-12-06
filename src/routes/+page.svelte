@@ -40,7 +40,8 @@
 	// Regular (2026-12-05), whose stem is thin and whose foot is its widest part.
 	const PILE_Y0 = 1.42;
 	const PILE_Y1 = 110.58;
-	const PILE_CORE = { x: 41.65, y: 104.55, r: 6.02 };
+	// Measured again for VF08 (2026-12-06): y0 and y1 the same, the core 0.06 larger.
+	const PILE_CORE = { x: 41.74, y: 104.49, r: 6.08 };
 
 	function pileShapes() {
 		const target =
