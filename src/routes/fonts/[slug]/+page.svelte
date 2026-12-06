@@ -30,6 +30,9 @@
 	import GlyphSet from '$lib/components/fonts/GlyphSet.svelte';
 	import GlyphShowcase from '$lib/components/fonts/GlyphShowcase.svelte';
 	import GlyphOverview from '$lib/components/fonts/GlyphOverview.svelte';
+	import WeightSpecimens from '$lib/components/fonts/WeightSpecimens.svelte';
+	import WeightSpectrum from '$lib/components/fonts/WeightSpectrum.svelte';
+	import GlyphAnatomy from '$lib/components/fonts/GlyphAnatomy.svelte';
 	import FontInformation from '$lib/components/fonts/FontInformation.svelte';
 	import { getPackage, packageStage, stageFactor, STAGE_LABELS } from '$lib/data/pricing.js';
 	import type { TypefaceSlug } from '$lib/data/pricing.js';
@@ -386,6 +389,16 @@
 		{/if}
 	</section>
 
+	<!-- Specimen — the showcase's first section (2026-12-06, at the user's request,
+	     "第1段階で進めて"): the face's own line at every weight, each as wide as the
+	     page. It sits between the intro and the Type Tester; a typeface with no
+	     `showcase` in typefaces.ts has none of the showcase sections. -->
+	{#if tf.showcase}
+		{#key tf.slug}
+			<WeightSpecimens name={tf.name} weights={tf.weights} text={tf.showcase.specimenText} />
+		{/key}
+	{/if}
+
 	<!-- Type Tester — directly after the intro, per the user's 2026-09
 	     request; the remaining sections keep their earlier order below.
 	     (An "In Use" section used to sit directly below this — 4-5
@@ -414,6 +427,13 @@
 			selectableWeights={tf.weightMenu !== undefined}
 		/>
 	{/key}
+
+	<!-- The rest of the showcase, after the Type Tester: the weights over one
+	     another, then the letters marked. -->
+	{#if tf.showcase}
+		<WeightSpectrum slug={tf.slug} />
+		<GlyphAnatomy slug={tf.slug} />
+	{/if}
 
 	{#if !tf.placeholder}
 		<!-- The Weights list and Humorist's Sample text that stood here were
