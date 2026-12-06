@@ -13,6 +13,11 @@ and TF Maxa's (2026-12-02):
 
     python3 docs/gen_humorist_overview.py static/fonts/Maxica-VF*.woff2 \\
         src/lib/data/maxaOverview.ts MAXA
+
+and TF GODET Display's (2026-12-06):
+
+    python3 docs/gen_humorist_overview.py static/fonts/GodetDisplay-VF*.woff2 \\
+        src/lib/data/godetDisplayOverview.ts GODET_DISPLAY
 """
 import sys
 import unicodedata
@@ -152,6 +157,7 @@ SOURCES = {
     'HUMORIST': 'Ango VF (the face sold as TF Humorist)',
     'GODET': 'GODET Sans VF (TF GODET Sans)',
     'MAXA': 'Maxica VF (the face sold as TF Maxa)',
+    'GODET_DISPLAY': 'GODET Display VF (TF GODET Display)',
 }
 source = SOURCES[prefix]
 lines.append(f"// Generated from the shipped {source} by")

@@ -12,6 +12,12 @@ import {
 } from './humoristOverview.js';
 import { GODET_GLYPH_GROUPS, GODET_METRICS, GODET_FEATURES, GODET_LANGUAGES } from './godetOverview.js';
 import { MAXA_GLYPH_GROUPS, MAXA_METRICS, MAXA_FEATURES, MAXA_LANGUAGES } from './maxaOverview.js';
+import {
+	GODET_DISPLAY_GLYPH_GROUPS,
+	GODET_DISPLAY_METRICS,
+	GODET_DISPLAY_FEATURES,
+	GODET_DISPLAY_LANGUAGES
+} from './godetDisplayOverview.js';
 
 export type { WeightDef as TypefaceWeight };
 
@@ -883,6 +889,25 @@ export const TYPEFACES: Typeface[] = [
 		testerRowSizeDesktop: GODET_TESTER_ROW_SIZE_DESKTOP,
 		testerRowSizeMobile: GODET_DISPLAY_TESTER_ROW_SIZE_MOBILE,
 		testerLines: GODET_DISPLAY_TESTER_LINES,
+		// The particulars, the Glyph Overview and the Information, as GODET
+		// Sans's (2026-12-06, at the user's request — "対応言語や、グリフ数も
+		// 最低限対応して"). Measured from the shipped GodetDisplay-VF08: the 371
+		// characters it maps (space aside), the same set as GODET Sans's VF48; the
+		// build ships only glyphs that match in both masters, so every one but the
+		// fixed-width spaces changes with the weight axis. Languages: Hyperglot
+		// 0.7.3, base support, validity=verified, as GODET Sans's.
+		// With the next build: redo these, and godetDisplayOverview.ts with
+		// docs/gen_humorist_overview.py.
+		info: {
+			design: 'Takumi Isobe',
+			release: 'TBD',
+			collection: '7 weights',
+			formats: 'OTF, TTF, WOFF2',
+			glyphs: '371',
+			languages: '108'
+		},
+		overview: { groups: GODET_DISPLAY_GLYPH_GROUPS, metrics: GODET_DISPLAY_METRICS },
+		information: { features: GODET_DISPLAY_FEATURES, languages: GODET_DISPLAY_LANGUAGES },
 		testerNotice:
 			'TF GODET Display is in development. Characters not drawn yet are set in another face.',
 		specimen: ['ABCDEFGHIJKLM', 'NOPQRSTUVWXYZ', 'abcdefghijklm', 'nopqrstuvwxyz'],
