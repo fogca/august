@@ -44,7 +44,9 @@ export interface CartItem {
 
 export interface CartState {
 	items: CartItem[];
-	// First-purchase offer (2026-12-02): claimed from the first-visit popup.
+	// First-purchase offer (2026-12-02): carried by the tf_first30 cookie. Nothing
+	// sets that cookie since the first-visit popup was dropped (2026-12-06, the
+	// user's request), so only visitors who claimed it before still get it.
 	firstPurchase?: boolean;
 	isStudent: boolean;
 	// Selected packages info for display (supports multiple selections)
@@ -151,8 +153,8 @@ export function computeTotal(cart: CartState): {
 		});
 	}
 
-	// First purchase: −30% on post-package subtotal (the Early Bird rule, now
-	// claimed per order by the popup instead of a global toggle)
+	// First purchase: −30% on post-package subtotal (the Early Bird rule, taken
+	// per order from the tf_first30 cookie instead of a global toggle)
 	if (EARLY_BIRD_ACTIVE || cart.firstPurchase) {
 		const amount = roundTen((base - stageAmount) * EARLY_BIRD_RATE);
 		discounts.push({

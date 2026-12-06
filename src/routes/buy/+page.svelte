@@ -105,7 +105,8 @@
 	let domainDraft = $state('');
 	let domainError = $state('');
 	let eula = $state(false);
-	// Claimed from the first-visit popup (cookie, also read by the server).
+	// From the tf_first30 cookie (also read by the server); the first-visit popup
+	// that set it is gone, so this holds only for those who claimed it earlier.
 	let firstPurchase = $state(false);
 	onMount(() => (firstPurchase = document.cookie.includes('tf_first30=1')));
 
