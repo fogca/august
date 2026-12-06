@@ -18,6 +18,7 @@ import {
 	GODET_DISPLAY_FEATURES,
 	GODET_DISPLAY_LANGUAGES
 } from './godetDisplayOverview.js';
+import { GODET_DISPLAY_SHOWCASE, type Showcase } from './showcase.js';
 
 export type { WeightDef as TypefaceWeight };
 
@@ -137,17 +138,10 @@ export interface Typeface {
 	 *  which borrows Norma) read as a different cut of the borrowed font
 	 *  rather than an identical copy of Norma's own. */
 	specimenWeight?: number;
-	/** The showcase sections on the typeface page (2026-12-06, at the user's
-	 *  request, after the research into how typeface sites show a face): the
-	 *  Specimen above the Type Tester, and the Weight axis and Anatomy below it.
-	 *  Absent: the page has none of them. The outlines the last two are drawn
-	 *  from are src/lib/data/showcasePaths.ts, by slug (scripts/build_showcase_
-	 *  paths.py). */
-	showcase?: {
-		/** The line set at every weight, each as wide as the page — written for
-		 *  the face, not lorem ipsum. */
-		specimenText: string;
-	};
+	/** The showcase on the typeface page, after the Type Tester (2026-12-06, at the
+	 *  user's request, after Edito Type's Sirca page): a run of full-width specimens,
+	 *  see showcase.ts. Absent: the page has none of it. */
+	showcase?: Showcase;
 	/** What the big name at the top of the typeface page says, and the wght it
 	 *  is set at, when they differ from displayName() and specimenWeight. The
 	 *  /fonts list keeps using the latter two. */
@@ -922,10 +916,9 @@ export const TYPEFACES: Typeface[] = [
 		testerNotice:
 			'TF GODET Display is in development. Characters not drawn yet are set in another face.',
 		specimen: ['ABCDEFGHIJKLM', 'NOPQRSTUVWXYZ', 'abcdefghijklm', 'nopqrstuvwxyz'],
-		// The first of the showcase sections (2026-12-06, "第1段階で進めて"). The
-		// line is Sam's draft: a name with the letters where the flare shows (A, t,
-		// l, r, i, n, z) and a place the user's readers know.
-		showcase: { specimenText: 'Atelier Ginza' },
+		// The showcase (2026-12-06; redone the same day after Sirca's page). The copy
+		// in it is the studio's draft.
+		showcase: GODET_DISPLAY_SHOWCASE,
 		theme: { bg: '#EDEAE3', fg: '#1a1a1a' },
 		hero: {
 			label: 'In development',
