@@ -24,6 +24,8 @@ export const GODET_DISPLAY_GLYPH_GROUPS: GlyphGroup[] = [
 	{ title: 'Oldstyle Figures', chars: '0123456789', feature: 'onum' },
 	{ title: 'Stylistic Set 01', chars: 'J', feature: 'ss01' },
 	{ title: 'Stylistic Set 03', chars: '&', feature: 'ss03' },
+	{ title: 'Stylistic Set 04', chars: 'RŔŖŘ', feature: 'ss04' },
+	{ title: 'Stylistic Set 05', chars: 'GĞĠĢḠ', feature: 'ss05' },
 	{ title: 'Tabular Figures', chars: '$+0123456789<=>¢£¥±×÷€−', feature: 'tnum' },
 ];
 
@@ -36,7 +38,7 @@ export const GODET_DISPLAY_METRICS: MetricLine[] = [
 	{ label: 'Descender', value: -250 }
 ];
 
-export const GODET_DISPLAY_FEATURES: string[] = ['Kerning', 'Mark Positioning', 'Mark to Mark Positioning', 'Access All Alternates', 'Contextual Alternates', 'Case-Sensitive Forms', 'Glyph Composition', 'Discretionary Ligatures', 'Standard Ligatures', 'Localized Forms', 'Oldstyle Figures', 'Stylistic Set 01', 'Stylistic Set 03', 'Tabular Figures'];
+export const GODET_DISPLAY_FEATURES: string[] = ['Kerning', 'Mark Positioning', 'Mark to Mark Positioning', 'Access All Alternates', 'Contextual Alternates', 'Case-Sensitive Forms', 'Glyph Composition', 'Discretionary Ligatures', 'Standard Ligatures', 'Localized Forms', 'Oldstyle Figures', 'Stylistic Set 01', 'Stylistic Set 03', 'Stylistic Set 04', 'Stylistic Set 05', 'Tabular Figures'];
 
 export const GODET_DISPLAY_LANGUAGES: string[] = [
 	'Afar',

@@ -896,7 +896,8 @@ export const TYPEFACES: Typeface[] = [
 		testerLines: GODET_DISPLAY_TESTER_LINES,
 		// The particulars, the Glyph Overview and the Information, as GODET
 		// Sans's (2026-12-06, at the user's request — "対応言語や、グリフ数も
-		// 最低限対応して"). Measured from the shipped GodetDisplay-VF08: the 371
+		// 最低限対応して"). Measured from the shipped GodetDisplay-VF08 (and again
+		// from VF09, 2026-12-07, with its ss04 R and ss05 G: the same): the 371
 		// characters it maps (space aside), the same set as GODET Sans's VF48; the
 		// build ships only glyphs that match in both masters, so every one but the
 		// fixed-width spaces changes with the weight axis. Languages: Hyperglot

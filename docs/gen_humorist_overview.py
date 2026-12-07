@@ -132,6 +132,7 @@ NAMES = {'kern': 'Kerning', 'mark': 'Mark Positioning', 'mkmk': 'Mark to Mark Po
          'case': 'Case-Sensitive Forms', 'tnum': 'Tabular Figures', 'liga': 'Standard Ligatures',
          'dlig': 'Discretionary Ligatures', 'calt': 'Contextual Alternates',
          'ss02': 'Stylistic Set 02', 'ss03': 'Stylistic Set 03', 'ss04': 'Stylistic Set 04',
+         'ss05': 'Stylistic Set 05',   # GODET Display's G (2026-12-07)
          'locl': 'Localized Forms', 'onum': 'Oldstyle Figures'}
 features = [NAMES.get(t, t) for t in gpos + gsub]
 
