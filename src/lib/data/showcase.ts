@@ -60,6 +60,10 @@ export interface ShowcaseFeature {
 }
 
 export interface Showcase {
+	/** The blocks above the Type Tester — the first thing a visitor meets after the
+	 *  introduction (2026-12-07, at the user's request: the picture-like blocks first). */
+	lead: ShowcaseBlock[];
+	/** The blocks below the Type Tester. */
 	blocks: ShowcaseBlock[];
 }
 
@@ -67,24 +71,9 @@ export interface Showcase {
  *  term, the piece of cloth let into a seam that the face is named for — and the
  *  studio's own. */
 export const GODET_DISPLAY_SHOWCASE: Showcase = {
-	blocks: [
+	lead: [
 		{ kind: 'styles' },
 		{ kind: 'word', text: 'Silhouette', weight: 700, leading: 1, tracking: -0.02 },
-		{
-			kind: 'text',
-			text:
-				'A godet is a piece of cloth let into a seam, a wedge that lets the line open. ' +
-				'The letters here do the same: a plain skeleton, and at the end of each stroke a small flared serif. ' +
-				'In the Hair the flares are fine and sharp; in the Black they grow into broad, curved feet. ' +
-				'Between the two the weight changes by degrees, and the flares change with it.\n\n' +
-				'Seven weights on one axis, from Hair to Black. ' +
-				'The contrast between thick and thin is stronger than in the sans it was drawn beside, ' +
-				'and the proportions are the same, so the two can be set together.',
-			weights: [300, 400, 500, 700],
-			size: '15px',
-			leading: 1.5
-		},
-		{ kind: 'word', text: 'Time & Form', weight: 400, leading: 1, tracking: -0.02, features: '"ss03" 1' },
 		{
 			kind: 'posters',
 			items: [
@@ -107,7 +96,24 @@ export const GODET_DISPLAY_SHOWCASE: Showcase = {
 					fg: 'var(--brand-paper)'
 				}
 			]
+		}
+	],
+	blocks: [
+		{
+			kind: 'text',
+			text:
+				'A godet is a piece of cloth let into a seam, a wedge that lets the line open. ' +
+				'The letters here do the same: a plain skeleton, and at the end of each stroke a small flared serif. ' +
+				'In the Hair the flares are fine and sharp; in the Black they grow into broad, curved feet. ' +
+				'Between the two the weight changes by degrees, and the flares change with it.\n\n' +
+				'Seven weights on one axis, from Hair to Black. ' +
+				'The contrast between thick and thin is stronger than in the sans it was drawn beside, ' +
+				'and the proportions are the same, so the two can be set together.',
+			weights: [300, 400, 500, 700],
+			size: '15px',
+			leading: 1.5
 		},
+		{ kind: 'word', text: 'Time & Form', weight: 400, leading: 1, tracking: -0.02, features: '"ss03" 1' },
 		{
 			kind: 'word',
 			text: 'A godet is let into\na seam so that\nthe line may flare.',

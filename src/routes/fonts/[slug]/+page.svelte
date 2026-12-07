@@ -387,8 +387,19 @@
 		{/if}
 	</section>
 
+	<!-- The showcase's lead — the black band of styles, the large word and the
+	     posters — above the Type Tester (2026-12-07, at the user's request: "この画像
+	     ぽいのを上にした方が良い気がする。テスターの上"). A typeface with no `showcase`
+	     in typefaces.ts has none, and its Type Tester follows the intro as before. -->
+	{#if tf.showcase}
+		{#key tf.slug}
+			<Showcase name={displayName(tf)} weights={tf.weights} blocks={tf.showcase.lead} />
+		{/key}
+	{/if}
+
 	<!-- Type Tester — directly after the intro, per the user's 2026-09
-	     request; the remaining sections keep their earlier order below.
+	     request (and, from 2026-12-07, after the showcase's lead where a typeface has
+	     one); the remaining sections keep their earlier order below.
 	     (An "In Use" section used to sit directly below this — 4-5
 	     application-photo slots — removed 2026-09 at the user's request;
 	     tf.inUseImages in typefaces.ts is unused now but left in place.)
@@ -416,11 +427,11 @@
 		/>
 	{/key}
 
-	<!-- The showcase, after the Type Tester (2026-12-06, after Edito Type's Sirca page;
-	     a typeface with no `showcase` in typefaces.ts has none). -->
+	<!-- The rest of the showcase, after the Type Tester (2026-12-06, after Edito Type's
+	     Sirca page). -->
 	{#if tf.showcase}
 		{#key tf.slug}
-			<Showcase name={displayName(tf)} weights={tf.weights} showcase={tf.showcase} />
+			<Showcase name={displayName(tf)} weights={tf.weights} blocks={tf.showcase.blocks} />
 		{/key}
 	{/if}
 

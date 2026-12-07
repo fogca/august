@@ -1,5 +1,6 @@
-<!-- The showcase: a run of full-width specimens after the Type Tester (2026-12-06,
-     after Edito Type's Sirca page — see showcase.ts for what is in it and why). Each
+<!-- The showcase: a run of full-width specimens, set in two parts — the lead above the
+     Type Tester (2026-12-07) and the rest below it (2026-12-06, after Edito Type's
+     Sirca page — see showcase.ts for what is in it and why). Each
      block is one thing at one scale: the styles listed in themselves on black, a word
      as wide as the page, a text at reading size in four weights side by side, posters,
      sheets of paper, the OpenType features. Nothing here explains; the letters are the
@@ -7,17 +8,18 @@
 <script lang="ts">
 	import { fitLines } from '$lib/actions/fitLines';
 	import EditableType from './EditableType.svelte';
-	import type { Showcase } from '$lib/data/showcase.js';
+	import type { ShowcaseBlock } from '$lib/data/showcase.js';
 	import type { WeightDef } from '$lib/components/TypeTester/presets.js';
 
 	interface Props {
 		/** The face's name as it is set in captions: "GODET Display". */
 		name: string;
 		weights: WeightDef[];
-		showcase: Showcase;
+		/** The blocks to set: the page sets one run above the Type Tester and one below. */
+		blocks: ShowcaseBlock[];
 	}
 
-	let { name, weights, showcase }: Props = $props();
+	let { name, weights, blocks }: Props = $props();
 
 	/** "Of{ffi}cial" → [{ text: 'Of' }, { text: 'ffi', hl: true }, { text: 'cial' }]. */
 	function parts(text: string): { text: string; hl: boolean }[] {
@@ -29,7 +31,7 @@
 </script>
 
 <div class="Showcase">
-	{#each showcase.blocks as block, i (i)}
+	{#each blocks as block, i (i)}
 		<div class="Showcase__block">
 			{#if block.kind === 'styles'}
 				<section class="Styles" aria-label="Styles">

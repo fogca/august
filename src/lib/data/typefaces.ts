@@ -138,9 +138,9 @@ export interface Typeface {
 	 *  which borrows Norma) read as a different cut of the borrowed font
 	 *  rather than an identical copy of Norma's own. */
 	specimenWeight?: number;
-	/** The showcase on the typeface page, after the Type Tester (2026-12-06, at the
-	 *  user's request, after Edito Type's Sirca page): a run of full-width specimens,
-	 *  see showcase.ts. Absent: the page has none of it. */
+	/** The showcase on the typeface page, in two parts — above and below the Type
+	 *  Tester (2026-12-06, at the user's request, after Edito Type's Sirca page): a run
+	 *  of full-width specimens, see showcase.ts. Absent: the page has none of it. */
 	showcase?: Showcase;
 	/** What the big name at the top of the typeface page says, and the wght it
 	 *  is set at, when they differ from displayName() and specimenWeight. The
