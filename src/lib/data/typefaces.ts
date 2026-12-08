@@ -53,6 +53,31 @@ export type GalleryItem =
  *  below and the repo-root _redirects). */
 export const NAME_PREFIX = 'TF';
 
+/** The four colours of a typeface page (2026-12-08, after Peregrin Studio's
+ *  Ashcroft page, at the user's request). The page is a run of full-width bands,
+ *  each in one of them; change a value here and the whole page follows.
+ *  Provisional values, to be confirmed. */
+export interface TypefacePalette {
+	/** The dark ground, and the text on paper and stone. */
+	ink: string;
+	/** The light ground, and the text on ink. */
+	paper: string;
+	/** One strong colour. */
+	accent: string;
+	/** A mid-light neutral, behind posters and tiles. */
+	stone: string;
+	/** Text on the accent. */
+	onAccent: string;
+}
+
+export const DEFAULT_PALETTE: TypefacePalette = {
+	ink: '#111111',
+	paper: '#f4f2ee',
+	accent: '#192899',
+	stone: '#cfccc4',
+	onAccent: '#f4f2ee'
+};
+
 export interface Typeface {
 	/** `tf-` + the name, lowercase and hyphenated (Norma keeps `norma`: the
 	 *  pricing and checkout tables are keyed by it, and the face is hidden). */
@@ -81,6 +106,14 @@ export interface Typeface {
 	/** CSS font-family value to use in the Type Tester */
 	fontFamily: string;
 	tagline: string;
+	/** Colours of the typeface page; unset, DEFAULT_PALETTE. */
+	palette?: TypefacePalette;
+	/** The large line that opens the introduction. A `\n` breaks it. */
+	headline?: string;
+	headlineFr?: string;
+	/** One word per style for the page's weight list, in the order of `weights`;
+	 *  unset, `defaultTexts`. */
+	weightWords?: string[];
 	description: string;
 	/** French running translation of the description (shown under the English). */
 	descriptionFr?: string;
@@ -430,6 +463,18 @@ const GODET_TESTER_ROW_SIZE_MOBILE = 32;
  *  30px (344px; fits a 360px screen too). */
 const GODET_DISPLAY_TESTER_ROW_SIZE_MOBILE = 30;
 
+/** GODET's weight list, Hair to Black: French place names of about one length,
+ *  so the seven lines come out at about one size. */
+const GODET_WEIGHT_WORDS = [
+	'Versailles',
+	'Chantilly',
+	'Perpignan',
+	'La Rochelle',
+	'Angoulême',
+	'Dunkerque',
+	'Chambéry'
+];
+
 /** wght of the concept text on GODET's page (its Regular is 400). */
 const GODET_DESCRIPTION_WEIGHT = 350;
 
@@ -499,21 +544,27 @@ const GODET_TESTER_LINES: TesterLine[] = [
  *  and the Glyphs "Regular" 62 at wght 319 on a linear axis. */
 const GODET_DISPLAY_REGULAR_WGHT = 400;
 
-/** GODET Display's tester: the whole alphabet, four lines in its Regular, the
- *  figures as a fifth (VF02, 2026-12-04, at the user's request — "数字の行も足して"),
- *  and since VF04 the accents, as GODET Sans's. The widest alphabet line, N–Z, is
- *  9.23em in Black (8.82em in Regular), so 140px holds it in 95% of 1360px and
- *  40px in 380px at any weight; the accents' widest line is 9.30em in Black
- *  (9.20em in Regular), 744px at 80px and 335px at 36px. */
+/** GODET Display's tester: the alphabet and figures in its Regular, then a
+ *  running text (2026-12-08; the accented letters that had a line of their own
+ *  are in the Glyph Overview). The widest alphabet line, N–Z, is 9.23em in Black,
+ *  so 96px holds it at any weight on a desktop and 40px on a phone. */
 const GODET_DISPLAY_TESTER_LINES: TesterLine[] = [
 	{
 		text: 'ABCDEFGHIJKLM\nNOPQRSTUVWXYZ\nabcdefghijklm\nnopqrstuvwxyz\n0123456789',
 		wght: GODET_DISPLAY_REGULAR_WGHT,
-		sizeDesktop: 140,
+		sizeDesktop: 96,
 		sizeMobile: 40,
-		lineHeight: 1.1
+		lineHeight: 1.15
 	},
-	{ text: GODET_ACCENTS, wght: GODET_DISPLAY_REGULAR_WGHT, sizeDesktop: 80, sizeMobile: 36, lineHeight: 1.25 }
+	{
+		text: GODET_TESTER_TEXT,
+		wght: GODET_DISPLAY_REGULAR_WGHT,
+		sizeDesktop: 22,
+		sizeMobile: 17,
+		lineHeight: 1.4,
+		columns: 2,
+		align: 'left'
+	}
 ];
 
 /** Running text for Maxa's Type Tester (2026-11-09, at the user's request —
@@ -772,6 +823,17 @@ export const TYPEFACES: Typeface[] = [
 		placeholder: true,
 		fontFamily: 'GODET Sans',
 		tagline: 'In development.',
+		// Stone and bronze, after the inscriptions it comes from.
+		palette: {
+			ink: '#1c1d1a',
+			paper: '#efebe2',
+			accent: '#6e5a3c',
+			stone: '#c7c0b1',
+			onAccent: '#efebe2'
+		},
+		headline: 'Letters cut to last,\ndrawn for the present.',
+		headlineFr: 'Des lettres taillées pour durer,\ndessinées pour aujourd’hui.',
+		weightWords: GODET_WEIGHT_WORDS,
 		// The concept text (2026-11-29, agreed line by line with the user): the
 		// lineage, with the period and place left general on purpose. The history
 		// in the second paragraph rests on Stiff and Mardersteig (Typography
@@ -878,6 +940,17 @@ export const TYPEFACES: Typeface[] = [
 		placeholder: true,
 		fontFamily: 'GODET Display',
 		tagline: 'In development.',
+		// Wine and linen, after the cloth a godet is cut from.
+		palette: {
+			ink: '#1f0e12',
+			paper: '#f3eee5',
+			accent: '#8e2c2c',
+			stone: '#cdc0af',
+			onAccent: '#f3eee5'
+		},
+		headline: 'A godet is let into a seam\nso that the line may flare.',
+		headlineFr: 'Un godet s’insère dans une couture\npour que la ligne s’évase.',
+		weightWords: GODET_WEIGHT_WORDS,
 		description:
 			'TF GODET Display is the display companion to TF GODET Sans. ' +
 			'It keeps the sans’s skeleton and proportions, and gives each stroke end a small flared serif ' +
@@ -956,6 +1029,16 @@ export const TYPEFACES: Typeface[] = [
 		styleList: true,
 		fontFamily: 'Maxica',
 		tagline: 'In development.',
+		// Mid-century cobalt.
+		palette: {
+			ink: '#0f1630',
+			paper: '#f1f0eb',
+			accent: '#2037a6',
+			stone: '#c5cad6',
+			onAccent: '#f1f0eb'
+		},
+		headline: 'Two answers\nto one question.',
+		headlineFr: 'Deux réponses\nà une même question.',
 		// Concept text agreed 2026-11-09 (built like Unica's story, without
 		// naming it: two forebears, build from one and measure from the other,
 		// what the mix makes possible, where it is used). Facts checked: Maxima
@@ -1044,6 +1127,15 @@ export const TYPEFACES: Typeface[] = [
 		hidden: false,
 		fontFamily: 'Ango',
 		tagline: 'Reticent and Ravenous.',
+		// Bottle green and mustard, after British railway liveries.
+		palette: {
+			ink: '#13221b',
+			paper: '#f3efe3',
+			accent: '#d59514',
+			stone: '#d7d0bc',
+			onAccent: '#13221b'
+		},
+		headline: 'Reticent and Ravenous.',
 		// Rewritten 2026-11-20/21, at the user's request ("Humoristの説明を全面的に書き
 		// 換えたい。Gill Sansのモダナイズって感じ" → draft B): the Gill Sans lineage,
 		// no longer "a sibling to Norma, in development".

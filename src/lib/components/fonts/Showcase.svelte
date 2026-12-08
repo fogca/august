@@ -32,7 +32,7 @@
 
 <div class="Showcase">
 	{#each blocks as block, i (i)}
-		<div class="Showcase__block">
+		<div class="Showcase__block" data-tone={block.tone ?? 'paper'}>
 			{#if block.kind === 'styles'}
 				<section class="Styles" aria-label="Styles">
 					<ul class="Styles__list">
@@ -131,13 +131,10 @@
 </div>
 
 <style>
-	.Showcase {
-		--gap: clamp(56px, 9vw, 140px);
-		padding-bottom: var(--gap);
-	}
-
+	/* Each block is a full-width band; its colours come from the page
+	   ([data-tone] in the typeface page's styles). */
 	.Showcase__block {
-		margin-top: var(--gap);
+		padding-block: var(--band, clamp(72px, 9vw, 140px));
 	}
 
 	/* ---- Styles: the weights, each in itself, on black ---- */
@@ -333,6 +330,12 @@
 		gap: clamp(8px, 1.2vw, 16px);
 	}
 
+	@media (min-width: 1100px) {
+		.Features__grid {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+	}
+
 	@media (max-width: 700px) {
 		.Features__grid {
 			grid-template-columns: minmax(0, 1fr);
@@ -347,14 +350,14 @@
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		background: #bcb8af;
-		color: #111;
+		background: var(--tf-paper, #f4f2ee);
+		color: var(--tf-ink, #111);
 		border-radius: 2px;
 	}
 
 	.Tile__text {
 		margin: 0;
-		color: inherit;
+		color: var(--tf-ink, #111);
 		font-size: 12cqw;
 		line-height: 1;
 		font-weight: 400;
@@ -367,7 +370,7 @@
 	}
 
 	.Tile__text .Tile__hl {
-		color: #fff;
+		color: var(--tf-accent, #192899);
 	}
 
 	.Tile__caption {
@@ -381,6 +384,6 @@
 		font-weight: var(--page-regular, var(--fw-base));
 		letter-spacing: 0.04em;
 		text-transform: uppercase;
-		color: #fff;
+		color: color-mix(in srgb, var(--tf-ink, #111) 55%, transparent);
 	}
 </style>

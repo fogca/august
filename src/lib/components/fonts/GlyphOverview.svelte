@@ -215,7 +215,7 @@
 <style>
 	.GlyphOverview {
 		/* The lines of the big glyph's frame and of the characters' grid. */
-		--line: color-mix(in srgb, var(--color-text) 30%, #fff);
+		--line: color-mix(in srgb, var(--color-text) 30%, var(--color-bg));
 		padding: 0 var(--padding);
 		margin-top: 96px;
 	}
@@ -235,7 +235,7 @@
 		border: 1px solid var(--color-text);
 		border-radius: 0;
 		background-color: transparent;
-		background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23000' stroke-width='1.2'/%3E%3C/svg%3E");
+		background-image: var(--select-arrow, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23000' stroke-width='1.2'/%3E%3C/svg%3E"));
 		background-repeat: no-repeat;
 		background-position: right 12px center;
 		color: var(--color-text);
@@ -324,7 +324,7 @@
 		--fs: min(62cqw, 520px, var(--fit, 520px));
 		/* A whole number of 20-unit cells (50 to the em): whole pixels for the
 		   grid and for every line. */
-		--grid: color-mix(in srgb, var(--color-text) 6%, #fff);
+		--grid: color-mix(in srgb, var(--color-text) 6%, var(--color-bg));
 		--em-h: calc(var(--fs) * (var(--asc) - var(--desc)) / 1000);
 		/* Until the baseline is measured: where the metrics put it. */
 		--base: calc(var(--asc) / 1000 * var(--fs));

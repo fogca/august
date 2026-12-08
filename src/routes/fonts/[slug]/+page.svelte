@@ -1,4 +1,12 @@
-<!-- Typeface page. Top of the page redone 2026-10-30, at the user's request, after
+<!-- Typeface page. Reorganised 2026-12-08, at the user's request ("カラーなど設定して、
+     シンプルに見やすく書体紹介する" / "今は少しごちゃごちゃしすぎてる"), after
+     peregrinstudio.com/work/ashcroft: the page is a run of full-width bands in the
+     typeface's four colours (typefaces.ts `palette`, [data-tone] below), one thing to
+     a band: name, introduction, the styles one line each, specimens, Type Tester,
+     glyphs, information, buy. The Header takes the colour of the band under it.
+     Earlier history follows.
+
+     Top of the page redone 2026-10-30, at the user's request, after
      Kontrapunkt Type's typeface pages (type.kontrapunkt.com): the name, with
      the "PF" prefix dropped, as wide as the page; a rule; then the spec lines
      (two columns) and the description (the wider column); a Buy pill fixed at
@@ -31,10 +39,12 @@
 	import GlyphShowcase from '$lib/components/fonts/GlyphShowcase.svelte';
 	import GlyphOverview from '$lib/components/fonts/GlyphOverview.svelte';
 	import Showcase from '$lib/components/fonts/Showcase.svelte';
+	import WeightList from '$lib/components/fonts/WeightList.svelte';
+	import { onScroll } from '$lib/scroll';
 	import FontInformation from '$lib/components/fonts/FontInformation.svelte';
 	import { getPackage, packageStage, stageFactor, STAGE_LABELS } from '$lib/data/pricing.js';
 	import type { TypefaceSlug } from '$lib/data/pricing.js';
-	import { displayName, displayNameAsSet } from '$lib/data/typefaces.js';
+	import { DEFAULT_PALETTE, displayName, displayNameAsSet } from '$lib/data/typefaces.js';
 	import { worksFor } from '$lib/data/works.js';
 	import type { GalleryItem } from '$lib/data/typefaces.js';
 	import type { PageData } from './$types.js';
@@ -144,26 +154,6 @@
 	// lines (2026-12-01, the GODET coinage).
 	const works = $derived(worksFor(tf.slug));
 
-	// The spec lines, in two columns. Only what the data holds: a line with
-	// nothing behind it is left out, never filled in. Styles are upright only
-	// (no italics are drawn).
-	const specColumns = $derived.by(() => {
-		const a: [string, string][] = [['Name', tf.name]];
-		if (tf.category) a.push(['Classification', tf.category]);
-		// A placeholder with its own particulars (Gigi Sans) has real styles too.
-		if (!tf.placeholder || tf.info) a.push(['Styles', `${tf.weights.length} upright`]);
-		a.push(['Status', isAvailable ? 'Available' : 'In development']);
-		const b: [string, string][] = [];
-		if (tf.info) {
-			b.push(['Designer', tf.info.design]);
-			b.push(['Release', tf.info.release]);
-			b.push(['Formats', tf.info.formats]);
-			b.push(['Glyphs', tf.info.glyphs]);
-			b.push(['Languages', tf.info.languages]);
-		}
-		return [a, b];
-	});
-
 	// Information section, first column: label over value. Only what the data
 	// holds (the same facts as the spec lines up top).
 	const informationDetails = $derived.by(() => {
@@ -177,6 +167,48 @@
 			d.push(['Release', tf.info.release]);
 		}
 		return d;
+	});
+
+	const palette = $derived(tf.palette ?? DEFAULT_PALETTE);
+	// The styles one line each. Not for a placeholder with no weights to choose
+	// from: it borrows a face, and listing that face's range would pass it off.
+	const showWeights = $derived(!tf.placeholder || tf.weightMenu !== undefined);
+
+	// The Header has no ground of its own; on this page it takes the colour of the
+	// band under it. The palette goes on <html> too, for the Header and the Footer,
+	// which sit outside <main>.
+	let main = $state<HTMLElement>();
+	$effect(() => {
+		const page = main;
+		if (!page) return;
+		const root = document.documentElement;
+		const vars = {
+			'--tf-ink': palette.ink,
+			'--tf-paper': palette.paper,
+			'--tf-accent': palette.accent,
+			'--tf-stone': palette.stone,
+			'--tf-on-accent': palette.onAccent
+		};
+		for (const [name, value] of Object.entries(vars)) root.style.setProperty(name, value);
+
+		const update = () => {
+			const bar = parseFloat(getComputedStyle(root).getPropertyValue('--header-bar-h')) || 72;
+			let tone = 'paper';
+			for (const band of page.querySelectorAll<HTMLElement>('[data-tone]')) {
+				const box = band.getBoundingClientRect();
+				if (box.top <= bar / 2 && box.bottom > bar / 2) tone = band.dataset.tone ?? tone;
+			}
+			root.dataset.barTone = tone;
+		};
+		update();
+		const off = onScroll(update);
+		window.addEventListener('resize', update);
+		return () => {
+			off();
+			window.removeEventListener('resize', update);
+			delete root.dataset.barTone;
+			for (const name of Object.keys(vars)) root.style.removeProperty(name);
+		};
 	});
 
 	// Every visible typeface defines homeSection today; the fallback keeps a
@@ -220,13 +252,14 @@
 
 <main
 	class="FontDetail"
+	bind:this={main}
 	style:--description-weight={tf.descriptionWeight}
 	style="--type-font: '{tf.fontFamily}'; --page-regular: {regularWeight}; --panel-bg: {hero.panelBg}; --panel-fg: {hero.panelFg}; --block-bg: {hero.blockBg}; --block-fg: {hero.blockFg}; --tile-bg: {hero.galleryBg ??
-		hero.panelBg}; --tile-fg: {hero.galleryFg ?? hero.panelFg};"
+		hero.panelBg}; --tile-fg: {hero.galleryFg ?? hero.panelFg}; --tf-ink: {palette.ink}; --tf-paper: {palette.paper}; --tf-accent: {palette.accent}; --tf-stone: {palette.stone}; --tf-on-accent: {palette.onAccent};"
 >
 	<!-- The name, prefix dropped, as wide as the page (see fitText). The h1
 	     says the full name to a screen reader. -->
-	<section class="FontTitle" aria-label={tf.name}>
+	<section class="FontTitle" aria-label={tf.name} data-tone="ink">
 		<h1 class="FontTitle__name" class:FontTitle__name--outline={titlePath} aria-label={tf.name}>
 			{#if titlePath}
 				{#key tf.slug}
@@ -241,76 +274,55 @@
 				>
 			{/if}
 		</h1>
+		<p class="FontTitle__meta">
+			{tf.category}{showWeights ? ` · ${tf.weights.length} weights` : ''}{isAvailable
+				? ''
+				: ' · In development'}
+		</p>
 	</section>
 
-	<!-- Spec lines (two columns) and the description, under a rule -->
-	<section class="FontIntro" aria-label="About {tf.name}">
-		<div class="FontIntro__cols">
-			{#if !tf.placeholder || tf.styleList}
-				<!-- Styles, each set in itself at its own weight (Kontrapunkt Type's
-				     "KP Duo Sans Light, Italic ..." list), top left; upright only. -->
-				<ul class="FontStyles" aria-label="Styles">
-					{#each tf.weights as w (w.id)}
-						<li
-							class="FontStyles__item"
-							style="font-variation-settings: 'wght' {w.axisValue}; font-weight: {w.axisValue};"
-						>
-							{tf.name}
-							{w.label}
-						</li>
-					{/each}
-				</ul>
+	<!-- Introduction: a large line, the description in two columns, and the ways
+	     down the page. The particulars are in Information, further down. A
+	     language class is set only where there is a French text to take its
+	     place. -->
+	<section class="FontIntro" aria-label="About {tf.name}" data-tone="paper">
+		{#if tf.headline}
+			<h2 class="FontIntro__headline" class:en={tf.headlineFr}>{tf.headline}</h2>
+			{#if tf.headlineFr}
+				<h2 class="FontIntro__headline fr" lang="fr">{tf.headlineFr}</h2>
 			{/if}
+		{/if}
+		<p class="FontIntro__description" class:en={tf.descriptionFr}>{tf.description}</p>
+		{#if tf.descriptionFr}
+			<p class="FontIntro__description fr" lang="fr">{tf.descriptionFr}</p>
+		{/if}
 
-			<div class="FontIntro__text">
-				{#if !tf.placeholder}
-					<p class="FontIntro__tagline">{tf.tagline}</p>
-				{/if}
-				<p class="FontIntro__description en">{tf.description}</p>
-				{#if tf.descriptionFr}
-					<p class="FontIntro__description fr" lang="fr">{tf.descriptionFr}</p>
-				{/if}
+		<nav class="FontActions" aria-label="On this page">
+			{#if showWeights}<a href="#styles">Styles</a>{/if}
+			<a href="#tester">Type Tester</a>
+			{#if tf.overview}<a href="#glyphs">Glyphs</a>{/if}
+			{#if canBuy}<a href={buyHref}>Buy</a>{:else}<a href="#buy">Coming soon</a>{/if}
+		</nav>
 
-				<!-- The spec lines, under the description -->
-				<div class="FontSpecs">
-					{#each specColumns as column, ci (ci)}
-						<dl class="FontSpec" aria-label="Information">
-							{#each column as [label, value] (label)}
-								<div class="FontSpec__line">
-									<dt>{label}:</dt>
-									<dd>{value}</dd>
-								</div>
-							{/each}
-							{#if ci === 1 && tf.info?.note}
-								<p class="FontSpec__note">{tf.info.note}</p>
-							{/if}
-						</dl>
-					{/each}
-				</div>
-				{#if works.length}
-					<dl class="FontSpec FontWorks" aria-label="Case studies">
-						{#each works as w (w.slug)}
-							<div class="FontSpec__line">
-								<dt>Case study:</dt>
-								<dd>
-									<a class="FontWorks__link" href={resolve('/works/[slug]', { slug: w.slug })}
-										>{w.title}</a
-									>
-								</dd>
-							</div>
-						{/each}
-					</dl>
-				{/if}
-			</div>
-		</div>
+		{#if tf.info?.note}
+			<p class="FontIntro__note">{tf.info.note}</p>
+		{/if}
+		{#each works as w (w.slug)}
+			<p class="FontIntro__note">
+				Case study:
+				<a class="FontWorks__link" href={resolve('/works/[slug]', { slug: w.slug })}>{w.title}</a>
+			</p>
+		{/each}
+	</section>
 
-		{#if !tf.placeholder}
+	{#if !tf.placeholder}
 			<!-- The gallery: one strip, scrolling sideways when its items don't fit
 		     (Figma: three tiles, 306 / 489 / 489 wide, all 391 tall — that is
 		     what an untouched typeface still gets). It has to be reachable from
 		     the keyboard (focusable, then arrow keys scroll it), hence the
 		     tabindex on a non-interactive group. -->
 			<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+		<div class="FontBand FontBand--gallery" data-tone="stone">
 			<div
 				class="FontGallery"
 				role="group"
@@ -384,51 +396,55 @@
 					{/if}
 				{/each}
 			</div>
-		{/if}
-	</section>
+		</div>
+	{/if}
 
-	<!-- The showcase's lead — the black band of styles, the large word and the
-	     posters — above the Type Tester (2026-12-07, at the user's request: "この画像
-	     ぽいのを上にした方が良い気がする。テスターの上"). A typeface with no `showcase`
-	     in typefaces.ts has none, and its Type Tester follows the intro as before. -->
+	<!-- The styles, one line each -->
+	{#if showWeights}
+		<div class="FontBand" id="styles" data-tone="ink">
+			{#key tf.slug}
+				<WeightList
+					name={displayName(tf)}
+					weights={tf.weights}
+					words={tf.weightWords ?? tf.defaultTexts}
+					buyHref={canBuy ? buyHref : undefined}
+				/>
+			{/key}
+		</div>
+	{/if}
+
+	<!-- The showcase's lead: the specimens, above the Type Tester. -->
 	{#if tf.showcase}
 		{#key tf.slug}
 			<Showcase name={displayName(tf)} weights={tf.weights} blocks={tf.showcase.lead} />
 		{/key}
 	{/if}
 
-	<!-- Type Tester — directly after the intro, per the user's 2026-09
-	     request (and, from 2026-12-07, after the showcase's lead where a typeface has
-	     one); the remaining sections keep their earlier order below.
-	     (An "In Use" section used to sit directly below this — 4-5
-	     application-photo slots — removed 2026-09 at the user's request;
-	     tf.inUseImages in typefaces.ts is unused now but left in place.)
-	     A placeholder (Maxica, Gigi Sans) has it too (2026-10-31, at the user's
-	     request — "各書体ページ、タイプテスター導入して"), as the one row of
-	     testerWeights; the sections below stay off its page. -->
-	<!-- Keyed by typeface: navigating between two font pages reuses this page
-	     component, and the tester rows read their text and size once, so
-	     without it the previous typeface's texts carried over (2026-11-10). -->
-	{#key tf.slug}
-		<TypeTester
-			weights={testerWeights}
-			fontFamily={tf.fontFamily}
-			name={tf.name}
-			defaultTexts={tf.defaultTexts}
-			defaultNotes={tf.defaultNotes}
-			weightScale={tf.weightMenu ?? tf.weights}
-			lines={tf.testerLines}
-			available={isAvailable}
-			notice={tf.testerNotice}
-			defaultSizeDesktop={tf.testerRowSizeDesktop ??
-				(isHumorist || tf.placeholder ? TESTER_SIZE_DESKTOP : tf.slug === 'norma' ? 36 : undefined)}
-			defaultSizeMobile={tf.testerRowSizeMobile ?? (tf.slug === 'norma' ? 24 : undefined)}
-			selectableWeights={tf.weightMenu !== undefined}
-		/>
-	{/key}
+	<!-- Type Tester: the typeface's own lines. Its weight-by-weight rows stay off
+	     where the styles are listed above. Keyed by typeface: navigating between
+	     two font pages reuses this page component, and the tester rows read their
+	     text and size once. -->
+	<div class="FontBand FontBand--tester" id="tester" data-tone="paper">
+		{#key tf.slug}
+			<TypeTester
+				weights={showWeights && tf.testerLines?.length ? [] : testerWeights}
+				fontFamily={tf.fontFamily}
+				name={tf.name}
+				defaultTexts={tf.defaultTexts}
+				defaultNotes={tf.defaultNotes}
+				weightScale={tf.weightMenu ?? tf.weights}
+				lines={tf.testerLines}
+				available={isAvailable}
+				notice={tf.testerNotice}
+				defaultSizeDesktop={tf.testerRowSizeDesktop ??
+					(isHumorist || tf.placeholder ? TESTER_SIZE_DESKTOP : tf.slug === 'norma' ? 36 : undefined)}
+				defaultSizeMobile={tf.testerRowSizeMobile ?? (tf.slug === 'norma' ? 24 : undefined)}
+				selectableWeights={tf.weightMenu !== undefined}
+			/>
+		{/key}
+	</div>
 
-	<!-- The rest of the showcase, after the Type Tester (2026-12-06, after Edito Type's
-	     Sirca page). -->
+	<!-- The rest of the showcase, after the Type Tester. -->
 	{#if tf.showcase}
 		{#key tf.slug}
 			<Showcase name={displayName(tf)} weights={tf.weights} blocks={tf.showcase.blocks} />
@@ -488,24 +504,28 @@
 	     Features cards are not here: the font has no substitution features to
 	     toggle, only kerning and mark positioning.) -->
 	{#if tf.overview}
-		<GlyphOverview
-			name={tf.name}
-			weights={tf.weights}
-			groups={tf.overview.groups}
-			metrics={tf.overview.metrics}
-		/>
+		<div class="FontBand" id="glyphs" data-tone="ink">
+			<GlyphOverview
+				name={tf.name}
+				weights={tf.weights}
+				groups={tf.overview.groups}
+				metrics={tf.overview.metrics}
+			/>
+		</div>
 	{/if}
 
 	{#if tf.information}
-		<FontInformation
-			details={informationDetails}
-			features={tf.information.features}
-			languages={tf.information.languages}
-		/>
+		<div class="FontBand" data-tone="paper">
+			<FontInformation
+				details={informationDetails}
+				features={tf.information.features}
+				languages={tf.information.languages}
+			/>
+		</div>
 	{/if}
 
 	<!-- On-page buy block -->
-	<section class="FontBuy" id="buy" aria-label="Buy {tf.name}">
+	<section class="FontBuy" id="buy" aria-label="Buy {tf.name}" data-tone="accent">
 		<div class="FontBuy__inner">
 			{#if canBuy}
 				<p class="FontBuy__eyebrow">License</p>
@@ -542,15 +562,116 @@
 		   foot: the black buy block (always last) runs straight into the footer
 		   (40px until 2026-11-08, which left a white strip under it). */
 		padding: 0;
-		/* Black text on this page (2026-10, at the user's request — "各書体の
+		/* The bands' vertical room. */
+		--band: clamp(72px, 9vw, 140px);
+		background: var(--tf-paper);
+		/* Ink on paper (black on white until 2026-12-08). It was: black text on this page (2026-10, at the user's request — "各書体の
 		   ページ情報やタイプテスターなどは、ブラックテキストに"). The site
 		   chrome (the wordmark) stays brand blue. (Since 2026-10-31 every page's
 		   text is black, so this scope no longer differs from the theme.) These
 		   are the tokens the page and its components read, so one scope
 		   covers the intro, the Type Tester, the glyph set and the rest. */
-		--color-text: #000000;
-		--color-text-mute: rgba(0, 0, 0, 0.55);
-		--color-line: rgba(0, 0, 0, 0.15);
+		--color-bg: var(--tf-paper);
+		--color-text: var(--tf-ink);
+		--color-text-mute: color-mix(in srgb, var(--tf-ink) 62%, transparent);
+		--color-line: color-mix(in srgb, var(--tf-ink) 18%, transparent);
+	}
+
+	/* ── The bands ──
+	   Every element with a data-tone is a full-width band in one of the page's
+	   four colours; what is in it reads the same tokens as elsewhere. */
+	.FontDetail :global([data-tone]) {
+		background: var(--color-bg);
+		color: var(--color-text);
+	}
+
+	.FontDetail :global([data-tone='paper']),
+	.FontDetail :global([data-tone='stone']) {
+		--color-bg: var(--tf-paper);
+		--color-text: var(--tf-ink);
+		--color-text-mute: color-mix(in srgb, var(--tf-ink) 62%, transparent);
+		--color-line: color-mix(in srgb, var(--tf-ink) 18%, transparent);
+	}
+
+	.FontDetail :global([data-tone='stone']) {
+		--color-bg: var(--tf-stone);
+	}
+
+	.FontDetail :global([data-tone='ink']) {
+		--color-bg: var(--tf-ink);
+		--color-text: var(--tf-paper);
+		--color-text-mute: color-mix(in srgb, var(--tf-paper) 62%, transparent);
+		--color-line: color-mix(in srgb, var(--tf-paper) 22%, transparent);
+		--border-line: 1px solid var(--color-line);
+		--select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23ccc' stroke-width='1.2'/%3E%3C/svg%3E");
+	}
+
+	.FontDetail :global([data-tone='accent']) {
+		--color-bg: var(--tf-accent);
+		--color-text: var(--tf-on-accent);
+		--color-text-mute: color-mix(in srgb, var(--tf-on-accent) 72%, transparent);
+		--color-line: color-mix(in srgb, var(--tf-on-accent) 28%, transparent);
+	}
+
+	/* flow-root: a margin inside must not open a strip of page colour above. */
+	.FontBand {
+		display: flow-root;
+		padding-block: var(--band);
+	}
+
+	.FontDetail .FontBand > :global(*) {
+		margin-top: 0;
+		margin-bottom: 0;
+	}
+
+	.FontBand--tester {
+		padding-top: calc(var(--band) - 60px);
+	}
+
+	.FontBand--gallery {
+		padding-inline: var(--padding);
+	}
+
+	/* ── The Header and the Footer, outside <main> ──
+	   Keyed on the attribute the page sets while it is open. */
+	:global(html[data-bar-tone] .Header) {
+		mix-blend-mode: normal;
+		color: var(--bar-fg);
+	}
+
+	:global(html[data-bar-tone] .Header::before) {
+		content: '';
+		position: absolute;
+		top: 0;
+		left: 0;
+		right: 0;
+		height: calc(var(--header-bar-h) + env(safe-area-inset-top, 0px));
+		background: var(--bar-bg);
+		z-index: -1;
+	}
+
+	:global(html[data-bar-tone='ink']) {
+		--bar-bg: var(--tf-ink);
+		--bar-fg: var(--tf-paper);
+	}
+
+	:global(html[data-bar-tone='paper']) {
+		--bar-bg: var(--tf-paper);
+		--bar-fg: var(--tf-ink);
+	}
+
+	:global(html[data-bar-tone='stone']) {
+		--bar-bg: var(--tf-stone);
+		--bar-fg: var(--tf-ink);
+	}
+
+	:global(html[data-bar-tone='accent']) {
+		--bar-bg: var(--tf-accent);
+		--bar-fg: var(--tf-on-accent);
+	}
+
+	:global(html[data-bar-tone] .Footer) {
+		background: var(--tf-paper);
 	}
 
 	/* ── The name, as wide as the page (fitText) ──
@@ -563,6 +684,7 @@
 		   screen under the bar (2026-11-20, at the user's request, after
 		   nguyengobber.com/typefaces/sticks — "書体名を90vwで中央表示。詳細は
 		   ファーストビューより下に"); the intro begins below the fold. */
+		position: relative;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		place-items: center;
@@ -654,84 +776,97 @@
 		letter-spacing: 0;
 	}
 
-	/* ── Intro: spec lines, description, gallery ── */
-	.FontIntro {
-		padding: 0 var(--padding) clamp(56px, 8.4vh, 76px);
-	}
-
-	/* The styles (top left, across the first two columns) and the
-	   description with the spec lines under it (right), at 1 : 1 : 2
-	   (Kontrapunkt's own proportions). One column on a phone. */
-	.FontIntro__cols {
-		display: grid;
-		gap: 28px;
-		padding-top: 18px;
-		/* No rule between the title and the text (2026-12-02, at the user's request). */
-	}
-
-	@media (min-width: 768px) {
-		.FontIntro__cols {
-			grid-template-columns: 1fr 1fr 2fr;
-			gap: 10px 24px;
-			align-items: start;
-		}
-
-		.FontStyles {
-			grid-column: 1 / 3;
-		}
-
-		.FontIntro__text {
-			grid-column: 3;
-		}
-	}
-
-	/* Each style set in itself at its own weight, tight, as Kontrapunkt's list. */
-	.FontStyles {
-		list-style: none;
+	/* What it is, at the foot of the first screen. */
+	.FontTitle__meta {
+		position: absolute;
+		left: 0;
+		right: 0;
+		bottom: calc(28px + env(safe-area-inset-bottom, 0px));
 		margin: 0;
-		padding: 0;
+		text-align: center;
+		font-size: 12px;
+		letter-spacing: 0.04em;
+		color: var(--color-text-mute);
 	}
 
-	.FontStyles__item {
-		font-size: clamp(22px, 2.8vw, 40px);
-		line-height: 1.15;
-		letter-spacing: 0;
-		color: var(--color-text);
-	}
-
-	/* The spec lines under the description: two columns from the tablet up. */
-	.FontSpecs {
-		display: grid;
-		gap: 28px 24px;
-		margin-top: 40px;
-	}
-
-	@media (min-width: 768px) {
-		.FontSpecs {
-			grid-template-columns: 1fr 1fr;
+	@media (max-width: 767.98px) and (orientation: portrait) {
+		.FontTitle__meta {
+			display: none;
 		}
 	}
 
-	.FontIntro__tagline {
-		font-size: 12px;
-		line-height: 1.3;
-		letter-spacing: 0;
+	/* ── Introduction ── */
+	.FontIntro {
+		padding: var(--band) var(--padding);
+	}
+
+	.FontIntro__headline {
+		max-width: 20em;
+		margin: 0 auto clamp(32px, 4vw, 56px);
+		text-align: center;
+		font-size: clamp(30px, 4.4vw, 64px);
+		line-height: 1.1;
+		letter-spacing: -0.01em;
 		font-weight: var(--page-regular, var(--fw-light));
 		color: var(--color-text);
-		opacity: 0.5;
-		margin: 0 0 12px;
+		white-space: pre-line;
+		text-wrap: balance;
 	}
 
 	.FontIntro__description {
-		font-size: clamp(16px, 1.4vw, 20px);
-		line-height: 1.4;
+		max-width: 920px;
+		margin: 0 auto;
+		font-size: clamp(15px, 1.2vw, 17px);
+		line-height: 1.55;
 		letter-spacing: 0;
 		font-weight: var(--description-weight, var(--page-regular, var(--fw-light)));
 		color: var(--color-text);
-		max-width: none;
-		margin: 0;
 		/* A blank line in the data starts a new paragraph. */
 		white-space: pre-line;
+	}
+
+	@media (min-width: 768px) {
+		.FontIntro__description {
+			columns: 2;
+			column-gap: 48px;
+		}
+	}
+
+	.FontActions {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-around;
+		gap: 8px 24px;
+		max-width: 920px;
+		margin: clamp(40px, 5vw, 72px) auto 0;
+		padding: 14px 0;
+		border-block: 1px solid var(--color-line);
+		font-size: 14px;
+		text-transform: uppercase;
+		letter-spacing: 0.04em;
+	}
+
+	/* One line on a phone. */
+	@media (max-width: 480px) {
+		.FontActions {
+			flex-wrap: nowrap;
+			justify-content: space-between;
+			gap: 8px;
+			font-size: 12px;
+		}
+	}
+
+	.FontActions a:hover {
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
+	}
+
+	.FontIntro__note {
+		max-width: 920px;
+		margin: 16px auto 0;
+		text-align: center;
+		font-size: 12px;
+		color: var(--color-text-mute);
 	}
 
 	/* One language at a time — [data-lang] lives on <html>, set by the header
@@ -750,53 +885,10 @@
 		display: block;
 	}
 
-	/* "Label: value", one line each. */
-	.FontSpec {
-		display: grid;
-		gap: 3px;
-		align-content: start;
-		margin: 0;
-	}
-
-	.FontSpec__line {
-		display: flex;
-		gap: 0.45em;
-		font-size: 15px;
-		line-height: 1.4;
-		letter-spacing: 0;
-	}
-
-	.FontSpec__line dt,
-	.FontSpec__line dd {
-		margin: 0;
-		font-weight: var(--page-regular, var(--fw-light));
-		color: var(--color-text);
-	}
-
-	.FontSpec__line dt {
-		flex: none;
-		opacity: 0.5;
-	}
-
-	/* The case studies, under the spec lines. */
-	.FontWorks {
-		margin-top: 28px;
-	}
-
 	.FontWorks__link {
 		text-decoration: underline;
 		text-underline-offset: 0.15em;
 		text-decoration-thickness: 1px;
-	}
-
-	/* Small caveat under the spec lines — a typeface still in development. */
-	.FontSpec__note {
-		font-weight: var(--page-regular, var(--fw-base));
-		font-size: 11px;
-		line-height: 1.5;
-		letter-spacing: 0;
-		color: var(--color-text-mute);
-		margin: 8px 0 0;
 	}
 
 	/* ── The pill, fixed at the foot of the screen ── */
@@ -808,11 +900,11 @@
 		z-index: 1000;
 		padding: 8px 16px;
 		border-radius: 0;
-		background: #000;
-		color: #fff;
+		background: var(--tf-ink);
+		color: var(--tf-paper);
 		/* A hairline in the page's own light, so the pill still reads on a black
 		   panel (it is always on screen, over every ground the page has). */
-		box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.4);
+		box-shadow: 0 0 0 1px color-mix(in srgb, var(--tf-paper) 40%, transparent);
 		font-size: 16px;
 		line-height: 1.2;
 		letter-spacing: 0;
@@ -1083,17 +1175,12 @@
 	}
 
 	/* ── On-page buy block ── */
-	/* Full width on black (2026-11-08, at the user's request — "Purchase
+	/* Full width on the accent (2026-12-08); on black before (2026-11-08, at the user's request — "Purchase
 	   Licenseセクションのとこ、100vw黒背景にして"). The page's tokens are
 	   inverted inside it, so the heading, notes and the button (ground-coloured
 	   text on a text-coloured block) turn over with it. */
 	.FontBuy {
-		--color-text: #ffffff;
-		--color-text-mute: rgba(255, 255, 255, 0.6);
-		--color-bg: #000000;
 		padding: 96px var(--padding) 120px;
-		background: #000000;
-		color: var(--color-text);
 	}
 
 	.FontBuy__inner {

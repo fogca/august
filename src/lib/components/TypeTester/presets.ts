@@ -33,6 +33,8 @@ export interface TesterLine {
 	letterSpacing?: number;
 	/** Columns on a desktop screen (running text; a phone always has one) */
 	columns?: number;
+	/** How the line starts out set; unset, the tester's own default */
+	align?: 'left' | 'center' | 'right';
 }
 
 /** The name of the step nearest to a wght value ("Regular"). The site says a

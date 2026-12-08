@@ -132,7 +132,7 @@
 				defaultText={line.text}
 				{fontFamily}
 				initialSize={lineSize(line)}
-				{initialAlign}
+				initialAlign={line.align ?? initialAlign}
 				lineHeight={line.lineHeight}
 				letterSpacing={line.letterSpacing}
 				columns={line.columns}
