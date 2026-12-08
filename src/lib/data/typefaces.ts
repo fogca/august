@@ -18,7 +18,6 @@ import {
 	GODET_DISPLAY_FEATURES,
 	GODET_DISPLAY_LANGUAGES
 } from './godetDisplayOverview.js';
-import { GODET_DISPLAY_SHOWCASE, type Showcase } from './showcase.js';
 
 export type { WeightDef as TypefaceWeight };
 
@@ -108,9 +107,6 @@ export interface Typeface {
 	tagline: string;
 	/** Colours of the typeface page; unset, DEFAULT_PALETTE. */
 	palette?: TypefacePalette;
-	/** The large line that opens the introduction. A `\n` breaks it. */
-	headline?: string;
-	headlineFr?: string;
 	/** One word per style for the page's weight list, in the order of `weights`;
 	 *  unset, `defaultTexts`. */
 	weightWords?: string[];
@@ -171,10 +167,6 @@ export interface Typeface {
 	 *  which borrows Norma) read as a different cut of the borrowed font
 	 *  rather than an identical copy of Norma's own. */
 	specimenWeight?: number;
-	/** The showcase on the typeface page, in two parts — above and below the Type
-	 *  Tester (2026-12-06, at the user's request, after Edito Type's Sirca page): a run
-	 *  of full-width specimens, see showcase.ts. Absent: the page has none of it. */
-	showcase?: Showcase;
 	/** What the big name at the top of the typeface page says, and the wght it
 	 *  is set at, when they differ from displayName() and specimenWeight. The
 	 *  /fonts list keeps using the latter two. */
@@ -383,7 +375,7 @@ const ALICE_PARAGRAPHS = [
 ];
 // Paragraphs break with one newline, not a blank line (2026-11-10, at the user's
 // request — "テスターの本文用のテキスト改行多いね").
-const aliceText = (n: number) => ALICE_PARAGRAPHS.slice(0, n).join('\n');
+export const aliceText = (n: number) => ALICE_PARAGRAPHS.slice(0, n).join('\n');
 
 /** Humorist's Type Tester lines (2026-11-04, at the user's request — after
  *  type.kontrapunkt.com/en/fonts/kp-duo-sans: "もっと全体的にコントラストつけて",
@@ -475,6 +467,33 @@ const GODET_WEIGHT_WORDS = [
 	'Chambéry'
 ];
 
+/** Maxa's and Humorist's weight lists, one place name per style, of about one
+ *  length. Their Type Tester rows run the alphabet, so the list does not. */
+const MAXA_WEIGHT_WORDS = [
+	'Winterthur',
+	'Magdeburg',
+	'Neuchâtel',
+	'Interlaken',
+	'Heidelberg',
+	'Solothurn',
+	'Greifswald',
+	'Bellinzona',
+	'Osnabrück',
+	'Wolfsburg'
+];
+const HUMORIST_WEIGHT_WORDS = [
+	'Paddington',
+	'Marylebone',
+	'Kensington',
+	'Whitehaven',
+	'Harrogate',
+	'Inverness',
+	'Cambridge',
+	'Edinburgh',
+	'Aldeburgh',
+	'Salisbury'
+];
+
 /** wght of the concept text on GODET's page (its Regular is 400). */
 const GODET_DESCRIPTION_WEIGHT = 350;
 
@@ -484,7 +503,7 @@ const GODET_DESCRIPTION_WEIGHT = 350;
  *  at the user's request ("もっとまともな記号の少ない文章にして"); the text
  *  before it was a notice crowded with signs. Every character is in the shipped
  *  font. The ™ is a small mark at the top right. */
-const GODET_TESTER_TEXT =
+export const GODET_TESTER_TEXT =
 	'A godet is a small thing: a wedge of cloth set into a hem. When you stand still, you hardly ' +
 	'notice it. Take a step, and the skirt opens, turns and settles again. At our atelier on ' +
 	'Allée des Chênes we cut each one by hand, and no two fall in quite the same way.\n' +
@@ -604,7 +623,7 @@ const PRIDE_PARAGRAPHS = [
 // after them run together as one block, so the text does not break every few
 // words (2026-11-10, at the user's request — "テスターの本文用のテキスト改行多いね").
 const PRIDE_BREAK_AFTER = 2;
-const prideText = (n: number) => {
+export const prideText = (n: number) => {
 	const head = PRIDE_PARAGRAPHS.slice(0, Math.min(n, PRIDE_BREAK_AFTER)).join('\n');
 	const dialogue = PRIDE_PARAGRAPHS.slice(PRIDE_BREAK_AFTER, n).join(' ');
 	return dialogue ? `${head}\n${dialogue}` : head;
@@ -831,8 +850,6 @@ export const TYPEFACES: Typeface[] = [
 			stone: '#c7c0b1',
 			onAccent: '#efebe2'
 		},
-		headline: 'Letters cut to last,\ndrawn for the present.',
-		headlineFr: 'Des lettres taillées pour durer,\ndessinées pour aujourd’hui.',
 		weightWords: GODET_WEIGHT_WORDS,
 		// The concept text (2026-11-29, agreed line by line with the user): the
 		// lineage, with the period and place left general on purpose. The history
@@ -948,8 +965,6 @@ export const TYPEFACES: Typeface[] = [
 			stone: '#cdc0af',
 			onAccent: '#f3eee5'
 		},
-		headline: 'A godet is let into a seam\nso that the line may flare.',
-		headlineFr: 'Un godet s’insère dans une couture\npour que la ligne s’évase.',
 		weightWords: GODET_WEIGHT_WORDS,
 		description:
 			'TF GODET Display is the display companion to TF GODET Sans. ' +
@@ -990,9 +1005,6 @@ export const TYPEFACES: Typeface[] = [
 		testerNotice:
 			'TF GODET Display is in development. Characters not drawn yet are set in another face.',
 		specimen: ['ABCDEFGHIJKLM', 'NOPQRSTUVWXYZ', 'abcdefghijklm', 'nopqrstuvwxyz'],
-		// The showcase (2026-12-06; redone the same day after Sirca's page). The copy
-		// in it is the studio's draft.
-		showcase: GODET_DISPLAY_SHOWCASE,
 		theme: { bg: '#EDEAE3', fg: '#1a1a1a' },
 		hero: {
 			label: 'In development',
@@ -1037,8 +1049,6 @@ export const TYPEFACES: Typeface[] = [
 			stone: '#c5cad6',
 			onAccent: '#f1f0eb'
 		},
-		headline: 'Two answers\nto one question.',
-		headlineFr: 'Deux réponses\nà une même question.',
 		// Concept text agreed 2026-11-09 (built like Unica's story, without
 		// naming it: two forebears, build from one and measure from the other,
 		// what the mix makes possible, where it is used). Facts checked: Maxima
@@ -1067,6 +1077,7 @@ export const TYPEFACES: Typeface[] = [
 		// — "Humoristのように同じサイズのweight違いを全て並べる"). AaBbCcDdEeFfGg is
 		// 8.64em in Black, so the rows start at 152px (97% of 1360px), not 160.
 		weights: MAXA_WEIGHTS,
+		weightWords: MAXA_WEIGHT_WORDS,
 		defaultTexts: ANGO_TESTER_TEXTS.alphabet,
 		testerRowSizeDesktop: 152,
 		testerLines: MAXICA_TESTER_LINES,
@@ -1135,7 +1146,6 @@ export const TYPEFACES: Typeface[] = [
 			stone: '#d7d0bc',
 			onAccent: '#13221b'
 		},
-		headline: 'Reticent and Ravenous.',
 		// Rewritten 2026-11-20/21, at the user's request ("Humoristの説明を全面的に書き
 		// 換えたい。Gill Sansのモダナイズって感じ" → draft B): the Gill Sans lineage,
 		// no longer "a sibling to Norma, in development".
@@ -1188,6 +1198,7 @@ export const TYPEFACES: Typeface[] = [
 		// interpolation between the drawn Hair/Ultra masters (Ango-VF34: 2026-11-06
 		// counts above are the shipped cmap, 234, and Hyperglot verified, 92).
 		weights: ANGO_WEIGHTS,
+		weightWords: HUMORIST_WEIGHT_WORDS,
 		overview: { groups: HUMORIST_GLYPH_GROUPS, metrics: HUMORIST_METRICS },
 		information: { features: HUMORIST_FEATURES, languages: HUMORIST_LANGUAGES },
 		// The same line on every weight row (150 -> 950, lightest to heaviest),
