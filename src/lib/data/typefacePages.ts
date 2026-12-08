@@ -3,9 +3,11 @@
 // (2026-12-08, at the user's request, after Peregrin Studio's Ashcroft page). A
 // typeface with no entry here has none of those sections.
 //
-// The running texts are the ones the Type Tester already used. The slides of a
-// face with no photography yet are set in type; put pictures in their place as
-// they are made (`kind: 'image'`, 16:9 shows uncropped).
+// The running texts are the ones the Type Tester already used. The slides are
+// pictures of a fictional project for each face (2026-12-08, at the user's
+// request — "仮想のPJを模して"), rendered by lab/mockups into
+// static/images/brands/. 16:9 shows uncropped; `posters` and `word` slides, set
+// in type, can still be used for a face with no pictures.
 
 import { aliceText, prideText, PARADISE_TESTER_TEXT } from './typefaces.js';
 
@@ -43,6 +45,8 @@ export interface TypefacePageContent {
 	/** Running text in Regular, in columns. */
 	body: string;
 	slides: Slide[];
+	/** A line under the slides: what the pictures are. */
+	slidesNote?: string;
 	features?: OtFeature[];
 	/** The OpenType section; none for a font with no features to switch. */
 	tiles?: FeatureTile[];
@@ -75,6 +79,17 @@ const coin = (file: string, alt: string): Slide => ({
 	alt
 });
 
+/** The four pictures of a fictional project, in the order they are shown. */
+const concept = (
+	face: 'display' | 'sans' | 'maxa' | 'humorist',
+	alts: [desk: string, posters: string, goods: string, book: string]
+): Slide[] =>
+	(['desk', 'posters', 'goods', 'book'] as const).map((scene, i) => ({
+		kind: 'image',
+		src: `/images/brands/${face}-${scene}.jpg`,
+		alt: alts[i]
+	}));
+
 export const TYPEFACE_PAGES: Record<string, TypefacePageContent> = {
 	'paradise-display': {
 		headline: 'SILHOUETTE',
@@ -92,30 +107,13 @@ export const TYPEFACE_PAGES: Record<string, TypefacePageContent> = {
 			{ tag: 'ss04', name: 'Stylistic Set 04 — Open R', text: '{R}ue {R}ivoli' },
 			{ tag: 'ss05', name: 'Stylistic Set 05 — Alternate G', text: '{G}rand {G}ala' }
 		],
-		slides: [
-			{
-				kind: 'posters',
-				items: [
-					{
-						text: 'Montmartre\nBelleville\nBatignolles\nPigalle\nBastille\nMarais\nAuteuil',
-						weight: 300,
-						tone: 'accent'
-					},
-					{
-						text: 'Saint-Tropez\nCarcassonne\nMarseille\nAvignon\nAntibes\nCassis\nMenton',
-						weight: 400,
-						tone: 'paper'
-					},
-					{
-						text: 'Ouistreham\nDeauville\nTrouville\nHonfleur\nÉtretat\nCabourg\nDinard',
-						weight: 700,
-						tone: 'ink'
-					}
-				]
-			},
-			{ kind: 'word', text: '&', weight: 400, tone: 'accent', size: 44 },
-			{ kind: 'word', text: 'Drapé', weight: 700, tone: 'paper', size: 28 }
-		]
+		slides: concept('display', [
+			'Maison Vellane, a fictional perfume house: letterhead, envelope, invitation and cards set in PARADISE Display',
+			'Three Maison Vellane posters: Iris, Figue & Ambre, and Le Jardin des Odeurs',
+			'A Maison Vellane perfume carton and scented candle, with a card and invitations',
+			'The Maison Vellane catalogue of scents, with cards and an invitation'
+		]),
+		slidesNote: 'Concept work. Maison Vellane is a fictional brand.'
 	},
 	'paradise-sans': {
 		headline: 'INSCRIPTION',
@@ -125,12 +123,15 @@ export const TYPEFACE_PAGES: Record<string, TypefacePageContent> = {
 		features: PARADISE_FEATURES,
 		tiles: PARADISE_TILES,
 		slides: [
-			coin('cover.jpg', 'Twenty-seven letter tokens in gold, cupronickel and copper'),
-			coin('legend/still.jpg', 'The legend TYPI PARADISI struck round the rim of a coin'),
-			coin('coinage/obverse.jpg', 'Obverses of the seven coins, in Thin to Black'),
-			coin('coinage/reverse.jpg', 'Reverses of the seven coins, &1 to &100'),
-			coin('drawings/drawings.jpg', 'Drawings for the dies, obverse and reverse')
-		]
+			...concept('sans', [
+				'Noon Supper Club, a fictional Friday table: letter, envelope, seat ticket and cards set in PARADISE Sans',
+				'Three Noon Supper Club posters: the figure 12, “Soup Bread Pears”, and the dates of the long table',
+				'A Noon olive oil carton and a jar of fig preserve, with a card and seat tickets',
+				'The Noon Supper Club book on bread, with cards and a seat ticket'
+			]),
+			coin('cover.jpg', 'Twenty-seven letter tokens in gold, cupronickel and copper')
+		],
+		slidesNote: 'Concept work. Noon Supper Club is a fictional brand.'
 	},
 	'tf-maxa': {
 		headline: 'MID-CENTURY',
@@ -153,60 +154,25 @@ export const TYPEFACE_PAGES: Record<string, TypefacePageContent> = {
 			{ tag: 'case', name: 'Case-Sensitive Forms', text: '{(}A{–}Z{)}' },
 			{ tag: 'tnum', name: 'Tabular Figures', text: '11:11\n08:08' }
 		],
-		slides: [
-			{
-				kind: 'posters',
-				items: [
-					{
-						text: 'Basel\nBern\nGenève\nLuzern\nChur\nThun\nBiel',
-						weight: 750,
-						tone: 'accent'
-					},
-					{
-						text: 'Dresden\nLeipzig\nWeimar\nErfurt\nJena\nHalle\nGera',
-						weight: 450,
-						tone: 'paper'
-					},
-					{
-						text: '1957\n1961\n1963\n1966\n1968\n1972\n1974',
-						weight: 250,
-						tone: 'ink'
-					}
-				]
-			},
-			{ kind: 'word', text: 'Rag', weight: 850, tone: 'accent', size: 36 },
-			{ kind: 'word', text: 'Zürich', weight: 250, tone: 'paper', size: 26 }
-		]
+		slides: concept('maxa', [
+			'Halle Orbe, a fictional design triennale: letterhead, envelope, day ticket and cards set in TF Maxa',
+			'Three Halle Orbe posters: “Orbe”, the number 63, and the programme',
+			'Halle Orbe colour pencils and a jar of drawing pins, with a card and day tickets',
+			'The Halle Orbe triennale catalogue, with cards and a day ticket'
+		]),
+		slidesNote: 'Concept work. Halle Orbe is a fictional institution.'
 	},
 	'tf-humorist': {
 		headline: 'TIMETABLE',
 		subhead:
 			'Reticent and Ravenous. Every letter is redrawn from scratch, yet the small gestures of the original stay.',
 		body: aliceText(4),
-		slides: [
-			{
-				kind: 'image',
-				src: '/images/fonts/ango-case-study-cream.jpg',
-				alt: 'A blue jar and a white box for a facial barrier cream, set in TF Humorist — a case study mockup'
-			},
-			{
-				kind: 'image',
-				src: '/images/fonts/ango-case-study-mozzarella-brie.webp',
-				alt: '“Mozzarella & Brie de Meaux” in a light and a heavy weight of TF Humorist, white on blue',
-				fit: 'contain',
-				// The picture's own blue.
-				bg: '#000eb4'
-			},
-			{
-				kind: 'image',
-				src: '/images/fonts/ango-case-study-extinguisher.jpg',
-				alt: 'A white fire extinguisher printed in TF Humorist — a case study mockup'
-			},
-			{
-				kind: 'image',
-				src: '/images/fonts/ango-hero.jpg',
-				alt: 'A moisturiser jar and its box, set in TF Humorist — a case study mockup'
-			}
-		]
+		slides: concept('humorist', [
+			'Pellmoor Line, a fictional coast railway: letterhead, envelope, ticket and cards set in TF Humorist',
+			'Three Pellmoor Line posters: “To the Sea”, the timetable, and “Mind the tide”',
+			'Pellmoor Line travel biscuits and sea salt toffee, with a card and tickets',
+			'The Pellmoor Line summer timetable and guide, with cards and a ticket'
+		]),
+		slidesNote: 'Concept work. Pellmoor Line is a fictional railway.'
 	}
 };

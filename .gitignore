@@ -32,3 +32,6 @@ vite.config.ts.timestamp-*
 
 # Paid font files for delivery (never commit: this repo is public)
 /fulfilment/
+
+# The mockup lab's drafts
+/lab/mockups/out

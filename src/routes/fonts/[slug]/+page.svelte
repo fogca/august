@@ -582,6 +582,9 @@
 				/>
 			</div>
 			<Slider slides={content.slides} label="{tf.name} in use" />
+			{#if content.slidesNote}
+				<p class="SlidesNote">{content.slidesNote}</p>
+			{/if}
 		{/key}
 	{/if}
 
@@ -989,6 +992,13 @@
 		.FontTitle__meta {
 			display: none;
 		}
+	}
+
+	.SlidesNote {
+		margin: 0;
+		padding: 10px var(--padding) 14px;
+		font-size: 12px;
+		opacity: 0.6;
 	}
 
 	/* ── Intro: spec lines, description, gallery ── */
