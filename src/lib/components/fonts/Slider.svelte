@@ -226,23 +226,25 @@
 		color: var(--color-text);
 	}
 
-	/* White over a difference blend: legible on any slide. On the left: the Buy
-	   pill is fixed at the right. */
+	/* On a plate of the page's paper: legible on any photograph. On the left: the
+	   Buy pill is fixed at the right. */
 	.Slider__controls {
+		--color-text: var(--tf-ink);
 		position: absolute;
 		left: var(--padding);
 		bottom: clamp(8px, 1.6vw, 24px);
 		display: flex;
 		align-items: center;
-		gap: 14px;
+		gap: 8px;
+		padding: 1px 4px;
 		font-size: 12px;
-		color: #fff;
-		mix-blend-mode: difference;
+		background: var(--tf-paper);
+		color: var(--color-text);
 	}
 
 	.Slider__controls span,
 	.Slider__controls button {
-		color: #fff;
+		color: var(--color-text);
 	}
 
 	.Slider__controls button {

@@ -5,9 +5,10 @@
 //
 // The running texts are the ones the Type Tester already used. The slides are
 // pictures of a fictional project for each face (2026-12-08, at the user's
-// request — "仮想のPJを模して"), rendered by lab/mockups into
-// static/images/brands/. 16:9 shows uncropped; `posters` and `word` slides, set
-// in type, can still be used for a face with no pictures.
+// request — "仮想のPJを模して"). The artwork is set in the face and put into
+// photographic mockups by lab/mockups/psd; the pictures are in
+// static/images/brands/photo/. 16:9 shows uncropped; `posters` and `word`
+// slides, set in type, can still be used for a face with no pictures.
 
 import { aliceText, prideText, PARADISE_TESTER_TEXT } from './typefaces.js';
 
@@ -79,15 +80,15 @@ const coin = (file: string, alt: string): Slide => ({
 	alt
 });
 
-/** The four pictures of a fictional project, in the order they are shown. */
+/** The pictures of a fictional project, in the order they are shown. */
 const concept = (
 	face: 'display' | 'sans' | 'maxa' | 'humorist',
-	alts: [desk: string, posters: string, goods: string, book: string]
+	shots: [name: string, alt: string][]
 ): Slide[] =>
-	(['desk', 'posters', 'goods', 'book'] as const).map((scene, i) => ({
+	shots.map(([name, alt]) => ({
 		kind: 'image',
-		src: `/images/brands/${face}-${scene}.jpg`,
-		alt: alts[i]
+		src: `/images/brands/photo/${face}-${name}.jpg`,
+		alt
 	}));
 
 export const TYPEFACE_PAGES: Record<string, TypefacePageContent> = {
@@ -108,10 +109,15 @@ export const TYPEFACE_PAGES: Record<string, TypefacePageContent> = {
 			{ tag: 'ss05', name: 'Stylistic Set 05 — Alternate G', text: '{G}rand {G}ala' }
 		],
 		slides: concept('display', [
-			'Maison Vellane, a fictional perfume house: letterhead, envelope, invitation and cards set in PARADISE Display',
-			'Three Maison Vellane posters: Iris, Figue & Ambre, and Le Jardin des Odeurs',
-			'A Maison Vellane perfume carton and scented candle, with a card and invitations',
-			'The Maison Vellane catalogue of scents, with cards and an invitation'
+			[
+				'curtain',
+				'Maison Vellane, a fictional perfume house: a periwinkle box lettered in PARADISE Display, held out between curtains'
+			],
+			['deboss', 'Vellane pressed into periwinkle paper, in raking light'],
+			['poster', 'A framed oxblood poster for Iris leaning against a cane chair'],
+			['carton', 'The oxblood carton of Iris, eau de parfum No. 4'],
+			['letter', 'A Vellane letter drawn from its periwinkle envelope'],
+			['cards', 'A stack of periwinkle Vellane cards and an oxblood card for its nose, on a desk']
 		]),
 		slidesNote: 'Concept work. Maison Vellane is a fictional brand.'
 	},
@@ -124,10 +130,15 @@ export const TYPEFACE_PAGES: Record<string, TypefacePageContent> = {
 		tiles: PARADISE_TILES,
 		slides: [
 			...concept('sans', [
-				'Noon Supper Club, a fictional Friday table: letter, envelope, seat ticket and cards set in PARADISE Sans',
-				'Three Noon Supper Club posters: the figure 12, “Soup Bread Pears”, and the dates of the long table',
-				'A Noon olive oil carton and a jar of fig preserve, with a card and seat tickets',
-				'The Noon Supper Club book on bread, with cards and a seat ticket'
+				[
+					'bread',
+					'Noon Supper Club, a fictional Friday table: a sourdough loaf in a paper bag printed in PARADISE Sans'
+				],
+				['posters', 'A run of Noon Supper Club posters pasted along a brick wall'],
+				['cards', 'Two stacks of the club’s cards, one yellow and one white'],
+				['cups', 'Noon Supper Club paper cups in white and black, tumbling over yellow'],
+				['stationery', 'The club’s letter, envelope and cards, with “12:00” across the letter'],
+				['lighter', 'A yellow lighter with NOON SUPPER CLUB running up its side']
 			]),
 			coin('cover.jpg', 'Twenty-seven letter tokens in gold, cupronickel and copper')
 		],
@@ -155,10 +166,15 @@ export const TYPEFACE_PAGES: Record<string, TypefacePageContent> = {
 			{ tag: 'tnum', name: 'Tabular Figures', text: '11:11\n08:08' }
 		],
 		slides: concept('maxa', [
-			'Halle Orbe, a fictional design triennale: letterhead, envelope, day ticket and cards set in TF Maxa',
-			'Three Halle Orbe posters: “Orbe”, the number 63, and the programme',
-			'Halle Orbe colour pencils and a jar of drawing pins, with a card and day tickets',
-			'The Halle Orbe triennale catalogue, with cards and a day ticket'
+			[
+				'banners',
+				'Halle Orbe, a fictional design triennale: three banners set in TF Maxa, hung between stone columns'
+			],
+			['billboard', 'A coral Halle Orbe billboard against a blue sky'],
+			['hall', 'A cobalt Halle Orbe banner hung from a truss in a concrete hall'],
+			['print', 'Halle Orbe’s poster, letter, envelopes and cards laid out on cobalt'],
+			['shirt', 'A coral Halle Orbe T-shirt against the sky'],
+			['pass', 'A visitor’s pass on a coral lanyard']
 		]),
 		slidesNote: 'Concept work. Halle Orbe is a fictional institution.'
 	},
@@ -168,10 +184,18 @@ export const TYPEFACE_PAGES: Record<string, TypefacePageContent> = {
 			'Reticent and Ravenous. Every letter is redrawn from scratch, yet the small gestures of the original stay.',
 		body: aliceText(4),
 		slides: concept('humorist', [
-			'Pellmoor Line, a fictional coast railway: letterhead, envelope, ticket and cards set in TF Humorist',
-			'Three Pellmoor Line posters: “To the Sea”, the timetable, and “Mind the tide”',
-			'Pellmoor Line travel biscuits and sea salt toffee, with a card and tickets',
-			'The Pellmoor Line summer timetable and guide, with cards and a ticket'
+			[
+				'platform',
+				'Pellmoor Line, a fictional coast railway: a “To the Sea” poster in TF Humorist on a station platform'
+			],
+			['truck', 'A plum Pellmoor Line lorry in a concrete hall'],
+			[
+				'stationery',
+				'Pellmoor Line stationery: a summer timetable, envelopes, cards and a poster tube'
+			],
+			['containers', 'Pellmoor Line shipping containers in plum and olive, one lifted by crane'],
+			['escalator', '“Mind the tide”: a timetable sign above an escalator'],
+			['tea', 'A tea bag with a Pellmoor platform tea tag']
 		]),
 		slidesNote: 'Concept work. Pellmoor Line is a fictional railway.'
 	}
