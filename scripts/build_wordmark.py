@@ -43,6 +43,11 @@ stem 59) and Regular.
 on the site. Its Black straight capitals have stems of 180 (E F I M R T among
 them), and P R Y K raised counters and joins; at wght 310 (still stem 62) these
 move the letters by about a unit.
+
+2026-12-08, at the user's request ("ロゴもVF10で作り直して"): from VF10, the build
+on the site. Since VF09 the R is the joined one by default (the bowl closed onto
+the stem), so FORM changes. VF10 moved the Thin and Light (200 is stem 59, 300 is
+74), so the logo's stem 62 now sits at wght 221.
 """
 
 import io
@@ -58,13 +63,13 @@ from fontTools.varLib import instancer
 ROOT = Path(__file__).resolve().parent.parent
 # A copy kept out of static/, so the wordmark stays reproducible when the site's
 # font moves on. Point FONT at a newer build to follow the face.
-FONT = ROOT / "scripts/fonts/GodetDisplay-VF08.woff2"
+FONT = ROOT / "scripts/fonts/GodetDisplay-VF10.woff2"
 OUT = ROOT / "src/lib/data/wordmark.ts"
 
 WORDMARK_TEXT = "TIME & FORM"
-# Stem 62, the logo's weight since VF03 (there: Regular, wght 319). VF05's wght
-# runs 100-900 over Sans's stems (avar): 300 is stem 59, 400 is 90.
-WEIGHT = 310
+# Stem 62, the logo's weight since VF03 (there: Regular, wght 319). VF10's wght
+# runs 100-900 with its own stems (avar): 200 is stem 59, 300 is 74, 400 is 90.
+WEIGHT = 221
 # Where the name breaks into the two words the Header moves (the first word's
 # letters, then the rest — a space inside the second word stays a space).
 FIRST_WORD = "TIME"
