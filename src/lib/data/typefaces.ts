@@ -52,10 +52,10 @@ export type GalleryItem =
  *  below and the repo-root _redirects). */
 export const NAME_PREFIX = 'TF';
 
-/** The four colours of a typeface page (2026-12-08, after Peregrin Studio's
+/** The colours of a typeface page (2026-12-08, after Peregrin Studio's
  *  Ashcroft page, at the user's request). The page is a run of full-width bands,
- *  each in one of them; change a value here and the whole page follows.
- *  Provisional values, to be confirmed. */
+ *  each in one of them. A typeface has two colours and white (PALETTES): change
+ *  a pair there and its page and home panel follow. Provisional values. */
 export interface TypefacePalette {
 	/** The dark ground, and the text on paper and stone. */
 	ink: string;
@@ -63,10 +63,12 @@ export interface TypefacePalette {
 	paper: string;
 	/** One strong colour. */
 	accent: string;
-	/** A mid-light neutral, behind posters and tiles. */
+	/** Behind posters and tiles. */
 	stone: string;
 	/** Text on the accent. */
 	onAccent: string;
+	/** The big lettering on ink; unset, paper. */
+	highlight?: string;
 }
 
 export const DEFAULT_PALETTE: TypefacePalette = {
@@ -75,6 +77,29 @@ export const DEFAULT_PALETTE: TypefacePalette = {
 	accent: '#192899',
 	stone: '#cfccc4',
 	onAccent: '#f4f2ee'
+};
+
+/** The third colour of every pair. */
+const WHITE = '#ffffff';
+
+/** Two colours to a typeface and white: a deep colour for the dark bands, one
+ *  that goes against it, and white to read on. */
+function duotone(deep: string, second: string): TypefacePalette {
+	return { ink: deep, paper: WHITE, accent: second, stone: second, onAccent: deep, highlight: second };
+}
+
+/** Brand colours (2026-12-08, at the user's request — "書体カラーももっとブラン
+ *  ディングカラーぽくしてほしい", with identity cards as references, then
+ *  "なるべくカラーは2種までに抑えて" and "カラー2種+白"). */
+export const PALETTES = {
+	/** Oxblood and periwinkle. */
+	paradiseDisplay: duotone('#3a0f17', '#b3bfe6'),
+	/** Rust and marigold. */
+	paradiseSans: duotone('#712e15', '#dfa241'),
+	/** Cobalt and coral. */
+	maxa: duotone('#23317a', '#f29c80'),
+	/** Plum and olive. */
+	humorist: duotone('#3a1630', '#bfae47')
 };
 
 export interface Typeface {
@@ -99,6 +124,8 @@ export interface Typeface {
 	/** A placeholder that still lists its styles beside the description, each set
 	 *  in itself (Maxa, 2026-12-02 — as Humorist's page does). */
 	styleList?: boolean;
+	/** The same list under the description instead (the PARADISE faces). */
+	styleListUnder?: boolean;
 	/** What kind of typeface it is, for the spec lines ("Classification:").
 	 *  Only what the foundry has said about it. */
 	category?: string;
@@ -798,16 +825,12 @@ export const TYPEFACES: Typeface[] = [
 		order: 2,
 		status: 'in-development',
 		placeholder: true,
+		// The weights under the description (2026-12-08, at the user's request —
+		// "テキストの下に、weightの一覧を入れて").
+		styleListUnder: true,
 		fontFamily: 'PARADISE Sans',
 		tagline: 'In development.',
-		// Stone and bronze, after the inscriptions it comes from.
-		palette: {
-			ink: '#1c1d1a',
-			paper: '#efebe2',
-			accent: '#6e5a3c',
-			stone: '#c7c0b1',
-			onAccent: '#efebe2'
-		},
+		palette: PALETTES.paradiseSans,
 		// The concept text (2026-11-29, agreed line by line with the user): the
 		// lineage, with the period and place left general on purpose. The history
 		// in the second paragraph rests on Stiff and Mardersteig (Typography
@@ -912,16 +935,12 @@ export const TYPEFACES: Typeface[] = [
 		order: 1.5,
 		status: 'in-development',
 		placeholder: true,
+		// The weights under the description (2026-12-08, at the user's request —
+		// "テキストの下に、weightの一覧を入れて").
+		styleListUnder: true,
 		fontFamily: 'PARADISE Display',
 		tagline: 'In development.',
-		// Wine and linen.
-		palette: {
-			ink: '#1f0e12',
-			paper: '#f3eee5',
-			accent: '#8e2c2c',
-			stone: '#cdc0af',
-			onAccent: '#f3eee5'
-		},
+		palette: PALETTES.paradiseDisplay,
 		description:
 			'PARADISE Display is the display companion to PARADISE Sans. ' +
 			'It keeps the sans’s skeleton and proportions, and gives each stroke end a small flared serif ' +
@@ -997,14 +1016,7 @@ export const TYPEFACES: Typeface[] = [
 		styleList: true,
 		fontFamily: 'Maxica',
 		tagline: 'In development.',
-		// Mid-century cobalt.
-		palette: {
-			ink: '#0f1630',
-			paper: '#f1f0eb',
-			accent: '#2037a6',
-			stone: '#c5cad6',
-			onAccent: '#f1f0eb'
-		},
+		palette: PALETTES.maxa,
 		// Concept text agreed 2026-11-09 (built like Unica's story, without
 		// naming it: two forebears, build from one and measure from the other,
 		// what the mix makes possible, where it is used). Facts checked: Maxima
@@ -1093,14 +1105,7 @@ export const TYPEFACES: Typeface[] = [
 		hidden: false,
 		fontFamily: 'Ango',
 		tagline: 'Reticent and Ravenous.',
-		// Bottle green and mustard, after British railway liveries.
-		palette: {
-			ink: '#13221b',
-			paper: '#f3efe3',
-			accent: '#d59514',
-			stone: '#d7d0bc',
-			onAccent: '#13221b'
-		},
+		palette: PALETTES.humorist,
 		// Rewritten 2026-11-20/21, at the user's request ("Humoristの説明を全面的に書き
 		// 換えたい。Gill Sansのモダナイズって感じ" → draft B): the Gill Sans lineage,
 		// no longer "a sibling to Norma, in development".
@@ -1436,6 +1441,7 @@ const HOME_PANEL_STYLES: {
 	// Maxa's axis is the widest (50-950) and its name the shortest, so it takes
 	// the weight wave; Quad Sans has the one weight, so it is typed.
 	// Grounds (2026-11-05, the user's): Maxa black, Humorist white, Quad Sans blue.
+	// Since 2026-12-08 the panels without a picture take their face's PALETTES pair.
 	// Humorist first, then Maxa (2026-11-11, at the user's request —
 	// "HUMORISTが先で、その後Maxaがあと").
 	// Humorist: still, in Regular (wght 450), in capitals (2026-11-09, at the
@@ -1456,16 +1462,16 @@ const HOME_PANEL_STYLES: {
 		// and sits at the same share of the width (about 81%); "PARADISE Sans",
 		// 6.39em, likewise below. Measure again if a face's spacing changes.
 		nameScale: 0.7,
-		bg: '#EDEAE3',
-		fg: '#1a1a1a',
+		bg: PALETTES.paradiseDisplay.accent,
+		fg: PALETTES.paradiseDisplay.ink,
 		motion: 'none'
 	},
 	{
 		slug: 'paradise-sans',
 		weight: 400,
 		nameScale: 0.83,
-		bg: 'var(--brand-blue)',
-		fg: 'var(--brand-paper)',
+		bg: PALETTES.paradiseSans.ink,
+		fg: PALETTES.paradiseSans.accent,
 		motion: 'none'
 	},
 	{
@@ -1480,8 +1486,8 @@ const HOME_PANEL_STYLES: {
 	{
 		slug: 'tf-humorist',
 		weight: 450,
-		bg: 'var(--black)',
-		fg: 'var(--brand-paper)',
+		bg: PALETTES.humorist.ink,
+		fg: PALETTES.humorist.accent,
 		motion: 'none',
 		uppercase: true
 	}

@@ -224,7 +224,8 @@
 			'--tf-paper': palette.paper,
 			'--tf-accent': palette.accent,
 			'--tf-stone': palette.stone,
-			'--tf-on-accent': palette.onAccent
+			'--tf-on-accent': palette.onAccent,
+			'--tf-highlight': palette.highlight ?? palette.paper
 		};
 		for (const [name, value] of Object.entries(vars)) root.style.setProperty(name, value);
 		root.dataset.tfPage = '';
@@ -288,7 +289,8 @@
 	class="FontDetail"
 	style:--description-weight={tf.descriptionWeight}
 	style="--type-font: '{tf.fontFamily}'; --page-regular: {regularWeight}; --panel-bg: {hero.panelBg}; --panel-fg: {hero.panelFg}; --block-bg: {hero.blockBg}; --block-fg: {hero.blockFg}; --tile-bg: {hero.galleryBg ??
-		hero.panelBg}; --tile-fg: {hero.galleryFg ?? hero.panelFg}; --tf-ink: {palette.ink}; --tf-paper: {palette.paper}; --tf-accent: {palette.accent}; --tf-stone: {palette.stone}; --tf-on-accent: {palette.onAccent};"
+		hero.panelBg}; --tile-fg: {hero.galleryFg ?? hero.panelFg}; --tf-ink: {palette.ink}; --tf-paper: {palette.paper}; --tf-accent: {palette.accent}; --tf-stone: {palette.stone}; --tf-on-accent: {palette.onAccent}; --tf-highlight: {palette.highlight ??
+		palette.paper};"
 >
 	<!-- The name, prefix dropped, as wide as the page (see fitText). The h1
 	     says the full name to a screen reader. -->
@@ -314,23 +316,28 @@
 		</p>
 	</section>
 
+	<!-- Styles, each set in itself at its own weight (Kontrapunkt Type's
+	     "KP Duo Sans Light, Italic ..." list); upright only. -->
+	{#snippet styles(under = false)}
+		<ul class="FontStyles" class:FontStyles--under={under} aria-label="Styles">
+			{#each tf.weights as w (w.id)}
+				<li
+					class="FontStyles__item"
+					style="font-variation-settings: 'wght' {w.axisValue}; font-weight: {w.axisValue};"
+				>
+					{tf.name}
+					{w.label}
+				</li>
+			{/each}
+		</ul>
+	{/snippet}
+
 	<!-- Spec lines (two columns) and the description, under a rule -->
 	<section class="FontIntro" aria-label="About {tf.name}" data-tone="paper">
 		<div class="FontIntro__cols">
 			{#if !tf.placeholder || tf.styleList}
-				<!-- Styles, each set in itself at its own weight (Kontrapunkt Type's
-				     "KP Duo Sans Light, Italic ..." list), top left; upright only. -->
-				<ul class="FontStyles" aria-label="Styles">
-					{#each tf.weights as w (w.id)}
-						<li
-							class="FontStyles__item"
-							style="font-variation-settings: 'wght' {w.axisValue}; font-weight: {w.axisValue};"
-						>
-							{tf.name}
-							{w.label}
-						</li>
-					{/each}
-				</ul>
+				<!-- Top left, across the first two columns -->
+				{@render styles()}
 			{/if}
 
 			<div class="FontIntro__text">
@@ -340,6 +347,10 @@
 				<p class="FontIntro__description" class:en={tf.descriptionFr}>{tf.description}</p>
 				{#if tf.descriptionFr}
 					<p class="FontIntro__description fr" lang="fr">{tf.descriptionFr}</p>
+				{/if}
+
+				{#if tf.styleListUnder}
+					{@render styles(true)}
 				{/if}
 
 				<!-- The spec lines, under the description -->
@@ -699,7 +710,7 @@
 
 	/* ── The bands ──
 	   Every element with a data-tone is a full-width band in one of the page's
-	   four colours; what is in it reads the same tokens as elsewhere. */
+	   colours; what is in it reads the same tokens as elsewhere. */
 	.FontDetail :global([data-tone]) {
 		background: var(--color-bg);
 		color: var(--color-text);
@@ -709,7 +720,8 @@
 	.FontDetail :global([data-tone='stone']) {
 		--color-bg: var(--tf-paper);
 		--color-text: var(--tf-ink);
-		--color-text-mute: color-mix(in srgb, var(--tf-ink) 62%, transparent);
+		/* 62% while the page was black on white. */
+		--color-text-mute: color-mix(in srgb, var(--tf-ink) 74%, transparent);
 		--color-line: color-mix(in srgb, var(--tf-ink) 18%, transparent);
 	}
 
@@ -720,7 +732,8 @@
 	.FontDetail :global([data-tone='ink']) {
 		--color-bg: var(--tf-ink);
 		--color-text: var(--tf-paper);
-		--color-text-mute: color-mix(in srgb, var(--tf-paper) 62%, transparent);
+		/* 62% while the ink was near-black; a coloured ground needs more. */
+		--color-text-mute: color-mix(in srgb, var(--tf-paper) 74%, transparent);
 		/* 22% until 2026-12-08 ("hrの線はもっと薄くして"). */
 		--color-line: color-mix(in srgb, var(--tf-paper) 10%, transparent);
 		--border-line: 1px solid var(--color-line);
@@ -743,6 +756,13 @@
 	.FontDetail .FontBand > :global(*) {
 		margin-top: 0;
 		margin-bottom: 0;
+	}
+
+	/* The big lettering on ink takes the pair's second colour. */
+	.FontTitle__name,
+	.FontDetail :global(#notes .Name) {
+		--color-text: var(--tf-highlight);
+		color: var(--color-text);
 	}
 
 	/* The room between the animated name and the text's controls. */
@@ -924,6 +944,10 @@
 		list-style: none;
 		margin: 0;
 		padding: 0;
+	}
+
+	.FontStyles--under {
+		margin-top: 40px;
 	}
 
 	.FontStyles__item {

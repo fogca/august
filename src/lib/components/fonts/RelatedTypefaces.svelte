@@ -30,7 +30,8 @@
 							class="Related__name"
 							use:fitLines={t.slug}
 							style:font-variation-settings="'wght' {weight}"
-							style:font-weight={weight}>{displayNameAsSet(t)}</span
+							style:font-weight={weight}
+							style:color={colours.highlight}>{displayNameAsSet(t)}</span
 						>
 					</span>
 					<span class="Related__meta">{t.category}</span>

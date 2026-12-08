@@ -285,6 +285,7 @@
 				class:is-live={live[panel.key]}
 				href={panel.href}
 				aria-label="{panel.name}, {panel.meta.join(', ')}"
+				data-header-tone={panel.image ? undefined : ''}
 				style="--panel-bg: {panel.bg}; --panel-fg: {panel.fg}; --panel-font: '{panel.fontFamily}'; --panel-weight: {panel.weight}; --panel-name-scale: {panel.nameScale ??
 					1};"
 				use:inview={(isLive) => (live[panel.key] = isLive)}

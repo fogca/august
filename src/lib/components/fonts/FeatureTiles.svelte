@@ -74,7 +74,7 @@
 	/* base.css colours every element from --color-text and sets its own features,
 	   so both are said again on the spans. */
 	.Tile {
-		--color-text: var(--tf-ink);
+		--color-text: var(--tf-paper);
 		container-type: inline-size;
 		position: relative;
 		display: flex;
@@ -82,8 +82,8 @@
 		justify-content: center;
 		aspect-ratio: 16 / 9;
 		padding: 0;
-		background: var(--tf-paper);
-		color: var(--tf-ink);
+		background: var(--tf-ink);
+		color: var(--tf-paper);
 		cursor: pointer;
 	}
 
@@ -104,7 +104,7 @@
 	}
 
 	.is-off .Tile__text .Tile__hl {
-		color: var(--tf-ink);
+		color: var(--tf-paper);
 	}
 
 	.Tile__state,
@@ -114,7 +114,7 @@
 		line-height: 1.4;
 		letter-spacing: 0.04em;
 		text-transform: uppercase;
-		color: color-mix(in srgb, var(--tf-ink) 55%, transparent);
+		color: color-mix(in srgb, var(--tf-paper) 66%, transparent);
 	}
 
 	.Tile__state {

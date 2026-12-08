@@ -91,7 +91,7 @@
 						style:background={slide.bg}
 					/>
 				{:else if slide.kind === 'posters'}
-					<div class="Slider__posters">
+					<div class="Slider__posters" data-header-tone>
 						{#each slide.items as poster, n (n)}
 							<div class="Slider__sheet tone-{poster.tone}">
 								<p
@@ -103,7 +103,7 @@
 						{/each}
 					</div>
 				{:else}
-					<div class="Slider__word tone-{slide.tone}">
+					<div class="Slider__word tone-{slide.tone}" data-header-tone>
 						<span
 							style:font-size="{slide.size}cqw"
 							style:font-variation-settings="'wght' {slide.weight}"
@@ -171,7 +171,8 @@
 
 	.Slider__posters {
 		gap: 4cqw;
-		background: var(--tf-stone);
+		background: var(--tf-paper);
+		color: var(--tf-ink);
 	}
 
 	/* Three sheets of 3:4, as tall as about three quarters of the slide. */
@@ -183,6 +184,11 @@
 		align-items: center;
 		justify-content: center;
 		overflow: hidden;
+	}
+
+	/* The white sheet on the white ground is drawn by its edge. */
+	.Slider__sheet.tone-paper {
+		box-shadow: inset 0 0 0 1px var(--tf-ink);
 	}
 
 	.Slider__list {

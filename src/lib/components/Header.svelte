@@ -31,6 +31,8 @@
 	// every page.
 	import { onMount } from 'svelte';
 	import { onScroll } from '$lib/scroll';
+	import { groundColour } from '$lib/headerGround';
+	import { beforeNavigate } from '$app/navigation';
 	import { TYPEFACES } from '$lib/data/typefaces';
 	import { SITE_NAV } from '$lib/data/nav';
 	import { lang, LANG_OPTIONS } from '$lib/state/lang.svelte';
@@ -42,6 +44,12 @@
 	const COMPACT_AFTER = 8;
 	/** How long the Cart's "not yet" note stays up. */
 	const CART_NOTE_MS = 3200;
+	/** Where the ground under the header is sampled: the middle of its row (px). */
+	const GROUND_SAMPLE_Y = 20;
+	/** How often it is sampled again, for grounds that change without a scroll. */
+	const GROUND_RESAMPLE_MS = 300;
+	/** A page change runs about this long, with its panel passing over the header. */
+	const PAGE_CHANGE_MS = 2400;
 
 	let open = $state(false);
 	let scrollTop = $state(0);
@@ -55,6 +63,22 @@
 	const isHome = $derived(page.url.pathname === '/');
 	const scrolled = $derived(scrollTop > COMPACT_AFTER);
 	const compact = $derived(!isHome || scrolled || open || focusInside);
+
+	/** The text colour of the flat ground under the header (see headerGround). */
+	let ground = $state<string | null>(null);
+	/** None while the menu is open: its pills are drawn for the blend. */
+	const toned = $derived(open ? null : ground);
+	let changingUntil = 0;
+	function sampleGround() {
+		ground =
+			headerEl && performance.now() >= changingUntil
+				? groundColour(headerEl, window.innerWidth / 2, GROUND_SAMPLE_Y)
+				: null;
+	}
+	beforeNavigate(() => {
+		changingUntil = performance.now() + PAGE_CHANGE_MS;
+		ground = null;
+	});
 
 	let wordEls: HTMLElement[] = $state([]);
 	let slotEls: HTMLElement[] = [];
@@ -121,6 +145,7 @@
 			// Back at the top, a focus left behind in the header (a keyboard
 			// user who has tabbed on into the page) no longer holds it compact.
 			if (!scrolled && !headerHasFocus()) focusInside = false;
+			sampleGround();
 		};
 		update();
 		measure();
@@ -134,7 +159,9 @@
 		};
 		window.addEventListener('resize', onResize, { passive: true });
 		const offScroll = onScroll(update);
+		const resample = setInterval(sampleGround, GROUND_RESAMPLE_MS);
 		return () => {
+			clearInterval(resample);
 			offScroll();
 			window.removeEventListener('resize', onResize);
 			cancelAnimationFrame(raf);
@@ -189,6 +216,8 @@
 	class:is-open={open}
 	class:is-ready={ready}
 	class:is-hydrated={hydrated}
+	class:is-toned={toned}
+	style:color={toned}
 	bind:this={headerEl}
 	onfocusin={onFocusIn}
 	onfocusout={onFocusOut}
@@ -351,6 +380,12 @@
 	   whole header on one colour. */
 	.Header :global(*) {
 		color: inherit;
+	}
+
+	/* Over a flat brand colour: unblended, in that ground's own text colour
+	   (set inline; headerGround.ts). */
+	.Header.is-toned {
+		mix-blend-mode: normal;
 	}
 
 	/* /about (base.css, html[data-theme='about']): its ground is the brand
