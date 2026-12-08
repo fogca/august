@@ -107,9 +107,6 @@ export interface Typeface {
 	tagline: string;
 	/** Colours of the typeface page; unset, DEFAULT_PALETTE. */
 	palette?: TypefacePalette;
-	/** One word per style for the page's weight list, in the order of `weights`;
-	 *  unset, `defaultTexts`. */
-	weightWords?: string[];
 	description: string;
 	/** French running translation of the description (shown under the English). */
 	descriptionFr?: string;
@@ -454,45 +451,6 @@ const GODET_TESTER_ROW_SIZE_MOBILE = 32;
  *  367px at 32px, wider than a 375px screen's 365px row, so its rows run at
  *  30px (344px; fits a 360px screen too). */
 const GODET_DISPLAY_TESTER_ROW_SIZE_MOBILE = 30;
-
-/** GODET's weight list, Hair to Black: French place names of about one length,
- *  so the seven lines come out at about one size. */
-const GODET_WEIGHT_WORDS = [
-	'Versailles',
-	'Chantilly',
-	'Perpignan',
-	'La Rochelle',
-	'Angoulême',
-	'Dunkerque',
-	'Chambéry'
-];
-
-/** Maxa's and Humorist's weight lists, one place name per style, of about one
- *  length. Their Type Tester rows run the alphabet, so the list does not. */
-const MAXA_WEIGHT_WORDS = [
-	'Winterthur',
-	'Magdeburg',
-	'Neuchâtel',
-	'Interlaken',
-	'Heidelberg',
-	'Solothurn',
-	'Greifswald',
-	'Bellinzona',
-	'Osnabrück',
-	'Wolfsburg'
-];
-const HUMORIST_WEIGHT_WORDS = [
-	'Paddington',
-	'Marylebone',
-	'Kensington',
-	'Whitehaven',
-	'Harrogate',
-	'Inverness',
-	'Cambridge',
-	'Edinburgh',
-	'Aldeburgh',
-	'Salisbury'
-];
 
 /** wght of the concept text on GODET's page (its Regular is 400). */
 const GODET_DESCRIPTION_WEIGHT = 350;
@@ -850,7 +808,6 @@ export const TYPEFACES: Typeface[] = [
 			stone: '#c7c0b1',
 			onAccent: '#efebe2'
 		},
-		weightWords: GODET_WEIGHT_WORDS,
 		// The concept text (2026-11-29, agreed line by line with the user): the
 		// lineage, with the period and place left general on purpose. The history
 		// in the second paragraph rests on Stiff and Mardersteig (Typography
@@ -965,7 +922,6 @@ export const TYPEFACES: Typeface[] = [
 			stone: '#cdc0af',
 			onAccent: '#f3eee5'
 		},
-		weightWords: GODET_WEIGHT_WORDS,
 		description:
 			'TF GODET Display is the display companion to TF GODET Sans. ' +
 			'It keeps the sans’s skeleton and proportions, and gives each stroke end a small flared serif ' +
@@ -1077,7 +1033,6 @@ export const TYPEFACES: Typeface[] = [
 		// — "Humoristのように同じサイズのweight違いを全て並べる"). AaBbCcDdEeFfGg is
 		// 8.64em in Black, so the rows start at 152px (97% of 1360px), not 160.
 		weights: MAXA_WEIGHTS,
-		weightWords: MAXA_WEIGHT_WORDS,
 		defaultTexts: ANGO_TESTER_TEXTS.alphabet,
 		testerRowSizeDesktop: 152,
 		testerLines: MAXICA_TESTER_LINES,
@@ -1198,7 +1153,6 @@ export const TYPEFACES: Typeface[] = [
 		// interpolation between the drawn Hair/Ultra masters (Ango-VF34: 2026-11-06
 		// counts above are the shipped cmap, 234, and Hyperglot verified, 92).
 		weights: ANGO_WEIGHTS,
-		weightWords: HUMORIST_WEIGHT_WORDS,
 		overview: { groups: HUMORIST_GLYPH_GROUPS, metrics: HUMORIST_METRICS },
 		information: { features: HUMORIST_FEATURES, languages: HUMORIST_LANGUAGES },
 		// The same line on every weight row (150 -> 950, lightest to heaviest),

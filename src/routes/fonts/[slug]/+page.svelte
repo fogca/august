@@ -1,4 +1,9 @@
-<!-- Typeface page. Order set by the user, 2026-12-08 (second pass), band by band:
+<!-- Typeface page. Third pass, 2026-12-08: the styles-one-line-each list is gone
+     ("VersaillesからChambéryまでのはいらない"); that dark band is now the name,
+     animated (NameMotion), over a long text (designNotes.ts) in the Regular. The
+     introduction is at least a screen tall, and the rules on dark are fainter.
+
+     Order set by the user, 2026-12-08 (second pass), band by band:
      name; introduction (the earlier one: style list, description and spec lines to
      the right); on dark, the styles one line each and the concept text as a Regular
      tester; on paper, the animated setting (SpecimenStage); on dark again, Bold,
@@ -54,7 +59,9 @@
 	import RelatedTypefaces from '$lib/components/fonts/RelatedTypefaces.svelte';
 	import { TYPEFACE_PAGES } from '$lib/data/typefacePages.js';
 	import { SPECIMEN_PATHS } from '$lib/data/specimenPaths.js';
-	import WeightList from '$lib/components/fonts/WeightList.svelte';
+	import NameMotion from '$lib/components/fonts/NameMotion.svelte';
+	import { NAME_PATHS } from '$lib/data/namePaths.js';
+	import { DESIGN_NOTES } from '$lib/data/designNotes.js';
 	import FontInformation from '$lib/components/fonts/FontInformation.svelte';
 	import { getPackage, packageStage, stageFactor, STAGE_LABELS } from '$lib/data/pricing.js';
 	import type { TypefaceSlug } from '$lib/data/pricing.js';
@@ -204,8 +211,8 @@
 	});
 
 	const palette = $derived(tf.palette ?? DEFAULT_PALETTE);
-	// The styles one line each. Not for a placeholder with no weights to choose
-	// from: it borrows a face, and listing that face's range would pass it off.
+	// Whether the weights are the face's own to speak of. Not for a placeholder with
+	// none to choose from: it borrows a face.
 	const showWeights = $derived(!tf.placeholder || tf.weightMenu !== undefined);
 
 	// The page's colours also go on <html>, for the Footer, which sits outside
@@ -234,9 +241,9 @@
 		tf.weights.find((w) => new RegExp(`(^| )${name}$`).test(w.label))?.axisValue ?? fallback;
 	const boldWeight = $derived(weightCalled('Bold', 700));
 	const mediumWeight = $derived(weightCalled('Medium', 500));
-	// A short concept text is set larger, so the two columns still hold the width.
-	const CONCEPT_SHORT_CHARS = 700;
-	const conceptSize = $derived(tf.description.length < CONCEPT_SHORT_CHARS ? 30 : 21);
+	// The name that is animated, and the long text under it.
+	const nameSetting = $derived(NAME_PATHS[tf.slug]);
+	const notes = $derived(DESIGN_NOTES[tf.slug]);
 
 	// Every visible typeface defines homeSection today; the fallback keeps a
 	// typeface without one rendering sensibly rather than throwing.
@@ -451,31 +458,28 @@
 		{/if}
 	</section>
 
-	<!-- On dark: the styles one line each, then the concept text in Regular. -->
-	{#if showWeights}
-		<div class="FontBand" id="styles" data-tone="ink">
+	<!-- On dark: the name, animated, then the long text in Regular. -->
+	{#if notes}
+		<div class="FontBand" id="notes" data-tone="ink">
 			{#key tf.slug}
-				<WeightList
-					name={displayName(tf)}
-					weights={tf.weights}
-					words={tf.weightWords ?? tf.defaultTexts}
-					buyHref={canBuy ? buyHref : undefined}
-				/>
-				{#if content}
+				{#if nameSetting}
+					<NameMotion setting={nameSetting} />
+				{/if}
+				<div class="FontNotes">
 					<SpecimenTester
 						name={displayName(tf)}
 						weights={tf.weights}
 						wght={regularWeight}
-						text={tf.description}
-						textFr={tf.descriptionFr}
-						sizeDesktop={conceptSize}
-						sizeMobile={17}
-						lineHeight={1.45}
+						text={notes.en}
+						textFr={notes.fr}
+						sizeDesktop={19}
+						sizeMobile={16}
+						lineHeight={1.55}
 						columns={2}
-						features={content.features}
+						features={content?.features}
 						buyHref={canBuy ? buyHref : undefined}
 					/>
-				{/if}
+				</div>
 			{/key}
 		</div>
 	{/if}
@@ -717,7 +721,8 @@
 		--color-bg: var(--tf-ink);
 		--color-text: var(--tf-paper);
 		--color-text-mute: color-mix(in srgb, var(--tf-paper) 62%, transparent);
-		--color-line: color-mix(in srgb, var(--tf-paper) 22%, transparent);
+		/* 22% until 2026-12-08 ("hrの線はもっと薄くして"). */
+		--color-line: color-mix(in srgb, var(--tf-paper) 10%, transparent);
 		--border-line: 1px solid var(--color-line);
 		--select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23ccc' stroke-width='1.2'/%3E%3C/svg%3E");
 	}
@@ -738,6 +743,11 @@
 	.FontDetail .FontBand > :global(*) {
 		margin-top: 0;
 		margin-bottom: 0;
+	}
+
+	/* The room between the animated name and the text's controls. */
+	.FontNotes {
+		padding-top: clamp(48px, 7vw, 112px);
 	}
 
 	.FontBand--tester {
@@ -872,6 +882,13 @@
 
 	/* ── Intro: spec lines, description, gallery ── */
 	.FontIntro {
+		/* At least a screen tall, what is in it centred (2026-12-08, "FontIntro
+		   セクション100vh以上になるようにして"). */
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		min-height: 100vh;
+		min-height: 100svh;
 		/* Top room since the name's band above is dark. */
 		padding: clamp(40px, 5vw, 80px) var(--padding) clamp(56px, 8.4vh, 76px);
 	}
