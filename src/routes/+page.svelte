@@ -38,10 +38,11 @@
 	// dives into, is the largest circle inside the ink: where the stem meets
 	// the crossbar in a heavy cut, and in the T's flared foot in GODET Display
 	// Regular (2026-12-05), whose stem is thin and whose foot is its widest part.
-	const PILE_Y0 = 1.42;
-	const PILE_Y1 = 110.58;
-	// Measured again for VF08 (2026-12-06): y0 and y1 the same, the core 0.06 larger.
-	const PILE_CORE = { x: 41.74, y: 104.49, r: 6.08 };
+	// Measured again for VF08 (2026-12-06), and for the logo at the face's Regular
+	// (VF10, 2026-12-08): the heavier foot holds a larger circle.
+	const PILE_Y0 = 1.54;
+	const PILE_Y1 = 110.46;
+	const PILE_CORE = { x: 42.73, y: 101.94, r: 8.52 };
 
 	function pileShapes() {
 		const target =
