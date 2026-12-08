@@ -128,9 +128,9 @@ export interface Typeface {
 	/** Public name, prefix included (e.g. 'TF Humorist'). The CSS family
 	 *  (`fontFamily`) and the font/image files keep their old internal names. */
 	name: string;
-	/** Display order (ascending): 1 = Norma (hidden), 1.5 = GODET Display, 2 = GODET Sans,
-	 *  3 = Maxa, 4 = Humorist, 5 = Alfred (GODET, Maxa, Humorist since 2026-12-02, at the
-	 *  user's request; GODET Display first of the shown since 2026-12-05) */
+	/** Display order (ascending): 1 = Norma (hidden), 1.5 = PARADISE Display, 2 = PARADISE Sans,
+	 *  3 = Maxa, 4 = Humorist, 5 = Alfred (PARADISE, Maxa, Humorist since 2026-12-02, at the
+	 *  user's request; PARADISE Display first of the shown since 2026-12-05) */
 	order: number;
 	status: TypefaceStatus;
 	/** Temporarily hide from all listings (top page, /fonts, header menu) */
@@ -488,17 +488,17 @@ const HUMORIST_TESTER_LINES: TesterLine[] = [
 	{ text: aliceText(6), wght: 450, sizeDesktop: 14, sizeMobile: 13, lineHeight: 1.4, columns: 3 }
 ];
 
-/** GODET's weight rows: each sets the family's name and its own weight's name
+/** PARADISE's weight rows: each sets the family's name and its own weight's name
  *  (2026-12-01, at the user's request), at these sizes. */
 const PARADISE_TESTER_ROW_TEXTS = PARADISE_WEIGHTS.map((w) => `PARADISE Sans ${w.label}`);
 const PARADISE_TESTER_ROW_SIZE_DESKTOP = 100;
 const PARADISE_TESTER_ROW_SIZE_MOBILE = 32;
-/** GODET Display's weight rows on a phone: "TF GODET Display Medium" is
+/** PARADISE Display's weight rows on a phone: "PARADISE Display Medium" is
  *  367px at 32px, wider than a 375px screen's 365px row, so its rows run at
  *  30px (344px; fits a 360px screen too). */
 const PARADISE_DISPLAY_TESTER_ROW_SIZE_MOBILE = 30;
 
-/** wght of the concept text on GODET's page (its Regular is 400). */
+/** wght of the concept text on PARADISE's page (its Regular is 400). */
 const PARADISE_DESCRIPTION_WEIGHT = 350;
 
 /** The running text under PARADISE Sans's opening lines: a short piece on an
@@ -524,12 +524,11 @@ export const PARADISE_TESTER_TEXT =
 const PARADISE_ACCENTS =
 	'ÀÁÂÃÄÅ ÇÈÉÊË Ì Í Î Ï\nÑ ÒÓÔÕÖ ÙÚÛÜ ÝŸ\nàáâãäå çèéêë ì í î ï ı\nñ òóôõö ùúûü ýÿ';
 
-/** GODET Sans's opening tester lines: two rows of centred capitals. The first,
+/** PARADISE Sans's opening tester lines: two rows of centred capitals. The first,
  *  in Bold, was added 2026-11-26 at the user's request, from a screenshot of the
  *  tester ("こういう感じにして"); its words date from 11-27. The second, under it
- *  since 2026-11-30 ("最初のは残しておいて。その下に入れるように"), starts from the
- *  name: a godet is the wedge of cloth set into a hem to give it flare and
- *  movement. Since 12-01 it is in Regular, in two lines on every screen.
+ *  since 2026-11-30 ("最初のは残しておいて。その下に入れるように"), started from the
+ *  name the face then had. Since 12-01 it is in Regular, in two lines on every screen.
  *  The first is 56px on a phone since 12-01 (at the user's request; smaller
  *  only under 390px). AND EFFORTLESSLY, its longest line, is 9.25em in Bold
  *  (9.47em in Black; VF20): three lines hold at 140px on a 1440px screen. At
@@ -559,14 +558,14 @@ const PARADISE_TESTER_LINES: TesterLine[] = [
 	{ text: PARADISE_ACCENTS, wght: 400, sizeDesktop: 80, sizeMobile: 36, lineHeight: 1.25 }
 ];
 
-/** wght of GODET Display's Regular. Since VF04 (2026-12-05, at the user's
+/** wght of PARADISE Display's Regular. Since VF04 (2026-12-05, at the user's
  *  request — "Sans同様7ウェイト展開にして、テスターなどもそれに合わせて") it has
- *  GODET Sans's seven stops (PARADISE_WEIGHTS, Hair to Black) at Sans's stems, so its
+ *  PARADISE Sans's seven stops (PARADISE_WEIGHTS, Hair to Black) at Sans's stems, so its
  *  Regular is Sans's, stem 90 at wght 400. Until VF03 it had Hair 100, Ultra 900
  *  and the Glyphs "Regular" 62 at wght 319 on a linear axis. */
 const PARADISE_DISPLAY_REGULAR_WGHT = 400;
 
-/** GODET Display's tester: the alphabet and figures in its Regular, then a
+/** PARADISE Display's tester: the alphabet and figures in its Regular, then a
  *  running text (2026-12-08; the accented letters that had a line of their own
  *  are in the Glyph Overview). The widest alphabet line, N–Z, is 9.23em in Black,
  *  so 96px holds it at any weight on a desktop and 40px on a phone. */
@@ -936,14 +935,14 @@ export const TYPEFACES: Typeface[] = [
 		}
 	},
 	{
-		// GODET Display (2026-12-04, at the user's request — "サイト上で、新規に書体
-		// ページ作成して"): GODET Sans's sibling, the same skeleton and proportions
+		// PARADISE Display (2026-12-04, at the user's request — "サイト上で、新規に書体
+		// ページ作成して"): PARADISE Sans's sibling, the same skeleton and proportions
 		// with flared stem ends, beaked arms and more contrast between thick and
-		// thin. Since ParadiseDisplay-VF04 (display rules v2.0, 2026-12-05) it has GODET
+		// thin. Since ParadiseDisplay-VF04 (display rules v2.0, 2026-12-05) it has PARADISE
 		// Sans's whole character set and OpenType features, and its seven weights, Hair
 		// to Black (PARADISE_WEIGHTS; Hair, Regular and Ultra until VF03, when it had
-		// A–Z, a–z, &, figures, punctuation and symbols). order 2.5 set it right after GODET Sans;
-		// 1.5 puts it first of the shown ones, ahead of GODET Sans (2026-12-05, at
+		// A–Z, a–z, &, figures, punctuation and symbols). order 2.5 set it right after PARADISE Sans;
+		// 1.5 puts it first of the shown ones, ahead of PARADISE Sans (2026-12-05, at
 		// the user's request — "topにもDisplayを入れて、また順番は一番最初が
 		// Displayになるように"; Norma, order 1, is hidden).
 		// The description is Sam's first draft, approved as it is by the user
@@ -976,14 +975,14 @@ export const TYPEFACES: Typeface[] = [
 		testerRowSizeDesktop: PARADISE_TESTER_ROW_SIZE_DESKTOP,
 		testerRowSizeMobile: PARADISE_DISPLAY_TESTER_ROW_SIZE_MOBILE,
 		testerLines: PARADISE_DISPLAY_TESTER_LINES,
-		// The particulars, the Glyph Overview and the Information, as GODET
+		// The particulars, the Glyph Overview and the Information, as PARADISE
 		// Sans's (2026-12-06, at the user's request — "対応言語や、グリフ数も
 		// 最低限対応して"). Measured from the shipped ParadiseDisplay-VF08 (and again
 		// from VF09, 2026-12-07, with its ss04 R and ss05 G: the same): the 371
-		// characters it maps (space aside), the same set as GODET Sans's VF48; the
+		// characters it maps (space aside), the same set as PARADISE Sans's VF48; the
 		// build ships only glyphs that match in both masters, so every one but the
 		// fixed-width spaces changes with the weight axis. Languages: Hyperglot
-		// 0.7.3, base support, validity=verified, as GODET Sans's.
+		// 0.7.3, base support, validity=verified, as PARADISE Sans's.
 		// With the next build: redo these, and paradiseDisplayOverview.ts with
 		// docs/gen_humorist_overview.py.
 		info: {
@@ -1070,13 +1069,13 @@ export const TYPEFACES: Typeface[] = [
 		// Its ten named stops sit where Humorist's do, named its own way (2026-12-02):
 		// 45 Regular … 65 Bold, 75 Black, 85 Super, 95 Ultra.
 		weightMenu: MAXA_WEIGHTS,
-		// The particulars, the Glyph Overview and the Information, as GODET
+		// The particulars, the Glyph Overview and the Information, as PARADISE
 		// Sans's (2026-12-02, at the user's request — "MaxaもGlyph Overviewと
 		// その下に詳細ーー対応言語やグリフ数なども記載して"). Measured from the
 		// shipped Maxica-VF39 (re-checked on VF40-VF46: unchanged): the 259 characters it maps (space aside; the
 		// build ships only glyphs that match in both masters, so every one
 		// changes with the weight axis). Languages: Hyperglot 0.7.3, base
-		// support, validity=verified, as Humorist's and GODET's.
+		// support, validity=verified, as Humorist's and PARADISE's.
 		// With the next build: redo these, and maxaOverview.ts with
 		// docs/gen_humorist_overview.py.
 		info: {
@@ -1435,7 +1434,7 @@ export interface HomePanel {
 }
 
 /** How each typeface shows in the home section. The order here is the order
- *  on the page (GODET Display, GODET Sans, Maxa, Humorist since 2026-12-05; GODET Sans,
+ *  on the page (PARADISE Display, PARADISE Sans, Maxa, Humorist since 2026-12-05; PARADISE Sans,
  *  Maxa, Humorist since 2026-12-02; Quad Serif's panel was removed
  *  2026-11-09, at the user's request — "Quad Serifはなしで"): kept
  *  apart from `Typeface.order`, which the menus and /fonts follow. A typeface
@@ -1468,9 +1467,9 @@ const HOME_PANEL_STYLES: {
 	// 2026-11-11 (at the user's request — "Quad Sansのタイプアニメーションと、
 	// Maxaのアニメーションは無しで。Humoristを黒背景にして、1番目に。Maxaを白
 	// 背景にして"): every panel still; Humorist black, Maxa white.
-	// GODET Sans, Maxa, Humorist (2026-12-02, at the user's request — "順番を
+	// PARADISE Sans, Maxa, Humorist (2026-12-02, at the user's request — "順番を
 	// GODET > Maxa > HUMORISTとして").
-	// GODET Display in front of them (2026-12-05, at the user's request —
+	// PARADISE Display in front of them (2026-12-05, at the user's request —
 	// "topにもDisplayを入れて、また順番は一番最初がDisplayになるように"): on
 	// its own page's ground, set in its Regular (wght 319 until VF03, 400 since VF04).
 	{

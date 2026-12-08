@@ -1,4 +1,4 @@
-// Generated from the shipped GODET Display VF (TF GODET Display) by
+// Generated from the shipped PARADISE Display VF (PARADISE Display) by
 // docs/gen_humorist_overview.py — the encoded characters by Unicode block, the vertical metrics and the
 // Hyperglot language list (0.7.3, base support, validity=verified: the same
 // method and thresholds as the spec table's language count). Regenerate whenever

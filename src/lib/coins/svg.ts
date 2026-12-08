@@ -18,7 +18,7 @@ export interface FontSource {
 }
 
 export interface TextStyle {
-	/** Font size (the em), mm. Caps are 0.7 em in GODET Sans. */
+	/** Font size (the em), mm. Caps are 0.7 em in PARADISE Sans. */
 	size: number;
 	/** Position on the wght axis. */
 	weight: number;

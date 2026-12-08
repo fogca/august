@@ -42,7 +42,7 @@ OUT = ROOT / "src/lib/data/titlePaths.ts"
 # slug, font file, wght (None: not a variable font), the text as the page sets it
 # (see displayNameAsSet() and the page's titleWeight in fonts/[slug]/+page.svelte).
 # The text may instead be a list of (text, wght) parts, each set at its own
-# weight: GODET Sans's name has GODET in Bold and Sans in Light (2026-12-01, at
+# weight: PARADISE Sans's name has PARADISE in Bold and Sans in Light (2026-12-01, at
 # the user's request — "GODETをBoldでSansをLightで表示して").
 TITLES = [
     ("tf-humorist", "static/fonts/Ango-VF47.woff2", 450, "HUMORIST"),

@@ -1,4 +1,4 @@
-// Files the GODET coinage's renders for the site's Works pages: one folder for
+// Files the PARADISE coinage's renders for the site's Works pages: one folder for
 // the work, one inside it for each piece, under the names src/lib/data/works.ts
 // reads (2026-12-01, at the user's request — "それぞれの制作物をフォルダにまとめ
 // て、ポートフォリオとしてサイトで掲載できるようにして").

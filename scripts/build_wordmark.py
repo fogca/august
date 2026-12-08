@@ -69,7 +69,7 @@ from fontTools.varLib import instancer
 ROOT = Path(__file__).resolve().parent.parent
 # A copy kept out of static/, so the wordmark stays reproducible when the site's
 # font moves on. Point FONT at a newer build to follow the face.
-FONT = ROOT / "scripts/fonts/GodetDisplay-VF10.woff2"
+FONT = ROOT / "scripts/fonts/ParadiseDisplay-VF10.woff2"
 OUT = ROOT / "src/lib/data/wordmark.ts"
 
 WORDMARK_TEXT = "PARADISE TYPE"

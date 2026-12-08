@@ -2,8 +2,8 @@
 // user's request — "本文だけで、かなり長めに作って"). Sam's draft: the user has the
 // last word on it.
 //
-// What it says of a drawing was checked against the shipped fonts (GODET Display
-// VF13, GODET Sans VF48, Maxica VF46, Ango VF59) and against the descriptions in
+// What it says of a drawing was checked against the shipped fonts (PARADISE Display
+// VF13, PARADISE Sans VF48, Maxica VF46, Ango VF59) and against the descriptions in
 // typefaces.ts, which hold the checked history. Glyph and language counts are left
 // to the Information section, so that a new build does not make this wrong.
 //

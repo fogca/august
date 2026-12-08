@@ -1,4 +1,4 @@
-// The GODET coinage: a fictional currency, set in TF GODET Sans.
+// The PARADISE coinage: a fictional currency, set in PARADISE Sans.
 //
 // Seven denominations for the face's seven weights — the heavier the coin,
 // the heavier the type: 1 in Thin up to 100 in Black. Each coin is struck in
@@ -17,7 +17,7 @@ import type { ShapeSpec } from './shape.js';
 import type { Element } from './svg.js';
 
 export const LEGEND_FEATURES = "'kern' 1, 'liga' 1, 'dlig' 1, 'case' 1";
-/** GODET Sans's cap height, in em. */
+/** PARADISE Sans's cap height, in em. */
 export const CAP = 0.7;
 
 export interface Denomination {
@@ -252,7 +252,7 @@ function obverse(d: Denomination): FaceSpec {
 	};
 }
 
-/** The value with its sign: the ampersand is the GODET's, as $ is the
+/** The value with its sign: the ampersand is the PARADISE's, as $ is the
  *  dollar's (2026-12-01, at the user's request — "&を使って架空の通貨を表現する"). */
 export const valueWithSign = (value: number) => `&${value}`;
 

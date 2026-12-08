@@ -44,13 +44,13 @@ await build({
 const js = fs
 	.readFileSync(path.join(root, 'dist/case-study/strike.js'), 'utf8')
 	.replace(/<\/script/gi, '<\\/script');
-// The newest GODET Sans the site serves.
-const godet = fs
+// The newest PARADISE Sans the site serves.
+const newest = fs
 	.readdirSync(path.join(repo, 'static/fonts'))
 	.map((f) => /^ParadiseSans-VF(\d+)\.woff2$/.exec(f))
 	.filter(Boolean)
 	.sort((a, b) => Number(b[1]) - Number(a[1]))[0][0];
-const font = fs.readFileSync(path.join(repo, 'static/fonts', godet)).toString('base64');
+const font = fs.readFileSync(path.join(repo, 'static/fonts', newest)).toString('base64');
 let threeUrl = `https://cdn.jsdelivr.net/npm/three@${THREE_VERSION}/build/three.module.js`;
 if (local) {
 	fs.mkdirSync(path.join(out, 'vendor'), { recursive: true });
@@ -82,5 +82,5 @@ for (const f of used) {
 	fs.copyFileSync(from, path.join(media, f));
 }
 console.log(
-	`wrote ${path.relative(repo, out)}/index.html (${(html.length / 1024).toFixed(0)} KB, ${godet}) and ${used.size} media files`
+	`wrote ${path.relative(repo, out)}/index.html (${(html.length / 1024).toFixed(0)} KB, ${newest}) and ${used.size} media files`
 );

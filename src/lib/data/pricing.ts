@@ -242,7 +242,7 @@ export const TYPEFACE_PRICING: TypefacePricing[] = [
 		]
 	},
 	{
-		// GODET Sans, for review (2026-12-02): seven weights, upright only, all
+		// PARADISE Sans, for review (2026-12-02): seven weights, upright only, all
 		// drawn (VF43). Sold on the brand-wide ladder (see discountRateFor) — the
 		// variable font comes with the Complete Collection alone. Early access,
 		// sold with toppings, checkout closed until the sale opens.

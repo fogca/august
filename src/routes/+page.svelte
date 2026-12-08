@@ -37,7 +37,7 @@
 	// Measured off the letter's outline (viewBox units) — measure again if the logo
 	// artwork changes. Its ink runs from y0 to y1; the core, what the zoom
 	// dives into, is the largest circle inside the ink: where the stem meets
-	// the crossbar in a heavy cut, and in the T's flared foot in GODET Display
+	// the crossbar in a heavy cut, and in the T's flared foot in PARADISE Display
 	// Regular (2026-12-05), whose stem is thin and whose foot is its widest part.
 	// Measured again for VF08 (2026-12-06), and for the logo at the face's Regular
 	// (VF10, 2026-12-08): the heavier foot holds a larger circle.

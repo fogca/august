@@ -4,7 +4,7 @@
 //
 // Each work keeps its files in one folder, static/works/<slug>/, with a
 // folder inside it for each piece (its films and stills) and a cover.jpg for
-// the list. The GODET coinage's are filed from the coin lab's renders by
+// the list. The PARADISE coinage's are filed from the coin lab's renders by
 // lab/coins/export-works.mjs; widths and heights here are the files' own.
 //
 // Copy is English with a French translation, as the rest of the site: the

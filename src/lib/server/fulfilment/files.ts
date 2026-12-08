@@ -20,7 +20,7 @@ export interface DeliveryFile {
 interface Face {
 	/** The folder under fonts/ (fulfilment/<slug>/ on disk). */
 	slug: string;
-	/** The file-name stem: GODETSans-Regular.ttf. */
+	/** The file-name stem: PARADISESans-Regular.ttf. */
 	stem: string;
 	/** Style id → style name, as scripts/build_deliverables.py writes them. */
 	styles: Record<string, string>;

@@ -134,8 +134,8 @@ export const MAXA_WEIGHTS: WeightDef[] = ANGO_WEIGHTS.map((w) => ({
 // (11-29, "Regularを中心に7weight展開に…Mediumを追加して"): ExtraLight and
 // Medium joined, Regular in the middle. Renamed 2026-12-05 (at the user's request —
 // "SansもDisplayもHair, Thin, Light, Regular, Medium, Bold, Blackにして"): Thin is
-// Hair and ExtraLight is Thin, the same stops; GODET Display uses them too. The
-// font files still carry the old names until the next GODET Sans build.
+// Hair and ExtraLight is Thin, the same stops; PARADISE Display uses them too. The
+// font files still carry the old names until the next PARADISE Sans build.
 export const PARADISE_WEIGHTS: WeightDef[] = [
 	{ id: 100, name: '10', label: 'Hair', axisValue: 100 },
 	{ id: 200, name: '20', label: 'Thin', axisValue: 200 },

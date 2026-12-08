@@ -207,7 +207,7 @@
 	]);
 
 	// The case studies that show this typeface (Works), linked under the spec
-	// lines (2026-12-01, the GODET coinage).
+	// lines (2026-12-01, the PARADISE coinage).
 	const works = $derived(worksFor(tf.slug));
 
 	// The spec lines, in two columns. Only what the data holds: a line with

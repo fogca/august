@@ -1,4 +1,4 @@
-<!-- Strike your own (the GODET coinage's Works page): the coin struck again in
+<!-- Strike your own (the PARADISE coinage's Works page): the coin struck again in
      the visitor's browser whenever they change it ($lib/coins/strike.ts, the
      same striker as the case study's). three.js and the coin code are a few
      hundred kilobytes, so nothing loads until the section comes near the
@@ -47,7 +47,7 @@
 						return r.arrayBuffer();
 					})
 				]);
-				// Its own family name, so the page's GODET Sans is left as it is.
+				// Its own family name, so the page's PARADISE Sans is left as it is.
 				const font = await fontFromBytes('PARADISE Sans Strike', new Uint8Array(bytes));
 				if (!gone) dispose = mountStrike(root, { font });
 			} catch (e) {

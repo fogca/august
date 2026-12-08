@@ -79,7 +79,7 @@ for c in chars:
 
 # Substitution features with no look of their own to show: they build or
 # localise glyphs behind the reader's back, (aalt) list every alternate
-# again for an application's glyph palette, or (calt, GODET Sans VF27) join a
+# again for an application's glyph palette, or (calt, PARADISE Sans VF27) join a
 # run of em dashes into one rule.
 HIDDEN_FEATURES = {'ccmp', 'locl', 'aalt', 'calt'}
 SINGLE_SUBST, LIGATURE_SUBST, EXTENSION_SUBST = 1, 4, 7

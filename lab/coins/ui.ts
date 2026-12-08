@@ -6,7 +6,7 @@
 // joining letters, held in a net of points, orbited by its legend, listed in
 // a wallet, passed round a ring — while the scan passes back up and leaves
 // the metal; then in again, and round. The lines are the site's violet
-// (#4640A0, the ground of its opening) and a dotted grey; the type is GODET.
+// (#4640A0, the ground of its opening) and a dotted grey; the type is PARADISE.
 
 import * as THREE from 'three';
 import { buildCoin, type Coin, type CoinSpec, type Quality } from '$lib/coins/coin.js';
