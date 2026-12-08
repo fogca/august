@@ -1,11 +1,20 @@
 <!-- One specimen the visitor can work on: a thin bar of controls (style, size,
-     line height, OpenType features, buy) over editable type (2026-12-08, at the
-     user's request, after Peregrin Studio's Ashcroft page). With `fit`, a single
-     word spans the page until the size slider is touched. -->
+     line height, letter-spacing, alignment, OpenType features, buy) over editable
+     type (2026-12-08, at the user's request, after Peregrin Studio's Ashcroft
+     page). The site's only type tester: the weight rows are these too, since
+     "2種類のタイプテスターがあるので統一してほしい" the same day. With `fit`, a
+     single word spans the page until the size slider is touched. -->
 <script lang="ts">
 	import { onMount, untrack } from 'svelte';
 	import { fitLines } from '$lib/actions/fitLines';
-	import type { WeightDef } from '$lib/components/TypeTester/presets.js';
+	import { rangeDrag } from '$lib/actions/rangeDrag';
+	import {
+		LETTER_SPACING_MAX,
+		LETTER_SPACING_MIN,
+		LETTER_SPACING_STEP,
+		type AlignValue,
+		type WeightDef
+	} from '$lib/components/TypeTester/presets.js';
 	import type { OtFeature } from '$lib/data/typefacePages.js';
 
 	interface Props {
@@ -22,8 +31,10 @@
 		sizeDesktop?: number;
 		sizeMobile?: number;
 		lineHeight: number;
-		/** Letter-spacing in em. */
+		/** Letter-spacing in em, to start with. */
 		tracking?: number;
+		/** Text alignment, to start with. */
+		align?: AlignValue;
 		/** Columns on a wide screen. */
 		columns?: number;
 		features?: OtFeature[];
@@ -42,6 +53,7 @@
 		sizeMobile = 16,
 		lineHeight,
 		tracking = 0,
+		align = 'left',
 		columns = 1,
 		features,
 		buyHref
@@ -52,11 +64,20 @@
 	/** Sizes from here up shrink with a window narrower than the base. */
 	const DISPLAY_FROM_PX = 40;
 	const SIZE_MIN = 12;
-	const SIZE_MAX_TEXT = 160;
+	const SIZE_MAX_TEXT = 320;
 	const SIZE_MAX_FIT = 480;
+	const ALIGNS = ['left', 'center', 'right'] as const;
+	/** The three strokes of each alignment's icon: where each starts and ends. */
+	const ALIGN_STROKES = {
+		left: [[0, 14], [0, 9], [0, 14]],
+		center: [[0, 14], [2.5, 11.5], [0, 14]],
+		right: [[0, 14], [5, 14], [0, 14]]
+	};
 
 	let current = $state(untrack(() => wght));
 	let leading = $state(untrack(() => lineHeight));
+	let spacing = $state(untrack(() => tracking));
+	let alignment = $state<AlignValue>(untrack(() => align));
 	/** Set once the starting size is known, or the slider moved. */
 	let size = $state<number | null>(null);
 	let fitting = $state(untrack(() => fit));
@@ -66,7 +87,13 @@
 	let menu = $state<HTMLDetailsElement>();
 	let block = $state<HTMLElement>();
 
-	const label = $derived(weights.find((w) => w.axisValue === current)?.label ?? '');
+	// A weight between two named stops is set as asked, and named by the nearer.
+	const named = $derived(
+		weights.reduce((best, w) =>
+			Math.abs(w.axisValue - current) < Math.abs(best.axisValue - current) ? w : best
+		)
+	);
+	const label = $derived(named.label);
 	const isOn = (f: OtFeature) => (off[f.tag] === undefined ? Boolean(f.on) : !off[f.tag]);
 	const featureSettings = $derived(
 		features?.map((f) => `"${f.tag}" ${isOn(f) ? 1 : 0}`).join(', ')
@@ -101,13 +128,13 @@
 
 <div class="Specimen">
 	<div class="Specimen__bar">
-		<span>{name}</span>
+		<span class="Specimen__name">{name}</span>
 		<label class="Specimen__style">
 			<span class="Specimen__caption" aria-hidden="true">{label}</span>
 			<select
 				class="Specimen__select"
 				aria-label="{name} style"
-				value={current}
+				value={named.axisValue}
 				onchange={(e) => (current = Number(e.currentTarget.value))}
 			>
 				{#each weights as o (o.id)}
@@ -116,25 +143,57 @@
 			</select>
 		</label>
 
-		<label class="Specimen__slider">
-			Size
-			<input
-				type="range"
-				min={SIZE_MIN}
-				max={fit ? SIZE_MAX_FIT : SIZE_MAX_TEXT}
-				value={fitting ? fitted : (size ?? sizeDesktop)}
-				oninput={(e) => {
-					fitting = false;
-					size = Number(e.currentTarget.value);
-				}}
-			/>
-		</label>
-		<label class="Specimen__slider">
-			Line height
-			<input type="range" min="0.8" max="2" step="0.05" bind:value={leading} />
-		</label>
+		<div class="Specimen__sliders">
+			<label class="Specimen__slider">
+				Size
+				<input
+					type="range"
+					use:rangeDrag
+					min={SIZE_MIN}
+					max={fit ? SIZE_MAX_FIT : SIZE_MAX_TEXT}
+					value={fitting ? fitted : (size ?? sizeDesktop)}
+					oninput={(e) => {
+						fitting = false;
+						size = Number(e.currentTarget.value);
+					}}
+				/>
+			</label>
+			<label class="Specimen__slider">
+				Line height
+				<input type="range" use:rangeDrag min="0.8" max="2" step="0.05" bind:value={leading} />
+			</label>
+			<label class="Specimen__slider">
+				Spacing
+				<input
+					type="range"
+					use:rangeDrag
+					min={LETTER_SPACING_MIN}
+					max={LETTER_SPACING_MAX}
+					step={LETTER_SPACING_STEP}
+					bind:value={spacing}
+					aria-label="Letter spacing"
+				/>
+			</label>
+		</div>
 
 		<div class="Specimen__end">
+			<div class="Specimen__align" role="group" aria-label="Text alignment">
+				{#each ALIGNS as option (option)}
+					<button
+						type="button"
+						class:is-active={alignment === option}
+						aria-pressed={alignment === option}
+						aria-label="Align {option}"
+						onclick={() => (alignment = option)}
+					>
+						<svg viewBox="0 0 14 10" aria-hidden="true">
+							{#each ALIGN_STROKES[option] as [from, to], line (line)}
+								<line x1={from} y1={line * 4 + 1} x2={to} y2={line * 4 + 1} />
+							{/each}
+						</svg>
+					</button>
+				{/each}
+			</div>
 			{#if features?.length}
 				<details class="Specimen__features" bind:this={menu}>
 					<summary class="Specimen__caption">OT Features</summary>
@@ -175,10 +234,11 @@
 			tabindex="0"
 			aria-multiline="true"
 			aria-label="{name} {label} specimen — click to edit"
-			use:fitLines={fitting ? current : false}
+			use:fitLines={fitting ? `${current} ${spacing}` : false}
 			style:font-size={size === null ? null : `${size}px`}
 			style:line-height={leading}
-			style:letter-spacing="{tracking}em"
+			style:letter-spacing="{spacing}em"
+			style:text-align={alignment}
 			style:font-feature-settings={featureSettings}
 			style:--cols={columns}
 		>{text}</div>
@@ -194,7 +254,8 @@
 				aria-label="{name} {label} specimen, French — click to edit"
 				style:font-size={size === null ? null : `${size}px`}
 				style:line-height={leading}
-				style:letter-spacing="{tracking}em"
+				style:letter-spacing="{spacing}em"
+			style:text-align={alignment}
 				style:font-feature-settings={featureSettings}
 				style:--cols={columns}
 			>{textFr}</div>
@@ -209,6 +270,7 @@
 
 	.Specimen__bar {
 		display: flex;
+		flex-wrap: wrap;
 		align-items: center;
 		gap: 8px 24px;
 		padding-block: 12px;
@@ -250,26 +312,65 @@
 		font-size: 16px;
 	}
 
-	.Specimen__slider {
+	/* On a phone the name goes (the page is the face's own) and the sliders take a
+	   line of their own under the rest. */
+	.Specimen__name {
 		display: none;
-		align-items: center;
-		gap: 12px;
+	}
+
+	.Specimen__sliders {
+		order: 1;
+		display: flex;
+		flex-basis: 100%;
+		min-width: 0;
+		gap: 16px;
+	}
+
+	.Specimen__slider {
+		display: flex;
+		flex: 1;
+		flex-direction: column;
+		align-items: stretch;
+		min-width: 0;
 		white-space: nowrap;
 	}
 
 	@media (min-width: 768px) {
+		.Specimen__name {
+			display: inline;
+		}
+
+		.Specimen__sliders {
+			order: 0;
+			flex-basis: auto;
+			gap: 24px;
+		}
+
 		.Specimen__slider {
-			display: inline-flex;
+			flex: none;
+			flex-direction: row;
+			align-items: center;
+			gap: 12px;
 		}
 	}
 
 	.Specimen__slider input {
-		width: clamp(80px, 14vw, 240px);
+		/* Its own 129px would hold three of them wider than a phone. */
+		width: 100%;
+		min-width: 0;
+		margin: 0;
+		touch-action: none;
 		height: 20px;
 		appearance: none;
 		-webkit-appearance: none;
 		background: transparent;
 		cursor: pointer;
+	}
+
+	@media (min-width: 768px) {
+		.Specimen__slider input {
+			width: clamp(64px, 8vw, 160px);
+		}
 	}
 
 	.Specimen__slider input::-webkit-slider-runnable-track {
@@ -305,6 +406,37 @@
 		align-items: center;
 		gap: 24px;
 		margin-left: auto;
+	}
+
+	.Specimen__align {
+		display: flex;
+		gap: 2px;
+	}
+
+	.Specimen__align button {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 24px;
+		height: 24px;
+		padding: 0;
+		border: 1px solid transparent;
+		background: transparent;
+		cursor: pointer;
+		opacity: 0.5;
+	}
+
+	.Specimen__align button.is-active {
+		border-color: var(--color-line);
+		opacity: 1;
+	}
+
+	.Specimen__align svg {
+		width: 14px;
+		height: 10px;
+		stroke: currentColor;
+		stroke-width: 1;
+		fill: none;
 	}
 
 	.Specimen__features {
@@ -376,11 +508,6 @@
 			column-count: var(--cols, 1);
 			column-gap: 40px;
 		}
-	}
-
-	.Specimen__text:focus-visible {
-		outline: 1px dashed var(--color-line);
-		outline-offset: 4px;
 	}
 
 	/* One language at a time, as on the rest of the page. */

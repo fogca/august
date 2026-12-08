@@ -48,11 +48,14 @@
 	import { fitText } from '$lib/actions/fitText';
 	import TitleOutline from '$lib/components/fonts/TitleOutline.svelte';
 	import { TITLE_PATHS } from '$lib/data/titlePaths.js';
-	import TypeTester from '$lib/components/TypeTester/TypeTester.svelte';
 	import GlyphSet from '$lib/components/fonts/GlyphSet.svelte';
 	import GlyphShowcase from '$lib/components/fonts/GlyphShowcase.svelte';
 	import GlyphOverview from '$lib/components/fonts/GlyphOverview.svelte';
 	import SpecimenTester from '$lib/components/fonts/SpecimenTester.svelte';
+	import {
+		WEIGHT_ROW_SIZE_DEFAULT_DESKTOP,
+		WEIGHT_ROW_SIZE_DEFAULT_MOBILE
+	} from '$lib/components/TypeTester/presets.js';
 	import SpecimenStage from '$lib/components/fonts/SpecimenStage.svelte';
 	import Slider from '$lib/components/fonts/Slider.svelte';
 	import FeatureTiles from '$lib/components/fonts/FeatureTiles.svelte';
@@ -171,6 +174,38 @@
 			: tf.weights
 	);
 
+	// A tester to each weight; ahead of them, for a face without a specimen of its
+	// own below (TYPEFACE_PAGES), the lines set out for it in typefaces.ts.
+	const testerRows = $derived([
+		...(TYPEFACE_PAGES[tf.slug] ? [] : (tf.testerLines ?? [])).map((l) => ({
+			text: l.text,
+			wght: l.wght,
+			sizeDesktop: l.sizeDesktop,
+			sizeMobile: l.sizeMobile,
+			lineHeight: l.lineHeight,
+			tracking: l.letterSpacing ?? 0,
+			columns: l.columns ?? 1,
+			align: l.align ?? ('center' as const)
+		})),
+		...testerWeights.map((w, i) => ({
+			text: tf.defaultTexts[i % tf.defaultTexts.length],
+			wght: w.axisValue,
+			sizeDesktop:
+				tf.testerRowSizeDesktop ??
+				(isHumorist || tf.placeholder
+					? TESTER_SIZE_DESKTOP
+					: tf.slug === 'norma'
+						? 36
+						: WEIGHT_ROW_SIZE_DEFAULT_DESKTOP),
+			sizeMobile:
+				tf.testerRowSizeMobile ?? (tf.slug === 'norma' ? 24 : WEIGHT_ROW_SIZE_DEFAULT_MOBILE),
+			lineHeight: 1,
+			tracking: 0,
+			columns: 1,
+			align: 'center' as const
+		}))
+	]);
+
 	// The case studies that show this typeface (Works), linked under the spec
 	// lines (2026-12-01, the GODET coinage).
 	const works = $derived(worksFor(tf.slug));
@@ -225,7 +260,9 @@
 			'--tf-accent': palette.accent,
 			'--tf-stone': palette.stone,
 			'--tf-on-accent': palette.onAccent,
-			'--tf-highlight': palette.highlight ?? palette.paper
+			'--tf-highlight': palette.highlight ?? palette.paper,
+			'--tf-band': palette.band ?? palette.ink,
+			'--tf-on-band': palette.onBand ?? palette.paper
 		};
 		for (const [name, value] of Object.entries(vars)) root.style.setProperty(name, value);
 		root.dataset.tfPage = '';
@@ -287,9 +324,11 @@
 
 <main
 	class="FontDetail"
+	data-dark-lettering={palette.onBand ? '' : undefined}
 	style:--description-weight={tf.descriptionWeight}
 	style="--type-font: '{tf.fontFamily}'; --page-regular: {regularWeight}; --panel-bg: {hero.panelBg}; --panel-fg: {hero.panelFg}; --block-bg: {hero.blockBg}; --block-fg: {hero.blockFg}; --tile-bg: {hero.galleryBg ??
 		hero.panelBg}; --tile-fg: {hero.galleryFg ?? hero.panelFg}; --tf-ink: {palette.ink}; --tf-paper: {palette.paper}; --tf-accent: {palette.accent}; --tf-stone: {palette.stone}; --tf-on-accent: {palette.onAccent}; --tf-highlight: {palette.highlight ??
+		palette.paper}; --tf-band: {palette.band ?? palette.ink}; --tf-on-band: {palette.onBand ??
 		palette.paper};"
 >
 	<!-- The name, prefix dropped, as wide as the page (see fitText). The h1
@@ -546,26 +585,38 @@
 		{/key}
 	{/if}
 
-	<!-- Type Tester: one row for each weight. Keyed by typeface: navigating
-	     between two font pages reuses this page component, and the tester rows
-	     read their text and size once. -->
+	<!-- Type Tester: one for each weight, the same tester as above. Keyed by
+	     typeface: navigating between two font pages reuses this page component,
+	     and a tester reads its text and size once. -->
 	<div class="FontBand FontBand--tester" id="tester" data-tone="paper">
 		{#key tf.slug}
-			<TypeTester
-				weights={testerWeights}
-				fontFamily={tf.fontFamily}
-				name={tf.name}
-				defaultTexts={tf.defaultTexts}
-				defaultNotes={tf.defaultNotes}
-				weightScale={tf.weightMenu ?? tf.weights}
-				lines={content ? undefined : tf.testerLines}
-				available={isAvailable}
-				notice={tf.testerNotice}
-				defaultSizeDesktop={tf.testerRowSizeDesktop ??
-					(isHumorist || tf.placeholder ? TESTER_SIZE_DESKTOP : tf.slug === 'norma' ? 36 : undefined)}
-				defaultSizeMobile={tf.testerRowSizeMobile ?? (tf.slug === 'norma' ? 24 : undefined)}
-				selectableWeights={tf.weightMenu !== undefined}
-			/>
+			<section class="TesterRows" aria-label="Type Tester — {tf.name}">
+				<div class="TesterRows__header">
+					<h2 class="TesterRows__title">Type Tester</h2>
+					<p class="TesterRows__note">Click any line to edit</p>
+					{#if !isAvailable}
+						<p class="TesterRows__note">
+							{tf.testerNotice ?? `${tf.name} is in development. Preview shown in Norma.`}
+						</p>
+					{/if}
+				</div>
+				{#each testerRows as row, i (i)}
+					<SpecimenTester
+						name={tf.name}
+						weights={tf.weightMenu ?? tf.weights}
+						wght={row.wght}
+						text={row.text}
+						sizeDesktop={row.sizeDesktop}
+						sizeMobile={row.sizeMobile}
+						lineHeight={row.lineHeight}
+						tracking={row.tracking}
+						columns={row.columns}
+						align={row.align}
+						features={content?.features}
+						buyHref={canBuy ? buyHref : undefined}
+					/>
+				{/each}
+			</section>
 		{/key}
 	</div>
 
@@ -730,12 +781,12 @@
 	}
 
 	.FontDetail :global([data-tone='ink']) {
-		--color-bg: var(--tf-ink);
-		--color-text: var(--tf-paper);
+		--color-bg: var(--tf-band);
+		--color-text: var(--tf-on-band);
 		/* 62% while the ink was near-black; a coloured ground needs more. */
-		--color-text-mute: color-mix(in srgb, var(--tf-paper) 74%, transparent);
+		--color-text-mute: color-mix(in srgb, var(--tf-on-band) 74%, transparent);
 		/* 22% until 2026-12-08 ("hrの線はもっと薄くして"). */
-		--color-line: color-mix(in srgb, var(--tf-paper) 10%, transparent);
+		--color-line: color-mix(in srgb, var(--tf-on-band) 10%, transparent);
 		--border-line: 1px solid var(--color-line);
 		--select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23ccc' stroke-width='1.2'/%3E%3C/svg%3E");
 	}
@@ -745,6 +796,11 @@
 		--color-text: var(--tf-on-accent);
 		--color-text-mute: color-mix(in srgb, var(--tf-on-accent) 72%, transparent);
 		--color-line: color-mix(in srgb, var(--tf-on-accent) 28%, transparent);
+	}
+
+	/* Bands lettered dark take the dark arrow (the select's own fallback). */
+	.FontDetail[data-dark-lettering] :global([data-tone='ink']) {
+		--select-arrow: initial;
 	}
 
 	/* flow-root: a margin inside must not open a strip of page colour above. */
@@ -772,6 +828,41 @@
 
 	.FontBand--tester {
 		padding-top: calc(var(--band) - 60px);
+	}
+
+	.TesterRows__header {
+		padding: 0 var(--padding) 32px;
+	}
+
+	.TesterRows__title,
+	.TesterRows__note {
+		margin: 0;
+		font-weight: var(--page-regular, var(--fw-base));
+		color: var(--color-text-mute);
+	}
+
+	.TesterRows__title {
+		font-size: var(--fs-h5);
+		letter-spacing: 0;
+	}
+
+	.TesterRows__note {
+		margin-top: 6px;
+		font-size: var(--fs-h6);
+	}
+
+	/* The weight rows sit closer than the specimens above (2026-11-05, at the
+	   user's request — "それぞれのテスター間の余白が広いので、もう少し詰めて"). */
+	.TesterRows :global(.Specimen__fit) {
+		padding-block: 4px 16px;
+	}
+
+	/* On a phone the specimen runs nearly edge to edge, 5px a side (2026-11-08,
+	   at the user's request — "すぐ改行されないように"). */
+	@media (max-width: 767.98px) {
+		.TesterRows :global(.Specimen__text) {
+			margin-inline: calc(5px - var(--padding));
+		}
 	}
 
 	/* The Footer, outside <main>, on the page's paper. */

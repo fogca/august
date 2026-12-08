@@ -23,7 +23,8 @@
 				<a
 					class="Related__tile"
 					href={resolve('/fonts/[slug]', { slug: t.slug })}
-					style="--type-font: '{t.fontFamily}'; background: {colours.ink}; color: {colours.paper};"
+					style="--type-font: '{t.fontFamily}'; background: {colours.band ?? colours.ink}; color: {colours.onBand ??
+						colours.paper};"
 				>
 					<span class="Related__fit">
 						<span

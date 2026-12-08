@@ -1,9 +1,12 @@
 <!-- The typeface set at its best, drawn in front of the visitor: two columns of
      words (2026-12-08, at the user's request, after Peregrin Studio's Ashcroft
-     page). Each glyph's advance-width frame is ruled, its outline traced, then it
-     fills; the setting holds, fades and begins again, while it is on screen. The
-     outlines come from $lib/data/specimenPaths.ts. With reduced motion, or with no
-     script, the words are simply there. -->
+     page). The words are there from the first: as they come on screen each glyph's
+     advance-width frame is ruled round them. They hold, then now and again dim
+     while their outlines are traced and fill back — never gone, so a visitor
+     scrolling past always reads them (they opened empty, ruled first and filled
+     after some three seconds, until "全然テキスト見えないままそのまま通り過ぎて
+     しまいそう", 2026-12-08). The outlines come from $lib/data/specimenPaths.ts.
+     With reduced motion, or with no script, the words are simply there. -->
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import type { SpecimenSetting, SpecimenLine } from '$lib/data/specimenPaths';
@@ -106,7 +109,7 @@
 
 <style>
 	.Stage {
-		--cycle: 9s;
+		--cycle: 10s;
 
 		display: grid;
 		grid-template-columns: 1fr;
@@ -145,28 +148,23 @@
 		stroke: var(--color-text);
 		stroke-width: var(--sw);
 		stroke-dasharray: 1;
+		stroke-opacity: 0;
 	}
 
-	/* Waiting to be seen. */
-	.is-armed .Stage__guides,
-	.is-armed .Stage__fill {
-		opacity: 0;
-	}
-
-	.is-armed .Stage__line {
-		display: inline;
+	/* Waiting to be seen: the words, not yet ruled. */
+	.is-armed .Stage__guides line {
 		stroke-dashoffset: 1;
 	}
 
-	.is-playing .Stage__guides {
-		animation: stage-guides var(--cycle) linear infinite;
-	}
-
+	/* Ruled once, round the words. */
 	.is-playing .Stage__guides line {
-		animation: stage-rule var(--cycle) ease-in-out infinite;
+		animation: stage-rule 0.9s ease-in-out forwards;
 	}
 
+	/* Each cycle begins with the words filled; the redrawing comes at its end,
+	   letter after letter. */
 	.is-playing .Stage__line {
+		display: inline;
 		animation: stage-trace var(--cycle) ease-in-out var(--at) infinite backwards;
 	}
 
@@ -174,42 +172,28 @@
 		animation: stage-fill var(--cycle) linear var(--at) infinite backwards;
 	}
 
-	@keyframes stage-guides {
-		0% {
-			opacity: 0;
-		}
-		4%,
-		88% {
-			opacity: 1;
-		}
-		97%,
-		100% {
-			opacity: 0;
-		}
-	}
-
 	@keyframes stage-rule {
-		0% {
-			stroke-dashoffset: 1;
-		}
-		14%,
-		100% {
+		to {
 			stroke-dashoffset: 0;
 		}
 	}
 
 	@keyframes stage-trace {
 		0%,
-		8% {
+		60% {
+			stroke-dashoffset: 1;
+			stroke-opacity: 0;
+		}
+		65% {
 			stroke-dashoffset: 1;
 			stroke-opacity: 0.7;
 		}
-		30%,
-		34% {
+		84%,
+		90% {
 			stroke-dashoffset: 0;
 			stroke-opacity: 0.7;
 		}
-		42%,
+		97%,
 		100% {
 			stroke-dashoffset: 0;
 			stroke-opacity: 0;
@@ -218,16 +202,16 @@
 
 	@keyframes stage-fill {
 		0%,
-		30% {
-			opacity: 0;
-		}
-		42%,
-		84% {
+		58% {
 			opacity: 1;
 		}
-		93%,
+		66%,
+		82% {
+			opacity: 0.14;
+		}
+		96%,
 		100% {
-			opacity: 0;
+			opacity: 1;
 		}
 	}
 </style>

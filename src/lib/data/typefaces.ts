@@ -57,7 +57,7 @@ export const NAME_PREFIX = 'TF';
  *  each in one of them. A typeface has two colours and white (PALETTES): change
  *  a pair there and its page and home panel follow. Provisional values. */
 export interface TypefacePalette {
-	/** The dark ground, and the text on paper and stone. */
+	/** The dark colour: the text on paper and stone. */
 	ink: string;
 	/** The light ground, and the text on ink. */
 	paper: string;
@@ -67,8 +67,11 @@ export interface TypefacePalette {
 	stone: string;
 	/** Text on the accent. */
 	onAccent: string;
-	/** The big lettering on ink; unset, paper. */
+	/** The big lettering on the bands; unset, paper. */
 	highlight?: string;
+	/** The ground of the coloured bands and the text on it; unset, ink and paper. */
+	band?: string;
+	onBand?: string;
 }
 
 export const DEFAULT_PALETTE: TypefacePalette = {
@@ -88,14 +91,30 @@ function duotone(deep: string, second: string): TypefacePalette {
 	return { ink: deep, paper: WHITE, accent: second, stone: second, onAccent: deep, highlight: second };
 }
 
+/** The pair the other way up, as on a printed jacket: the bands are the colour
+ *  itself, lettered in the dark one. */
+function jacket(ground: string, lettering: string): TypefacePalette {
+	return {
+		ink: lettering,
+		paper: WHITE,
+		accent: ground,
+		stone: ground,
+		onAccent: lettering,
+		highlight: lettering,
+		band: ground,
+		onBand: lettering
+	};
+}
+
 /** Brand colours (2026-12-08, at the user's request — "書体カラーももっとブラン
  *  ディングカラーぽくしてほしい", with identity cards as references, then
  *  "なるべくカラーは2種までに抑えて" and "カラー2種+白"). */
 export const PALETTES = {
 	/** Oxblood and periwinkle. */
 	paradiseDisplay: duotone('#3a0f17', '#b3bfe6'),
-	/** Rust and marigold. */
-	paradiseSans: duotone('#712e15', '#dfa241'),
+	/** Yellow-orange lettered in black, after the book jacket the user gave
+	 *  ("Paradise sansはこのカラーリングで"). */
+	paradiseSans: jacket('#ffb100', '#17130d'),
 	/** Cobalt and coral. */
 	maxa: duotone('#23317a', '#f29c80'),
 	/** Plum and olive. */
@@ -1470,8 +1489,8 @@ const HOME_PANEL_STYLES: {
 		slug: 'paradise-sans',
 		weight: 400,
 		nameScale: 0.83,
-		bg: PALETTES.paradiseSans.ink,
-		fg: PALETTES.paradiseSans.accent,
+		bg: PALETTES.paradiseSans.accent,
+		fg: PALETTES.paradiseSans.ink,
 		motion: 'none'
 	},
 	{
