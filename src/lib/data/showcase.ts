@@ -125,8 +125,8 @@ export const GODET_DISPLAY_SHOWCASE: Showcase = {
 		{
 			kind: 'cards',
 			items: [
-				{ text: 'Rage', weight: 100 },
-				{ text: 'Rage', weight: 900 }
+				{ text: 'RAGE', weight: 100 },
+				{ text: 'RAGE', weight: 900 }
 			]
 		},
 		{
