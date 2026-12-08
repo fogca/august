@@ -5,7 +5,7 @@ import { downloadUrl } from './order';
 import type { OrderRecord } from './store';
 
 const RESEND_ENDPOINT = 'https://api.resend.com/emails';
-const FROM_ADDRESS = `Time & Form <${CONTACT_EMAIL}>`;
+const FROM_ADDRESS = `Paradise Type <${CONTACT_EMAIL}>`;
 
 export type MailEnv = Record<string, string | undefined>;
 
@@ -87,5 +87,5 @@ export function sendLinksMail(
 		]),
 		'If you did not ask for this, you can ignore this email.'
 	].join('\n');
-	return send(email, 'Your Time & Form download links', text, env, dev);
+	return send(email, 'Your Paradise Type download links', text, env, dev);
 }

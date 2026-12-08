@@ -51,6 +51,9 @@ the stem), so FORM changes. VF10 moved the Thin and Light (200 is stem 59, 300 i
 
 Later the same day, at the user's request ("Regularにして"): the logo is the face's
 Regular, wght 400 (stem 90), no longer the stem 62 it had kept since VF03.
+
+2026-12-08, at the user's request ("PARADISE TYPEをブランド名にしてみて"): a trial of
+the name PARADISE TYPE, set the same way.
 """
 
 import io
@@ -69,13 +72,13 @@ ROOT = Path(__file__).resolve().parent.parent
 FONT = ROOT / "scripts/fonts/GodetDisplay-VF10.woff2"
 OUT = ROOT / "src/lib/data/wordmark.ts"
 
-WORDMARK_TEXT = "TIME & FORM"
+WORDMARK_TEXT = "PARADISE TYPE"
 # Regular (stem 90) since 2026-12-08. VF10's wght runs 100-900 with its own stems
 # (avar): 200 is stem 59, 300 is 74, 400 is 90.
 WEIGHT = 400
 # Where the name breaks into the two words the Header moves (the first word's
 # letters, then the rest — a space inside the second word stays a space).
-FIRST_WORD = "TIME"
+FIRST_WORD = "PARADISE"
 
 # The wordmark's height in the output's units: about what the artwork's was, so
 # sizes given in viewBox units (a split letter's padding, the pile) still hold.

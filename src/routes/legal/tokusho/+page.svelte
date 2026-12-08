@@ -8,10 +8,10 @@
 </script>
 
 <svelte:head>
-	<title>Legal Notice — Time & Form</title>
+	<title>Legal Notice — Paradise Type</title>
 	<meta
 		name="description"
-		content="Specified Commercial Transactions Act disclosure for Time & Form."
+		content="Specified Commercial Transactions Act disclosure for Paradise Type."
 	/>
 </svelte:head>
 
@@ -23,14 +23,14 @@
 		flow
 	>
 		<p>
-			This notice discloses information about Time & Form's font sales as required under Japan's
+			This notice discloses information about Paradise Type's font sales as required under Japan's
 			Act on Specified Commercial Transactions (特定商取引法).
 		</p>
 
 		<dl class="Legal__facts">
 			<div class="Legal__fact">
 				<dt>Seller</dt>
-				<dd>Mirai Service Co., Ltd. (trading as Time & Form)</dd>
+				<dd>Mirai Service Co., Ltd. (trading as Paradise Type)</dd>
 			</div>
 			<div class="Legal__fact">
 				<dt>Person in charge of operations</dt>

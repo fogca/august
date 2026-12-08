@@ -24,9 +24,9 @@
 </script>
 
 <svelte:head>
-	<title>{work.title} — Time & Form</title>
+	<title>{work.title} — Paradise Type</title>
 	<meta name="description" content={description} />
-	<meta property="og:title" content="{work.title} — Time & Form" />
+	<meta property="og:title" content="{work.title} — Paradise Type" />
 	<meta property="og:description" content={description} />
 	<meta property="og:image" content={new URL(work.cover.src, page.url.origin).href} />
 </svelte:head>

@@ -439,8 +439,8 @@ const GODET_COINAGE: Work = {
 			id: 'interface',
 			title: { en: 'Small change', fr: 'Petite monnaie' },
 			text: {
-				en: 'On paper white, the coinage as the parts of an app. A coin in a viewfinder turns over, and a scan line leaves its die drawing behind. Around it, a coin is authenticated, a weight is picked, the ampersand joins letters, a legend orbits, and a wallet counts in its own sign. The lines are the violet of the Time & Form site.',
-				fr: 'Sur fond blanc, la monnaie devenue les éléments d’une application. Une pièce tourne dans un viseur, et une ligne de balayage laisse derrière elle le dessin de son coin. Autour, une pièce est authentifiée, une graisse est choisie, l’esperluette relie des lettres, une légende gravite, et un portefeuille compte dans son propre symbole. Les lignes sont du violet du site Time & Form.'
+				en: 'On paper white, the coinage as the parts of an app. A coin in a viewfinder turns over, and a scan line leaves its die drawing behind. Around it, a coin is authenticated, a weight is picked, the ampersand joins letters, a legend orbits, and a wallet counts in its own sign. The lines are the violet of the Paradise Type site.',
+				fr: 'Sur fond blanc, la monnaie devenue les éléments d’une application. Une pièce tourne dans un viseur, et une ligne de balayage laisse derrière elle le dessin de son coin. Autour, une pièce est authentifiée, une graisse est choisie, l’esperluette relie des lettres, une légende gravite, et un portefeuille compte dans son propre symbole. Les lignes sont du violet du site Paradise Type.'
 			},
 			rows: [
 				[

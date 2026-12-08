@@ -94,7 +94,7 @@ export function buildOrderNotice(
 	].filter((row): row is string => row !== null);
 
 	const text = [
-		'A payment was completed on the Time & Form /buy page.',
+		'A payment was completed on the Paradise Type /buy page.',
 		'',
 		...rows,
 		'',

@@ -20,10 +20,10 @@
 </script>
 
 <svelte:head>
-	<title>Contact — Time & Form</title>
+	<title>Contact — Paradise Type</title>
 	<meta
 		name="description"
-		content="Contact Time & Form — licensing questions, enterprise scale, custom typefaces, and general enquiries."
+		content="Contact Paradise Type — licensing questions, enterprise scale, custom typefaces, and general enquiries."
 	/>
 </svelte:head>
 

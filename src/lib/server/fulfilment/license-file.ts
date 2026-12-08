@@ -18,7 +18,7 @@ export function licenseText(record: OrderRecord, origin: string): string {
 	].filter((row): row is string[] => row !== null);
 
 	return [
-		'TIME & FORM — FONT LICENSE',
+		'PARADISE TYPE — FONT LICENSE',
 		'',
 		...rows.map(([label, value]) => `${label.padEnd(12)}${value}`),
 		'',

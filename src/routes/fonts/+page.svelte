@@ -27,10 +27,10 @@
 </script>
 
 <svelte:head>
-	<title>Fonts — Time & Form</title>
+	<title>Fonts — Paradise Type</title>
 	<meta
 		name="description"
-		content="Time & Form typeface catalogue — {lead} and upcoming releases."
+		content="Paradise Type typeface catalogue — {lead} and upcoming releases."
 	/>
 </svelte:head>
 

@@ -20,7 +20,7 @@ export const GET: RequestHandler = async ({ params, platform, url }) => {
 	return new Response(new Uint8Array(zip), {
 		headers: {
 			'content-type': 'application/zip',
-			'content-disposition': `attachment; filename="TimeAndForm-${record.licenseId}.zip"`,
+			'content-disposition': `attachment; filename="ParadiseType-${record.licenseId}.zip"`,
 			'cache-control': 'private, no-store',
 			'x-robots-tag': 'noindex'
 		}

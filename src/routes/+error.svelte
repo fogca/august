@@ -4,7 +4,7 @@
 </script>
 
 <svelte:head>
-	<title>{page.status} — Time & Form</title>
+	<title>{page.status} — Paradise Type</title>
 	<meta name="robots" content="noindex" />
 </svelte:head>
 
@@ -26,7 +26,7 @@
 			{/if}
 		</p>
 		<div class="ErrorPage__links">
-			<a href="/">← Time & Form</a>
+			<a href="/">← Paradise Type</a>
 			<a href="/contact">Contact</a>
 		</div>
 	</div>

@@ -187,7 +187,7 @@
 </script>
 
 <svelte:head>
-	<title>Shape Study — Time & Form</title>
+	<title>Shape Study — Paradise Type</title>
 	<meta name="robots" content="noindex" />
 </svelte:head>
 

@@ -1189,7 +1189,7 @@ export const TYPEFACES: Typeface[] = [
 			{
 				kind: 'image',
 				src: '/images/fonts/ango-case-study-cream.jpg',
-				alt: 'A blue jar and a white box for “Facial Barrier Cream (3)” by Time & Form, set in TF Humorist — a case study mockup',
+				alt: 'A blue jar and a white box for “Facial Barrier Cream (3)” by Paradise Type, set in TF Humorist — a case study mockup',
 				width: 2000,
 				height: 1125
 			},
@@ -1278,10 +1278,10 @@ export const TYPEFACES: Typeface[] = [
 		fontFamily: 'Norma',
 		tagline: 'A Neo Classic in development.',
 		description:
-			'TF Alfred is a Neo Classic typeface in development at Time & Form. ' +
+			'TF Alfred is a Neo Classic typeface in development at Paradise Type. ' +
 			'Details on its design direction, weights and release schedule will follow.',
 		descriptionFr:
-			'TF Alfred est un caractère Neo Classic en cours de développement chez Time & Form. ' +
+			'TF Alfred est un caractère Neo Classic en cours de développement chez Paradise Type. ' +
 			'Les détails sur son orientation, ses graisses et son calendrier de sortie suivront.',
 		classification: 'In development',
 		// Provisional weights — same axis as Norma until the spec is finalised

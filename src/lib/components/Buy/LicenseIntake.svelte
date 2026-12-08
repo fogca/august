@@ -83,7 +83,7 @@
 				class="LicenseIntake__input"
 				type="text"
 				bind:value={companyName}
-				placeholder="Time & Form Inc."
+				placeholder="Paradise Type Inc."
 				required
 				aria-required="true"
 			/>

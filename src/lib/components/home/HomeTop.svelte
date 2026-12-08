@@ -263,12 +263,12 @@
 
 	<!-- The first screen's upper half; the first hero fills the rest. -->
 	<section class="HomeLead">
-		<h1 class="HomeLead__title">Time & Form</h1>
+		<h1 class="HomeLead__title">Paradise Type</h1>
 		<!-- The frame's own copy (it repeats twice there as filler), with the
 		     brand name updated and "from Tokyo" left out, per the user's
 		     earlier request to keep the city out of the site's copy. -->
 		<p class="HomeLead__text">
-			Time & Form is an independent type foundry. We draw humanist typefaces that treat the letter
+			Paradise Type is an independent type foundry. We draw humanist typefaces that treat the letter
 			as the medium meaning passes through — retail families and bespoke type for those who value
 			the power of design.
 		</p>
@@ -352,8 +352,8 @@
 		--travel-dur: 1.1s;
 		/* 60ms until the same day: "staggerよわえて" (2026-11-26). */
 		--travel-step: 30ms;
-		/* The last of the eight letters lands. */
-		--handover-at: calc(var(--lift-at) + 7 * var(--travel-step) + var(--travel-dur));
+		/* The last of the twelve letters lands. */
+		--handover-at: calc(var(--lift-at) + 11 * var(--travel-step) + var(--travel-dur));
 		/* The ground turns white first, then the first hero comes up into the
 		   lower half. Its rise is the last beat: it has to END after
 		   --handover-at, since its end is what marks the opening over. */

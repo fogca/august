@@ -13,8 +13,8 @@
 </script>
 
 <svelte:head>
-	<title>Order Received — Time & Form</title>
-	<meta name="description" content="Order confirmation — Time & Form." />
+	<title>Order Received — Paradise Type</title>
+	<meta name="description" content="Order confirmation — Paradise Type." />
 	<meta name="robots" content="noindex" />
 </svelte:head>
 
@@ -71,7 +71,7 @@
 				order reference{/if}.
 		</p>
 
-		<a href="/" class="Success__home">← Back to Time & Form</a>
+		<a href="/" class="Success__home">← Back to Paradise Type</a>
 	</div>
 </main>
 

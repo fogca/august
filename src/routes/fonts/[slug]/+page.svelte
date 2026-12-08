@@ -280,7 +280,7 @@
 </script>
 
 <svelte:head>
-	<title>{tf.name} — Time & Form</title>
+	<title>{tf.name} — Paradise Type</title>
 	<meta name="description" content="{tf.tagline} {tf.classification}." />
 </svelte:head>
 

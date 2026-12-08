@@ -7,7 +7,7 @@
 </script>
 
 <svelte:head>
-	<title>Your downloads — Time & Form</title>
+	<title>Your downloads — Paradise Type</title>
 	<meta name="robots" content="noindex" />
 </svelte:head>
 

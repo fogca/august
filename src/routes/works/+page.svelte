@@ -10,10 +10,10 @@
 </script>
 
 <svelte:head>
-	<title>Works — Time & Form</title>
+	<title>Works — Paradise Type</title>
 	<meta
 		name="description"
-		content="Case studies from Time & Form: the foundry's typefaces put to use, from a fictional coinage struck in TF GODET Sans onwards."
+		content="Case studies from Paradise Type: the foundry's typefaces put to use, from a fictional coinage struck in TF GODET Sans onwards."
 	/>
 </svelte:head>
 

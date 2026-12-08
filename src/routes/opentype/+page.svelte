@@ -11,7 +11,7 @@
 </script>
 
 <svelte:head>
-	<title>OpenType — Reference — Time & Form</title>
+	<title>OpenType — Reference — Paradise Type</title>
 	<meta name="description" content="A working reference of essential and recommended OpenType features." />
 	<meta name="robots" content="noindex" />
 </svelte:head>

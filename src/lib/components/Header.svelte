@@ -193,7 +193,7 @@
 	onfocusin={onFocusIn}
 	onfocusout={onFocusOut}
 >
-	<a class="Header__logo" href="/" onclick={close} aria-label="Time & Form — home">
+	<a class="Header__logo" href="/" onclick={close} aria-label="Paradise Type — home">
 		<Logo bind:wordEls />
 		<!-- Where the two words land in the compact state (see measure()). -->
 		<span class="Header__slot Header__slot--apres" bind:this={slotEls[0]}></span>
@@ -304,8 +304,9 @@
 		   146 → 180px). In Medium (12-01) it is 8.29:1: 109 and 178px; with VF31's
 		   narrower ampersand (12-01) 8.2:1: 108 and 176px; in VF33 (its new
 		   ampersand and M, 12-01) 8.25:1: 109 and 177px; in GODET Display
-		   Regular (12-05) 8.33:1: 110 and 179px. */
-		--lockup-w: 110px;
+		   Regular (12-05) 8.33:1: 110 and 179px. PARADISE TYPE (trial, 12-08) is
+		   9.30:1 against 8.45:1: 121, 197 and (SP) 167px. */
+		--lockup-w: 121px;
 		--lockup-top: 34.5px;
 		/* The lockup's left edge: centred, as Figma 3:671 has it (on the page
 		   margin on PC until 2026-11-05). The second is the same in the
@@ -533,7 +534,7 @@
 			/* 179px wide (146px as PLEASANT), 21px tall: the letter height the larger lockup had
 			   (2026-11-13, "ロゴをSPでもPCでも大きくして"), centred on the same
 			   line — hence 7.5px from the top. */
-			--lockup-w: 179px;
+			--lockup-w: 197px;
 			--lockup-top: 7.5px;
 			--row-top: 10px;
 			--edge: 20px;
@@ -593,7 +594,7 @@
 		.Header {
 			/* 152px wide (125px as PLEASANT), 18px tall: the letter height of the larger lockup
 			   (2026-11-13), on the same centre line — hence 15px from the top. */
-			--lockup-w: 152px;
+			--lockup-w: 167px;
 			--lockup-top: 15px;
 		}
 

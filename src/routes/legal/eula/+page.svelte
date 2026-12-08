@@ -41,10 +41,10 @@
 </script>
 
 <svelte:head>
-	<title>Licence (EULA) — Time & Form</title>
+	<title>Licence (EULA) — Paradise Type</title>
 	<meta
 		name="description"
-		content="End User Licence Agreement for Time & Form fonts — Individual, Organisation, and Project licenses."
+		content="End User Licence Agreement for Paradise Type fonts — Individual, Organisation, and Project licenses."
 	/>
 </svelte:head>
 
@@ -77,7 +77,7 @@
 
 		<div class="Eula__lead">
 			<p>
-				Time & Form fonts are licensed, not sold. Each licence below — Individual, Organisation,
+				Paradise Type fonts are licensed, not sold. Each licence below — Individual, Organisation,
 				and Project License — is its own standalone agreement; your Sales Receipt records which one
 				you have bought and at what tier.
 			</p>

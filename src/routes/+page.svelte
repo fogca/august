@@ -20,7 +20,8 @@
 
 	const panels = homePanels();
 
-	// The Custom section's pile: the T of the wordmark since the name became
+	// The Custom section's pile: the P of the wordmark in the PARADISE TYPE trial
+	// (2026-12-08), measured as below. Before it, the T of the wordmark since the name became
 	// TIME & FORM (2026-11-30). Before that the P, and only the P
 	// (2026-11-25, at the user's request — "テキストスタックはTではなくPにして";
 	// it was the T from 2026-11-11, and the old wordmark's A, P, G and R before),
@@ -29,20 +30,20 @@
 	// Sized off the screen rather than fixed px (2026-10, "それぞれの文字もっと
 	// 大きくして"): letter height is a share of the viewport height on PC, of
 	// its width on phones (where height would make them too wide to tumble).
-	const PILE_LETTER = WORDMARK_LETTERS.find((l) => l.char === 'T')!;
+	const PILE_LETTER = WORDMARK_LETTERS.find((l) => l.char === 'P')!;
 	const PILE_HEIGHT_OF_VH = 0.4;
 	const PILE_HEIGHT_OF_VW_SMALL = 0.5;
 	const SMALL_SCREEN = 768;
-	// Measured off the T's outline (viewBox units) — measure again if the logo
+	// Measured off the letter's outline (viewBox units) — measure again if the logo
 	// artwork changes. Its ink runs from y0 to y1; the core, what the zoom
 	// dives into, is the largest circle inside the ink: where the stem meets
 	// the crossbar in a heavy cut, and in the T's flared foot in GODET Display
 	// Regular (2026-12-05), whose stem is thin and whose foot is its widest part.
 	// Measured again for VF08 (2026-12-06), and for the logo at the face's Regular
 	// (VF10, 2026-12-08): the heavier foot holds a larger circle.
-	const PILE_Y0 = 1.54;
-	const PILE_Y1 = 110.46;
-	const PILE_CORE = { x: 42.73, y: 101.94, r: 8.52 };
+	const PILE_Y0 = 1.63;
+	const PILE_Y1 = 110.62;
+	const PILE_CORE = { x: 10.95, y: 102.13, r: 8.47 };
 
 	function pileShapes() {
 		const target =
@@ -109,10 +110,10 @@
 </script>
 
 <svelte:head>
-	<title>Time & Form — TF Humorist</title>
+	<title>Paradise Type — TF Humorist</title>
 	<meta
 		name="description"
-		content="Time & Form — an independent type foundry. TF Humorist, a nine-weight geometric humanist variable typeface, in development."
+		content="Paradise Type — an independent type foundry. TF Humorist, a nine-weight geometric humanist variable typeface, in development."
 	/>
 </svelte:head>
 
@@ -147,7 +148,7 @@
 				<span>Custom Type</span> <span>for Corporate</span> <span>Identity</span>
 			</h2>
 			<p class="Custom__body">
-				Beyond our retail library, Time & Form designs bespoke typefaces for brands and
+				Beyond our retail library, Paradise Type designs bespoke typefaces for brands and
 				institutions — a proprietary voice, drawn from the first sketch to a fully realised family.
 				A custom typeface is the most enduring asset a brand can own: it travels across every
 				screen, surface, and language while remaining unmistakably yours.
