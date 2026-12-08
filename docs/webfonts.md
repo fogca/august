@@ -2,6 +2,8 @@
 
 **2026-11-30 renames:** the foundry is Time & Form (prefix TF, URLs `tf-…`); Gigi Sans is GODET Sans. The shipped file is `GodetSans-VF48.woff2`, with `GodetSans-VF48.ttf` (the same font uncompressed, same names and stamp) as the fallback after it (its family, full and PostScript names rewritten; outlines unchanged). Rows below keep the names they had at the time. **A new export must carry the GODET Sans family name** before it ships. Its ™ is a small mark at the top right, drawn in the source since VF31 (VF29 had it added after export).
 
+**2026-12-08:** the foundry is now Paradise Type. The shipped fonts were re-stamped (nameID 8 and 13 only). **Stamp any new export with the current `scripts/stamp_fonts.py`** — an older copy writes the old name back.
+
 This note lived in `static/fonts/` until 2026-11-30; it is kept out of the
 served folder now.
 

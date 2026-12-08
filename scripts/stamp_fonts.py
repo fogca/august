@@ -22,10 +22,10 @@ HOLDER = 'Mirai Service Co., Ltd.'
 YEAR = 2026
 NAMES = {
     0: f'Copyright {YEAR} {HOLDER} All rights reserved.',
-    8: 'Time & Form',
+    8: 'Paradise Type',
     9: 'Takumi Isobe',
     13: ('This font software is licensed, not sold. It may be used only as permitted by the '
-         'Time & Form End User Licence Agreement.'),
+         'Paradise Type End User Licence Agreement.'),
 }
 # Dropped until there is something true to put there: a trademark notice (no
 # mark is registered), a description and sample text (old ones use former

@@ -23,7 +23,7 @@ ROOT = Path(__file__).resolve().parent.parent
 # slug → (variable font source, file stem, family, {style id: style name})
 FACES = {
     'tf-godet-sans': (
-        'static/fonts/GodetSans-VF43.ttf',
+        'static/fonts/GodetSans-VF48.ttf',
         'GODETSans',
         'GODET Sans',
         {'10': 'Thin', '20': 'ExtraLight', '30': 'Light', '40': 'Regular', '50': 'Medium', '70': 'Bold', '90': 'Black'},
