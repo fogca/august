@@ -56,7 +56,7 @@ const GODET_TILES: FeatureTile[] = [
 	{ tag: 'case', name: 'Case-Sensitive Forms', text: '{(}A{–}B{)} {[}C{]}' },
 	{ tag: 'onum', name: 'Oldstyle Figures', text: '1234567890' },
 	{ tag: 'ss01', name: 'Stylistic Set 01 — Alternate J', text: '{J}azz' },
-	{ tag: 'ss03', name: 'Stylistic Set 03 — Alternate Ampersand', text: 'Time {&} Form' }
+	{ tag: 'ss03', name: 'Stylistic Set 03 — Alternate Ampersand', text: 'Silk {&} Stone' }
 ];
 
 const GODET_FEATURES: OtFeature[] = [
