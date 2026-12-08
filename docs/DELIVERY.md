@@ -13,12 +13,12 @@
 ## 渡すファイル
 - 各スタイル：TTF。**Web トッピングがある注文は WOFF2 も**。
 - VF：**Complete Collection（全スタイル）のみ**。Web なら WOFF2 も。
-- 書体が `src/lib/server/fulfilment/files.ts` の `FACES` に無ければ、ページに「準備中」と出て、オーナー通知の手動対応に戻る。現在は GODET Sans のみ。
+- 書体が `src/lib/server/fulfilment/files.ts` の `FACES` に無ければ、ページに「準備中」と出て、オーナー通知の手動対応に戻る。現在は PARADISE Sans のみ。
 
 ## 本番で有効にする手順（コードは先に入れてあり、バケットが無ければ従来どおり手動納品）
 1. Cloudflare：R2 バケットを作る（例 `timetokyo-delivery`、公開しない）。
 2. Pages プロジェクト `timetokyo` → Settings → Bindings → R2 bucket → 変数名 `DELIVERY` に上のバケットを割り当てる。
-3. ファイルを置く：`npx wrangler r2 object put timetokyo-delivery/fonts/tf-godet-sans/<file> --file fulfilment/tf-godet-sans/<file>` を全ファイルに。
+3. ファイルを置く：`npx wrangler r2 object put timetokyo-delivery/fonts/paradise-sans/<file> --file fulfilment/paradise-sans/<file>` を全ファイルに。
 4. Webhook（`docs/STRIPE.md`）と `RESEND_API_KEY` が設定済みであること（購入者メールもオーナー通知も Resend）。
 5. Stripe のテストキーで1件買い、メールのリンクからダウンロードできることを確認。
 

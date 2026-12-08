@@ -30,13 +30,13 @@ OUT = ROOT / "src/lib/data/specimenPaths.ts"
 
 # slug: (font file, wght of its Regular, the two columns, top to bottom)
 SPECIMENS = {
-    "tf-godet-display": (
-        "static/fonts/GodetDisplay-VF13.woff2",
+    "paradise-display": (
+        "static/fonts/ParadiseDisplay-VF13.woff2",
         400,
-        [["Godet", "Velours", "Atelier", "1926"], ["Quimper", "Ourlet", "Fil & Soie", "c. 1958"]],
+        [["Paradise", "Velours", "Atelier", "1926"], ["Quimper", "Ourlet", "Fil & Soie", "c. 1958"]],
     ),
-    "tf-godet-sans": (
-        "static/fonts/GodetSans-VF48.woff2",
+    "paradise-sans": (
+        "static/fonts/ParadiseSans-VF48.woff2",
         400,
         [["Lapis", "Marmor", "Aedes", "1461"], ["Stone", "Bronze", "Vault", "c. 1480"]],
     ),

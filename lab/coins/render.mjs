@@ -37,8 +37,12 @@ const h = Number(opt.h ?? 1080);
 const dpr = Number(opt.dpr ?? 1);
 const base = opt.base ?? 'http://localhost:3200';
 
+// Software drawing by default; LAB_CHANNEL=chrome LAB_ANGLE=metal draws with the
+// installed Chrome on the GPU, many times faster.
+const angle = process.env.LAB_ANGLE ?? 'swiftshader';
 const browser = await playwright.chromium.launch({
-	args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']
+	channel: process.env.LAB_CHANNEL,
+	args: [`--use-angle=${angle}`, '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']
 });
 const page = await browser.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: dpr });
 page.on('console', (m) => {

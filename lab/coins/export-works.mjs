@@ -6,7 +6,7 @@
 //   bash lab/coins/render-all.sh all       (the renders, into lab/coins/out/)
 //   node lab/coins/export-works.mjs        (then this)
 //
-// static/works/godet-coinage/
+// static/works/paradise-coinage/
 //   cover.jpg                 the work's picture on /works
 //   coinage/    film.mp4  obverse.jpg  reverse.jpg
 //   drawings/   drawings.jpg
@@ -24,7 +24,7 @@ import path from 'node:path';
 const root = path.dirname(new URL(import.meta.url).pathname);
 const repo = path.resolve(root, '../..');
 const from = path.join(root, 'out');
-const to = path.join(repo, 'static/works/godet-coinage');
+const to = path.join(repo, 'static/works/paradise-coinage');
 
 /** piece folder → { file in the folder: render in lab/coins/out } */
 const PIECES = {

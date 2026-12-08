@@ -47,7 +47,7 @@ const js = fs
 // The newest GODET Sans the site serves.
 const godet = fs
 	.readdirSync(path.join(repo, 'static/fonts'))
-	.map((f) => /^GodetSans-VF(\d+)\.woff2$/.exec(f))
+	.map((f) => /^ParadiseSans-VF(\d+)\.woff2$/.exec(f))
 	.filter(Boolean)
 	.sort((a, b) => Number(b[1]) - Number(a[1]))[0][0];
 const font = fs.readFileSync(path.join(repo, 'static/fonts', godet)).toString('base64');

@@ -7,7 +7,7 @@ import { memoryStore, hashEmail } from './store';
 import { buildZip } from './zip';
 import { licenseText } from './license-file';
 
-const GODET = 'tf-godet-sans-complete';
+const PARADISE = 'paradise-sans-complete';
 const ALL = ['10', '20', '30', '40', '50', '70', '90'];
 
 function session(styles: string[], web: boolean, extra: Partial<Stripe.Checkout.Session> = {}) {
@@ -15,7 +15,7 @@ function session(styles: string[], web: boolean, extra: Partial<Stripe.Checkout.
 		id: 'cs_test_1',
 		customer_details: { email: 'Buyer@Example.com', name: 'Buyer' },
 		metadata: {
-			fulfilment: encodeFulfilmentMeta({ p: { [GODET]: styles }, web }),
+			fulfilment: encodeFulfilmentMeta({ p: { [PARADISE]: styles }, web }),
 			organisation_size: 'Up to 5',
 			uses: 'Logo (1 logo)'
 		},
@@ -26,13 +26,13 @@ function session(styles: string[], web: boolean, extra: Partial<Stripe.Checkout.
 describe('filesFor', () => {
 	it('gives TTF per style, WOFF2 only with Web, the variable font only with the whole family', () => {
 		const names = (web: boolean, complete: boolean, styles = ['40']) =>
-			filesFor(GODET, styles, { web, complete }).map((f) => f.name);
-		expect(names(false, false)).toEqual(['GODETSans-Regular.ttf']);
-		expect(names(true, false)).toEqual(['GODETSans-Regular.ttf', 'GODETSans-Regular.woff2']);
-		expect(names(false, true, ALL)).toContain('GODETSans-Variable.ttf');
-		expect(names(false, true, ALL)).not.toContain('GODETSans-Variable.woff2');
-		expect(names(true, true, ALL)).toContain('GODETSans-Variable.woff2');
-		expect(names(true, false, ALL)).not.toContain('GODETSans-Variable.ttf');
+			filesFor(PARADISE, styles, { web, complete }).map((f) => f.name);
+		expect(names(false, false)).toEqual(['PARADISESans-Regular.ttf']);
+		expect(names(true, false)).toEqual(['PARADISESans-Regular.ttf', 'PARADISESans-Regular.woff2']);
+		expect(names(false, true, ALL)).toContain('PARADISESans-Variable.ttf');
+		expect(names(false, true, ALL)).not.toContain('PARADISESans-Variable.woff2');
+		expect(names(true, true, ALL)).toContain('PARADISESans-Variable.woff2');
+		expect(names(true, false, ALL)).not.toContain('PARADISESans-Variable.ttf');
 	});
 
 	it('knows no files for a typeface without any', () => {
@@ -71,13 +71,13 @@ describe('the zip', () => {
 	it('holds the license and exactly the files of the order', async () => {
 		const bytes = (s: string) => new TextEncoder().encode(s);
 		const store = memoryStore({
-			'fonts/tf-godet-sans/GODETSans-Regular.ttf': bytes('ttf'),
-			'fonts/tf-godet-sans/GODETSans-Bold.ttf': bytes('bold')
+			'fonts/paradise-sans/PARADISESans-Regular.ttf': bytes('ttf'),
+			'fonts/paradise-sans/PARADISESans-Bold.ttf': bytes('bold')
 		});
 		const made = await ensureOrder(session(['40'], false), store);
 		const record = made!.record;
 		const zip = unzipSync(await buildZip(record, store, 'https://example.test'));
-		expect(Object.keys(zip).sort()).toEqual(['LICENSE.txt', 'TF GODET Sans/GODETSans-Regular.ttf']);
+		expect(Object.keys(zip).sort()).toEqual(['LICENSE.txt', 'PARADISE Sans/PARADISESans-Regular.ttf']);
 		expect(new TextDecoder().decode(zip['LICENSE.txt'])).toContain(record.licenseId);
 		expect(orderFiles(record)[0].files).toHaveLength(1);
 	});

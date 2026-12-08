@@ -85,7 +85,7 @@ describe('handleStripeWebhook', () => {
 		const event = checkoutEvent('checkout.session.completed', {
 			metadata: {
 				licensee_name: 'Studio X',
-				fulfilment: encodeFulfilmentMeta({ p: { 'tf-godet-sans-complete': ['40'] }, web: false })
+				fulfilment: encodeFulfilmentMeta({ p: { 'paradise-sans-complete': ['40'] }, web: false })
 			}
 		});
 		const run = async () =>

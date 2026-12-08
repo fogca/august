@@ -53,7 +53,7 @@ export type Scene = (ctx: SceneContext) => Promise<SceneRun>;
 
 function pickSpec(id: string | null): CoinSpec {
 	if (id === 'medal') return medalSpec();
-	return COINS.find((c) => c.id === `godet-${id}`) ?? COINS[COINS.length - 1];
+	return COINS.find((c) => c.id === `paradise-${id}`) ?? COINS[COINS.length - 1];
 }
 
 /** Put the camera so a thing of `size` mm fills `fill` of the frame's height. */
@@ -86,7 +86,7 @@ function label(
 	Object.assign(el.style, {
 		position: 'absolute',
 		whiteSpace: 'pre',
-		fontFamily: "'GODET Sans'",
+		fontFamily: "'PARADISE Sans'",
 		fontFeatureSettings: "'kern' 1, 'liga' 1",
 		...css
 	});
@@ -188,14 +188,14 @@ export const SCENES: Record<string, Scene> = {
 					}
 				);
 			}
-			label(ctx, 'TF GODET Sans', {
+			label(ctx, 'PARADISE Sans', {
 				left: `${W * 0.03}px`,
 				top: `${W * 0.025}px`,
 				fontSize: `${W * 0.0105}px`,
 				fontWeight: '400',
 				color: fg
 			});
-			label(ctx, 'The GODET coinage\nSeven denominations, seven weights', {
+			label(ctx, 'The PARADISE coinage\nSeven denominations, seven weights', {
 				right: `${W * 0.03}px`,
 				top: `${W * 0.025}px`,
 				textAlign: 'right',
@@ -576,7 +576,7 @@ export const SCENES: Record<string, Scene> = {
 				const el = holder.firstElementChild as SVGElement;
 				el.querySelector('g')?.setAttribute('stroke', fg);
 				ctx.overlay.appendChild(holder);
-				label(ctx, row === 0 ? `${d.roman}` : `${valueWithSign(d.value)} GODET`, {
+				label(ctx, row === 0 ? `${d.roman}` : `${valueWithSign(d.value)} PARADISE`, {
 					left: `${W * 0.03 + cell * i + cell / 2}px`,
 					top: `${top + row * rowGap + size + H * 0.018}px`,
 					transform: 'translateX(-50%)',
@@ -595,13 +595,13 @@ export const SCENES: Record<string, Scene> = {
 				});
 			}
 		});
-		label(ctx, 'TF GODET Sans', {
+		label(ctx, 'PARADISE Sans', {
 			left: `${W * 0.03}px`,
 			top: `${H * 0.05}px`,
 			fontSize: `${W * 0.0105}px`,
 			color: fg
 		});
-		label(ctx, 'The GODET coinage\nDrawings for the dies, obverse and reverse', {
+		label(ctx, 'The PARADISE coinage\nDrawings for the dies, obverse and reverse', {
 			right: `${W * 0.03}px`,
 			top: `${H * 0.05}px`,
 			textAlign: 'right',

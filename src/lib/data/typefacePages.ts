@@ -7,7 +7,7 @@
 // face with no photography yet are set in type; put pictures in their place as
 // they are made (`kind: 'image'`, 16:9 shows uncropped).
 
-import { aliceText, prideText, GODET_TESTER_TEXT } from './typefaces.js';
+import { aliceText, prideText, PARADISE_TESTER_TEXT } from './typefaces.js';
 
 /** One of the page's colours (typefaces.ts `palette`). */
 export type SlideTone = 'ink' | 'paper' | 'accent' | 'stone';
@@ -50,7 +50,7 @@ export interface TypefacePageContent {
 
 // Every sample was shaped with HarfBuzz, on and off, in the shipped fonts
 // (2026-12-08): each changes with its feature.
-const GODET_TILES: FeatureTile[] = [
+const PARADISE_TILES: FeatureTile[] = [
 	{ tag: 'liga', name: 'Capital Ligatures', text: '{CA}{NN}ES' },
 	{ tag: 'dlig', name: 'Discretionary Ligatures', text: '{THE}ATRE' },
 	{ tag: 'case', name: 'Case-Sensitive Forms', text: '{(}A{–}B{)} {[}C{]}' },
@@ -59,7 +59,7 @@ const GODET_TILES: FeatureTile[] = [
 	{ tag: 'ss03', name: 'Stylistic Set 03 — Alternate Ampersand', text: 'Silk {&} Stone' }
 ];
 
-const GODET_FEATURES: OtFeature[] = [
+const PARADISE_FEATURES: OtFeature[] = [
 	{ tag: 'liga', label: 'Standard Ligatures', on: true },
 	{ tag: 'dlig', label: 'Discretionary Ligatures' },
 	{ tag: 'case', label: 'Case-Sensitive Forms' },
@@ -71,24 +71,24 @@ const GODET_FEATURES: OtFeature[] = [
 
 const coin = (file: string, alt: string): Slide => ({
 	kind: 'image',
-	src: `/works/godet-coinage/${file}`,
+	src: `/works/paradise-coinage/${file}`,
 	alt
 });
 
 export const TYPEFACE_PAGES: Record<string, TypefacePageContent> = {
-	'tf-godet-display': {
+	'paradise-display': {
 		headline: 'SILHOUETTE',
 		subhead:
-			'A godet is let into a seam so that the line may flare. In the Hair the flares are fine and sharp; in the Black they grow into broad, curved feet.',
-		body: GODET_TESTER_TEXT,
+			'Where a stroke ends, the line opens. In the Hair the flares are fine and sharp; in the Black they grow into broad, curved feet.',
+		body: PARADISE_TESTER_TEXT,
 		features: [
-			...GODET_FEATURES,
+			...PARADISE_FEATURES,
 			{ tag: 'ss04', label: 'Open R' },
 			{ tag: 'ss05', label: 'Alternate G' }
 		],
 		tiles: [
 			{ tag: 'liga', name: 'Standard Ligatures', text: 'O{ffi}cial' },
-			...GODET_TILES,
+			...PARADISE_TILES,
 			{ tag: 'ss04', name: 'Stylistic Set 04 — Open R', text: '{R}ue {R}ivoli' },
 			{ tag: 'ss05', name: 'Stylistic Set 05 — Alternate G', text: '{G}rand {G}ala' }
 		],
@@ -117,16 +117,16 @@ export const TYPEFACE_PAGES: Record<string, TypefacePageContent> = {
 			{ kind: 'word', text: 'Drapé', weight: 700, tone: 'paper', size: 28 }
 		]
 	},
-	'tf-godet-sans': {
+	'paradise-sans': {
 		headline: 'INSCRIPTION',
 		subhead:
 			'Letters cut to last, drawn for the present. Their contours were shaped by the tool and the material.',
-		body: GODET_TESTER_TEXT,
-		features: GODET_FEATURES,
-		tiles: GODET_TILES,
+		body: PARADISE_TESTER_TEXT,
+		features: PARADISE_FEATURES,
+		tiles: PARADISE_TILES,
 		slides: [
 			coin('cover.jpg', 'Twenty-seven letter tokens in gold, cupronickel and copper'),
-			coin('legend/still.jpg', 'The legend TEMPVS ET FORMA struck round the rim of a coin'),
+			coin('legend/still.jpg', 'The legend TYPI PARADISI struck round the rim of a coin'),
 			coin('coinage/obverse.jpg', 'Obverses of the seven coins, in Thin to Black'),
 			coin('coinage/reverse.jpg', 'Reverses of the seven coins, &1 to &100'),
 			coin('drawings/drawings.jpg', 'Drawings for the dies, obverse and reverse')

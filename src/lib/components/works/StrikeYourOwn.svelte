@@ -2,7 +2,7 @@
      the visitor's browser whenever they change it ($lib/coins/strike.ts, the
      same striker as the case study's). three.js and the coin code are a few
      hundred kilobytes, so nothing loads until the section comes near the
-     screen; the font is the GODET Sans the site already serves, found through
+     screen; the font is the PARADISE Sans the site already serves, found through
      its own @font-face, so it follows each new build without an edit here. -->
 <script lang="ts">
 	import { onMount } from 'svelte';
@@ -37,8 +37,8 @@
 		let gone = false;
 		const start = async () => {
 			try {
-				const url = fontUrl('GODET Sans');
-				if (!url) throw new Error('GODET Sans is not on this page');
+				const url = fontUrl('PARADISE Sans');
+				if (!url) throw new Error('PARADISE Sans is not on this page');
 				const [{ mountStrike }, { fontFromBytes }, bytes] = await Promise.all([
 					import('$lib/coins/strike.js'),
 					import('$lib/coins/svg.js'),
@@ -48,7 +48,7 @@
 					})
 				]);
 				// Its own family name, so the page's GODET Sans is left as it is.
-				const font = await fontFromBytes('GODET Sans Strike', new Uint8Array(bytes));
+				const font = await fontFromBytes('PARADISE Sans Strike', new Uint8Array(bytes));
 				if (!gone) dispose = mountStrike(root, { font });
 			} catch (e) {
 				failed = `The coin could not be struck here: ${e instanceof Error ? e.message : e}`;

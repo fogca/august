@@ -136,7 +136,7 @@ export const MAXA_WEIGHTS: WeightDef[] = ANGO_WEIGHTS.map((w) => ({
 // "SansもDisplayもHair, Thin, Light, Regular, Medium, Bold, Blackにして"): Thin is
 // Hair and ExtraLight is Thin, the same stops; GODET Display uses them too. The
 // font files still carry the old names until the next GODET Sans build.
-export const GODET_WEIGHTS: WeightDef[] = [
+export const PARADISE_WEIGHTS: WeightDef[] = [
 	{ id: 100, name: '10', label: 'Hair', axisValue: 100 },
 	{ id: 200, name: '20', label: 'Thin', axisValue: 200 },
 	{ id: 300, name: '30', label: 'Light', axisValue: 300 },

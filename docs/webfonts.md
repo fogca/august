@@ -4,6 +4,8 @@
 
 **2026-12-08:** the foundry is now Paradise Type. The shipped fonts were re-stamped (nameID 8 and 13 only). **Stamp any new export with the current `scripts/stamp_fonts.py`** — an older copy writes the old name back.
 
+**2026-12-08:** GODET Sans / Display are now **PARADISE Sans / Display** (slugs `paradise-…`, files `ParadiseSans-VF##`, `ParadiseDisplay-VF##`). The Glyphs sources keep their names; `stamp_fonts.py` renames the family inside a new export (`FAMILY_RENAMES`), so stamp it and ship it under the Paradise file name.
+
 This note lived in `static/fonts/` until 2026-11-30; it is kept out of the
 served folder now.
 

@@ -2,7 +2,7 @@
 """Draws each typeface page's big name as outlines, for the opening path animation.
 
     python3 scripts/build_title_paths.py
-    python3 scripts/build_title_paths.py tf-godet-sans   # only these; the rest kept as they are
+    python3 scripts/build_title_paths.py paradise-sans   # only these; the rest kept as they are
 
 2026-11-20, at the user's request, after nguyengobber.com/typefaces/sticks
 ("参考サイトのように、path animationから始めて欲しい"): the typeface page opens
@@ -47,7 +47,7 @@ OUT = ROOT / "src/lib/data/titlePaths.ts"
 TITLES = [
     ("tf-humorist", "static/fonts/Ango-VF47.woff2", 450, "HUMORIST"),
     ("tf-maxa", "static/fonts/Maxica-VF46.woff2", 500, "Maxa"),
-    ("tf-godet-sans", "static/fonts/GodetSans-VF48.woff2", None, [("GODET", 700), (" Sans", 300)]),
+    ("paradise-sans", "static/fonts/ParadiseSans-VF48.woff2", None, [("PARADISE", 700), (" Sans", 300)]),
 ]
 
 DECIMALS = 1
@@ -67,7 +67,7 @@ def load(path: str, wght: int | None) -> TTFont:
 def shape(font: TTFont, text: str) -> list[tuple[str, str, float]]:
     """(the characters, the glyph that sets them, x of its origin), kerning and
     the standard ligatures applied — one entry may stand for two characters
-    (GODET Sans joins "ET")."""
+    (PARADISE Sans joins "ET")."""
     buf = io.BytesIO()
     font.flavor = None  # HarfBuzz reads a bare sfnt, not the woff2
     font.save(buf)

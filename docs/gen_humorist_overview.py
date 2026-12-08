@@ -4,20 +4,20 @@ the Hyperglot language list. Run from anywhere:
 
     python3 docs/gen_humorist_overview.py <path to Ango-VF*.woff2> <out .ts>
 
-It writes TF GODET Sans's too, given the export prefix:
+It writes PARADISE Sans's too, given the export prefix:
 
-    python3 docs/gen_humorist_overview.py static/fonts/GodetSans-VF*.woff2 \\
-        src/lib/data/godetOverview.ts GODET
+    python3 docs/gen_humorist_overview.py static/fonts/ParadiseSans-VF*.woff2 \\
+        src/lib/data/paradiseOverview.ts PARADISE
 
 and TF Maxa's (2026-12-02):
 
     python3 docs/gen_humorist_overview.py static/fonts/Maxica-VF*.woff2 \\
         src/lib/data/maxaOverview.ts MAXA
 
-and TF GODET Display's (2026-12-06):
+and PARADISE Display's (2026-12-06):
 
-    python3 docs/gen_humorist_overview.py static/fonts/GodetDisplay-VF*.woff2 \\
-        src/lib/data/godetDisplayOverview.ts GODET_DISPLAY
+    python3 docs/gen_humorist_overview.py static/fonts/ParadiseDisplay-VF*.woff2 \\
+        src/lib/data/paradiseDisplayOverview.ts PARADISE_DISPLAY
 """
 import sys
 import unicodedata
@@ -132,7 +132,7 @@ NAMES = {'kern': 'Kerning', 'mark': 'Mark Positioning', 'mkmk': 'Mark to Mark Po
          'case': 'Case-Sensitive Forms', 'tnum': 'Tabular Figures', 'liga': 'Standard Ligatures',
          'dlig': 'Discretionary Ligatures', 'calt': 'Contextual Alternates',
          'ss02': 'Stylistic Set 02', 'ss03': 'Stylistic Set 03', 'ss04': 'Stylistic Set 04',
-         'ss05': 'Stylistic Set 05',   # GODET Display's G (2026-12-07)
+         'ss05': 'Stylistic Set 05',   # PARADISE Display's G (2026-12-07)
          'locl': 'Localized Forms', 'onum': 'Oldstyle Figures'}
 features = [NAMES.get(t, t) for t in gpos + gsub]
 
@@ -156,9 +156,9 @@ if not humorist:
 lines = []
 SOURCES = {
     'HUMORIST': 'Ango VF (the face sold as TF Humorist)',
-    'GODET': 'GODET Sans VF (TF GODET Sans)',
+    'PARADISE': 'PARADISE Sans VF (PARADISE Sans)',
     'MAXA': 'Maxica VF (the face sold as TF Maxa)',
-    'GODET_DISPLAY': 'GODET Display VF (TF GODET Display)',
+    'PARADISE_DISPLAY': 'PARADISE Display VF (PARADISE Display)',
 }
 source = SOURCES[prefix]
 lines.append(f"// Generated from the shipped {source} by")

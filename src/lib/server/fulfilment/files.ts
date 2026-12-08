@@ -27,9 +27,9 @@ interface Face {
 }
 
 const FACES: Record<string, Face> = {
-	'tf-godet-sans-complete': {
-		slug: 'tf-godet-sans',
-		stem: 'GODETSans',
+	'paradise-sans-complete': {
+		slug: 'paradise-sans',
+		stem: 'PARADISESans',
 		styles: {
 			'10': 'Thin',
 			'20': 'ExtraLight',

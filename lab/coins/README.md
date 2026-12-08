@@ -1,6 +1,6 @@
 # Coin lab — TF GODET Sans in metal
 
-A fictional currency, the GODET coinage, struck in TF GODET Sans and rendered
+A fictional currency, the PARADISE coinage, struck in PARADISE Sans and rendered
 in 3D in the browser: the case study's stills, films and its "strike your own"
 coin. It lives outside the site's build; the engine is `src/lib/coins/`.
 

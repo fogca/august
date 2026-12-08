@@ -2,7 +2,7 @@
 """Builds the files a buyer downloads (2026-12-02): one static font per style, in
 TTF and WOFF2, and the variable font — from the shipped variable font.
 
-    python3 scripts/build_deliverables.py tf-godet-sans
+    python3 scripts/build_deliverables.py paradise-sans
 
 Output goes to fulfilment/<slug>/ (git-ignored: this repo is public and these
 are the paid files); upload that folder to the delivery bucket's `fonts/<slug>/`
@@ -22,10 +22,10 @@ ROOT = Path(__file__).resolve().parent.parent
 
 # slug → (variable font source, file stem, family, {style id: style name})
 FACES = {
-    'tf-godet-sans': (
-        'static/fonts/GodetSans-VF48.ttf',
-        'GODETSans',
-        'GODET Sans',
+    'paradise-sans': (
+        'static/fonts/ParadiseSans-VF48.ttf',
+        'PARADISESans',
+        'PARADISE Sans',
         {'10': 'Thin', '20': 'ExtraLight', '30': 'Light', '40': 'Regular', '50': 'Medium', '70': 'Bold', '90': 'Black'},
     ),
 }
@@ -55,4 +55,4 @@ def main(slug: str) -> None:
 
 
 if __name__ == '__main__':
-    main(sys.argv[1] if len(sys.argv) > 1 else 'tf-godet-sans')
+    main(sys.argv[1] if len(sys.argv) > 1 else 'paradise-sans')

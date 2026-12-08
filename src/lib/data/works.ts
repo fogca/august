@@ -89,7 +89,7 @@ export interface Work {
 	colophon: { title: Copy; text: Copy };
 }
 
-const C = '/works/godet-coinage';
+const C = '/works/paradise-coinage';
 const still = (
 	src: string,
 	width: number,
@@ -114,25 +114,25 @@ const film = (
 	paper
 });
 
-const GODET_COINAGE: Work = {
-	slug: 'godet-coinage',
-	title: 'The GODET Coinage',
-	typeface: 'tf-godet-sans',
-	fontFamily: 'GODET Sans',
+const PARADISE_COINAGE: Work = {
+	slug: 'paradise-coinage',
+	title: 'The PARADISE Coinage',
+	typeface: 'paradise-sans',
+	fontFamily: 'PARADISE Sans',
 	year: 2026,
 	specs: [
-		['Typeface', 'TF GODET Sans'],
+		['Typeface', 'PARADISE Sans'],
 		['Year', '2026'],
 		['Type', 'Case study'],
 		['Medium', '3D renders and films']
 	],
 	summary: {
 		en:
-			'A fictional currency struck in TF GODET Sans. Seven denominations for the typeface’s seven weights, from &1 in Thin to &100 in Black. Its sign is the ampersand.\n\n' +
-			'GODET Sans takes its sources from inscriptions that survive to this day, letters cut to last in stone and in metal. A coin is the smallest of those inscriptions. Its legend runs round a rim, its figure fits in a few square millimetres, and both have to survive decades of handling. We struck a currency to see the typeface back in metal.',
+			'A fictional currency struck in PARADISE Sans. Seven denominations for the typeface’s seven weights, from &1 in Thin to &100 in Black. Its sign is the ampersand.\n\n' +
+			'PARADISE Sans takes its sources from inscriptions that survive to this day, letters cut to last in stone and in metal. A coin is the smallest of those inscriptions. Its legend runs round a rim, its figure fits in a few square millimetres, and both have to survive decades of handling. We struck a currency to see the typeface back in metal.',
 		fr:
-			'Une monnaie imaginaire frappée en TF GODET Sans. Sept valeurs pour les sept graisses du caractère, de &1 en Thin à &100 en Black. Son symbole est l’esperluette.\n\n' +
-			'GODET Sans puise ses sources dans des inscriptions parvenues jusqu’à nous, des lettres taillées pour durer dans la pierre et le métal. Une pièce de monnaie est la plus petite de ces inscriptions. Sa légende court le long du listel, son chiffre tient en quelques millimètres carrés, et l’une comme l’autre doivent résister à des décennies de manipulation. Nous avons frappé une monnaie pour voir le caractère revenir au métal.'
+			'Une monnaie imaginaire frappée en PARADISE Sans. Sept valeurs pour les sept graisses du caractère, de &1 en Thin à &100 en Black. Son symbole est l’esperluette.\n\n' +
+			'PARADISE Sans puise ses sources dans des inscriptions parvenues jusqu’à nous, des lettres taillées pour durer dans la pierre et le métal. Une pièce de monnaie est la plus petite de ces inscriptions. Sa légende court le long du listel, son chiffre tient en quelques millimètres carrés, et l’une comme l’autre doivent résister à des décennies de manipulation. Nous avons frappé une monnaie pour voir le caractère revenir au métal.'
 	},
 	cover: still(
 		'cover.jpg',
@@ -154,8 +154,8 @@ const GODET_COINAGE: Work = {
 			id: 'coinage',
 			title: { en: 'Seven denominations, seven weights', fr: 'Sept valeurs, sept graisses' },
 			text: {
-				en: 'Each coin is struck in one weight, front and back. The heavier the coin, the heavier the type. The obverse gives the value in Roman numerals, with the issuer’s name in Latin, TEMPVS·ET·FORMA, and the year. The reverse gives it in figures after the currency’s sign, the ampersand, with the name GODET and the motto LITTERA·SCRIPTA·MANET, the written letter remains.',
-				fr: 'Chaque pièce est frappée dans une seule graisse, à l’avers comme au revers. Plus la pièce est lourde, plus le caractère est gras. L’avers donne la valeur en chiffres romains, avec le nom de l’émetteur en latin, TEMPVS·ET·FORMA, et l’année. Le revers la donne en chiffres après le symbole de la monnaie, l’esperluette, avec le nom GODET et la devise LITTERA·SCRIPTA·MANET, l’écrit demeure.'
+				en: 'Each coin is struck in one weight, front and back. The heavier the coin, the heavier the type. The obverse gives the value in Roman numerals, with the issuer’s name in Latin, TYPI·PARADISI, and the year. The reverse gives it in figures after the currency’s sign, the ampersand, with the name PARADISE and the motto LITTERA·SCRIPTA·MANET, the written letter remains.',
+				fr: 'Chaque pièce est frappée dans une seule graisse, à l’avers comme au revers. Plus la pièce est lourde, plus le caractère est gras. L’avers donne la valeur en chiffres romains, avec le nom de l’émetteur en latin, TYPI·PARADISI, et l’année. Le revers la donne en chiffres après le symbole de la monnaie, l’esperluette, avec le nom PARADISE et la devise LITTERA·SCRIPTA·MANET, l’écrit demeure.'
 			},
 			rows: [
 				[
@@ -305,8 +305,8 @@ const GODET_COINAGE: Work = {
 			id: 'legend',
 			title: { en: 'The legend, up close', fr: 'La légende, de près' },
 			text: {
-				en: 'On a crowded rim the medallists joined letters to save room. GODET Sans keeps the habit in its ligatures, among them ET, NE, NT, TH and LA. Every legend here is set by the browser’s own text engine, with kerning, ligatures and the raised interpunct, and then struck.',
-				fr: 'Sur un listel encombré, les médailleurs liaient les lettres pour gagner de la place. GODET Sans en garde l’habitude dans ses ligatures, parmi lesquelles ET, NE, NT, TH et LA. Chaque légende est composée ici par le moteur de texte du navigateur lui-même, avec crénage, ligatures et point médian, puis frappée.'
+				en: 'On a crowded rim the medallists joined letters to save room. PARADISE Sans keeps the habit in its ligatures, among them ET, NE, NT, TH and LA. Every legend here is set by the browser’s own text engine, with kerning, ligatures and the raised interpunct, and then struck.',
+				fr: 'Sur un listel encombré, les médailleurs liaient les lettres pour gagner de la place. PARADISE Sans en garde l’habitude dans ses ligatures, parmi lesquelles ET, NE, NT, TH et LA. Chaque légende est composée ici par le moteur de texte du navigateur lui-même, avec crénage, ligatures et point médian, puis frappée.'
 			},
 			rows: [
 				[
@@ -319,8 +319,8 @@ const GODET_COINAGE: Work = {
 							'Light passing across the legend of the &100 coin'
 						),
 						caption: {
-							en: '&100, Black, struck in gold. The ET of TEMPVS·ET·FORMA is one ligature.',
-							fr: '&100, Black, frappée en or. Le ET de TEMPVS·ET·FORMA est une seule ligature.'
+							en: '&100, Black, struck in gold. The ET of TYPI·PARADISI is one ligature.',
+							fr: '&100, Black, frappée en or. Le ET de TYPI·PARADISI est une seule ligature.'
 						}
 					}
 				]
@@ -380,8 +380,8 @@ const GODET_COINAGE: Work = {
 							'The medal on a wooden board, the light moving across it'
 						),
 						caption: {
-							en: 'Obverse. GODET·SANS·TIME·&·FORM, set in Medium.',
-							fr: 'Avers. GODET·SANS·TIME·&·FORM, composé en Medium.'
+							en: 'Obverse. PARADISE·SANS·PARADISE·TYPE, set in Medium.',
+							fr: 'Avers. PARADISE·SANS·PARADISE·TYPE, composé en Medium.'
 						}
 					},
 					{
@@ -489,9 +489,14 @@ const GODET_COINAGE: Work = {
 };
 
 /** Every work, newest first. */
-export const WORKS: Work[] = [GODET_COINAGE];
+export const WORKS: Work[] = [PARADISE_COINAGE];
 
 export const getWork = (slug: string): Work | undefined => WORKS.find((w) => w.slug === slug);
+
+/** Slugs a work answered to before a rename (a 301 — see works/[slug]/+page.ts). */
+export const LEGACY_WORK_SLUGS: Record<string, string> = {
+	'godet-coinage': 'paradise-coinage'
+};
 
 /** The works that show a typeface, for a link from its page. */
 export const worksFor = (typeface: string): Work[] => WORKS.filter((w) => w.typeface === typeface);

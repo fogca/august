@@ -303,7 +303,7 @@
 		   PLEASANT's 6.8:1, so both widths grew by that ratio (89 → 110px,
 		   146 → 180px). In Medium (12-01) it is 8.29:1: 109 and 178px; with VF31's
 		   narrower ampersand (12-01) 8.2:1: 108 and 176px; in VF33 (its new
-		   ampersand and M, 12-01) 8.25:1: 109 and 177px; in GODET Display
+		   ampersand and M, 12-01) 8.25:1: 109 and 177px; in PARADISE Display
 		   Regular (12-05) 8.33:1: 110 and 179px. PARADISE TYPE (trial, 12-08) is
 		   9.30:1 against 8.45:1: 121, 197 and (SP) 167px. */
 		--lockup-w: 121px;

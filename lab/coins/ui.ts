@@ -164,7 +164,7 @@ export async function ui(ctx: SceneContext): Promise<SceneRun> {
 		face.groups.flatMap((g) => g.elements.map((e) => elementMarkup(ctx.font, e))).join('');
 
 	// The legend that orbits the &5.
-	const orbitText = 'TEMPVS·ET·FORMA·TEMPVS·ET·FORMA·';
+	const orbitText = 'TYPI·PARADISI·TYPI·PARADISI·';
 	const orbitR = 21.5;
 	const orbitLen = measure(ctx.font, orbitText, {
 		size: 1,
@@ -231,7 +231,7 @@ export async function ui(ctx: SceneContext): Promise<SceneRun> {
 				`fill="none" stroke="${DOT}" stroke-width="${n(w)}" stroke-linecap="round" stroke-dasharray="0 ${n(dotGap)}"`;
 			const Y = (y: number) => -y;
 			const out: string[] = [
-				`<style>text{font-family:'GODET Sans';font-feature-settings:'kern' 1,'liga' 1}</style>`
+				`<style>text{font-family:'PARADISE Sans';font-feature-settings:'kern' 1,'liga' 1}</style>`
 			];
 
 			const brackets = (cx: number, cy: number) => {
@@ -462,7 +462,7 @@ export async function ui(ctx: SceneContext): Promise<SceneRun> {
 						rows.push(
 							`<rect x="${n(x - pillW / 2)}" y="${n(Y(py) - pillH / 2)}" width="${pillW}" height="${pillH}" rx="${pillH / 2}" ${solid()} opacity="${n(fade)}"/>` +
 								`<text x="${n(x - pillW / 2 + 14.2)}" y="${n(Y(py) + (4.8 * CAP) / 2)}" font-size="4.8" fill="${INK}" opacity="${n(fade)}" style="font-variation-settings:'wght' 500" font-weight="500">${valueWithSign(ledgerValues[i])}</text>` +
-								`<text x="${n(x + pillW / 2 - 5.5)}" y="${n(Y(py) + (3.2 * CAP) / 2)}" font-size="3.2" text-anchor="end" fill="${MUTE}" opacity="${n(fade)}" style="font-variation-settings:'wght' 500" font-weight="500">GODET</text>`
+								`<text x="${n(x + pillW / 2 - 5.5)}" y="${n(Y(py) + (3.2 * CAP) / 2)}" font-size="3.2" text-anchor="end" fill="${MUTE}" opacity="${n(fade)}" style="font-variation-settings:'wght' 500" font-weight="500">PARADISE</text>`
 						);
 					});
 					out.push(

@@ -224,7 +224,7 @@ function obverse(d: Denomination): FaceSpec {
 			groups: [
 				group(
 					[
-						legend('TEMPVS·ET·FORMA', l, d, 'top', 150),
+						legend('TYPI·PARADISI', l, d, 'top', 150),
 						text(d.roman, size, -h - 0.9, w),
 						text('MMXXVI', l.legendSize * 0.95, h + 1.15 + l.legendSize * 0.95 * CAP, w, 0.12)
 					],
@@ -242,7 +242,7 @@ function obverse(d: Denomination): FaceSpec {
 		groups: [
 			group(
 				[
-					legend('TEMPVS·ET·FORMA', l, d, 'top', d.core ? 170 : 150),
+					legend('TYPI·PARADISI', l, d, 'top', d.core ? 170 : 150),
 					legend('MMXXVI', l, d, 'bottom', d.core ? 70 : 60),
 					text(d.roman, size, (size * CAP) / 2, w)
 				],
@@ -277,7 +277,7 @@ function reverse(d: Denomination): FaceSpec {
 							...text(value, size, -h - 0.9, w),
 							maxWidth: l.legendTop * 1.3
 						},
-						text('GODET', l.legendSize * 1.05, h + 1.15 + l.legendSize * 1.05 * CAP, w, 0.1)
+						text('PARADISE', l.legendSize * 1.05, h + 1.15 + l.legendSize * 1.05 * CAP, w, 0.1)
 					],
 					l
 				)
@@ -301,7 +301,7 @@ function reverse(d: Denomination): FaceSpec {
 				[
 					legend('LITTERA·SCRIPTA·MANET', l, d, 'top', d.core ? 200 : 190),
 					{ ...text(value, size, figureBase, w), maxWidth },
-					text('GODET', nameSize, figureBase + gap + nameSize * CAP, w, 0.12)
+					text('PARADISE', nameSize, figureBase + gap + nameSize * CAP, w, 0.12)
 				],
 				l
 			)
@@ -311,7 +311,7 @@ function reverse(d: Denomination): FaceSpec {
 
 export function coinSpec(d: Denomination, finish: CoinSpec['finish'] = 'proof'): CoinSpec {
 	return {
-		id: `godet-${d.value}`,
+		id: `paradise-${d.value}`,
 		diameter: d.diameter,
 		thickness: d.thickness,
 		shape: d.shape,
@@ -340,7 +340,7 @@ export function medalSpec(): CoinSpec {
 	const lead = 7.7;
 	const rim = { width: rimW, height: 0.55, round: 0.9, bevel: 0.4 };
 	return {
-		id: 'godet-medal',
+		id: 'paradise-medal',
 		diameter: D,
 		thickness: 4.2,
 		shape: { kind: 'circle' },
@@ -354,7 +354,7 @@ export function medalSpec(): CoinSpec {
 					elements: [
 						{
 							type: 'legend',
-							text: 'GODET·SANS·TIME·&·FORM·',
+							text: 'PARADISE·SANS·PARADISE·TYPE·',
 							radius: legendR,
 							side: 'top',
 							arc: 357,
@@ -427,7 +427,7 @@ export function weightCoinSpec(weight: number): CoinSpec {
 	// requests — "数字が少し大きすぎる", then "数字もっと小さく").
 	const big = 6.9;
 	return {
-		id: 'godet-weight',
+		id: 'paradise-weight',
 		diameter: D,
 		thickness: 2.4,
 		shape: { kind: 'circle' },
@@ -441,7 +441,7 @@ export function weightCoinSpec(weight: number): CoinSpec {
 					elements: [
 						{
 							type: 'legend',
-							text: 'TF·GODET·SANS·TIME·&·FORM',
+							text: 'PARADISE·SANS·PARADISE·TYPE',
 							radius: legendR,
 							side: 'top',
 							arc: 168,

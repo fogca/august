@@ -552,7 +552,7 @@
 	   still sits well inside a short, wide screen. The widest is "HUMORIST" in
 	   capitals and Regular since 2026-11-09 (5.28em; it was "Humorist" in
 	   Light, 4.05em, at 20vw / 21vw), so the size came down to keep the same
-	   share of the width: 81% (85% on a phone). A name wider than that (GODET
+	   share of the width: 81% (85% on a phone). A name wider than that (PARADISE
 	   Display, 2026-12-05) scales itself down by --panel-name-scale to the same
 	   share. */
 	.HomeHero__name {

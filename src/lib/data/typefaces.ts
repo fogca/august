@@ -2,7 +2,7 @@
 // Used by /fonts listing and /fonts/[slug] detail pages.
 
 import type { WeightDef, TesterLine } from '$lib/components/TypeTester/presets.js';
-import { WEIGHTS, ANGO_WEIGHTS, GODET_WEIGHTS, MAXA_WEIGHTS } from '$lib/components/TypeTester/presets.js';
+import { WEIGHTS, ANGO_WEIGHTS, PARADISE_WEIGHTS, MAXA_WEIGHTS } from '$lib/components/TypeTester/presets.js';
 import type { GlyphGroup, MetricLine } from './humoristOverview.js';
 import {
 	HUMORIST_GLYPH_GROUPS,
@@ -10,14 +10,14 @@ import {
 	HUMORIST_FEATURES,
 	HUMORIST_LANGUAGES
 } from './humoristOverview.js';
-import { GODET_GLYPH_GROUPS, GODET_METRICS, GODET_FEATURES, GODET_LANGUAGES } from './godetOverview.js';
+import { PARADISE_GLYPH_GROUPS, PARADISE_METRICS, PARADISE_FEATURES, PARADISE_LANGUAGES } from './paradiseOverview.js';
 import { MAXA_GLYPH_GROUPS, MAXA_METRICS, MAXA_FEATURES, MAXA_LANGUAGES } from './maxaOverview.js';
 import {
-	GODET_DISPLAY_GLYPH_GROUPS,
-	GODET_DISPLAY_METRICS,
-	GODET_DISPLAY_FEATURES,
-	GODET_DISPLAY_LANGUAGES
-} from './godetDisplayOverview.js';
+	PARADISE_DISPLAY_GLYPH_GROUPS,
+	PARADISE_DISPLAY_METRICS,
+	PARADISE_DISPLAY_FEATURES,
+	PARADISE_DISPLAY_LANGUAGES
+} from './paradiseDisplayOverview.js';
 
 export type { WeightDef as TypefaceWeight };
 
@@ -444,39 +444,38 @@ const HUMORIST_TESTER_LINES: TesterLine[] = [
 
 /** GODET's weight rows: each sets the family's name and its own weight's name
  *  (2026-12-01, at the user's request), at these sizes. */
-const GODET_TESTER_ROW_TEXTS = GODET_WEIGHTS.map((w) => `TF GODET Sans ${w.label}`);
-const GODET_TESTER_ROW_SIZE_DESKTOP = 100;
-const GODET_TESTER_ROW_SIZE_MOBILE = 32;
+const PARADISE_TESTER_ROW_TEXTS = PARADISE_WEIGHTS.map((w) => `PARADISE Sans ${w.label}`);
+const PARADISE_TESTER_ROW_SIZE_DESKTOP = 100;
+const PARADISE_TESTER_ROW_SIZE_MOBILE = 32;
 /** GODET Display's weight rows on a phone: "TF GODET Display Medium" is
  *  367px at 32px, wider than a 375px screen's 365px row, so its rows run at
  *  30px (344px; fits a 360px screen too). */
-const GODET_DISPLAY_TESTER_ROW_SIZE_MOBILE = 30;
+const PARADISE_DISPLAY_TESTER_ROW_SIZE_MOBILE = 30;
 
 /** wght of the concept text on GODET's page (its Regular is 400). */
-const GODET_DESCRIPTION_WEIGHT = 350;
+const PARADISE_DESCRIPTION_WEIGHT = 350;
 
-/** The running text under GODET Sans's opening lines: a short piece on an
- *  invented atelier and its godets, with a few signs in their natural places
- *  (©, ™, @ and four currencies) and some accented words. Rewritten 2026-12-01,
- *  at the user's request ("もっとまともな記号の少ない文章にして"); the text
- *  before it was a notice crowded with signs. Every character is in the shipped
- *  font. The ™ is a small mark at the top right. */
-export const GODET_TESTER_TEXT =
-	'A godet is a small thing: a wedge of cloth set into a hem. When you stand still, you hardly ' +
-	'notice it. Take a step, and the skirt opens, turns and settles again. At our atelier on ' +
-	'Allée des Chênes we cut each one by hand, and no two fall in quite the same way.\n' +
-	'This autumn the idea returns in the Godet Coat™, made of double-faced wool in ivory, navy ' +
-	'and charcoal. Its godets give it room to move, while the shoulders stay clean and quiet. ' +
-	'Every coat is cut to order, from €640 in Paris, £560 in London, ¥98,000 in Tokyo and $690 ' +
-	'in New York.\n' +
-	'To arrange a fitting, write to hello@atelier.example. Words and photographs © 2026 GODET Club.';
+/** The running text under PARADISE Sans's opening lines: a short piece on an
+ *  invented stone-carving workshop, with a few signs in their natural places
+ *  (©, ™, @ and four currencies) and some accented words. Rewritten 2026-12-08
+ *  with the rename from GODET (the earlier one was about a dressmaker's godet).
+ *  Every character is in the shipped font. */
+export const PARADISE_TESTER_TEXT =
+	'A letter cut in stone is made once. The carver sets it out on the face, takes up the chisel ' +
+	'and follows the line, and what the tool and the material allow stays there for good. At our ' +
+	'workshop on Allée des Chênes we still draw every inscription by hand, and no two come out ' +
+	'quite the same.\n' +
+	'This autumn we are showing the Garden Tablets™, small plaques in limestone, slate and bronze, ' +
+	'named after the walled garden that first gave paradise its name. Each one is cut to order, ' +
+	'from €640 in Paris, £560 in London, ¥98,000 in Tokyo and $690 in New York.\n' +
+	'To commission one, write to hello@atelier.example. Words and photographs © 2026 PARADISE Club.';
 
 /** Every accented letter the face draws, capitals then lowercase, in groups by
  *  base letter (2026-11-29, "発音記号なども含めたテスターに"). The accented i's
  *  are spaced apart: set side by side, their marks run into each other. The longer capital
  *  line is 8.72em in Regular (9.17em in Black), so the four lines hold at 80px
  *  on a desktop and 36px on a 390px phone (108 and 40 until 12-01). Extend it when the font gains more. */
-const GODET_ACCENTS =
+const PARADISE_ACCENTS =
 	'ÀÁÂÃÄÅ ÇÈÉÊË Ì Í Î Ï\nÑ ÒÓÔÕÖ ÙÚÛÜ ÝŸ\nàáâãäå çèéêë ì í î ï ı\nñ òóôõö ùúûü ýÿ';
 
 /** GODET Sans's opening tester lines: two rows of centred capitals. The first,
@@ -491,7 +490,7 @@ const GODET_ACCENTS =
  *  56px a phone wraps it at the spaces into five, and EFFORTLESSLY, the widest
  *  word, still fits. The running text and the accents follow, then the seven
  *  weight rows. */
-const GODET_TESTER_LINES: TesterLine[] = [
+const PARADISE_TESTER_LINES: TesterLine[] = [
 	{
 		text: 'CHIC, GRACEFUL\nAND EFFORTLESSLY\nREFINED',
 		wght: 700,
@@ -509,33 +508,33 @@ const GODET_TESTER_LINES: TesterLine[] = [
 	},
 	// The running text 24px, 18px on a phone, and the accents 80px, 36px on a
 	// phone (2026-12-01, at the user's request).
-	{ text: GODET_TESTER_TEXT, wght: 400, sizeDesktop: 24, sizeMobile: 18, lineHeight: 1.2 },
+	{ text: PARADISE_TESTER_TEXT, wght: 400, sizeDesktop: 24, sizeMobile: 18, lineHeight: 1.2 },
 	// 1.25: the accents on one line must clear the line above.
-	{ text: GODET_ACCENTS, wght: 400, sizeDesktop: 80, sizeMobile: 36, lineHeight: 1.25 }
+	{ text: PARADISE_ACCENTS, wght: 400, sizeDesktop: 80, sizeMobile: 36, lineHeight: 1.25 }
 ];
 
 /** wght of GODET Display's Regular. Since VF04 (2026-12-05, at the user's
  *  request — "Sans同様7ウェイト展開にして、テスターなどもそれに合わせて") it has
- *  GODET Sans's seven stops (GODET_WEIGHTS, Hair to Black) at Sans's stems, so its
+ *  GODET Sans's seven stops (PARADISE_WEIGHTS, Hair to Black) at Sans's stems, so its
  *  Regular is Sans's, stem 90 at wght 400. Until VF03 it had Hair 100, Ultra 900
  *  and the Glyphs "Regular" 62 at wght 319 on a linear axis. */
-const GODET_DISPLAY_REGULAR_WGHT = 400;
+const PARADISE_DISPLAY_REGULAR_WGHT = 400;
 
 /** GODET Display's tester: the alphabet and figures in its Regular, then a
  *  running text (2026-12-08; the accented letters that had a line of their own
  *  are in the Glyph Overview). The widest alphabet line, N–Z, is 9.23em in Black,
  *  so 96px holds it at any weight on a desktop and 40px on a phone. */
-const GODET_DISPLAY_TESTER_LINES: TesterLine[] = [
+const PARADISE_DISPLAY_TESTER_LINES: TesterLine[] = [
 	{
 		text: 'ABCDEFGHIJKLM\nNOPQRSTUVWXYZ\nabcdefghijklm\nnopqrstuvwxyz\n0123456789',
-		wght: GODET_DISPLAY_REGULAR_WGHT,
+		wght: PARADISE_DISPLAY_REGULAR_WGHT,
 		sizeDesktop: 96,
 		sizeMobile: 40,
 		lineHeight: 1.15
 	},
 	{
-		text: GODET_TESTER_TEXT,
-		wght: GODET_DISPLAY_REGULAR_WGHT,
+		text: PARADISE_TESTER_TEXT,
+		wght: PARADISE_DISPLAY_REGULAR_WGHT,
 		sizeDesktop: 22,
 		sizeMobile: 17,
 		lineHeight: 1.4,
@@ -790,15 +789,16 @@ export const TYPEFACES: Typeface[] = [
 		// 全面的に名前をアップデート"): name, slug, CSS family, and this time the
 		// shipped font too (GigiSans-VF03.woff2: VF03 with only its name table
 		// rewritten; the build scripts name the family Gigi Sans from now on).
-		// GODET Sans since 2026-11-30, at the user's request ("またGigi SansからGODET
+		// PARADISE Sans since 2026-12-08, at the user's request ("GODETからPARADISEに
+		// 名称変更"). Before that GODET Sans since 2026-11-30, at the user's request ("またGigi SansからGODET
 		// Sansに変更"): name, slug, CSS family, file and the font's own names.
-		slug: 'tf-godet-sans',
-		name: 'TF GODET Sans',
+		slug: 'paradise-sans',
+		name: 'PARADISE Sans',
 		category: 'Sans-serif',
 		order: 2,
 		status: 'in-development',
 		placeholder: true,
-		fontFamily: 'GODET Sans',
+		fontFamily: 'PARADISE Sans',
 		tagline: 'In development.',
 		// Stone and bronze, after the inscriptions it comes from.
 		palette: {
@@ -814,48 +814,48 @@ export const TYPEFACES: Typeface[] = [
 		// Papers 6) and Unger (Typography Papers 9); check them before changing
 		// a claim. Blank lines make the paragraphs (pre-line on the page).
 		description:
-			'TF GODET Sans joins the authority of inscriptional lettering with the clarity of the contemporary sans serif. ' +
+			'PARADISE Sans joins the authority of inscriptional lettering with the clarity of the contemporary sans serif. ' +
 			'Long before there was type, letters were cut to last, in stone and in metal, their contours shaped by the tool and the material. ' +
-			'GODET Sans takes its sources from inscriptions that survive to this day.\n\n' +
+			'PARADISE Sans takes its sources from inscriptions that survive to this day.\n\n' +
 			'Above all, it looks to the inscriptions of a moment when the Middle Ages were ending and interest in the classical world was reviving. ' +
 			'In places where old churches and ruins stood close at hand, carvers moved away from Gothic letters in search of “ancient” ones, yet what they cut was no copy of the Roman capital. ' +
 			'Coloured by memories of the Romanesque inscriptions around them, it was a new capital, part ancient, part medieval. ' +
 			'In time, classical serifs returned to inscriptional capitals, and this spare letter became a brief chapter in the history of lettering.\n\n' +
-			'GODET Sans takes up that chapter’s restraint. ' +
+			'PARADISE Sans takes up that chapter’s restraint. ' +
 			'It pares the forms back further still and rebuilds them, not as a revival, but as a sans serif for the present. ' +
-			'These capitals came with no lowercase, so GODET’s lowercase is drawn anew to stand beside them. ' +
+			'These capitals came with no lowercase, so PARADISE’s lowercase is drawn anew to stand beside them. ' +
 			'At large sizes, words take on the presence of an inscription; in text, that lineage settles quietly into the rhythm of the line. ' +
-			'Drawn in seven weights, from Hair to Black, TF GODET Sans will be offered in OTF, TTF and WOFF2 formats.',
+			'Drawn in seven weights, from Hair to Black, PARADISE Sans will be offered in OTF, TTF and WOFF2 formats.',
 		descriptionFr:
-			'TF GODET Sans associe l’autorité de la lettre gravée à la clarté du sans-serif contemporain. ' +
+			'PARADISE Sans associe l’autorité de la lettre gravée à la clarté du sans-serif contemporain. ' +
 			'Bien avant la typographie, on taillait les lettres pour qu’elles durent, dans la pierre et le métal, et l’outil comme la matière en façonnaient les contours. ' +
-			'GODET Sans prend pour sources des inscriptions parvenues jusqu’à nous.\n\n' +
+			'PARADISE Sans prend pour sources des inscriptions parvenues jusqu’à nous.\n\n' +
 			'Il se tourne avant tout vers les inscriptions d’une époque où le Moyen Âge s’achevait et où renaissait l’intérêt pour l’Antiquité. ' +
 			'Sur des terres où vieilles églises et ruines restaient à portée de regard, tailleurs de pierre et sculpteurs s’éloignèrent des lettres gothiques, en quête de lettres « antiques ». ' +
 			'Pourtant, ce qu’ils gravèrent n’était pas une copie de la capitale romaine. ' +
 			'Imprégnée du souvenir des inscriptions romanes alentour, c’était une capitale nouvelle, où se mêlaient l’antique et le médiéval. ' +
 			'Avec le temps, les empattements classiques revinrent sur les capitales des inscriptions, et cette lettre dépouillée devint un bref chapitre de l’histoire de la lettre.\n\n' +
-			'GODET Sans reprend la retenue de ce chapitre. ' +
+			'PARADISE Sans reprend la retenue de ce chapitre. ' +
 			'Il en épure encore les formes et les reconstruit, non comme une restitution, mais comme un sans-serif pour aujourd’hui. ' +
-			'Ces capitales n’ayant pas de minuscules pour les accompagner, celles de GODET ont été dessinées à neuf. ' +
+			'Ces capitales n’ayant pas de minuscules pour les accompagner, celles de PARADISE ont été dessinées à neuf. ' +
 			'En grand corps, les mots prennent la présence d’une inscription ; dans le texte courant, cette filiation se fond discrètement dans le rythme de la ligne. ' +
-			'Dessiné en sept graisses, du Hair au Black, TF GODET Sans sera proposé aux formats OTF, TTF et WOFF2.',
+			'Dessiné en sept graisses, du Hair au Black, PARADISE Sans sera proposé aux formats OTF, TTF et WOFF2.',
 		// Set a step lighter than Regular (2026-11-30, at the user's request).
-		descriptionWeight: GODET_DESCRIPTION_WEIGHT,
+		descriptionWeight: PARADISE_DESCRIPTION_WEIGHT,
 		classification: 'Sans-serif · In development',
 		// A variable font since 2026-11-26 (at the user's request —
 		// "テスターもweight複数対応して"): one tester row per stop, and the menu
 		// to switch them, as Maxa's. Five stops Thin 100 – Black 900, the same
 		// day ("テスターも5weightに差し替えて"); VF03 since 11-27.
-		weights: GODET_WEIGHTS,
-		weightMenu: GODET_WEIGHTS,
-		defaultTexts: GODET_TESTER_ROW_TEXTS,
-		testerRowSizeDesktop: GODET_TESTER_ROW_SIZE_DESKTOP,
-		testerRowSizeMobile: GODET_TESTER_ROW_SIZE_MOBILE,
-		testerLines: GODET_TESTER_LINES,
+		weights: PARADISE_WEIGHTS,
+		weightMenu: PARADISE_WEIGHTS,
+		defaultTexts: PARADISE_TESTER_ROW_TEXTS,
+		testerRowSizeDesktop: PARADISE_TESTER_ROW_SIZE_DESKTOP,
+		testerRowSizeMobile: PARADISE_TESTER_ROW_SIZE_MOBILE,
+		testerLines: PARADISE_TESTER_LINES,
 		// The particulars, on the page since 2026-11-29 (at the user's request —
 		// "Gigi Sansも詳細・スペック(グリフ数や対応言語数)など記載して。実際互換性の
-		// とれてるグリフのみ正直に"). Measured from the shipped GodetSans-VF48: the
+		// とれてるグリフのみ正直に"). Measured from the shipped ParadiseSans-VF48: the
 		// 371 characters it maps (space aside; 15 are combining accents; since VF22
 		// also ª º, four fixed-width spaces and ﬀ ﬁ ﬂ ﬃ ﬄ), every one
 		// checked to change with the weight axis — a glyph the masters do not
@@ -874,12 +874,12 @@ export const TYPEFACES: Typeface[] = [
 			glyphs: '371',
 			languages: '108'
 		},
-		overview: { groups: GODET_GLYPH_GROUPS, metrics: GODET_METRICS },
-		information: { features: GODET_FEATURES, languages: GODET_LANGUAGES },
+		overview: { groups: PARADISE_GLYPH_GROUPS, metrics: PARADISE_METRICS },
+		information: { features: PARADISE_FEATURES, languages: PARADISE_LANGUAGES },
 		// About a quarter of the basic set is still undrawn (? @ % $ ( ) [ ] …);
 		// the build leaves those out, so the page sets them in another face.
 		testerNotice:
-			'TF GODET Sans is in development. Characters not drawn yet are set in another face.',
+			'PARADISE Sans is in development. Characters not drawn yet are set in another face.',
 		specimen: ['ABCDEFGHIJKLMNOP', 'QRSTUVWXYZabcdefg', 'hijklmnopqrstuvwxyz'],
 		thumbnail: '/images/fonts/gq.png',
 		theme: { bg: '#EDEAE3', fg: '#1a1a1a' },
@@ -897,24 +897,24 @@ export const TYPEFACES: Typeface[] = [
 		// GODET Display (2026-12-04, at the user's request — "サイト上で、新規に書体
 		// ページ作成して"): GODET Sans's sibling, the same skeleton and proportions
 		// with flared stem ends, beaked arms and more contrast between thick and
-		// thin. Since GodetDisplay-VF04 (display rules v2.0, 2026-12-05) it has GODET
+		// thin. Since ParadiseDisplay-VF04 (display rules v2.0, 2026-12-05) it has GODET
 		// Sans's whole character set and OpenType features, and its seven weights, Hair
-		// to Black (GODET_WEIGHTS; Hair, Regular and Ultra until VF03, when it had
+		// to Black (PARADISE_WEIGHTS; Hair, Regular and Ultra until VF03, when it had
 		// A–Z, a–z, &, figures, punctuation and symbols). order 2.5 set it right after GODET Sans;
 		// 1.5 puts it first of the shown ones, ahead of GODET Sans (2026-12-05, at
 		// the user's request — "topにもDisplayを入れて、また順番は一番最初が
 		// Displayになるように"; Norma, order 1, is hidden).
 		// The description is Sam's first draft, approved as it is by the user
 		// (2026-12-04, "下書きでOK").
-		slug: 'tf-godet-display',
-		name: 'TF GODET Display',
+		slug: 'paradise-display',
+		name: 'PARADISE Display',
 		category: 'Display serif',
 		order: 1.5,
 		status: 'in-development',
 		placeholder: true,
-		fontFamily: 'GODET Display',
+		fontFamily: 'PARADISE Display',
 		tagline: 'In development.',
-		// Wine and linen, after the cloth a godet is cut from.
+		// Wine and linen.
 		palette: {
 			ink: '#1f0e12',
 			paper: '#f3eee5',
@@ -923,7 +923,7 @@ export const TYPEFACES: Typeface[] = [
 			onAccent: '#f3eee5'
 		},
 		description:
-			'TF GODET Display is the display companion to TF GODET Sans. ' +
+			'PARADISE Display is the display companion to PARADISE Sans. ' +
 			'It keeps the sans’s skeleton and proportions, and gives each stroke end a small flared serif ' +
 			'and the letters a stronger contrast between thick and thin. ' +
 			'In the Hair the flares are fine and sharp; in the Black they grow into broad, curved feet. ' +
@@ -932,21 +932,21 @@ export const TYPEFACES: Typeface[] = [
 		// The weight names follow the stops' (Ultra was renamed Black with VF04, at
 		// the user's request — "SansもDisplayもHair, Thin, Light, Regular, Medium,
 		// Bold, Blackにして"; the description says so too).
-		weights: GODET_WEIGHTS,
-		weightMenu: GODET_WEIGHTS,
-		defaultTexts: GODET_WEIGHTS.map((w) => `TF GODET Display ${w.label}`),
-		testerRowSizeDesktop: GODET_TESTER_ROW_SIZE_DESKTOP,
-		testerRowSizeMobile: GODET_DISPLAY_TESTER_ROW_SIZE_MOBILE,
-		testerLines: GODET_DISPLAY_TESTER_LINES,
+		weights: PARADISE_WEIGHTS,
+		weightMenu: PARADISE_WEIGHTS,
+		defaultTexts: PARADISE_WEIGHTS.map((w) => `PARADISE Display ${w.label}`),
+		testerRowSizeDesktop: PARADISE_TESTER_ROW_SIZE_DESKTOP,
+		testerRowSizeMobile: PARADISE_DISPLAY_TESTER_ROW_SIZE_MOBILE,
+		testerLines: PARADISE_DISPLAY_TESTER_LINES,
 		// The particulars, the Glyph Overview and the Information, as GODET
 		// Sans's (2026-12-06, at the user's request — "対応言語や、グリフ数も
-		// 最低限対応して"). Measured from the shipped GodetDisplay-VF08 (and again
+		// 最低限対応して"). Measured from the shipped ParadiseDisplay-VF08 (and again
 		// from VF09, 2026-12-07, with its ss04 R and ss05 G: the same): the 371
 		// characters it maps (space aside), the same set as GODET Sans's VF48; the
 		// build ships only glyphs that match in both masters, so every one but the
 		// fixed-width spaces changes with the weight axis. Languages: Hyperglot
 		// 0.7.3, base support, validity=verified, as GODET Sans's.
-		// With the next build: redo these, and godetDisplayOverview.ts with
+		// With the next build: redo these, and paradiseDisplayOverview.ts with
 		// docs/gen_humorist_overview.py.
 		info: {
 			design: 'Takumi Isobe',
@@ -956,10 +956,10 @@ export const TYPEFACES: Typeface[] = [
 			glyphs: '371',
 			languages: '108'
 		},
-		overview: { groups: GODET_DISPLAY_GLYPH_GROUPS, metrics: GODET_DISPLAY_METRICS },
-		information: { features: GODET_DISPLAY_FEATURES, languages: GODET_DISPLAY_LANGUAGES },
+		overview: { groups: PARADISE_DISPLAY_GLYPH_GROUPS, metrics: PARADISE_DISPLAY_METRICS },
+		information: { features: PARADISE_DISPLAY_FEATURES, languages: PARADISE_DISPLAY_LANGUAGES },
 		testerNotice:
-			'TF GODET Display is in development. Characters not drawn yet are set in another face.',
+			'PARADISE Display is in development. Characters not drawn yet are set in another face.',
 		specimen: ['ABCDEFGHIJKLM', 'NOPQRSTUVWXYZ', 'abcdefghijklm', 'nopqrstuvwxyz'],
 		theme: { bg: '#EDEAE3', fg: '#1a1a1a' },
 		hero: {
@@ -1322,30 +1322,33 @@ export function getTypeface(slug: string): Typeface | undefined {
  *  GQ Sans became Quad Sans (`pf-quad-sans` until Quaint Sans, 2026-11-26, and Gigi Sans the day after);
  *  the `apgr-` ones until the PLEASANT prefix
  *  (2026-11-06); `pf-maxica` for the hours before Maxa was confirmed. Alfred is left out: it is hidden, so it never had a public
- *  page to carry over. The /buy?font= parameter reads the same map. */
+ *  page to carry over. `tf-godet-…` until the GODET faces became PARADISE
+ *  (2026-12-08). The /buy?font= parameter reads the same map. */
 export const LEGACY_SLUGS: Record<string, string> = {
 	ango: 'tf-humorist',
 	elio: 'tf-humorist',
-	gq: 'tf-godet-sans',
-	'apgr-gq-sans': 'tf-godet-sans',
+	gq: 'paradise-sans',
+	'apgr-gq-sans': 'paradise-sans',
 	'apgr-humorist': 'tf-humorist',
-	'apgr-quad-sans': 'tf-godet-sans',
+	'apgr-quad-sans': 'paradise-sans',
 	'apgr-maxica': 'tf-maxa',
 	'ttt-maxica': 'tf-maxa',
 	'ttt-maxa': 'tf-maxa',
 	'ttt-humorist': 'tf-humorist',
-	'ttt-quad-sans': 'tf-godet-sans',
+	'ttt-quad-sans': 'paradise-sans',
 	'context-maxa': 'tf-maxa',
 	'context-humorist': 'tf-humorist',
-	'context-quad-sans': 'tf-godet-sans',
+	'context-quad-sans': 'paradise-sans',
 	'cf-maxa': 'tf-maxa',
 	'cf-humorist': 'tf-humorist',
-	'cf-quad-sans': 'tf-godet-sans',
-	'pf-quad-sans': 'tf-godet-sans',
-	'pf-quaint-sans': 'tf-godet-sans',
+	'cf-quad-sans': 'paradise-sans',
+	'pf-quad-sans': 'paradise-sans',
+	'pf-quaint-sans': 'paradise-sans',
 	'pf-humorist': 'tf-humorist',
 	'pf-maxa': 'tf-maxa',
-	'pf-gigi-sans': 'tf-godet-sans'
+	'pf-gigi-sans': 'paradise-sans',
+	'tf-godet-sans': 'paradise-sans',
+	'tf-godet-display': 'paradise-display'
 };
 
 /** The name as the big display sets it: the prefix dropped ("Humorist"), as
@@ -1388,7 +1391,7 @@ export interface HomePanel {
 	/** wght of the big name. */
 	weight: number;
 	/** A share of the common name size, for a name too wide to sit in the panel
-	 *  at it ("GODET Display" runs 6.5em to HUMORIST's 5.3em): 1 where absent. */
+	 *  at it ("PARADISE Display" runs 7.6em to HUMORIST's 5.3em): 1 where absent. */
 	nameScale?: number;
 	bg: string;
 	fg: string;
@@ -1446,20 +1449,21 @@ const HOME_PANEL_STYLES: {
 	// "topにもDisplayを入れて、また順番は一番最初がDisplayになるように"): on
 	// its own page's ground, set in its Regular (wght 319 until VF03, 400 since VF04).
 	{
-		slug: 'tf-godet-display',
-		weight: GODET_DISPLAY_REGULAR_WGHT,
-		// "GODET Display" is 6.47em wide in the Regular (VF04, wght 400; 6.53em at
-		// VF03's 319) where the widest of the others, HUMORIST, is 5.28em, so it takes
-		// 5.28 / 6.47 of the common size and sits at the same share of the width
-		// (about 81%). Measure again if the face's spacing changes.
-		nameScale: 0.82,
+		slug: 'paradise-display',
+		weight: PARADISE_DISPLAY_REGULAR_WGHT,
+		// "PARADISE Display" is 7.58em wide in the Regular where the widest of the
+		// others, HUMORIST, is 5.29em, so it takes 5.29 / 7.58 of the common size
+		// and sits at the same share of the width (about 81%); "PARADISE Sans",
+		// 6.39em, likewise below. Measure again if a face's spacing changes.
+		nameScale: 0.7,
 		bg: '#EDEAE3',
 		fg: '#1a1a1a',
 		motion: 'none'
 	},
 	{
-		slug: 'tf-godet-sans',
+		slug: 'paradise-sans',
 		weight: 400,
+		nameScale: 0.83,
 		bg: 'var(--brand-blue)',
 		fg: 'var(--brand-paper)',
 		motion: 'none'

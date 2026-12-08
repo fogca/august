@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Stamp the foundry's own webfonts: who owns them, how they may be embedded,
-and a Windows clipping box that holds every glyph. Outlines, features, spacing
+a Windows clipping box that holds every glyph, and the family's current name. Outlines, features, spacing
 and the line metrics (hhea / typo) are not touched.
 
 Run after exporting a new build, before shipping it:
 
-    python3 scripts/stamp_fonts.py static/fonts/GodetSans-VF*.woff2
+    python3 scripts/stamp_fonts.py static/fonts/ParadiseSans-VF*.woff2
 
 then bump the file's ?v= in src/app.html (or ship it under a new name).
 Running it again on a stamped file changes nothing. The otref-* fonts are third
@@ -18,6 +18,9 @@ from pathlib import Path
 from fontTools.pens.boundsPen import BoundsPen
 from fontTools.ttLib import TTFont
 
+# The Glyphs sources still write a family's former name; it is renamed here, so
+# that a new export ships under the current one (GODET until 2026-12-08).
+FAMILY_RENAMES = {'GODET': 'PARADISE'}
 HOLDER = 'Mirai Service Co., Ltd.'
 YEAR = 2026
 NAMES = {
@@ -69,6 +72,13 @@ def ink_extent(path):
 
 def set_names(font):
     table = font['name']
+    for record in table.names:
+        before = record.toUnicode()
+        after = before
+        for old, new in FAMILY_RENAMES.items():
+            after = after.replace(old, new)
+        if after != before:
+            record.string = after
     for name_id in (*NAMES, *DROPPED_NAME_IDS):
         table.removeNames(nameID=name_id)
     for name_id, text in NAMES.items():

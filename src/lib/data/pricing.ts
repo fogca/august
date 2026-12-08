@@ -94,7 +94,7 @@ export function isEnterpriseTier(tierIndex: number): boolean {
 
 // ── Package definitions ──────────────────────────────────────────────────────
 
-export type TypefaceSlug = 'norma' | 'tf-godet-sans' | 'tf-humorist' | 'tf-maxa';
+export type TypefaceSlug = 'norma' | 'paradise-sans' | 'tf-humorist' | 'tf-maxa';
 
 export interface PackageDef {
 	id: string;
@@ -246,11 +246,11 @@ export const TYPEFACE_PRICING: TypefacePricing[] = [
 		// drawn (VF43). Sold on the brand-wide ladder (see discountRateFor) — the
 		// variable font comes with the Complete Collection alone. Early access,
 		// sold with toppings, checkout closed until the sale opens.
-		slug: 'tf-godet-sans',
+		slug: 'paradise-sans',
 		packages: [
 			{
-				id: 'tf-godet-sans-complete',
-				label: 'TF GODET Sans',
+				id: 'paradise-sans-complete',
+				label: 'PARADISE Sans',
 				detail: '7 weights, Thin to Black, and the variable font',
 				styles: ['10', '20', '30', '40', '50', '70', '90'],
 				defaultStyle: '40', // Regular

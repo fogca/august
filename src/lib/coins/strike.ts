@@ -116,7 +116,7 @@ export function strikeSpec(s: StrikeState, font: FontSource): CoinSpec {
 		dish: 0.05,
 		groups: els.length ? [{ elements: els, height: 0.22, bevel }] : []
 	};
-	const backLegend = 'TF·GODET·SANS·TIME·&·FORM';
+	const backLegend = 'PARADISE·SANS·PARADISE·TYPE';
 	const backSize = 2.3;
 	const reverse: FaceSpec = {
 		rim: { width: rimW + (D / 2 - R), height: 0.27 },
@@ -205,7 +205,7 @@ export interface MountOptions {
 /** Build the viewer and its controls inside `root`. */
 export function mountStrike(root: HTMLElement, o: MountOptions): () => void {
 	const state: StrikeState = {
-		legend: 'TEMPVS ET FORMA',
+		legend: 'TYPI PARADISI',
 		centre: 'C',
 		below: 'MMXXVI',
 		weight: 900,
