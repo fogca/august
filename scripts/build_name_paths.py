@@ -35,7 +35,7 @@ OUT = ROOT / "src/lib/data/namePaths.ts"
 NAMES = {
     "paradise-display": ("static/fonts/ParadiseDisplay-VF13.woff2", "PARADISE Display", (400, 900, 100)),
     "paradise-sans": ("static/fonts/ParadiseSans-VF49.woff2", "PARADISE Sans", (400, 900, 100)),
-    "tf-maxa": ("static/fonts/Maxica-VF47.woff2", "Maxa", (450, 950, 50)),
+    "tf-maxa": ("static/fonts/Maxica-VF48.woff2", "Maxa", (450, 950, 50)),
     "tf-humorist": ("static/fonts/Ango-VF59.woff2", "HUMORIST", (450, 950, 50)),
 }
 
