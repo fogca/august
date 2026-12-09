@@ -623,7 +623,7 @@
 		{/key}
 	</div>
 
-	<!-- OpenType: a tile to a feature, tapped to compare on and off. -->
+	<!-- OpenType: a tile to a feature, its sample shown off and on. -->
 	{#if content?.tiles}
 		<div class="FontBand" id="opentype" data-tone="stone">
 			{#key tf.slug}

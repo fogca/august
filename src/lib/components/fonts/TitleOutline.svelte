@@ -13,8 +13,8 @@
      with reduced motion — or if animations never run — the name is simply
      there, filled.
 
-     The line's width is 1px on screen whatever the size: the SVG's scale is
-     measured and the width in viewBox units follows. -->
+     The line's width is 1px on screen whatever the size (0.5px on a phone): the
+     SVG's scale is measured and the width in viewBox units follows. -->
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import type { TitlePath } from '$lib/data/titlePaths';
@@ -71,6 +71,8 @@
 		   while they were still finishing (2026-11-21, at the user's request —
 		   "塗りつぶし発火はもう少し遅らせてほしい"). */
 		--fill-at: 1.7s;
+		/* The traced line, in screen pixels (--sw is one pixel in viewBox units). */
+		--line-px: 1px;
 
 		display: block;
 		width: 100%;
@@ -87,7 +89,7 @@
 	.TitleOutline__line {
 		fill: none;
 		stroke: currentColor;
-		stroke-width: calc(var(--sw) * 1px);
+		stroke-width: calc(var(--sw) * var(--line-px));
 		stroke-linejoin: round;
 		stroke-dasharray: 1;
 		stroke-dashoffset: 1;
@@ -120,6 +122,14 @@
 		}
 		to {
 			stroke-opacity: 0;
+		}
+	}
+
+	/* Half as thick on a phone (2026-12-09, at the user's request — "スマホでsvgアニ
+	   メする時はアウトラインの線細くして"). Same breakpoint as the page's turned name. */
+	@media (max-width: 767.98px) {
+		.TitleOutline {
+			--line-px: 0.5px;
 		}
 	}
 

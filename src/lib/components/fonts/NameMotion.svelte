@@ -100,10 +100,20 @@
 <style>
 	.Name {
 		--em: clamp(96px, 9.5vw, 150px);
+		/* The traced line against one screen pixel (--sw). */
+		--line-scale: 1;
 		margin: 0;
 		padding-inline: var(--padding);
 		font-size: 0;
 		line-height: 0;
+	}
+
+	/* Half as thick on a phone (2026-12-09, at the user's request — "スマホでsvgアニ
+	   メする時はアウトラインの線細くして"). */
+	@media (max-width: 767.98px) {
+		.Name {
+			--line-scale: 0.5;
+		}
 	}
 
 	/* One size of letter for every face, shrunk only where a name is too long. */
@@ -123,7 +133,7 @@
 		display: none;
 		fill: none;
 		stroke: var(--color-text);
-		stroke-width: var(--sw);
+		stroke-width: calc(var(--sw) * var(--line-scale));
 		stroke-linejoin: round;
 		stroke-dasharray: 1;
 		stroke-dashoffset: 1;

@@ -3,7 +3,12 @@
      type (2026-12-08, at the user's request, after Peregrin Studio's Ashcroft
      page). The site's only type tester: the weight rows are these too, since
      "2種類のタイプテスターがあるので統一してほしい" the same day. With `fit`, a
-     single word spans the page until the size slider is touched. -->
+     single word spans the page until the size slider is touched.
+
+     On a phone the bar is only the style and an "Adjust" button; the sliders,
+     alignment, features and Buy open under it on a tap (2026-12-09, at the user's
+     request — "特にSpでテスターがゴチャゴチャ過ぎるので整理して。サイズなどの調整系
+     は何かクリックででてくるけど、デフォではひょうじしない"). -->
 <script lang="ts">
 	import { onMount, untrack } from 'svelte';
 	import { fitLines } from '$lib/actions/fitLines';
@@ -84,6 +89,8 @@
 	/** What the slider shows while the word is fitted to the page. */
 	let fitted = $state(SIZE_MIN);
 	let off = $state<Record<string, boolean>>({});
+	/** On a phone: whether the adjustments are open (they always show on a wider screen). */
+	let adjusting = $state(false);
 	let menu = $state<HTMLDetailsElement>();
 	let block = $state<HTMLElement>();
 
@@ -127,7 +134,7 @@
 </script>
 
 <div class="Specimen">
-	<div class="Specimen__bar">
+	<div class="Specimen__bar" class:is-open={adjusting}>
 		<span class="Specimen__name">{name}</span>
 		<label class="Specimen__style">
 			<span class="Specimen__caption" aria-hidden="true">{label}</span>
@@ -142,6 +149,15 @@
 				{/each}
 			</select>
 		</label>
+
+		<button
+			type="button"
+			class="Specimen__toggle"
+			aria-expanded={adjusting}
+			onclick={() => (adjusting = !adjusting)}
+		>
+			{adjusting ? 'Close' : 'Adjust'}<span class="Specimen__plus" aria-hidden="true"></span>
+		</button>
 
 		<div class="Specimen__sliders">
 			<label class="Specimen__slider">
@@ -335,9 +351,67 @@
 		white-space: nowrap;
 	}
 
+	/* On a phone, the adjustments wait behind "Adjust": the sliders on a line of
+	   their own, then alignment, features and Buy. */
+	.Specimen__toggle {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		margin-left: auto;
+		padding: 0;
+		border: 0;
+		background: transparent;
+		color: inherit;
+		font: inherit;
+		cursor: pointer;
+	}
+
+	/* A plus that turns into a minus: drawn, like the ▾. */
+	.Specimen__plus {
+		position: relative;
+		width: 9px;
+		height: 9px;
+	}
+
+	.Specimen__plus::before,
+	.Specimen__plus::after {
+		content: '';
+		position: absolute;
+		left: 0;
+		top: 4px;
+		width: 9px;
+		height: 1px;
+		background: currentColor;
+	}
+
+	.Specimen__plus::after {
+		transform: rotate(90deg);
+	}
+
+	.is-open .Specimen__plus::after {
+		display: none;
+	}
+
+	@media (max-width: 767.98px) {
+		.Specimen__bar:not(.is-open) .Specimen__sliders,
+		.Specimen__bar:not(.is-open) .Specimen__end {
+			display: none;
+		}
+
+		.Specimen__bar.is-open .Specimen__end {
+			order: 2;
+			flex-basis: 100%;
+			margin-left: 0;
+		}
+	}
+
 	@media (min-width: 768px) {
 		.Specimen__name {
 			display: inline;
+		}
+
+		.Specimen__toggle {
+			display: none;
 		}
 
 		.Specimen__sliders {
