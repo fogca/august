@@ -41,7 +41,7 @@ SPECIMENS = {
         [["Lapis", "Marmor", "Aedes", "1461"], ["Stone", "Bronze", "Vault", "c. 1480"]],
     ),
     "tf-maxa": (
-        "static/fonts/Maxica-VF48.woff2",
+        "static/fonts/Maxica-VF49.woff2",
         450,
         [["Basel", "Zürich", "Signal", "1963"], ["Dresden", "Leipzig", "Plakat", "c. 1969"]],
     ),
