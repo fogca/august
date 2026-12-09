@@ -227,6 +227,18 @@
 		doc.flatten();
 		if (doc.bitsPerChannel !== BitsPerChannelType.EIGHT) doc.bitsPerChannel = BitsPerChannelType.EIGHT;
 		doc.convertProfile('sRGB IEC61966-2.1', Intent.RELATIVECOLORIMETRIC, true, false);
+		// A portrait subject: the canvas grows sideways to 16:9 first, in its corner colour.
+		if (JOB.pad) {
+			// The colour of the corner, so that the new margin does not show.
+			var sampler = doc.colorSamplers.add([UnitValue(10, 'px'), UnitValue(10, 'px')]);
+			app.backgroundColor = sampler.color;
+			sampler.remove();
+			doc.resizeCanvas(
+				UnitValue((doc.height.value * OUT_W) / OUT_H, 'px'),
+				doc.height,
+				AnchorPosition.MIDDLECENTER
+			);
+		}
 		var crop = JOB.crop || {};
 		var w = doc.width.value;
 		var h = doc.height.value;

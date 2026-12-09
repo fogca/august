@@ -11,6 +11,7 @@
 // `hide`  paths of the mockup's own layers to switch off (notes, grey filters).
 // `crop`  where the 16:9 window sits (0–1 from left and top) and how much of the
 //         width it takes.
+// `pad`   widen a canvas that is too tall for 16:9 with white, instead of cropping.
 
 const Y = '#ffb100';
 const K = '#17130d';
@@ -24,26 +25,26 @@ const L = '#f29c80';
 const WHITE = '#ffffff';
 
 export const JOBS = [
-	// ── PARADISE Supper Club ──
+	// ── PARADISE Running Club London ──
 	{
 		brand: 'sans',
-		name: 'sans-bread',
-		psd: 'Packaging/Bag/7560_sourdough_bread_paperbag_mockup.psd',
-		art: { ec8c82ca: 'bag' },
-		fill: [[['Background Color'], Y]]
+		name: 'sans-bus',
+		psd: 'Signage/Transit/11332_bus_stop_screen_mockup.psd',
+		// The screen and its two reflections share one content.
+		art: { '559918e1': 'busStop' }
 	},
 	{
 		brand: 'sans',
 		name: 'sans-posters',
 		psd: 'Print/Poster/9933_street_advertising_poster_mockup.psd',
 		art: {
-			'1f655c7c': 'posterTable',
-			'1261df92': 'posterNoon',
-			e7f2177b: 'posterBread',
-			'8ee392a6': 'posterTable',
-			76999659: 'posterNoon',
-			'116e578d': 'posterBreadSmall',
-			b5ae8afb: 'posterNoonSmall'
+			'1f655c7c': 'posterPace',
+			'1261df92': 'posterTime',
+			e7f2177b: 'posterClub',
+			'8ee392a6': 'posterPace',
+			76999659: 'posterTime',
+			'116e578d': 'posterClubSmall',
+			b5ae8afb: 'posterTimeSmall'
 		},
 		crop: { zoom: 0.92, x: 0.5, y: 0.5 }
 	},
@@ -59,9 +60,10 @@ export const JOBS = [
 	},
 	{
 		brand: 'sans',
-		name: 'sans-lighter',
-		psd: 'Other/7417_lighter_mockup.psd',
-		art: { a36b417f: 'lighter' }
+		name: 'sans-tee',
+		psd: 'Apparel/T-Shirt/8999_oversize_shirt_on_hanger_mockup.psd',
+		art: { '8118333f': 'tee' },
+		fill: [[['Mockup', 'T-Shirt Color'], Y]]
 	},
 	{
 		brand: 'sans',
@@ -85,34 +87,22 @@ export const JOBS = [
 		}
 	},
 
-	// ── PARADISE Parfums ──
+	// ── PARADISE Modern Art Museum ──
 	{
 		brand: 'display',
-		name: 'display-carton',
-		psd: 'Packaging/Box/3707_minimalist_perfume_box_mockup.psd',
-		art: { '73a2a7a3>98794532': 'carton', '73a2a7a3>95388ca5': 'carton' },
-		// An oxblood carton printed in periwinkle.
-		within: {
-			'73a2a7a3': {
-				show: [['EFFECT - UNICOLOR LOGO - CUSTOM']],
-				fill: [
-					[['COLOR BOX', 'COLOR BOX'], O],
-					[['EFFECT - UNICOLOR LOGO - CUSTOM', 'CUSTOM UNICOLOR LOGO'], P]
-				],
-				blend: [[['COLOR BOX', 'COLOR BOX'], 'MULTIPLY']],
-				hide: [['EFFECT - FLAT WHITE']]
-			}
-		}
+		name: 'display-wall',
+		psd: 'Signage/Banner/3806_concrete_building_banner_mockup.psd',
+		// The sign and the copy under it share one content.
+		art: { ad0c54de: 'wall' }
 	},
 	{
 		brand: 'display',
-		name: 'display-curtain',
-		psd: 'Packaging/Box/9495_paper_box_mockup_held_between_curtains.psd',
-		art: { '7ce4370d': 'heldBox' },
-		fill: [
-			[['Mockup', 'Box Color'], P],
-			[['Curtains Color'], O]
-		]
+		name: 'display-catalogue',
+		psd: 'Print/Book/3319_floating_hardcover_book_mockup.psd',
+		art: { '5a755554': 'coverFront', '8ccf50a6': 'coverSpine' },
+		// A portrait book on white: the canvas grows sideways to 16:9.
+		pad: true,
+		crop: { zoom: 0.92 }
 	},
 	{
 		brand: 'display',

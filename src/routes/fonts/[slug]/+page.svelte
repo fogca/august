@@ -279,6 +279,15 @@
 		tf.weights.find((w) => new RegExp(`(^| )${name}$`).test(w.word ?? w.label))?.axisValue ?? fallback;
 	const boldWeight = $derived(weightCalled('Bold', 700));
 	const mediumWeight = $derived(weightCalled('Medium', 500));
+	// The three specimens' weights: Bold, Medium, Regular unless the page says otherwise.
+	const specimenWeights = $derived(
+		(['Bold', 'Medium', 'Regular'] as const).map((word, i) => {
+			const asked = content?.specimens?.weights[i];
+			if (!asked) return { Bold: boldWeight, Medium: mediumWeight, Regular: regularWeight }[word];
+			return weightCalled(asked, 400);
+		})
+	);
+	const specimenAlign = $derived(content?.specimens?.align ?? 'left');
 	// The name that is animated, and the long text under it.
 	const nameSetting = $derived(NAME_PATHS[tf.slug]);
 	const notes = $derived(DESIGN_NOTES[tf.slug]);
@@ -550,7 +559,8 @@
 				<SpecimenTester
 					name={displayName(tf)}
 					weights={tf.weights}
-					wght={boldWeight}
+					wght={specimenWeights[0]}
+					align={specimenAlign}
 					text={content.headline}
 					fit
 					lineHeight={1}
@@ -560,7 +570,8 @@
 				<SpecimenTester
 					name={displayName(tf)}
 					weights={tf.weights}
-					wght={mediumWeight}
+					wght={specimenWeights[1]}
+					align={specimenAlign}
 					text={content.subhead}
 					sizeDesktop={64}
 					sizeMobile={28}
@@ -571,7 +582,8 @@
 				<SpecimenTester
 					name={displayName(tf)}
 					weights={tf.weights}
-					wght={regularWeight}
+					wght={specimenWeights[2]}
+					align={specimenAlign}
 					text={content.body}
 					sizeDesktop={16}
 					sizeMobile={14}

@@ -11,6 +11,7 @@
 // slides, set in type, can still be used for a face with no pictures.
 
 import { aliceText, prideText, PARADISE_TESTER_TEXT } from './typefaces.js';
+import type { AlignValue } from '$lib/components/TypeTester/presets.js';
 
 /** One of the page's colours (typefaces.ts `palette`). */
 export type SlideTone = 'ink' | 'paper' | 'accent' | 'stone';
@@ -51,6 +52,9 @@ export interface TypefacePageContent {
 	features?: OtFeature[];
 	/** The OpenType section; none for a font with no features to switch. */
 	tiles?: FeatureTile[];
+	/** The three specimens' weights (the words) and alignment, where they are not
+	 *  Bold, Medium, Regular and left. */
+	specimens?: { weights: [string, string, string]; align: AlignValue };
 }
 
 // Every sample was shaped with HarfBuzz, on and off, in the shipped fonts
@@ -93,7 +97,10 @@ const concept = (
 
 export const TYPEFACE_PAGES: Record<string, TypefacePageContent> = {
 	'paradise-display': {
-		headline: 'SILHOUETTE',
+		// Was SILHOUETTE until 2026-12-09, at the user's request (a screenshot of
+		// these words; "DisplayはPARADISE MODERN ART MUSEUMとしてテキストやプロダクトを展開して").
+		// Always four lines: "PARADISE / MODERN / ART / MUSEUMの4行組は徹底して".
+		headline: 'PARADISE\nMODERN\nART\nMUSEUM',
 		subhead:
 			'Where a stroke ends, the line opens. In the Hair the flares are fine and sharp; in the Black they grow into broad, curved feet.',
 		body: PARADISE_TESTER_TEXT,
@@ -110,22 +117,30 @@ export const TYPEFACE_PAGES: Record<string, TypefacePageContent> = {
 		],
 		slides: concept('display', [
 			[
-				'curtain',
-				'PARADISE Parfums, a fictional perfume house: a periwinkle box lettered in PARADISE Display, held out between curtains'
+				'wall',
+				'PARADISE Modern Art Museum, a fictional museum: its name lettered across a concrete wall in PARADISE Display'
+			],
+			['catalogue', 'The museum’s oxblood collection catalogue, floating on white'],
+			[
+				'poster',
+				'A framed oxblood poster for the exhibition Quiet Forms, leaning against a cane chair'
 			],
 			['deboss', 'PARADISE pressed into periwinkle paper, in raking light'],
-			['poster', 'A framed oxblood poster for Iris leaning against a cane chair'],
-			['carton', 'The oxblood carton of Iris, eau de parfum No. 4'],
-			['letter', 'A PARADISE Parfums letter drawn from its periwinkle envelope'],
+			['letter', 'A PARADISE Modern Art Museum letter drawn from its periwinkle envelope'],
 			[
 				'cards',
-				'A stack of periwinkle PARADISE Parfums cards and an oxblood card for its nose, on a desk'
+				'A stack of periwinkle PARADISE Modern Art Museum cards and an oxblood card for its curator, on a desk'
 			]
 		]),
-		slidesNote: 'Concept work. PARADISE Parfums is a fictional brand.'
+		slidesNote: 'Concept work. PARADISE Modern Art Museum is a fictional museum.'
 	},
 	'paradise-sans': {
-		headline: 'INSCRIPTION',
+		// Was INSCRIPTION until 2026-12-09, at the user's request (a screenshot of
+		// these three lines; "Paradise sansはこれを").
+		headline: 'PARADISE\nRUNNING CLUB\nLONDON',
+		// Medium, Regular, Regular, centred (2026-12-09, at the user's request —
+		// "Medium Regular Regularの順にして。Center表示で").
+		specimens: { weights: ['Medium', 'Regular', 'Regular'], align: 'center' },
 		subhead:
 			'Letters cut to last, drawn for the present. Their contours were shaped by the tool and the material.',
 		body: PARADISE_TESTER_TEXT,
@@ -134,18 +149,18 @@ export const TYPEFACE_PAGES: Record<string, TypefacePageContent> = {
 		slides: [
 			...concept('sans', [
 				[
-					'bread',
-					'PARADISE Supper Club, a fictional Friday table: a sourdough loaf in a paper bag printed in PARADISE Sans'
+					'bus',
+					'PARADISE Running Club London, a fictional running club: a yellow bus-stop poster at night, “6:45 every Tuesday”'
 				],
-				['posters', 'A run of PARADISE Supper Club posters pasted along a brick wall'],
+				['posters', 'A run of PARADISE Running Club posters pasted along a brick wall'],
 				['cards', 'Two stacks of the club’s cards, one yellow and one white'],
-				['cups', 'PARADISE Supper Club paper cups in white and black, tumbling over yellow'],
-				['stationery', 'The club’s letter, envelope and cards, with “12:00” across the letter'],
-				['lighter', 'A yellow lighter with PARADISE SUPPER CLUB running up its side']
+				['cups', 'PARADISE Running Club paper cups in white and black, tumbling over yellow'],
+				['stationery', 'The club’s letter, envelope and cards, with “6:45” across the letter'],
+				['tee', 'A yellow PARADISE Running Club T-shirt on a hanger']
 			]),
 			coin('cover.jpg', 'Twenty-seven letter tokens in gold, cupronickel and copper')
 		],
-		slidesNote: 'Concept work. PARADISE Supper Club is a fictional brand.'
+		slidesNote: 'Concept work. PARADISE Running Club London is a fictional club.'
 	},
 	'tf-maxa': {
 		headline: 'MID-CENTURY',
