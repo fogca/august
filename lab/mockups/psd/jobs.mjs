@@ -106,10 +106,9 @@ export const JOBS = [
 	},
 	{
 		brand: 'display',
-		name: 'display-deboss',
-		psd: 'Print/Emboss & Deboss/9234_debossed_paper_logo_mockup.psd',
-		art: { 43787902: 'deboss' },
-		fill: [[['Background Color'], P]]
+		name: 'display-banner',
+		psd: 'Signage/Banner/6773_outdoor_wall_banner_mockup.psd',
+		art: { '41cc976f': 'banner' }
 	},
 	{
 		brand: 'display',

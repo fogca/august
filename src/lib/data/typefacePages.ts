@@ -120,12 +120,15 @@ export const TYPEFACE_PAGES: Record<string, TypefacePageContent> = {
 				'wall',
 				'PARADISE Modern Art Museum, a fictional museum: its name lettered across a concrete wall in PARADISE Display'
 			],
-			['catalogue', 'The museum’s oxblood collection catalogue, floating on white'],
+			['banner', 'The museum’s new season, 26 to 27, across a periwinkle hoarding on the street'],
 			[
 				'poster',
-				'A framed oxblood poster for the exhibition Quiet Forms, leaning against a cane chair'
+				'A framed oxblood poster for the exhibition Quiet Forms, with its dates, hours and the museum at the foot, leaning against a cane chair'
 			],
-			['deboss', 'PARADISE pressed into periwinkle paper, in raking light'],
+			[
+				'catalogue',
+				'The museum’s oxblood collection catalogue, its cover carrying an arch, floating on white'
+			],
 			['letter', 'A PARADISE Modern Art Museum letter drawn from its periwinkle envelope'],
 			[
 				'cards',

@@ -230,6 +230,40 @@ function museum(): Kit {
 		return leading * LOCKUP.length;
 	};
 
+	/** An arch: a half disc on a rectangle. */
+	const arch = (s: Sheet, x: number, y: number, w: number, h: number, color: string) => {
+		s.circle(x + w / 2, y + w / 2, w / 2, color);
+		s.rect(x, y + w / 2, w, h - w / 2, color);
+	};
+	/** A stand-in for an artwork: a framed arch, a sun and a horizon, in two colours. */
+	const artwork = (
+		s: Sheet,
+		x: number,
+		y: number,
+		w: number,
+		h: number,
+		ink: string,
+		bg: string
+	) => {
+		arch(s, x, y, w, h, ink);
+		arch(s, x + w * 0.1, y + w * 0.1, w * 0.8, h - w * 0.1 - w * 0.1, bg);
+		s.circle(x + w / 2, y + h * 0.56, w * 0.2, ink);
+		s.rect(x + w * 0.1, y + h - w * 0.1 - h * 0.18, w * 0.8, h * 0.18, ink);
+	};
+	/** A small label over its line, as in an exhibition poster's columns. */
+	const column = (
+		s: Sheet,
+		x: number,
+		y: number,
+		label: string,
+		value: string,
+		color: string,
+		size = 3
+	) => {
+		s.text(label, x, y, { size, weight: 500, color });
+		s.text(value, x, y + size * 1.5, { size, weight: 300, color });
+	};
+
 	return {
 		// The lettering across a concrete wall: the four lines, in oxblood on periwinkle.
 		wall: piece(4200, 1800, P, (s, h) => {
@@ -241,7 +275,8 @@ function museum(): Kit {
 		// The catalogue: an oxblood cover, and its spine.
 		coverFront: piece(2457, 3500, O, (s, h) => {
 			// The spine's band hides the cover's left fifth, so the layout starts at 24.
-			lockup(s, 24, 14, 64, P);
+			lockup(s, 24, 14, 50, P);
+			artwork(s, 24, 70, 34, 42, P, O);
 			s.rect(24, h - 22, 64, 0.25, P);
 			s.text('Collection catalogue', 24, h - 14, { size: 3.4, weight: 300, color: P });
 			s.text('2026', 88, h - 14, { size: 3.4, weight: 300, color: P, align: 'right' });
@@ -253,27 +288,38 @@ function museum(): Kit {
 				color: P
 			});
 		}),
-		// Pressed into the paper: only the shape counts.
-		deboss: piece(4500, 3000, CLEAR, (s, h) => {
-			const block = s.fit(BRAND, 34, { weight: 400, color: '#000' }) * 0.98 * LOCKUP.length;
-			lockup(s, 50, (h - block) / 2, 34, '#000', 'center');
-		}),
-		poster: piece(3000, 4500, O, (s, h) => {
-			lockup(s, 8, 5, 16, P);
-			fit(s, 'Quiet', 80, 84, { weight: 300, color: P });
-			fit(s, 'Forms', 112, 84, { weight: 300, color: P });
-			s.text('Sculpture, 1950 to today', 50, 128, {
-				size: 5,
-				weight: 300,
-				color: P,
+		// The season banner across a wall: the four lines, and the years.
+		banner: piece(3500, 1171, P, (s, h) => {
+			// Kept above the bollards that stand in front of this wall.
+			lockup(s, 4, 3, 17, O);
+			s.text('NEW SEASON', 66, 3.4, {
+				size: 1.4,
+				weight: 500,
+				tracking: 0.3,
+				color: O,
 				align: 'center'
 			});
-			s.rect(44, 134, 12, 0.25, P);
-			s.text('Spring 2027  ·  Galleries 4 to 7', 50, h - 9, { size: 3, color: P, align: 'center' });
+			fit(s, '26\u201427', 16.5, 42, { weight: 700, color: O }, 66);
+		}),
+		// An exhibition poster: the artwork, the dates, the title in two weights, the
+		// visiting days and hours, and the museum at the foot.
+		poster: piece(3000, 4500, O, (s, h) => {
+			artwork(s, 8, 8, 46, 58, P, O);
+			s.text('EXHIBITION', 60, 13, { size: 2.4, weight: 500, tracking: 0.3, color: P });
+			s.text('15.06', 60, 47, { size: 8.4, weight: 400, color: P });
+			s.text('\u2014 05.07', 60, 58, { size: 8.4, weight: 400, color: P });
+			s.text('Quiet Forms', 8, 86, { size: 14, weight: 700, color: P });
+			s.text('Sculpture, 1950 to today', 8, 99, { size: 7, weight: 300, color: P });
+			column(s, 8, 112, 'Visiting days', 'Tuesday to Sunday', P, 3.2);
+			column(s, 54, 112, 'Opening hours', '10:00 \u2014 18:00', P, 3.2);
+			s.rect(8, h - 25, 84, 0.25, P);
+			lockup(s, 8, h - 21, 14, P);
+			column(s, 54, h - 20, 'Monday closed', 'Free for members', P, 2.6);
+			column(s, 76, h - 20, 'Find us', '1 Museum Sq.', P, 2.6);
 		}),
 		letter: piece(2508, 1550, W, (s) => {
 			lockup(s, 8, 5, 21, O);
-			lines(s, ['1 Museum Square', 'Open daily'], 92, 9, 3, {
+			lines(s, ['1 Museum Square', 'Tuesday to Sunday', '10:00 \u2014 18:00'], 92, 9, 3, {
 				size: 2,
 				color: O,
 				align: 'right'
