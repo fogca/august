@@ -16,10 +16,11 @@ const Y = '#ffb100';
 const K = '#17130d';
 const O = '#3a0f17';
 const P = '#b3bfe6';
-const C = '#23317a';
-const R = '#f29c80';
-const M = '#3a1630';
-const L = '#bfae47';
+// Maxa: a deep blue and white. Humorist: cobalt and coral (palettes.ts).
+const C = '#172364';
+const R = '#ffffff';
+const M = '#23317a';
+const L = '#f29c80';
 const WHITE = '#ffffff';
 
 export const JOBS = [

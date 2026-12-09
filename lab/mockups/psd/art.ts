@@ -33,6 +33,12 @@ const piece = (w: number, h: number, bg: string, draw: Piece['draw']): Piece => 
 	draw
 });
 
+/** A ring: a disc with a smaller one of the ground cut out of it. */
+function ring(s: Sheet, x: number, y: number, r: number, color: string, ground: string) {
+	s.circle(x, y, r, color);
+	s.circle(x, y, r * 0.84, ground);
+}
+
 /** A line set to a given width, centred on x = 50 unless told otherwise. */
 function fit(s: Sheet, str: string, y: number, width: number, style: Loose, x = 50) {
 	const size = s.fit(str, width, style);
@@ -322,7 +328,7 @@ function orbe(): Kit {
 		}),
 		bannerC: piece(840, 2335, W, (s, h) => {
 			s.circle(50, 52, 40, C);
-			s.circle(50, 138, 40, R);
+			ring(s, 50, 138, 40, C, W);
 			s.text('Everyone’s', 10, 214, { ...heavy, size: 14.5, color: C });
 			s.text('design', 10, 231, { ...heavy, size: 14.5, color: C });
 			s.text(`${BRAND} Hall`, 10, h - 34, { ...strong, size: 8.4, color: C });
@@ -352,7 +358,7 @@ function orbe(): Kit {
 		}),
 		letter: piece(2480, 3508, W, (s, h) => {
 			s.text(`${BRAND} Hall`, 8, 9, { ...strong, size: 3, color: C });
-			s.circle(89, 8, 3, R);
+			ring(s, 89, 8, 3, C, W);
 			s.text('Dear Ms Aubert,', 8, 30, { size: 2.3, color: C });
 			s.para(
 				'Thank you for lending us the timetable clock from the old ferry hall. It will hang in the second room, between a chair from 1963 and a lamp nobody can date.',
@@ -374,12 +380,12 @@ function orbe(): Kit {
 			s.text('Camille Aubert', 7, 14, { ...strong, size: 5.2, color: C });
 			s.text('Curator', 7, 21, { size: 4.2, color: C });
 			s.text(`${BRAND} Hall`, 7, h - 7, { ...strong, size: 4.2, color: C });
-			s.circle(88, h - 10, 4.5, R);
+			ring(s, 88, h - 10, 4.5, C, W);
 		}),
 		envelope: piece(2500, 1782, W, () => {}),
 		envelopeLabel: piece(1500, 1123, W, (s, h) => {
 			s.text(`${BRAND} Hall`, 8, 14, { ...strong, size: 5.4, color: C });
-			s.circle(88, 11, 4.5, R);
+			ring(s, 88, 11, 4.5, C, W);
 			lines(s, ['Ms C. Aubert', '2 Rue de la Gare', 'Saint-Malo'], 8, h - 24, 7.6, {
 				size: 5.6,
 				color: C

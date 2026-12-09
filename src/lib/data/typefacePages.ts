@@ -173,11 +173,11 @@ export const TYPEFACE_PAGES: Record<string, TypefacePageContent> = {
 				'banners',
 				'PARADISE Hall, a fictional design triennale: three banners set in TF Maxa, hung between stone columns'
 			],
-			['billboard', 'A coral PARADISE Hall billboard against a blue sky'],
-			['hall', 'A cobalt PARADISE Hall banner hung from a truss in a concrete hall'],
-			['print', 'PARADISE Hall’s poster, letter, envelopes and cards laid out on cobalt'],
-			['shirt', 'A coral PARADISE Hall T-shirt against the sky'],
-			['pass', 'A visitor’s pass on a coral lanyard']
+			['billboard', 'A white PARADISE Hall billboard against a blue sky'],
+			['hall', 'A deep-blue PARADISE Hall banner hung from a truss in a concrete hall'],
+			['print', 'PARADISE Hall’s poster, letter, envelopes and cards laid out on deep blue'],
+			['shirt', 'A white PARADISE Hall T-shirt against the sky'],
+			['pass', 'A visitor’s pass on a white lanyard']
 		]),
 		slidesNote: 'Concept work. PARADISE Hall is a fictional institution.'
 	},
@@ -191,12 +191,12 @@ export const TYPEFACE_PAGES: Record<string, TypefacePageContent> = {
 				'platform',
 				'PARADISE Line, a fictional coast railway: a “To the Sea” poster in TF Humorist on a station platform'
 			],
-			['truck', 'A plum PARADISE Line lorry in a concrete hall'],
+			['truck', 'A cobalt PARADISE Line lorry in a concrete hall'],
 			[
 				'stationery',
 				'PARADISE Line stationery: a summer timetable, envelopes, cards and a poster tube'
 			],
-			['containers', 'PARADISE Line shipping containers in plum and olive, one lifted by crane'],
+			['containers', 'PARADISE Line shipping containers in cobalt and coral, one lifted by crane'],
 			['escalator', '“Mind the tide”: a timetable sign above an escalator'],
 			['tea', 'A tea bag with a PARADISE platform tea tag']
 		]),

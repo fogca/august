@@ -37,7 +37,14 @@ const WHITE = '#ffffff';
 /** Two colours to a typeface and white: a deep colour for the dark bands, one
  *  that goes against it, and white to read on. */
 function duotone(deep: string, second: string): TypefacePalette {
-	return { ink: deep, paper: WHITE, accent: second, stone: second, onAccent: deep, highlight: second };
+	return {
+		ink: deep,
+		paper: WHITE,
+		accent: second,
+		stone: second,
+		onAccent: deep,
+		highlight: second
+	};
 }
 
 /** The pair the other way up, as on a printed jacket: the bands are the colour
@@ -64,8 +71,10 @@ export const PALETTES = {
 	/** Yellow-orange lettered in black, after the book jacket the user gave
 	 *  ("Paradise sansはこのカラーリングで"). */
 	paradiseSans: jacket('#ffb100', '#17130d'),
-	/** Cobalt and coral. */
-	maxa: duotone('#23317a', '#f29c80'),
-	/** Plum and olive. */
-	humorist: duotone('#3a1630', '#bfae47')
+	/** A deep blue and white only (2026-12-09, at the user's request — "Maxaはもう
+	 *  少し深い青と白のみ"). The accent is white too, so its bands run blue and white. */
+	maxa: duotone('#172364', '#ffffff'),
+	/** Cobalt and coral: Maxa's former pair, moved here the same day (「Maxaのカラー
+	 *  リングをHumoristに移して」). It had plum and olive. */
+	humorist: duotone('#23317a', '#f29c80')
 };
