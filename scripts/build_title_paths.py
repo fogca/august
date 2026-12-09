@@ -46,7 +46,7 @@ OUT = ROOT / "src/lib/data/titlePaths.ts"
 # the user's request — "GODETをBoldでSansをLightで表示して").
 TITLES = [
     ("tf-humorist", "static/fonts/Ango-VF47.woff2", 450, "HUMORIST"),
-    ("tf-maxa", "static/fonts/Maxica-VF46.woff2", 500, "Maxa"),
+    ("tf-maxa", "static/fonts/Maxica-VF47.woff2", 500, "Maxa"),
     ("paradise-sans", "static/fonts/ParadiseSans-VF49.woff2", None, [("PARADISE", 700), (" Sans", 300)]),
 ]
 
