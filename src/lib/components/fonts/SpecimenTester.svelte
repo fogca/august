@@ -9,7 +9,12 @@
      alignment and sliders open under it on a tap of "Adjust" (2026-12-09, at the
      user's request — "特にSpでテスターがゴチャゴチャ過ぎるので整理して。サイズなど
      の調整系は何かクリックででてくるけど、デフォではひょうじしない", then "Adjust
-     OT Features Buy の3つにして", then "Adjustの文言不要"). -->
+     OT Features Buy の3つにして", then "Adjustの文言不要").
+
+     Case: AA, Aa and aa set the text in capitals, capitalised or lowercase
+     (2026-12-09, at the user's request — "テスターの機能にuppercaseやcapitalize、
+     lowercaseなど指定できるように、AA, Aa, aaみたいにしておいて"). Display only: what
+     is typed stays as typed, and a second tap on the chosen one turns it off. -->
 <script lang="ts">
 	import { onMount, untrack } from 'svelte';
 	import { fitLines } from '$lib/actions/fitLines';
@@ -73,6 +78,13 @@
 	const SIZE_MAX_TEXT = 320;
 	const SIZE_MAX_FIT = 480;
 	const ALIGNS = ['left', 'center', 'right'] as const;
+	/** The case buttons: how each reads, and the CSS text-transform it sets. */
+	const CASES = [
+		{ label: 'AA', value: 'uppercase', name: 'Uppercase' },
+		{ label: 'Aa', value: 'capitalize', name: 'Capitalize' },
+		{ label: 'aa', value: 'lowercase', name: 'Lowercase' }
+	] as const;
+	type CaseValue = (typeof CASES)[number]['value'];
 	/** The three strokes of each alignment's icon: where each starts and ends. */
 	const ALIGN_STROKES = {
 		left: [[0, 14], [0, 9], [0, 14]],
@@ -84,6 +96,8 @@
 	let leading = $state(untrack(() => lineHeight));
 	let spacing = $state(untrack(() => tracking));
 	let alignment = $state<AlignValue>(untrack(() => align));
+	/** Display case; null leaves the text as typed. */
+	let casing = $state<CaseValue | null>(null);
 	/** Set once the starting size is known, or the slider moved. */
 	let size = $state<number | null>(null);
 	let fitting = $state(untrack(() => fit));
@@ -195,6 +209,19 @@
 		</div>
 
 		<div class="Specimen__end">
+			<div class="Specimen__case" role="group" aria-label="Letter case">
+				{#each CASES as c (c.value)}
+					<button
+						type="button"
+						class:is-active={casing === c.value}
+						aria-pressed={casing === c.value}
+						aria-label={c.name}
+						onclick={() => (casing = casing === c.value ? null : c.value)}
+					>
+						{c.label}
+					</button>
+				{/each}
+			</div>
 			<div class="Specimen__align" role="group" aria-label="Text alignment">
 				{#each ALIGNS as option (option)}
 					<button
@@ -257,6 +284,7 @@
 			style:line-height={leading}
 			style:letter-spacing="{spacing}em"
 			style:text-align={alignment}
+			style:text-transform={casing}
 			style:font-feature-settings={featureSettings}
 			style:--cols={columns}
 		>{text}</div>
@@ -273,7 +301,8 @@
 				style:font-size={size === null ? null : `${size}px`}
 				style:line-height={leading}
 				style:letter-spacing="{spacing}em"
-			style:text-align={alignment}
+				style:text-align={alignment}
+				style:text-transform={casing}
 				style:font-feature-settings={featureSettings}
 				style:--cols={columns}
 			>{textFr}</div>
@@ -433,6 +462,7 @@
 			margin-right: auto;
 		}
 
+		.Specimen__case,
 		.Specimen__align {
 			order: 5;
 		}
@@ -442,6 +472,7 @@
 		}
 
 		.Specimen__bar:not(.is-open) .Specimen__style,
+		.Specimen__bar:not(.is-open) .Specimen__case,
 		.Specimen__bar:not(.is-open) .Specimen__align,
 		.Specimen__bar:not(.is-open) .Specimen__sliders {
 			display: none;
@@ -531,12 +562,14 @@
 		margin-left: auto;
 	}
 
-	.Specimen__align {
+	.Specimen__align,
+	.Specimen__case {
 		display: flex;
 		gap: 2px;
 	}
 
-	.Specimen__align button {
+	.Specimen__align button,
+	.Specimen__case button {
 		display: flex;
 		align-items: center;
 		justify-content: center;
@@ -549,9 +582,20 @@
 		opacity: 0.5;
 	}
 
-	.Specimen__align button.is-active {
+	.Specimen__align button.is-active,
+	.Specimen__case button.is-active {
 		border-color: var(--color-line);
 		opacity: 1;
+	}
+
+	/* The case buttons are words, not icons: wider than the 24px square. */
+	.Specimen__case button {
+		width: auto;
+		min-width: 28px;
+		padding: 0 4px;
+		color: inherit;
+		font: inherit;
+		white-space: nowrap;
 	}
 
 	.Specimen__align svg {
