@@ -6,7 +6,7 @@
 	// checkboxes read as a different control family, so this stays circular
 	// even though many rows can be "on" at once. Selection reads through
 	// opacity, not a background/colour invert.
-	import { isItalicStyle, ITALIC_SUFFIX, type PackageDef } from '$lib/data/pricing';
+	import { isItalicStyle, italicLabel, ITALIC_SUFFIX, type PackageDef } from '$lib/data/pricing';
 	import { WEIGHTS } from '$lib/components/TypeTester/presets';
 
 	interface WeightLookup {
@@ -73,7 +73,11 @@
 		const weight = weightOf(id);
 		return {
 			id,
-			name: showLabels ? (weight?.label ?? base) : base,
+			name: showLabels
+				? italic
+					? italicLabel(weight?.label ?? base, base)
+					: (weight?.label ?? base)
+				: base,
 			wght: weight?.axisValue ?? 400,
 			italic
 		};

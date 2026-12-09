@@ -149,6 +149,15 @@ export interface TypefacePricing {
 /** An italic style's name is its upright's plus this ("40" → "40i"). */
 export const ITALIC_SUFFIX = 'i';
 
+/** A numbered label ("20 ExtraLight") for the italic of weight `base`: the number
+ *  takes the suffix ("20i ExtraLight"). Labels without the number are unchanged. */
+export function italicLabel(label: string, base: string): string {
+	if (label === base) return `${base}${ITALIC_SUFFIX}`;
+	return label.startsWith(`${base} `)
+		? `${base}${ITALIC_SUFFIX}${label.slice(base.length)}`
+		: label;
+}
+
 // Norma ships 20 numeric weights (name × 10 = wght; 40 = Book, 95 = Ultra),
 // upright only — a single weight axis from Hairline to Ultra.
 // (No italic masters yet; do not advertise italics until they actually ship.)
@@ -203,14 +212,14 @@ export const TYPEFACE_PRICING: TypefacePricing[] = [
 				id: 'tf-humorist-complete',
 				label: 'TF Humorist',
 				detail: '9 weights, upright and italic',
-				styles: ['15', '25', '35', '45', '55', '65', '75', '85', '95'].flatMap((w) => [
+				styles: ['10', '20', '30', '40', '50', '60', '70', '80', '90'].flatMap((w) => [
 					w,
 					`${w}${ITALIC_SUFFIX}`
 				]),
-				availableStyles: ['15', '25', '35', '45', '55', '65', '75', '85', '95'],
-				defaultStyle: '45', // Regular
+				availableStyles: ['10', '20', '30', '40', '50', '60', '70', '80', '90'],
+				defaultStyle: '40', // Regular
 				// Regular, Medium and Bold, each upright and italic (6 styles).
-				essentials: ['45', '55', '75'].flatMap((w) => [w, `${w}${ITALIC_SUFFIX}`]),
+				essentials: ['40', '50', '70'].flatMap((w) => [w, `${w}${ITALIC_SUFFIX}`]),
 				italic: true,
 				selectable: true,
 				licensing: 'toppings',

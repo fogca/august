@@ -71,7 +71,7 @@
 	// Only the initial weights/glyphs prop values seed the defaults — same
 	// intentional one-time-read pattern as WeightRow.svelte's initialSize.
 	const DEFAULT_WEIGHT = untrack(
-		() => weights.find((w) => /(^| )Regular$/.test(w.label)) ?? weights[Math.min(8, weights.length - 1)]
+		() => weights.find((w) => /(^| )Regular$/.test(w.word ?? w.label)) ?? weights[Math.min(8, weights.length - 1)]
 	);
 	const DEFAULT_GLYPH = untrack(() => glyphs.find((g) => g.char === 'A') ?? glyphs[0]);
 

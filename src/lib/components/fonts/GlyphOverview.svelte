@@ -34,7 +34,7 @@
 	/** The glyph on the stage until one is picked (Basic Latin starts at the space). */
 	const DEFAULT_CHAR = 'A';
 
-	const defaultWeight = $derived(weights.find((w) => /(^| )Regular$/.test(w.label)) ?? weights[0]);
+	const defaultWeight = $derived(weights.find((w) => /(^| )Regular$/.test(w.word ?? w.label)) ?? weights[0]);
 	let weightId = $state<number | null>(null);
 	const weight = $derived(weights.find((w) => w.id === weightId) ?? defaultWeight);
 

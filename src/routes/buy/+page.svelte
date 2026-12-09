@@ -36,6 +36,7 @@
 		getTierDef,
 		isItalicStyle,
 		ITALIC_SUFFIX,
+		italicLabel,
 		MAX_WEB_DOMAINS,
 		normalizeDomain,
 		packageStage,
@@ -191,8 +192,11 @@
 	function styleName(pkg: FlatPackage, id: string): string {
 		const italic = isItalicStyle(id) && pkg.italic === true;
 		const base = italic ? id.slice(0, -ITALIC_SUFFIX.length) : id;
-		const name = pkg.licensing === 'toppings' ? (weightOf(pkg, id)?.label ?? base) : base;
-		return italic ? `${name} Italic` : name;
+		const label = pkg.licensing === 'toppings' ? (weightOf(pkg, id)?.label ?? base) : base;
+		if (!italic) return label;
+		const named = italicLabel(label, base);
+		// A bare number ("40i") already says italic; a word needs it spelled out.
+		return named === `${base}${ITALIC_SUFFIX}` ? named : `${named} Italic`;
 	}
 
 	/** The style's name set in the style itself. */

@@ -8,6 +8,9 @@ export interface WeightDef {
 	/** Word for the same step. Shown beside the number; the nine CSS keywords
 	 *  sit at their standard axis values so a menu reads as expected. */
 	label: string;
+	/** The typographic word ("Regular"), for the lookups that find a step by it
+	 *  when `label` is only a number (Humorist, 2026-12-09). */
+	word?: string;
 	axisValue: number;
 }
 
@@ -101,31 +104,46 @@ export const WEIGHTS: WeightDef[] = [
 // stops are named Hair / Thin / ExtraLight / Light / Regular / Medium /
 // SemiBold / Bold / ExtraBold / Black (the Ultra master is the Black stop).
 export const ANGO_WEIGHTS: WeightDef[] = [
-	{ id: 50, name: '5', label: 'Hair', axisValue: 50 },
-	{ id: 150, name: '15', label: 'Thin', axisValue: 150 },
-	{ id: 250, name: '25', label: 'ExtraLight', axisValue: 250 },
-	{ id: 350, name: '35', label: 'Light', axisValue: 350 },
+	{ id: 50, name: '1', label: '1', word: 'Hair', axisValue: 50 },
+	{ id: 150, name: '10', label: '10', word: 'Thin', axisValue: 150 },
+	{ id: 250, name: '20', label: '20', word: 'ExtraLight', axisValue: 250 },
+	{ id: 350, name: '30', label: '30', word: 'Light', axisValue: 350 },
 	// Book -> Regular (2026-09, at the user's request) — also fixes a
 	// previously unnoticed side effect in GlyphSet.svelte: its default-weight
 	// lookup matches on label === 'Regular', so with no label saying exactly
 	// that, it fell through to weights[weights.length-1] (the heaviest stop)
 	// as Ango's default inspected weight instead of this one.
-	{ id: 450, name: '45', label: 'Regular', axisValue: 450 },
-	{ id: 550, name: '55', label: 'Medium', axisValue: 550 },
-	{ id: 650, name: '65', label: 'SemiBold', axisValue: 650 },
-	{ id: 750, name: '75', label: 'Bold', axisValue: 750 },
-	{ id: 850, name: '85', label: 'ExtraBold', axisValue: 850 },
-	{ id: 950, name: '95', label: 'Black', axisValue: 950 }
+	{ id: 450, name: '40', label: '40', word: 'Regular', axisValue: 450 },
+	{ id: 550, name: '50', label: '50', word: 'Medium', axisValue: 550 },
+	{ id: 650, name: '60', label: '60', word: 'SemiBold', axisValue: 650 },
+	{ id: 750, name: '70', label: '70', word: 'Bold', axisValue: 750 },
+	{ id: 850, name: '80', label: '80', word: 'ExtraBold', axisValue: 850 },
+	{ id: 950, name: '90', label: '90', word: 'Black', axisValue: 950 }
 ];
+
+// Renamed 2026-12-09, at the user's request ("HUMORISTのウェイトを1,10,20,30,40,50,
+// 60,70,80,90として。今後追加する斜体にはiをつけて、1i, 10iとするように"): the names
+// run 1, 10 ... 90 (it was 5, 15 ... 95); id/axisValue are the font's own and
+// unchanged. The labels are the numbers alone (2026-12-09, "数字を先程共有した1や、
+// 10,20iなどとして" / "Thinとかは不要"); `word` keeps Thin, Regular ... for lookups.
+// A future italic is its upright's name plus "i" (ITALIC_SUFFIX in
+// pricing.ts: 1i, 10i ...). The font files still carry the old instance names.
 
 // Maxa: the same ten positions as Ango, its own names (2026-12-02, at the user's request —
 // "650 Semibold => Bold, 750 Bold => Black, 850 Extrabold => Super, 950 Black => Ultra";
 // 650's stem matches Unica77 / Helvetica Bold).
-export const MAXA_WEIGHTS: WeightDef[] = ANGO_WEIGHTS.map((w) => ({
-	...w,
-	// numbered, as the font names them (2026-12-02, "45 Regular, 95 Ultraみたいに")
-	label: `${w.name} ${({ 650: 'Bold', 750: 'Black', 850: 'Super', 950: 'Ultra' } as Record<number, string>)[w.id] ?? w.label}`
-}));
+const MAXA_WORDS: Record<number, string> = { 650: 'Bold', 750: 'Black', 850: 'Super', 950: 'Ultra' };
+export const MAXA_WEIGHTS: WeightDef[] = ANGO_WEIGHTS.map((w) => {
+	const word = MAXA_WORDS[w.id] ?? w.word ?? w.label;
+	return {
+		...w,
+		// Maxa keeps the name × 10 = wght numbering (5, 15 ... 95)
+		name: String(w.id / 10),
+		// numbered, as the font names them (2026-12-02, "45 Regular, 95 Ultraみたいに")
+		label: `${w.id / 10} ${word}`,
+		word
+	};
+});
 
 // Gigi Sans (Quad Sans until 2026-11-26, Quaint Sans until 11-27): five weights (at the user's
 // request, 2026-11-26 — "Thin Light Regular Bold Black"). Thin 100 and Black

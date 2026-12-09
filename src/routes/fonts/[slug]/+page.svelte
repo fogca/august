@@ -276,7 +276,7 @@
 	const content = $derived(TYPEFACE_PAGES[tf.slug]);
 	const setting = $derived(SPECIMEN_PATHS[tf.slug]);
 	const weightCalled = (name: string, fallback: number) =>
-		tf.weights.find((w) => new RegExp(`(^| )${name}$`).test(w.label))?.axisValue ?? fallback;
+		tf.weights.find((w) => new RegExp(`(^| )${name}$`).test(w.word ?? w.label))?.axisValue ?? fallback;
 	const boldWeight = $derived(weightCalled('Bold', 700));
 	const mediumWeight = $derived(weightCalled('Medium', 500));
 	// The name that is animated, and the long text under it.
@@ -303,7 +303,7 @@
 	// and notes) is set in this typeface at its "Regular" — 400 on most scales,
 	// 450 on Humorist's. The site's body weights (260/320) read thin in a
 	// typeface with a real weight axis (2026-11-05, at the user's request).
-	const regularWeight = $derived(tf.weights.find((w) => /(^| )Regular$/.test(w.label))?.axisValue ?? 400);
+	const regularWeight = $derived(tf.weights.find((w) => /(^| )Regular$/.test(w.word ?? w.label))?.axisValue ?? 400);
 
 	// The gallery, left to right — the typeface's own list, else the default
 	// three (glyphs, then the video or the tagline, then the specimen).
