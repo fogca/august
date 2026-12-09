@@ -3,7 +3,7 @@
 
 export const FONTS = {
 	display: { family: 'PARADISE Display', file: 'ParadiseDisplay-VF13.woff2', weights: '100 900' },
-	sans: { family: 'PARADISE Sans', file: 'ParadiseSans-VF48.woff2', weights: '100 900' },
+	sans: { family: 'PARADISE Sans', file: 'ParadiseSans-VF49.woff2', weights: '100 900' },
 	maxa: { family: 'Maxica', file: 'Maxica-VF46.woff2', weights: '50 950' },
 	humorist: { family: 'Ango', file: 'Ango-VF59.woff2', weights: '50 950' }
 };
