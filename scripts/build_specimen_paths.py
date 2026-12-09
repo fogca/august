@@ -36,7 +36,7 @@ SPECIMENS = {
         [["Paradise", "Velours", "Atelier", "1926"], ["Quimper", "Ourlet", "Fil & Soie", "c. 1958"]],
     ),
     "paradise-sans": (
-        "static/fonts/ParadiseSans-VF49.woff2",
+        "static/fonts/ParadiseSans-VF50.woff2",
         400,
         [["Lapis", "Marmor", "Aedes", "1461"], ["Stone", "Bronze", "Vault", "c. 1480"]],
     ),
