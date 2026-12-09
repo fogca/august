@@ -866,6 +866,12 @@
 		.TesterRows :global(.Specimen__text) {
 			margin-inline: calc(5px - var(--padding));
 		}
+
+		/* The bars use the page's own 15px inset, not 30px (2026-12-09, at the
+		   user's request — "spでは幅もっととって"). */
+		.TesterRows {
+			padding-inline: 0;
+		}
 	}
 
 	/* The Footer, outside <main>, on the page's paper. */

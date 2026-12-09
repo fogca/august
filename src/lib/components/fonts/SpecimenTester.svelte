@@ -5,10 +5,11 @@
      "2種類のタイプテスターがあるので統一してほしい" the same day. With `fit`, a
      single word spans the page until the size slider is touched.
 
-     On a phone the bar is only the style and an "Adjust" button; the sliders,
-     alignment, features and Buy open under it on a tap (2026-12-09, at the user's
-     request — "特にSpでテスターがゴチャゴチャ過ぎるので整理して。サイズなどの調整系
-     は何かクリックででてくるけど、デフォではひょうじしない"). -->
+     On a phone the bar is only a plus, "OT Features" and "Buy"; the style,
+     alignment and sliders open under it on a tap of "Adjust" (2026-12-09, at the
+     user's request — "特にSpでテスターがゴチャゴチャ過ぎるので整理して。サイズなど
+     の調整系は何かクリックででてくるけど、デフォではひょうじしない", then "Adjust
+     OT Features Buy の3つにして", then "Adjustの文言不要"). -->
 <script lang="ts">
 	import { onMount, untrack } from 'svelte';
 	import { fitLines } from '$lib/actions/fitLines';
@@ -154,9 +155,10 @@
 			type="button"
 			class="Specimen__toggle"
 			aria-expanded={adjusting}
+			aria-label="Adjust"
 			onclick={() => (adjusting = !adjusting)}
 		>
-			{adjusting ? 'Close' : 'Adjust'}<span class="Specimen__plus" aria-hidden="true"></span>
+			<span class="Specimen__plus" aria-hidden="true"></span>
 		</button>
 
 		<div class="Specimen__sliders">
@@ -351,13 +353,15 @@
 		white-space: nowrap;
 	}
 
-	/* On a phone, the adjustments wait behind "Adjust": the sliders on a line of
-	   their own, then alignment, features and Buy. */
+	/* On a phone, the adjustments wait behind a plus (no wording). The button is
+	   larger than the mark, for a thumb. */
 	.Specimen__toggle {
 		display: inline-flex;
 		align-items: center;
-		gap: 8px;
-		margin-left: auto;
+		justify-content: center;
+		width: 32px;
+		height: 24px;
+		margin-left: -8px;
 		padding: 0;
 		border: 0;
 		background: transparent;
@@ -369,8 +373,8 @@
 	/* A plus that turns into a minus: drawn, like the ▾. */
 	.Specimen__plus {
 		position: relative;
-		width: 9px;
-		height: 9px;
+		width: 11px;
+		height: 11px;
 	}
 
 	.Specimen__plus::before,
@@ -378,8 +382,8 @@
 		content: '';
 		position: absolute;
 		left: 0;
-		top: 4px;
-		width: 9px;
+		top: 5px;
+		width: 11px;
 		height: 1px;
 		background: currentColor;
 	}
@@ -392,16 +396,55 @@
 		display: none;
 	}
 
+	/* The phone's bar: Adjust on the left, OT Features and Buy on the right. Open,
+	   the style and alignment take a second line and the sliders a third. The end
+	   group lets its children into the bar's own order (display: contents); the
+	   bar's ::before is the break before the second line. */
 	@media (max-width: 767.98px) {
-		.Specimen__bar:not(.is-open) .Specimen__sliders,
-		.Specimen__bar:not(.is-open) .Specimen__end {
-			display: none;
+		/* More specific than the base .Specimen__end rule further down. */
+		.Specimen__bar .Specimen__end {
+			display: contents;
 		}
 
-		.Specimen__bar.is-open .Specimen__end {
+		/* Whatever follows Adjust (OT Features, Buy, or Buy alone) goes right. */
+		.Specimen__toggle {
+			margin-right: auto;
+		}
+
+		.Specimen__features {
+			order: 1;
+		}
+
+		.Specimen__buy {
 			order: 2;
+		}
+
+		/* The first line is full (Adjust, OT Features, Buy); this breaks to the second. */
+		.Specimen__bar.is-open::before {
+			content: '';
+			order: 3;
 			flex-basis: 100%;
-			margin-left: 0;
+			height: 0;
+			margin: -8px 0;
+		}
+
+		.Specimen__style {
+			order: 4;
+			margin-right: auto;
+		}
+
+		.Specimen__align {
+			order: 5;
+		}
+
+		.Specimen__sliders {
+			order: 6;
+		}
+
+		.Specimen__bar:not(.is-open) .Specimen__style,
+		.Specimen__bar:not(.is-open) .Specimen__align,
+		.Specimen__bar:not(.is-open) .Specimen__sliders {
+			display: none;
 		}
 	}
 
@@ -429,6 +472,10 @@
 	}
 
 	.Specimen__slider input {
+		/* No shadow or tap glow on the control (2026-12-09, "シャドウ…不要"). */
+		box-shadow: none;
+		filter: none;
+		-webkit-tap-highlight-color: transparent;
 		/* Its own 129px would hold three of them wider than a phone. */
 		width: 100%;
 		min-width: 0;
@@ -465,6 +512,8 @@
 		border: 1px solid currentColor;
 		border-radius: 50%;
 		background: var(--color-bg);
+		box-shadow: none;
+		filter: none;
 	}
 
 	.Specimen__slider input::-moz-range-thumb {
