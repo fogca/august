@@ -11,6 +11,10 @@ import { FONTS, Sheet, type Style } from '../type';
 const W = '#fbfaf7';
 const PAPER = '#ffffff';
 const CLEAR = 'rgba(0, 0, 0, 0)';
+// Every fictional brand is "PARADISE …" (2026-12-09, at the user's request —
+// "モックアップはPARADISE〇〇で統一して欲しい"); until then they were Noon Supper
+// Club, Maison Vellane, Halle Orbe and Pellmoor Line.
+const BRAND = 'PARADISE';
 
 export interface Piece {
 	w: number;
@@ -53,7 +57,7 @@ function lines(s: Sheet, rows: string[], x: number, y: number, leading: number, 
 	rows.forEach((row, i) => s.text(row, x, y + i * leading, style));
 }
 
-// ── Noon Supper Club (PARADISE Sans) ─────────────────────────────────────────
+// ── PARADISE Supper Club (PARADISE Sans) ─────────────────────────────────────
 function noon(): Kit {
 	const Y = PALETTES.paradiseSans.accent;
 	const K = PALETTES.paradiseSans.ink;
@@ -66,7 +70,7 @@ function noon(): Kit {
 		piece(w, hpx, design === 'table' ? K : design === 'noon' ? Y : W, (s, h) => {
 			const ink = design === 'table' ? Y : K;
 			if (design === 'noon') {
-				s.text('NOON SUPPER CLUB', 50, 9, { ...caps, size: 4.2, color: ink, align: 'center' });
+				s.text(`${BRAND} SUPPER CLUB`, 50, 9, { ...caps, size: 4.2, color: ink, align: 'center' });
 				fit(s, '12', 92, 84, { weight: 500, color: ink });
 				s.rect(8, 104, 84, 0.5, ink);
 				fit(s, 'Every Friday', 118, 84, { weight: 500, color: ink });
@@ -77,10 +81,15 @@ function noon(): Kit {
 					...style,
 					size
 				});
-				s.text('NOON SUPPER CLUB', 50, 122, { ...caps, size: 4.2, color: ink, align: 'center' });
+				s.text(`${BRAND} SUPPER CLUB`, 50, 122, {
+					...caps,
+					size: 4.2,
+					color: ink,
+					align: 'center'
+				});
 			} else {
-				s.text('NOON SUPPER CLUB', 50, 9, { ...caps, size: 4.2, color: ink, align: 'center' });
-				fit(s, 'NOON', 52, 84, { ...mark, color: ink });
+				s.text(`${BRAND} SUPPER CLUB`, 50, 9, { ...caps, size: 4.2, color: ink, align: 'center' });
+				fit(s, BRAND, 52, 84, { ...mark, color: ink });
 				s.para(
 					'A soup of white beans, a loaf baked that morning and the last of the pears.',
 					8,
@@ -97,7 +106,7 @@ function noon(): Kit {
 	return {
 		// Bread bag: ink only, multiplied on to the paper.
 		bag: piece(2500, 2500, CLEAR, (s) => {
-			fit(s, 'NOON', 50, 54, { ...mark, color: K });
+			fit(s, BRAND, 50, 54, { ...mark, color: K });
 			s.text('SUPPER CLUB', 50, 58.5, { ...caps, size: 4.4, color: K, align: 'center' });
 			s.rect(40, 63, 20, 0.35, K);
 			s.text('Sourdough, baked on Friday', 50, 69, { size: 3.1, color: K, align: 'center' });
@@ -109,7 +118,7 @@ function noon(): Kit {
 		posterBreadSmall: poster('bread', 766, 1082),
 		// Card stacks: the mockup colours the edges, the print the top card.
 		cardFront: piece(1713, 1109, Y, (s, h) => {
-			fit(s, 'NOON', h * 0.5, 62, { ...mark, color: K });
+			fit(s, BRAND, h * 0.5, 62, { ...mark, color: K });
 			s.text('SUPPER CLUB', 50, h * 0.64, { ...caps, size: 4.2, color: K, align: 'center' });
 		}),
 		cardBack: piece(1713, 1109, PAPER, (s, h) => {
@@ -120,19 +129,28 @@ function noon(): Kit {
 			s.text(address, 8, h - 6.5, { size: 4.2, color: K });
 		}),
 		lighter: piece(790, 2060, Y, (s, h) => {
-			turned(s, 'NOON', 52, h * 0.6, { ...mark, size: 64, color: K });
+			turned(s, BRAND, 52, h * 0.6, {
+				...mark,
+				size: Math.min(64, s.fit(BRAND, h * 0.8, mark)),
+				color: K
+			});
 			turned(s, 'SUPPER CLUB', 84, h * 0.6, { ...caps, size: 11, color: K });
 		}),
 		cupWhite: piece(3000, 2773, W, (s, h) => {
-			fit(s, 'NOON', h * 0.56, 30, { ...mark, color: K });
+			fit(s, BRAND, h * 0.56, 40, { ...mark, color: K });
 			s.text('SUPPER CLUB', 50, h * 0.64, { ...caps, size: 1.9, color: K, align: 'center' });
 		}),
 		cupInk: piece(3000, 2773, K, (s, h) => {
 			fit(s, '12', h * 0.58, 22, { weight: 500, color: Y });
-			s.text('NOON SUPPER CLUB', 50, h * 0.66, { ...caps, size: 1.9, color: Y, align: 'center' });
+			s.text(`${BRAND} SUPPER CLUB`, 50, h * 0.66, {
+				...caps,
+				size: 1.9,
+				color: Y,
+				align: 'center'
+			});
 		}),
 		letter: piece(2480, 3508, W, (s, h) => {
-			s.text('NOON SUPPER CLUB', 8, 9, { ...caps, size: 2.4, color: K });
+			s.text(`${BRAND} SUPPER CLUB`, 8, 9, { ...caps, size: 2.4, color: K });
 			s.text(address, 92, 9, { size: 2, color: K, align: 'right' });
 			s.rect(8, 12, 84, 0.15, K);
 			fit(s, '12:00', 42, 84, { weight: 600, color: K });
@@ -149,7 +167,7 @@ function noon(): Kit {
 			s.text('Fridays, at twelve', 8, h - 3.2, { size: 2.3, weight: 500, color: K });
 		}),
 		envelope: piece(3500, 1805, Y, (s, h) => {
-			fitLeft(s, 'NOON', 6, 17, 22, { ...mark, color: K });
+			fitLeft(s, BRAND, 6, 17, 34, { ...mark, color: K });
 			s.text('SUPPER CLUB', 6, 22.5, { ...caps, size: 1.9, color: K });
 			lines(s, ['Mr Théo Marchand', '3 Rue du Levain', 'Lyon'], 58, h - 16, 3.4, {
 				size: 2.3,
@@ -157,7 +175,7 @@ function noon(): Kit {
 			});
 		}),
 		card: piece(2000, 1295, Y, (s, h) => {
-			fit(s, 'NOON', h * 0.52, 64, { ...mark, color: K });
+			fit(s, BRAND, h * 0.52, 64, { ...mark, color: K });
 			s.text('SUPPER CLUB', 50, h * 0.66, { ...caps, size: 4, color: K, align: 'center' });
 		}),
 		cardName: piece(2000, 1295, K, (s, h) => {
@@ -169,7 +187,7 @@ function noon(): Kit {
 	};
 }
 
-// ── Maison Vellane (PARADISE Display) ────────────────────────────────────────
+// ── PARADISE Parfums (PARADISE Display) ──────────────────────────────────────
 function vellane(): Kit {
 	const O = PALETTES.paradiseDisplay.ink;
 	const P = PALETTES.paradiseDisplay.accent;
@@ -177,14 +195,19 @@ function vellane(): Kit {
 	return {
 		// The front of the perfume carton; the mockup colours the print.
 		carton: piece(1123, 1439, CLEAR, (s, h) => {
-			s.text('VELLANE', 50, 22, { ...wide, size: 11.5, color: O, align: 'center' });
+			s.text(BRAND, 50, 22, {
+				...wide,
+				size: Math.min(11.5, s.fit(BRAND, 80, wide)),
+				color: O,
+				align: 'center'
+			});
 			fit(s, 'Iris', 72, 56, { weight: 600, color: O });
 			s.text('EAU DE PARFUM', 50, 88, { size: 4.6, tracking: 0.22, color: O, align: 'center' });
 			s.text('No. 4', 50, 97, { size: 5.6, weight: 300, color: O, align: 'center' });
 			s.text('100 ml  —  Grasse', 50, h - 9, { size: 3.8, color: O, align: 'center' });
 		}),
 		heldBox: piece(2751, 1688, CLEAR, (s, h) => {
-			fit(s, 'VELLANE', h * 0.52, 70, { ...wide, color: O });
+			fit(s, BRAND, h * 0.52, 70, { ...wide, color: O });
 			s.text('MAISON DE PARFUM', 50, h * 0.66, {
 				size: 2.6,
 				tracking: 0.3,
@@ -196,7 +219,7 @@ function vellane(): Kit {
 		}),
 		// Pressed into the paper: only the shape counts.
 		deboss: piece(4500, 3000, CLEAR, (s, h) => {
-			fit(s, 'Vellane', h * 0.54, 52, { weight: 400, color: '#000' });
+			fit(s, BRAND, h * 0.54, 52, { weight: 400, color: '#000' });
 			s.text('MAISON DE PARFUM  ·  GRASSE', 50, h * 0.69, {
 				size: 2.4,
 				weight: 500,
@@ -206,14 +229,14 @@ function vellane(): Kit {
 			});
 		}),
 		poster: piece(3000, 4500, O, (s, h) => {
-			s.text('VELLANE', 50, 10, { ...wide, size: 4.4, color: P, align: 'center' });
+			s.text(BRAND, 50, 10, { ...wide, size: 4.4, color: P, align: 'center' });
 			fit(s, 'Iris', 96, 84, { weight: 300, color: P });
 			s.text('Eau de parfum No. 4', 50, 112, { size: 5, weight: 300, color: P, align: 'center' });
 			s.rect(44, 118, 12, 0.25, P);
 			s.text('Three summers in the making', 50, h - 9, { size: 3, color: P, align: 'center' });
 		}),
 		letter: piece(2508, 1550, W, (s) => {
-			fitLeft(s, 'Vellane', 8, 20, 40, { weight: 300, color: O });
+			fitLeft(s, BRAND, 8, 20, 40, { weight: 300, color: O });
 			lines(s, ['Maison de parfum', '12 Rue des Tanneurs', 'Grasse'], 92, 9, 3, {
 				size: 2,
 				color: O,
@@ -230,7 +253,7 @@ function vellane(): Kit {
 			);
 		}),
 		envelope: piece(2340, 1068, P, (s, h) => {
-			s.text('VELLANE', 8, 11, { ...wide, size: 4, color: O });
+			s.text(BRAND, 8, 11, { ...wide, size: 4, color: O });
 			lines(s, ['Madame C. Aubert', '7 Quai des Brumes', 'Annecy'], 56, h - 14, 4, {
 				size: 2.9,
 				color: O
@@ -239,7 +262,7 @@ function vellane(): Kit {
 		// Business cards on a desk: a periwinkle deck and one oxblood card,
 		// multiplied on to the photographed paper.
 		deck: piece(2550, 1650, P, (s, h) => {
-			fit(s, 'Vellane', h * 0.54, 46, { weight: 400, color: O });
+			fit(s, BRAND, h * 0.54, 46, { weight: 400, color: O });
 			s.text('MAISON DE PARFUM', 50, h * 0.68, {
 				size: 2.6,
 				tracking: 0.3,
@@ -250,16 +273,16 @@ function vellane(): Kit {
 		card: piece(2550, 1650, O, (s, h) => {
 			s.text('Hélène Vasseur', 8, 14, { size: 5, weight: 500, color: P });
 			s.text('Nose', 8, 21, { size: 4, weight: 300, color: P });
-			lines(s, ['Maison Vellane', '12 Rue des Tanneurs, Grasse'], 8, h - 12, 5.4, {
+			lines(s, [`${BRAND} Parfums`, '12 Rue des Tanneurs, Grasse'], 8, h - 12, 5.4, {
 				size: 3.4,
 				color: P
 			});
-			s.text('V', 92, 18, { size: 12, weight: 300, color: P, align: 'right' });
+			s.text('P', 92, 18, { size: 12, weight: 300, color: P, align: 'right' });
 		})
 	};
 }
 
-// ── Halle Orbe (Maxa) ────────────────────────────────────────────────────────
+// ── PARADISE Hall (Maxa) ─────────────────────────────────────────────────────
 function orbe(): Kit {
 	const C = PALETTES.maxa.ink;
 	const R = PALETTES.maxa.accent;
@@ -271,17 +294,21 @@ function orbe(): Kit {
 	const wide = (w: number, hpx: number, bg: string, ink: string, disc: string) =>
 		piece(w, hpx, bg, (s, h) => {
 			s.circle(78, h / 2, h * 0.34, disc);
-			s.text('Halle Orbe', 5, h * 0.17, { ...strong, size: h * 0.07, color: ink });
-			s.text('Orbe', 5, h * 0.7, { ...heavy, size: s.fit('Orbe', 46, heavy), color: ink });
+			s.text(`${BRAND} Hall`, 5, h * 0.17, { ...strong, size: h * 0.07, color: ink });
+			s.text(BRAND, 5, h * 0.7, { ...heavy, size: s.fit(BRAND, 60, heavy), color: ink });
 			s.text('Design Triennale III', 5, h * 0.83, { size: h * 0.07, color: ink });
 			s.text(dates, 5, h * 0.92, { size: h * 0.07, color: ink });
 		});
 
 	return {
 		bannerA: piece(840, 2335, C, (s, h) => {
-			s.text('Halle Orbe', 10, 18, { ...strong, size: 10, color: W });
+			s.text(`${BRAND} Hall`, 10, 18, {
+				...strong,
+				size: Math.min(10, s.fit(`${BRAND} Hall`, 80, strong)),
+				color: W
+			});
 			s.circle(50, 100, 40, R);
-			fit(s, 'Orbe', 192, 80, { ...heavy, color: W });
+			fit(s, BRAND, 192, 80, { ...heavy, color: W });
 			s.text('Design Triennale', 10, 214, { size: 8.4, color: W });
 			s.text('4 May – 28 Sept', 10, h - 34, { size: 8.4, color: W });
 		}),
@@ -298,13 +325,13 @@ function orbe(): Kit {
 			s.circle(50, 138, 40, R);
 			s.text('Everyone’s', 10, 214, { ...heavy, size: 14.5, color: C });
 			s.text('design', 10, 231, { ...heavy, size: 14.5, color: C });
-			s.text('Halle Orbe', 10, h - 34, { ...strong, size: 8.4, color: C });
+			s.text(`${BRAND} Hall`, 10, h - 34, { ...strong, size: 8.4, color: C });
 		}),
 		hall: piece(786, 1192, C, (s, h) => {
-			s.text('Halle Orbe', 8, 12, { ...strong, size: 7, color: W });
+			s.text(`${BRAND} Hall`, 8, 12, { ...strong, size: 7, color: W });
 			s.text('III', 92, 12, { ...strong, size: 7, color: R, align: 'right' });
 			s.circle(50, 60, 36, R);
-			fit(s, 'Orbe', 126, 84, { ...heavy, color: W });
+			fit(s, BRAND, 126, 84, { ...heavy, color: W });
 			s.text('Design Triennale', 8, 138, { size: 5.4, color: W });
 			s.text(dates, 8, h - 6, { size: 5.4, color: W });
 		}),
@@ -312,19 +339,19 @@ function orbe(): Kit {
 		// Printed straight on to the shirt, which the mockup colours.
 		shirt: piece(2921, 2264, CLEAR, (s, h) => {
 			s.circle(50, h * 0.34, 8.5, C);
-			fit(s, 'Orbe', h * 0.6, 26, { ...heavy, color: C });
+			fit(s, BRAND, h * 0.6, 40, { ...heavy, color: C });
 			s.text('Design Triennale III', 50, h * 0.66, { size: 1.8, color: C, align: 'center' });
 		}),
 		posterA4: piece(2480, 3508, R, (s) => {
-			s.text('Halle Orbe', 8, 9, { ...strong, size: 3.6, color: C });
+			s.text(`${BRAND} Hall`, 8, 9, { ...strong, size: 3.6, color: C });
 			s.text('III', 92, 9, { ...strong, size: 3.6, color: C, align: 'right' });
 			s.circle(50, 50, 34, C);
-			fit(s, 'Orbe', 118, 84, { ...heavy, color: C });
+			fit(s, BRAND, 118, 84, { ...heavy, color: C });
 			s.text('Design Triennale', 8, 128, { size: 3.4, color: C });
 			s.text(dates, 92, 128, { size: 3.4, color: C, align: 'right' });
 		}),
 		letter: piece(2480, 3508, W, (s, h) => {
-			s.text('Halle Orbe', 8, 9, { ...strong, size: 3, color: C });
+			s.text(`${BRAND} Hall`, 8, 9, { ...strong, size: 3, color: C });
 			s.circle(89, 8, 3, R);
 			s.text('Dear Ms Aubert,', 8, 30, { size: 2.3, color: C });
 			s.para(
@@ -340,17 +367,18 @@ function orbe(): Kit {
 		}),
 		cardFace: piece(2000, 1295, R, (s, h) => {
 			s.circle(76, h / 2, h * 0.32, C);
-			s.text('Orbe', 7, h * 0.86, { ...heavy, size: 20, color: C });
+			// Narrow enough to pass under the disc.
+			s.text(BRAND, 7, h * 0.86, { ...heavy, size: s.fit(BRAND, 52, heavy), color: C });
 		}),
 		cardName: piece(2000, 1295, W, (s, h) => {
 			s.text('Camille Aubert', 7, 14, { ...strong, size: 5.2, color: C });
 			s.text('Curator', 7, 21, { size: 4.2, color: C });
-			s.text('Halle Orbe', 7, h - 7, { ...strong, size: 4.2, color: C });
+			s.text(`${BRAND} Hall`, 7, h - 7, { ...strong, size: 4.2, color: C });
 			s.circle(88, h - 10, 4.5, R);
 		}),
 		envelope: piece(2500, 1782, W, () => {}),
 		envelopeLabel: piece(1500, 1123, W, (s, h) => {
-			s.text('Halle Orbe', 8, 14, { ...strong, size: 5.4, color: C });
+			s.text(`${BRAND} Hall`, 8, 14, { ...strong, size: 5.4, color: C });
 			s.circle(88, 11, 4.5, R);
 			lines(s, ['Ms C. Aubert', '2 Rue de la Gare', 'Saint-Malo'], 8, h - 24, 7.6, {
 				size: 5.6,
@@ -365,17 +393,17 @@ function orbe(): Kit {
 			s.circle(50, 56, 32, R);
 			fit(s, 'Visitor', 112, 80, { ...heavy, color: W });
 			s.text('C. Aubert', 10, h - 24, { size: 7.4, color: W });
-			s.text('Halle Orbe', 10, h - 12, { ...strong, size: 7.4, color: W });
+			s.text(`${BRAND} Hall`, 10, h - 12, { ...strong, size: 7.4, color: W });
 		}),
 		strap: piece(236, 1200, R, (s, h) => {
 			const style = { ...heavy, size: 52, color: C };
-			const step = s.measure('Orbe III', style) + 36;
-			for (let y = step / 2; y < h + step / 2; y += step) turned(s, 'Orbe III', 66, y, style);
+			const step = s.measure(`${BRAND} III`, style) + 36;
+			for (let y = step / 2; y < h + step / 2; y += step) turned(s, `${BRAND} III`, 66, y, style);
 		})
 	};
 }
 
-// ── Pellmoor Line (Humorist) ─────────────────────────────────────────────────
+// ── PARADISE Line (Humorist) ─────────────────────────────────────────────────
 function pellmoor(): Kit {
 	const M = PALETTES.humorist.ink;
 	const L = PALETTES.humorist.accent;
@@ -397,9 +425,9 @@ function pellmoor(): Kit {
 
 	const container = (color: string) =>
 		piece(2459, 769, CLEAR, (s, h) => {
-			s.text('PELLMOOR LINE', 5, h * 0.52, {
+			s.text(`${BRAND} LINE`, 5, h * 0.52, {
 				...head,
-				size: s.fit('PELLMOOR LINE', 68, head),
+				size: s.fit(`${BRAND} LINE`, 68, head),
 				color
 			});
 			tide(s, h * 0.7, h * 0.09, h * 0.03, color, 3, 14);
@@ -407,7 +435,7 @@ function pellmoor(): Kit {
 
 	return {
 		platform: piece(1163, 1758, M, (s, h) => {
-			s.text('PELLMOOR LINE', 50, 15, { ...caps, size: 5.4, color: L, align: 'center' });
+			s.text(`${BRAND} LINE`, 50, 15, { ...caps, size: 5.4, color: L, align: 'center' });
 			fit(s, 'TO THE', 46, 82, { ...head, color: L });
 			fit(s, 'SEA', 92, 82, { weight: 750, color: L });
 			tide(s, 104, 6, 1.5, L, 4);
@@ -425,7 +453,7 @@ function pellmoor(): Kit {
 			});
 			tide(s, h * 0.56, h * 0.09, h * 0.022, M, 4);
 			const rows = [
-				['Pellmoor', '6.10', '9.40'],
+				['Quayside', '6.10', '9.40'],
 				['Saltings', '6.31', '10.01'],
 				['Gull Point', '6.58', '10.28'],
 				['Cobb Harbour', '7.09', '10.39']
@@ -443,7 +471,7 @@ function pellmoor(): Kit {
 		containerC: container(L),
 		containerD: container(M),
 		teaTag: piece(1360, 1530, CLEAR, (s, h) => {
-			s.text('PELLMOOR', 50, h * 0.34, { ...caps, size: 10.5, color: M, align: 'center' });
+			s.text(BRAND, 50, h * 0.34, { ...caps, size: 10.5, color: M, align: 'center' });
 			s.text('Platform tea', 50, h * 0.52, { weight: 400, size: 12.5, color: M, align: 'center' });
 			tide(s, h * 0.66, h * 0.06, 1.4, M, 3, 20);
 		}),
@@ -451,9 +479,9 @@ function pellmoor(): Kit {
 			// Tide lines run the length of the trailer and stop short of the name.
 			tide(s, h * 0.32, h * 0.12, 0.35, L, 4, 6);
 			s.rect(0, 0, 64, h, M);
-			s.text('PELLMOOR LINE', 4, h * 0.56, {
+			s.text(`${BRAND} LINE`, 4, h * 0.56, {
 				...head,
-				size: s.fit('PELLMOOR LINE', 56, head),
+				size: s.fit(`${BRAND} LINE`, 56, head),
 				color: L
 			});
 			s.text('Rail and sea, since 1887', 4, h * 0.76, { size: 1.6, color: L });
@@ -464,18 +492,18 @@ function pellmoor(): Kit {
 		}),
 		// The stationery set: printed on white paper and multiplied on.
 		tube: piece(1451, 863, L, (s, h) => {
-			fit(s, 'PELLMOOR LINE', h * 0.44, 80, { ...head, color: M });
+			fit(s, `${BRAND} LINE`, h * 0.44, 80, { ...head, color: M });
 			tide(s, h * 0.6, 4, 0.8, M, 3, 12);
 		}),
 		folderSmall: piece(1754, 2480, M, (s, h) => {
-			s.text('PELLMOOR LINE', 8, 10, { ...caps, size: 3.6, color: PAPER });
+			s.text(`${BRAND} LINE`, 8, 10, { ...caps, size: 3.6, color: PAPER });
 			fitLeft(s, 'Summer', 8, 62, 74, { ...head, color: PAPER });
 			fitLeft(s, 'timetable', 8, 84, 84, { ...head, color: PAPER });
 			tide(s, 100, 4, 0.7, PAPER, 3, 14);
 			s.text('1 June – 30 September', 8, h - 8, { size: 3.6, color: PAPER });
 		}),
 		envelopeC4: piece(3827, 2705, L, (s, h) => {
-			s.text('PELLMOOR LINE', 6, 9, { ...caps, size: 2.4, color: M });
+			s.text(`${BRAND} LINE`, 6, 9, { ...caps, size: 2.4, color: M });
 			lines(s, ['Mrs E. Pascoe', 'Gull Point Signal Box', 'Cobb Harbour'], 56, h - 20, 3.6, {
 				size: 2.6,
 				color: M
@@ -483,13 +511,13 @@ function pellmoor(): Kit {
 			tide(s, h - 7, 2.4, 0.3, M, 3, 8);
 		}),
 		folder: piece(3345, 2141, M, (s, h) => {
-			fitLeft(s, 'PELLMOOR', 7, h * 0.5, 64, { ...head, color: PAPER });
+			fitLeft(s, BRAND, 7, h * 0.5, 64, { ...head, color: PAPER });
 			tide(s, h * 0.64, 3, 0.4, PAPER, 3, 10);
 			s.text('Rail and sea, since 1887', 7, h - 7, { size: 2.4, color: PAPER });
 		}),
 		letter: piece(2480, 3508, PAPER, (s) => {
-			s.text('PELLMOOR LINE', 8, 9, { ...caps, size: 2.4, color: M });
-			s.text('Harbour Station, Pellmoor', 92, 9, { size: 2, color: M, align: 'right' });
+			s.text(`${BRAND} LINE`, 8, 9, { ...caps, size: 2.4, color: M });
+			s.text('Harbour Station, Quayside', 92, 9, { size: 2, color: M, align: 'right' });
 			tide(s, 14, 1.6, 0.2, L, 3, 6);
 			s.text('Dear Mrs Pascoe,', 8, 32, { size: 2.3, color: M });
 			s.para(
@@ -509,10 +537,10 @@ function pellmoor(): Kit {
 			s.text('Edith Pascoe', 8, 16, { weight: 550, size: 6, color: PAPER });
 			s.text('Signal keeper', 8, 24, { size: 4.6, color: PAPER });
 			tide(s, h - 16, 2.6, 0.5, PAPER, 3, 10);
-			s.text('PELLMOOR LINE', 8, h - 6, { ...caps, size: 4, color: PAPER });
+			s.text(`${BRAND} LINE`, 8, h - 6, { ...caps, size: 4, color: PAPER });
 		}),
 		envelope: piece(2344, 1343, PAPER, (s, h) => {
-			s.text('PELLMOOR LINE', 6, 10, { ...caps, size: 2.8, color: M });
+			s.text(`${BRAND} LINE`, 6, 10, { ...caps, size: 2.8, color: M });
 			tide(s, 14, 1.8, 0.25, L, 2, 7);
 			lines(s, ['Mrs E. Pascoe', 'Gull Point Signal Box'], 56, h - 12, 4, { size: 3, color: M });
 		})

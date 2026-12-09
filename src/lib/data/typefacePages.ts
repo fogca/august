@@ -111,15 +111,18 @@ export const TYPEFACE_PAGES: Record<string, TypefacePageContent> = {
 		slides: concept('display', [
 			[
 				'curtain',
-				'Maison Vellane, a fictional perfume house: a periwinkle box lettered in PARADISE Display, held out between curtains'
+				'PARADISE Parfums, a fictional perfume house: a periwinkle box lettered in PARADISE Display, held out between curtains'
 			],
-			['deboss', 'Vellane pressed into periwinkle paper, in raking light'],
+			['deboss', 'PARADISE pressed into periwinkle paper, in raking light'],
 			['poster', 'A framed oxblood poster for Iris leaning against a cane chair'],
 			['carton', 'The oxblood carton of Iris, eau de parfum No. 4'],
-			['letter', 'A Vellane letter drawn from its periwinkle envelope'],
-			['cards', 'A stack of periwinkle Vellane cards and an oxblood card for its nose, on a desk']
+			['letter', 'A PARADISE Parfums letter drawn from its periwinkle envelope'],
+			[
+				'cards',
+				'A stack of periwinkle PARADISE Parfums cards and an oxblood card for its nose, on a desk'
+			]
 		]),
-		slidesNote: 'Concept work. Maison Vellane is a fictional brand.'
+		slidesNote: 'Concept work. PARADISE Parfums is a fictional brand.'
 	},
 	'paradise-sans': {
 		headline: 'INSCRIPTION',
@@ -132,17 +135,17 @@ export const TYPEFACE_PAGES: Record<string, TypefacePageContent> = {
 			...concept('sans', [
 				[
 					'bread',
-					'Noon Supper Club, a fictional Friday table: a sourdough loaf in a paper bag printed in PARADISE Sans'
+					'PARADISE Supper Club, a fictional Friday table: a sourdough loaf in a paper bag printed in PARADISE Sans'
 				],
-				['posters', 'A run of Noon Supper Club posters pasted along a brick wall'],
+				['posters', 'A run of PARADISE Supper Club posters pasted along a brick wall'],
 				['cards', 'Two stacks of the club’s cards, one yellow and one white'],
-				['cups', 'Noon Supper Club paper cups in white and black, tumbling over yellow'],
+				['cups', 'PARADISE Supper Club paper cups in white and black, tumbling over yellow'],
 				['stationery', 'The club’s letter, envelope and cards, with “12:00” across the letter'],
-				['lighter', 'A yellow lighter with NOON SUPPER CLUB running up its side']
+				['lighter', 'A yellow lighter with PARADISE SUPPER CLUB running up its side']
 			]),
 			coin('cover.jpg', 'Twenty-seven letter tokens in gold, cupronickel and copper')
 		],
-		slidesNote: 'Concept work. Noon Supper Club is a fictional brand.'
+		slidesNote: 'Concept work. PARADISE Supper Club is a fictional brand.'
 	},
 	'tf-maxa': {
 		headline: 'MID-CENTURY',
@@ -168,15 +171,15 @@ export const TYPEFACE_PAGES: Record<string, TypefacePageContent> = {
 		slides: concept('maxa', [
 			[
 				'banners',
-				'Halle Orbe, a fictional design triennale: three banners set in TF Maxa, hung between stone columns'
+				'PARADISE Hall, a fictional design triennale: three banners set in TF Maxa, hung between stone columns'
 			],
-			['billboard', 'A coral Halle Orbe billboard against a blue sky'],
-			['hall', 'A cobalt Halle Orbe banner hung from a truss in a concrete hall'],
-			['print', 'Halle Orbe’s poster, letter, envelopes and cards laid out on cobalt'],
-			['shirt', 'A coral Halle Orbe T-shirt against the sky'],
+			['billboard', 'A coral PARADISE Hall billboard against a blue sky'],
+			['hall', 'A cobalt PARADISE Hall banner hung from a truss in a concrete hall'],
+			['print', 'PARADISE Hall’s poster, letter, envelopes and cards laid out on cobalt'],
+			['shirt', 'A coral PARADISE Hall T-shirt against the sky'],
 			['pass', 'A visitor’s pass on a coral lanyard']
 		]),
-		slidesNote: 'Concept work. Halle Orbe is a fictional institution.'
+		slidesNote: 'Concept work. PARADISE Hall is a fictional institution.'
 	},
 	'tf-humorist': {
 		headline: 'TIMETABLE',
@@ -186,17 +189,17 @@ export const TYPEFACE_PAGES: Record<string, TypefacePageContent> = {
 		slides: concept('humorist', [
 			[
 				'platform',
-				'Pellmoor Line, a fictional coast railway: a “To the Sea” poster in TF Humorist on a station platform'
+				'PARADISE Line, a fictional coast railway: a “To the Sea” poster in TF Humorist on a station platform'
 			],
-			['truck', 'A plum Pellmoor Line lorry in a concrete hall'],
+			['truck', 'A plum PARADISE Line lorry in a concrete hall'],
 			[
 				'stationery',
-				'Pellmoor Line stationery: a summer timetable, envelopes, cards and a poster tube'
+				'PARADISE Line stationery: a summer timetable, envelopes, cards and a poster tube'
 			],
-			['containers', 'Pellmoor Line shipping containers in plum and olive, one lifted by crane'],
+			['containers', 'PARADISE Line shipping containers in plum and olive, one lifted by crane'],
 			['escalator', '“Mind the tide”: a timetable sign above an escalator'],
-			['tea', 'A tea bag with a Pellmoor platform tea tag']
+			['tea', 'A tea bag with a PARADISE platform tea tag']
 		]),
-		slidesNote: 'Concept work. Pellmoor Line is a fictional railway.'
+		slidesNote: 'Concept work. PARADISE Line is a fictional railway.'
 	}
 };

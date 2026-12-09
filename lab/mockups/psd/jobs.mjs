@@ -23,7 +23,7 @@ const L = '#bfae47';
 const WHITE = '#ffffff';
 
 export const JOBS = [
-	// ── Noon Supper Club ──
+	// ── PARADISE Supper Club ──
 	{
 		brand: 'sans',
 		name: 'sans-bread',
@@ -84,7 +84,7 @@ export const JOBS = [
 		}
 	},
 
-	// ── Maison Vellane ──
+	// ── PARADISE Parfums ──
 	{
 		brand: 'display',
 		name: 'display-carton',
@@ -141,7 +141,7 @@ export const JOBS = [
 		fill: [[['Deck Color'], P]]
 	},
 
-	// ── Halle Orbe ──
+	// ── PARADISE Hall ──
 	{
 		brand: 'maxa',
 		name: 'maxa-banners',
@@ -197,7 +197,7 @@ export const JOBS = [
 		]
 	},
 
-	// ── Pellmoor Line ──
+	// ── PARADISE Line ──
 	{
 		brand: 'humorist',
 		name: 'humorist-platform',
