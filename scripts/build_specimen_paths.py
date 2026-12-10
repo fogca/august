@@ -36,7 +36,7 @@ SPECIMENS = {
         [["Paradise", "Velours", "Atelier", "1926"], ["Quimper", "Ourlet", "Fil & Soie", "c. 1958"]],
     ),
     "paradise-flare": (
-        "static/fonts/ParadiseFlare-VF15.woff2",
+        "static/fonts/ParadiseFlare-VF16.woff2",
         400,
         [["Paradise", "Albertus", "Lapidary", "1926"], ["Chisel", "Bronze", "Incised", "c. 1480"]],
     ),
