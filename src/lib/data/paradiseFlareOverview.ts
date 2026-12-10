@@ -31,8 +31,6 @@ export const PARADISE_FLARE_GLYPH_GROUPS: GlyphGroup[] = [
 	{ title: 'Stylistic Set 01', chars: 'J', feature: 'ss01' },
 	{ title: 'Stylistic Set 03', chars: '&', feature: 'ss03' },
 	{ title: 'Stylistic Set 04', chars: 'RŔŖŘ', feature: 'ss04' },
-	{ title: 'Stylistic Set 05', chars: 'RŔŖŘ', feature: 'ss05' },
-	{ title: 'Stylistic Set 06', chars: 'RŔŖŘ', feature: 'ss06' },
 	{ title: 'Subscript', chars: '0123456789', feature: 'subs' },
 	{ title: 'Superscript', chars: '0123456789', feature: 'sups' },
 	{ title: 'Tabular Figures', chars: '$+0123456789<=>¢£¥±×÷€−', feature: 'tnum' },
@@ -47,7 +45,7 @@ export const PARADISE_FLARE_METRICS: MetricLine[] = [
 	{ label: 'Descender', value: -250 }
 ];
 
-export const PARADISE_FLARE_FEATURES: string[] = ['Kerning', 'Mark Positioning', 'Mark to Mark Positioning', 'Access All Alternates', 'Contextual Alternates', 'Case-Sensitive Forms', 'Glyph Composition', 'Discretionary Ligatures', 'Denominators', 'Fractions', 'Standard Ligatures', 'Localized Forms', 'Numerators', 'Oldstyle Figures', 'Scientific Inferiors', 'Stylistic Set 01', 'Stylistic Set 03', 'Stylistic Set 04', 'Stylistic Set 05', 'Stylistic Set 06', 'Subscript', 'Superscript', 'Tabular Figures'];
+export const PARADISE_FLARE_FEATURES: string[] = ['Kerning', 'Mark Positioning', 'Mark to Mark Positioning', 'Access All Alternates', 'Contextual Alternates', 'Case-Sensitive Forms', 'Glyph Composition', 'Discretionary Ligatures', 'Denominators', 'Fractions', 'Standard Ligatures', 'Localized Forms', 'Numerators', 'Oldstyle Figures', 'Scientific Inferiors', 'Stylistic Set 01', 'Stylistic Set 03', 'Stylistic Set 04', 'Subscript', 'Superscript', 'Tabular Figures'];
 
 export const PARADISE_FLARE_LANGUAGES: string[] = [
 	'Afar',
