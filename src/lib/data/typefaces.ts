@@ -957,7 +957,7 @@ export const TYPEFACES: Typeface[] = [
 		// contrast, Flare keeps Sans's low contrast and proportions and opens only the
 		// ends, so it is the glyphic one of the three. The same 371 characters, seven
 		// weights and OpenType features as PARADISE Sans (measured from
-		// ParadiseFlare-VF06; Hyperglot 0.7.3 base support gives 108 languages).
+		// ParadiseFlare-VF06, unchanged in VF10; Hyperglot 0.7.3 base support gives 108 languages).
 		// order 2.5 sets it right after PARADISE Sans, which is the collection's order
 		// (Serif, Sans, Flare, Display, Humanist) apart from Display's place first.
 		// The description is Sam's first draft; the user has the last word on it.
