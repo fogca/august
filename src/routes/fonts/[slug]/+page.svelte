@@ -220,8 +220,10 @@
 		if (!tf.placeholder || tf.info) a.push(['Styles', `${tf.weights.length} upright`]);
 		a.push(['Status', isAvailable ? 'Available' : 'In development']);
 		const b: [string, string][] = [];
+		// No designer line up top (2026-12-11, at the user's request — "designer
+		// takumi isobeはtopの詳細情報からは消してほしい。designerという項目ごと");
+		// the Information section below still names the design.
 		if (tf.info) {
-			b.push(['Designer', tf.info.design]);
 			b.push(['Release', tf.info.release]);
 			b.push(['Formats', tf.info.formats]);
 			b.push(['Glyphs', tf.info.glyphs]);

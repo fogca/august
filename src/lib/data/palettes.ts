@@ -68,9 +68,9 @@ function jacket(ground: string, lettering: string): TypefacePalette {
 export const PALETTES = {
 	/** Oxblood and periwinkle. */
 	paradiseDisplay: duotone('#3a0f17', '#b3bfe6'),
-	/** Deep green and pale lime (2026-12-10): a fourth pair, clear of the oxblood,
-	 *  the yellow, the blue and the coral. Provisional, as the others were. */
-	paradiseFlare: duotone('#123f33', '#d8e8a8'),
+	/** Rust and white (2026-12-11, at the user's request — "Flareのカラー#952400
+	 *  こちらに変えて"). Its first pair waits in SPARE_PALETTES. */
+	paradiseFlare: duotone('#952400', WHITE),
 	/** Yellow-orange lettered in black, after the book jacket the user gave
 	 *  ("Paradise sansはこのカラーリングで"). */
 	paradiseSans: jacket('#ffb100', '#17130d'),
@@ -80,4 +80,12 @@ export const PALETTES = {
 	/** Cobalt and coral: Maxa's former pair, moved here the same day (「Maxaのカラー
 	 *  リングをHumoristに移して」). It had plum and olive. */
 	humorist: duotone('#23317a', '#f29c80')
+};
+
+/** Pairs set aside for typefaces still to come (2026-12-11, at the user's request
+ *  — "今のカラーはカラーで綺麗なので、別の書体が追加された時に次に使おう"). Take
+ *  the first one for the next new typeface. */
+export const SPARE_PALETTES = {
+	/** Deep green and pale lime: PARADISE Flare's first pair (2026-12-10). */
+	greenLime: duotone('#123f33', '#d8e8a8')
 };

@@ -661,7 +661,10 @@ export const TYPEFACES: Typeface[] = [
 			release: 'July 2026',
 			collection: '20 weights, variable',
 			formats: 'TTF, WOFF2',
-			glyphs: '340',
+			// Every glyph a user can reach — mapped characters plus the forms the
+			// OpenType features swap in — .notdef aside (2026-12-10, at the user's
+			// request — "全書体正確なグリフ数にして欲しい"). Measured from Norma-VF09.woff2.
+			glyphs: '512',
 			languages: '93'
 		},
 		weights: WEIGHTS,
@@ -849,10 +852,13 @@ export const TYPEFACES: Typeface[] = [
 		// docs/gen_humorist_overview.py.
 		info: {
 			design: 'Takumi Isobe',
-			release: 'TBD',
+			release: '2027',
 			collection: '7 weights',
 			formats: 'OTF, TTF, WOFF2',
-			glyphs: '371',
+			// Every glyph a user can reach — mapped characters plus the forms the
+			// OpenType features swap in — .notdef aside (2026-12-10, at the user's
+			// request — "全書体正確なグリフ数にして欲しい"). Measured from ParadiseSans-VF50.woff2.
+			glyphs: '471',
 			languages: '108'
 		},
 		overview: { groups: PARADISE_GLYPH_GROUPS, metrics: PARADISE_METRICS },
@@ -927,10 +933,13 @@ export const TYPEFACES: Typeface[] = [
 		// docs/gen_humorist_overview.py.
 		info: {
 			design: 'Takumi Isobe',
-			release: 'TBD',
+			release: '2027',
 			collection: '7 weights',
 			formats: 'OTF, TTF, WOFF2',
-			glyphs: '371',
+			// Every glyph a user can reach — mapped characters plus the forms the
+			// OpenType features swap in — .notdef aside (2026-12-10, at the user's
+			// request — "全書体正確なグリフ数にして欲しい"). Measured from ParadiseDisplay-VF13.woff2.
+			glyphs: '481',
 			languages: '108'
 		},
 		overview: { groups: PARADISE_DISPLAY_GLYPH_GROUPS, metrics: PARADISE_DISPLAY_METRICS },
@@ -987,10 +996,13 @@ export const TYPEFACES: Typeface[] = [
 		testerLines: PARADISE_DISPLAY_TESTER_LINES,
 		info: {
 			design: 'Takumi Isobe',
-			release: 'TBD',
+			release: '2027',
 			collection: '7 weights',
 			formats: 'OTF, TTF, WOFF2',
-			glyphs: '371',
+			// Every glyph a user can reach — mapped characters plus the forms the
+			// OpenType features swap in — .notdef aside (2026-12-10, at the user's
+			// request — "全書体正確なグリフ数にして欲しい"). Measured from ParadiseFlare-VF10.woff2.
+			glyphs: '471',
 			languages: '108'
 		},
 		overview: { groups: PARADISE_FLARE_GLYPH_GROUPS, metrics: PARADISE_FLARE_METRICS },
@@ -1080,10 +1092,13 @@ export const TYPEFACES: Typeface[] = [
 		// docs/gen_humorist_overview.py.
 		info: {
 			design: 'Takumi Isobe',
-			release: 'TBD',
+			release: '2027',
 			collection: '10 weights',
 			formats: 'OTF, TTF, WOFF2',
-			glyphs: '259',
+			// Every glyph a user can reach — mapped characters plus the forms the
+			// OpenType features swap in — .notdef aside (2026-12-10, at the user's
+			// request — "全書体正確なグリフ数にして欲しい"). Measured from Maxica-VF49.woff2.
+			glyphs: '299',
 			languages: '93'
 		},
 		overview: { groups: MAXA_GLYPH_GROUPS, metrics: MAXA_METRICS },
@@ -1166,10 +1181,13 @@ export const TYPEFACES: Typeface[] = [
 		// language at the verified tier.
 		info: {
 			design: 'Takumi Isobe',
-			release: 'TBD',
+			release: '2027',
 			collection: '10 weights',
 			formats: 'OTF, TTF, WOFF2',
-			glyphs: '234',
+			// Every glyph a user can reach — mapped characters plus the forms the
+			// OpenType features swap in — .notdef aside (2026-12-10, at the user's
+			// request — "全書体正確なグリフ数にして欲しい"). Measured from Ango-VF59.woff2.
+			glyphs: '248',
 			languages: '92'
 		},
 		// Now a real variable font — all 10 named stops are genuine
