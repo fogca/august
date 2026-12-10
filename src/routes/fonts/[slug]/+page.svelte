@@ -593,7 +593,9 @@
 					buyHref={canBuy ? buyHref : undefined}
 				/>
 			</div>
-			<Slider slides={content.slides} label="{tf.name} in use" />
+			{#if content.slides.length}
+				<Slider slides={content.slides} label="{tf.name} in use" />
+			{/if}
 			{#if content.slidesNote}
 				<p class="SlidesNote">{content.slidesNote}</p>
 			{/if}

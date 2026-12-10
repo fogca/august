@@ -137,6 +137,18 @@ export const TYPEFACE_PAGES: Record<string, TypefacePageContent> = {
 		]),
 		slidesNote: 'Concept work. PARADISE Modern Art Museum is a fictional museum.'
 	},
+	'paradise-flare': {
+		// PARADISE Flare's page (2026-12-10). The headline, the subhead and the empty
+		// slides are Sam's placeholders until 代表 gives Flare its fictional project
+		// (as Display's museum and Sans's running club).
+		headline: 'PARADISE\nFLARE',
+		subhead:
+			'Cut, not drawn: each stroke ends a little wider than it runs, and the line holds the light.',
+		body: PARADISE_TESTER_TEXT,
+		features: PARADISE_FEATURES,
+		tiles: PARADISE_TILES,
+		slides: []
+	},
 	'paradise-sans': {
 		// Was INSCRIPTION until 2026-12-09, at the user's request (a screenshot of
 		// these three lines; "Paradise sansはこれを").

@@ -38,6 +38,25 @@ export const DESIGN_NOTES: Record<string, DesignNotes> = {
 		)
 	},
 
+	// PARADISE Flare (2026-12-10): Sam's draft, checked against flare.py and
+	// ParadiseFlare-VF06 (what is flared, what is pointed, what is shortened).
+	'paradise-flare': {
+		en: paragraphs(
+			'Some letters are drawn and some are cut, and the difference shows at the ends. A drawn stroke stops where the pen lifts. A cut one is finished with the chisel, and the carver lets the line open a little as it ends, so that the edge has something to hold. The flared capital is made of that gesture: no serifs, and yet not without feet.',
+			'PARADISE Flare gives that ending to PARADISE Sans. Nothing else is asked to change. It keeps the skeleton, the proportions and the set of characters, and what happens is at the stroke ends. A stem flares by about its own width and breaks out of its side in one short bracket that meets the end at a point. The arm of an E, F, L, T or Z widens along its whole length, a long shallow wedge. A foot that leans out on the baseline, as in A, K and X, keeps its outer side straight and turns its inner side upright.',
+			'The rounds change less. The inside of an O, C or e thins a little at the top and the bottom, as it does in stressed letters, and the joins of n, m and h leave the stem more thinly; the contrast stays low. A, V and W come to points, and the middle arm of E and F is shorter than the others.',
+			'One axis runs from Hair to Black through seven named weights. The flare is measured from the stroke of each weight, with a minimum, so that the Hair still reads as flared at a text size and the Black does not turn into a slab.',
+			'Use it where the letters should look cut: the names on stone and metal, a label, the title of a book, a poster, a sign. It sets text too. It shares PARADISE Sans’s proportions, so the two can be exchanged line by line, the flare for the headline and the sans for the paragraph.'
+		),
+		fr: paragraphs(
+			'Certaines lettres sont dessinées, d’autres taillées, et la différence se voit au bout du trait. Un trait dessiné s’arrête là où la plume se lève. Un trait taillé s’achève au ciseau, et le graveur le laisse s’ouvrir un peu en finissant, pour que l’arête ait de quoi tenir. La capitale évasée est faite de ce geste : pas d’empattements, et pourtant pas sans pieds.',
+			'PARADISE Flare donne cette terminaison à PARADISE Sans. Rien d’autre n’est censé changer. Il garde le squelette, les proportions et le jeu de caractères ; tout se passe à l’extrémité des traits. Un fût s’évase d’environ sa propre largeur et sort de son flanc en un court congé qui rejoint l’extrémité en pointe. Le bras d’un E, F, L, T ou Z s’élargit sur toute sa longueur, en un long biseau peu profond. Un pied qui s’écarte sur la ligne de base, comme dans A, K et X, garde son côté extérieur droit et redresse son côté intérieur.',
+			'Les rondes changent moins. L’intérieur d’un O, d’un C ou d’un e s’amincit un peu en haut et en bas, comme dans les lettres à contraste, et les jonctions du n, du m et du h quittent le fût plus finement ; le contraste reste faible. A, V et W se terminent en pointe, et le bras du milieu du E et du F est plus court que les autres.',
+			'Un seul axe va du Hair au Black en sept graisses nommées. L’évasement est mesuré sur le trait de chaque graisse, avec un minimum, pour que le Hair paraisse encore évasé en corps de texte et que le Black ne devienne pas une égyptienne.',
+			'Employez-le là où les lettres doivent paraître taillées : les noms sur pierre et sur métal, une étiquette, le titre d’un livre, une affiche, une enseigne. Il compose aussi du texte. Il partage les proportions de PARADISE Sans, et l’on peut donc passer de l’un à l’autre ligne à ligne, l’évasé pour le titre et le sans pour le paragraphe.'
+		)
+	},
+
 	'paradise-sans': {
 		en: paragraphs(
 			'Before a letter was ever cast, it was cut. A carver set out a line on stone or metal, took up a tool, and made each stroke once. What the tool could do easily stayed in the letter, and so did what the material would not allow. PARADISE Sans begins with letters of that kind, in inscriptions that survive to this day.',

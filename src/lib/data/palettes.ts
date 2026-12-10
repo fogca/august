@@ -68,6 +68,9 @@ function jacket(ground: string, lettering: string): TypefacePalette {
 export const PALETTES = {
 	/** Oxblood and periwinkle. */
 	paradiseDisplay: duotone('#3a0f17', '#b3bfe6'),
+	/** Deep green and pale lime (2026-12-10): a fourth pair, clear of the oxblood,
+	 *  the yellow, the blue and the coral. Provisional, as the others were. */
+	paradiseFlare: duotone('#123f33', '#d8e8a8'),
 	/** Yellow-orange lettered in black, after the book jacket the user gave
 	 *  ("Paradise sansはこのカラーリングで"). */
 	paradiseSans: jacket('#ffb100', '#17130d'),

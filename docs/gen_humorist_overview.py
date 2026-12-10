@@ -18,6 +18,11 @@ and PARADISE Display's (2026-12-06):
 
     python3 docs/gen_humorist_overview.py static/fonts/ParadiseDisplay-VF*.woff2 \\
         src/lib/data/paradiseDisplayOverview.ts PARADISE_DISPLAY
+
+and PARADISE Flare's (2026-12-10):
+
+    python3 docs/gen_humorist_overview.py static/fonts/ParadiseFlare-VF*.woff2 \\
+        src/lib/data/paradiseFlareOverview.ts PARADISE_FLARE
 """
 import sys
 import unicodedata
@@ -159,6 +164,7 @@ SOURCES = {
     'PARADISE': 'PARADISE Sans VF (PARADISE Sans)',
     'MAXA': 'Maxica VF (the face sold as TF Maxa)',
     'PARADISE_DISPLAY': 'PARADISE Display VF (PARADISE Display)',
+    'PARADISE_FLARE': 'PARADISE Flare VF (PARADISE Flare)',
 }
 source = SOURCES[prefix]
 lines.append(f"// Generated from the shipped {source} by")

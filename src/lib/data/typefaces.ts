@@ -19,6 +19,12 @@ import {
 	PARADISE_DISPLAY_FEATURES,
 	PARADISE_DISPLAY_LANGUAGES
 } from './paradiseDisplayOverview.js';
+import {
+	PARADISE_FLARE_GLYPH_GROUPS,
+	PARADISE_FLARE_METRICS,
+	PARADISE_FLARE_FEATURES,
+	PARADISE_FLARE_LANGUAGES
+} from './paradiseFlareOverview.js';
 
 export type { WeightDef as TypefaceWeight };
 
@@ -940,6 +946,66 @@ export const TYPEFACES: Typeface[] = [
 			debut: 'Coming Soon',
 			comingSoon: true,
 			intro: 'A display serif in development.',
+			statement: 'Coming soon.'
+		}
+	},
+	{
+		// PARADISE Flare (2026-12-10, at the user's request — "PARADISE Flareができて
+		// きてるので新規ページ作成して"): PARADISE Sans with its stroke ends flared, after
+		// Albertus and Peregrin Studio's Ashcroft (PARADISE_Flare/flare.py in the
+		// type project builds it from Sans's sources). Where Display adds serifs and
+		// contrast, Flare keeps Sans's low contrast and proportions and opens only the
+		// ends, so it is the glyphic one of the three. The same 371 characters, seven
+		// weights and OpenType features as PARADISE Sans (measured from
+		// ParadiseFlare-VF06; Hyperglot 0.7.3 base support gives 108 languages).
+		// order 2.5 sets it right after PARADISE Sans, which is the collection's order
+		// (Serif, Sans, Flare, Display, Humanist) apart from Display's place first.
+		// The description is Sam's first draft; the user has the last word on it.
+		slug: 'paradise-flare',
+		name: 'PARADISE Flare',
+		category: 'Glyphic sans-serif',
+		order: 2.5,
+		status: 'in-development',
+		placeholder: true,
+		styleListUnder: true,
+		fontFamily: 'PARADISE Flare',
+		tagline: 'In development.',
+		palette: PALETTES.paradiseFlare,
+		description:
+			'PARADISE Flare is PARADISE Sans with its stroke ends opened. ' +
+			'Stems, arms and feet widen where a chisel would have lifted, and the rounds thin a little at the top and the bottom, ' +
+			'so that the letters read as cut, not drawn, while the contrast stays low and the proportions are the sans’s. ' +
+			'It is the glyphic voice of the family, close to the flared capitals of the inscriptional tradition. ' +
+			'One weight axis runs from Hair to Black.',
+		classification: 'Glyphic sans-serif · In development',
+		weights: PARADISE_WEIGHTS,
+		weightMenu: PARADISE_WEIGHTS,
+		defaultTexts: PARADISE_WEIGHTS.map((w) => `PARADISE Flare ${w.label}`),
+		testerRowSizeDesktop: PARADISE_TESTER_ROW_SIZE_DESKTOP,
+		testerRowSizeMobile: PARADISE_DISPLAY_TESTER_ROW_SIZE_MOBILE,
+		// The alphabet, then the running text, as PARADISE Display's.
+		testerLines: PARADISE_DISPLAY_TESTER_LINES,
+		info: {
+			design: 'Takumi Isobe',
+			release: 'TBD',
+			collection: '7 weights',
+			formats: 'OTF, TTF, WOFF2',
+			glyphs: '371',
+			languages: '108'
+		},
+		overview: { groups: PARADISE_FLARE_GLYPH_GROUPS, metrics: PARADISE_FLARE_METRICS },
+		information: { features: PARADISE_FLARE_FEATURES, languages: PARADISE_FLARE_LANGUAGES },
+		testerNotice:
+			'PARADISE Flare is in development. Characters not drawn yet are set in another face.',
+		specimen: ['ABCDEFGHIJKLM', 'NOPQRSTUVWXYZ', 'abcdefghijklm', 'nopqrstuvwxyz'],
+		theme: { bg: '#EDEAE3', fg: '#1a1a1a' },
+		hero: {
+			label: 'In development',
+			vol: 'vol.06',
+			subtitle: '(Coming Soon)',
+			debut: 'Coming Soon',
+			comingSoon: true,
+			intro: 'A glyphic sans-serif in development.',
 			statement: 'Coming soon.'
 		}
 	},

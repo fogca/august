@@ -296,6 +296,21 @@
 				font-display: swap;
 			}
 
+			/* PARADISE Flare — PARADISE Sans with its stroke ends flared, after Albertus
+			   (2026-12-10, its page added at the user's request). VF06 is PARADISE
+			   Sans's build (VF49's sources: the same 371 characters, OpenType features
+			   and R8 widths, Hair 25 / 62 / Regular 90 / Black 160 as seven weights, Hair
+			   100 to Black 900 with Regular at 400), flared by flare.py: ends, curved
+			   ends, joins and rounds, with A V W v w pointed and E F's middle arm
+			   shorter as drawn by the user. woff2 only. */
+			@font-face {
+				font-family: 'PARADISE Flare';
+				src: url('%sveltekit.assets%/fonts/ParadiseFlare-VF06.woff2?v=20261210a') format('woff2-variations');
+				font-weight: 100 900;
+				font-style: normal;
+				font-display: swap;
+			}
+
 			/* Ango (formerly Elio — renamed 2026-10-03) — now a real variable font
 			   (2 masters: Hair 150 / Ultra 950, full wght range interpolated
 			   between them). Used on the Ango typeface page's Type Tester and
