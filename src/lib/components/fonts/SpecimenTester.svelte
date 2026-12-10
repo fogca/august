@@ -382,8 +382,8 @@
 		white-space: nowrap;
 	}
 
-	/* On a phone, the adjustments wait behind a plus (no wording). The button is
-	   larger than the mark, for a thumb. */
+	/* On a phone, the adjustments but the weight wait behind a plus (no wording).
+	   The button is larger than the mark, for a thumb. */
 	.Specimen__toggle {
 		display: inline-flex;
 		align-items: center;
@@ -425,19 +425,35 @@
 		display: none;
 	}
 
-	/* The phone's bar: Adjust on the left, OT Features and Buy on the right. Open,
-	   the style and alignment take a second line and the sliders a third. The end
-	   group lets its children into the bar's own order (display: contents); the
-	   bar's ::before is the break before the second line. */
+	/* The phone's bar (2026-12-10, at the user's request — "テスターのウェイト変更は
+	   詳細+に隠さず、表に出しておいて。Weightが左、中心に+、右にOTで"): the weight on
+	   the left, Adjust in the middle, OT Features and Buy on the right. Open, the
+	   case and alignment take a second line and the sliders a third. The end group
+	   lets its children into the bar's own order (display: contents); the bar's
+	   ::before is the break before the second line. */
 	@media (max-width: 767.98px) {
+		.Specimen__bar {
+			position: relative;
+		}
+
 		/* More specific than the base .Specimen__end rule further down. */
 		.Specimen__bar .Specimen__end {
 			display: contents;
 		}
 
-		/* Whatever follows Adjust (OT Features, Buy, or Buy alone) goes right. */
-		.Specimen__toggle {
+		/* Whatever follows the weight (OT Features, Buy, or Buy alone) goes right. */
+		.Specimen__style {
 			margin-right: auto;
+		}
+
+		/* In the middle of the bar, whatever stands either side of it; level with
+		   the first line (12px of padding, a 17px line, a 24px button). */
+		.Specimen__toggle {
+			position: absolute;
+			top: 8.5px;
+			left: 50%;
+			margin: 0;
+			transform: translateX(-50%);
 		}
 
 		.Specimen__features {
@@ -448,7 +464,7 @@
 			order: 2;
 		}
 
-		/* The first line is full (Adjust, OT Features, Buy); this breaks to the second. */
+		/* The first line is full (weight, Adjust, OT Features, Buy); this breaks to the second. */
 		.Specimen__bar.is-open::before {
 			content: '';
 			order: 3;
@@ -457,21 +473,19 @@
 			margin: -8px 0;
 		}
 
-		.Specimen__style {
-			order: 4;
-			margin-right: auto;
-		}
-
 		.Specimen__case,
 		.Specimen__align {
 			order: 5;
+		}
+
+		.Specimen__case {
+			margin-right: auto;
 		}
 
 		.Specimen__sliders {
 			order: 6;
 		}
 
-		.Specimen__bar:not(.is-open) .Specimen__style,
 		.Specimen__bar:not(.is-open) .Specimen__case,
 		.Specimen__bar:not(.is-open) .Specimen__align,
 		.Specimen__bar:not(.is-open) .Specimen__sliders {
