@@ -88,6 +88,10 @@ for c in chars:
 # run of em dashes into one rule.
 HIDDEN_FEATURES = {'ccmp', 'locl', 'aalt', 'calt'}
 SINGLE_SUBST, LIGATURE_SUBST, EXTENSION_SUBST = 1, 4, 7
+# frac (PARADISE, 2026-12-11) is all context: a slash between figures, the figures before and
+# after it. Its lookups swap nothing on their own, so its group shows FRACTIONS set with it on.
+CHAIN_CONTEXT_SUBST, REVERSE_CHAIN_SUBST = 6, 8
+FRACTIONS = ['1/2', '1/3', '2/3', '1/4', '3/4', '5/8', '15/16']
 
 
 def substitutions(lookup, tag):
@@ -103,6 +107,8 @@ def substitutions(lookup, tag):
         elif kind == LIGATURE_SUBST:
             for first, ligs in table.ligatures.items():
                 ligatures.extend((first, *lig.Component) for lig in ligs)
+        elif tag == 'frac' and kind in (CHAIN_CONTEXT_SUBST, REVERSE_CHAIN_SUBST):
+            continue
         else:
             sys.exit(f'{tag}: GSUB lookup type {kind} is not handled: add it here and to GlyphOverview.svelte')
     return mapping, ligatures
@@ -126,7 +132,10 @@ def feature_characters():
             found = changed.setdefault(tag, set())
             found.update(c for c in chars if cmap[ord(c)] in swapped)
             found.update(''.join(listed[g] for g in seq) for seq in ligatures if all(g in listed for g in seq))
-    return {tag: sorted(found) for tag, found in sorted(changed.items()) if found}
+        if tag == 'frac':
+            found.update(s for s in FRACTIONS if all(c in chars for c in s))
+    return {tag: sorted(found, key=FRACTIONS.index) if tag == 'frac' else sorted(found)
+            for tag, found in sorted(changed.items()) if found}
 
 
 # GPOS feature tags -> the names a reader knows them by
@@ -138,7 +147,10 @@ NAMES = {'kern': 'Kerning', 'mark': 'Mark Positioning', 'mkmk': 'Mark to Mark Po
          'dlig': 'Discretionary Ligatures', 'calt': 'Contextual Alternates',
          'ss02': 'Stylistic Set 02', 'ss03': 'Stylistic Set 03', 'ss04': 'Stylistic Set 04',
          'ss05': 'Stylistic Set 05',   # PARADISE Display's G (2026-12-07)
-         'locl': 'Localized Forms', 'onum': 'Oldstyle Figures'}
+         'locl': 'Localized Forms', 'onum': 'Oldstyle Figures',
+         # PARADISE (2026-12-11): the R alternates of Flare, and the figure features
+         'ss06': 'Stylistic Set 06', 'sups': 'Superscript', 'subs': 'Subscript',
+         'sinf': 'Scientific Inferiors', 'numr': 'Numerators', 'dnom': 'Denominators', 'frac': 'Fractions'}
 features = [NAMES.get(t, t) for t in gpos + gsub]
 
 res = FontChecker(font_path).get_supported_languages(supportlevel='base', validity='verified')

@@ -13,17 +13,28 @@ export const PARADISE_FLARE_GLYPH_GROUPS: GlyphGroup[] = [
 	{ title: 'Latin Extended-B', chars: 'ƒǄǆǈǉǋǌȘșȚțȷ' },
 	{ title: 'Spacing Modifier Letters', chars: 'ˆˇ˘˙˚˛˜˝' },
 	{ title: 'Latin Extended Additional', chars: 'ḠḡẀẁẂẃẄẅẞẼẽỲỳỸỹ' },
-	{ title: 'General Punctuation', chars: '  ‐–—‘’‚“”„†‡•… ‰′″‹›' },
+	{ title: 'General Punctuation', chars: '  ‐–—‘’‚“”„†‡•… ‰′″‹›⁄' },
+	{ title: 'Superscripts and Subscripts', chars: '⁰⁴⁵⁶⁷⁸⁹₀₁₂₃₄₅₆₇₈₉' },
 	{ title: 'Currency Symbols', chars: '€' },
 	{ title: 'Letterlike Symbols', chars: '℗℠™' },
+	{ title: 'Arrows', chars: '←↑→↓↔↕↖↗↘↙' },
 	{ title: 'Mathematical Operators', chars: '−' },
 	{ title: 'Alphabetic Presentation Forms', chars: 'ﬀﬁﬂﬃﬄ' },
 	{ title: 'Case-Sensitive Forms', chars: '()-:@[]{}¡«·»¿–—•‹›', feature: 'case' },
 	{ title: 'Discretionary Ligatures', chars: '', sequences: ['EA', 'HE', 'HT', 'KA', 'LA', 'ME', 'NE', 'NT', 'OC', 'OG', 'RA', 'TH', 'THE', 'TY', 'Th'], feature: 'dlig' },
+	{ title: 'Denominators', chars: '0123456789', feature: 'dnom' },
+	{ title: 'Fractions', chars: '', sequences: ['1/2', '1/3', '2/3', '1/4', '3/4', '5/8', '15/16'], feature: 'frac' },
 	{ title: 'Standard Ligatures', chars: '', sequences: ['AA', 'CA', 'ET', 'FF', 'FT', 'NN', 'OO', 'TT', 'TTF', 'ff', 'ffi', 'ffl', 'fi', 'fj', 'fl'], feature: 'liga' },
+	{ title: 'Numerators', chars: '0123456789', feature: 'numr' },
 	{ title: 'Oldstyle Figures', chars: '0123456789', feature: 'onum' },
+	{ title: 'Scientific Inferiors', chars: '0123456789', feature: 'sinf' },
 	{ title: 'Stylistic Set 01', chars: 'J', feature: 'ss01' },
 	{ title: 'Stylistic Set 03', chars: '&', feature: 'ss03' },
+	{ title: 'Stylistic Set 04', chars: 'RŔŖŘ', feature: 'ss04' },
+	{ title: 'Stylistic Set 05', chars: 'RŔŖŘ', feature: 'ss05' },
+	{ title: 'Stylistic Set 06', chars: 'RŔŖŘ', feature: 'ss06' },
+	{ title: 'Subscript', chars: '0123456789', feature: 'subs' },
+	{ title: 'Superscript', chars: '0123456789', feature: 'sups' },
 	{ title: 'Tabular Figures', chars: '$+0123456789<=>¢£¥±×÷€−', feature: 'tnum' },
 ];
 
@@ -36,7 +47,7 @@ export const PARADISE_FLARE_METRICS: MetricLine[] = [
 	{ label: 'Descender', value: -250 }
 ];
 
-export const PARADISE_FLARE_FEATURES: string[] = ['Kerning', 'Mark Positioning', 'Mark to Mark Positioning', 'Access All Alternates', 'Contextual Alternates', 'Case-Sensitive Forms', 'Glyph Composition', 'Discretionary Ligatures', 'Standard Ligatures', 'Localized Forms', 'Oldstyle Figures', 'Stylistic Set 01', 'Stylistic Set 03', 'Tabular Figures'];
+export const PARADISE_FLARE_FEATURES: string[] = ['Kerning', 'Mark Positioning', 'Mark to Mark Positioning', 'Access All Alternates', 'Contextual Alternates', 'Case-Sensitive Forms', 'Glyph Composition', 'Discretionary Ligatures', 'Denominators', 'Fractions', 'Standard Ligatures', 'Localized Forms', 'Numerators', 'Oldstyle Figures', 'Scientific Inferiors', 'Stylistic Set 01', 'Stylistic Set 03', 'Stylistic Set 04', 'Stylistic Set 05', 'Stylistic Set 06', 'Subscript', 'Superscript', 'Tabular Figures'];
 
 export const PARADISE_FLARE_LANGUAGES: string[] = [
 	'Afar',

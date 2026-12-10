@@ -31,17 +31,17 @@ OUT = ROOT / "src/lib/data/specimenPaths.ts"
 # slug: (font file, wght of its Regular, the two columns, top to bottom)
 SPECIMENS = {
     "paradise-display": (
-        "static/fonts/ParadiseDisplay-VF13.woff2",
+        "static/fonts/ParadiseDisplay-VF14.woff2",
         400,
         [["Paradise", "Velours", "Atelier", "1926"], ["Quimper", "Ourlet", "Fil & Soie", "c. 1958"]],
     ),
     "paradise-flare": (
-        "static/fonts/ParadiseFlare-VF10.woff2",
+        "static/fonts/ParadiseFlare-VF14.woff2",
         400,
         [["Paradise", "Albertus", "Lapidary", "1926"], ["Chisel", "Bronze", "Incised", "c. 1480"]],
     ),
     "paradise-sans": (
-        "static/fonts/ParadiseSans-VF50.woff2",
+        "static/fonts/ParadiseSans-VF51.woff2",
         400,
         [["Lapis", "Marmor", "Aedes", "1461"], ["Stone", "Bronze", "Vault", "c. 1480"]],
     ),
