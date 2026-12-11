@@ -3,13 +3,13 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import { fitLines } from '$lib/actions/fitLines';
-	import { DEFAULT_PALETTE, TYPEFACES, displayNameAsSet } from '$lib/data/typefaces.js';
+	import { DEFAULT_PALETTE, TYPEFACES, displayNameAsSet, isListed } from '$lib/data/typefaces.js';
 
 	/** The typeface whose page this is, left out of the tiles. */
 	let { current }: { current: string } = $props();
 
 	const others = $derived(
-		TYPEFACES.filter((t) => !t.hidden && t.slug !== current).sort((a, b) => a.order - b.order)
+		TYPEFACES.filter((t) => isListed(t) && t.slug !== current).sort((a, b) => a.order - b.order)
 	);
 </script>
 

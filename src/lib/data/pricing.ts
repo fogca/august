@@ -260,7 +260,7 @@ export const TYPEFACE_PRICING: TypefacePricing[] = [
 			{
 				id: 'paradise-sans-complete',
 				label: 'PARADISE Sans',
-				detail: '7 weights, Thin to Black, and the variable font',
+				detail: '7 weights, Hair to Black, and the variable font',
 				styles: ['10', '20', '30', '40', '50', '70', '90'],
 				defaultStyle: '40', // Regular
 				// Light, Regular and Bold.

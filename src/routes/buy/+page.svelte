@@ -55,7 +55,7 @@
 		type ToppingDef,
 		type Use
 	} from '$lib/data/pricing';
-	import { TYPEFACES as CATALOGUE, LEGACY_SLUGS, getTypeface } from '$lib/data/typefaces';
+	import { TYPEFACES as CATALOGUE, LEGACY_SLUGS, getTypeface, isListed } from '$lib/data/typefaces';
 	import type { CartItem } from '$lib/data/discounts';
 	import { computeOrder } from '$lib/data/discounts';
 	import PageSection from '$lib/components/PageSection.svelte';
@@ -75,15 +75,18 @@
 	const selectedPackage = $derived(
 		TYPEFACES.find((p) => p.typefaceSlug === fontSlug) ?? TYPEFACES[0] ?? null
 	);
-	// Every other typeface on sale and listed (a hidden one is unannounced) …
+	// Every other typeface on sale and listed (a hidden or unlisted one is unannounced) …
 	const addablePackages = $derived(
-		TYPEFACES.filter((p) => p.id !== selectedPackage?.id && !getTypeface(p.typefaceSlug)?.hidden)
+		TYPEFACES.filter((p) => {
+			const tf = getTypeface(p.typefaceSlug);
+			return p.id !== selectedPackage?.id && (!tf || isListed(tf));
+		})
 	);
 	// … and, listed but not selectable, the ones still in development.
 	const upcomingTypefaces = $derived(
 		CATALOGUE.filter(
 			(tf) =>
-				!tf.hidden &&
+				isListed(tf) &&
 				tf.slug !== selectedPackage?.typefaceSlug &&
 				!TYPEFACES.some((p) => p.typefaceSlug === tf.slug)
 		)

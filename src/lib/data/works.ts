@@ -128,10 +128,10 @@ const PARADISE_COINAGE: Work = {
 	],
 	summary: {
 		en:
-			'A fictional currency struck in PARADISE Sans. Seven denominations for the typeface’s seven weights, from &1 in Thin to &100 in Black. Its sign is the ampersand.\n\n' +
+			'A fictional currency struck in PARADISE Sans. Seven denominations for the typeface’s seven weights, from &1 in Hair to &100 in Black. Its sign is the ampersand.\n\n' +
 			'PARADISE Sans takes its sources from inscriptions that survive to this day, letters cut to last in stone and in metal. A coin is the smallest of those inscriptions. Its legend runs round a rim, its figure fits in a few square millimetres, and both have to survive decades of handling. We struck a currency to see the typeface back in metal.',
 		fr:
-			'Une monnaie imaginaire frappée en PARADISE Sans. Sept valeurs pour les sept graisses du caractère, de &1 en Thin à &100 en Black. Son symbole est l’esperluette.\n\n' +
+			'Une monnaie imaginaire frappée en PARADISE Sans. Sept valeurs pour les sept graisses du caractère, de &1 en Hair à &100 en Black. Son symbole est l’esperluette.\n\n' +
 			'PARADISE Sans puise ses sources dans des inscriptions parvenues jusqu’à nous, des lettres taillées pour durer dans la pierre et le métal. Une pièce de monnaie est la plus petite de ces inscriptions. Sa légende court le long du listel, son chiffre tient en quelques millimètres carrés, et l’une comme l’autre doivent résister à des décennies de manipulation. Nous avons frappé une monnaie pour voir le caractère revenir au métal.'
 	},
 	cover: still(
@@ -164,11 +164,11 @@ const PARADISE_COINAGE: Work = {
 							'coinage/obverse.jpg',
 							2400,
 							1350,
-							'Obverses: I, II, V, X, XX, L and C, in Thin to Black'
+							'Obverses: I, II, V, X, XX, L and C, in Hair to Black'
 						),
 						caption: {
-							en: 'Obverses. I in Thin to C in Black.',
-							fr: 'Avers. I en Thin à C en Black.'
+							en: 'Obverses. I in Hair to C in Black.',
+							fr: 'Avers. I en Hair à C en Black.'
 						}
 					}
 				],
@@ -199,7 +199,7 @@ const PARADISE_COINAGE: Work = {
 						cells: [
 							'&1',
 							'I',
-							'Thin 100',
+							'Hair 100',
 							{ en: 'Copper', fr: 'Cuivre' },
 							{ en: 'Round', fr: 'Ronde' },
 							{ en: '16.25 mm', fr: '16,25 mm' }
@@ -210,7 +210,7 @@ const PARADISE_COINAGE: Work = {
 						cells: [
 							'&2',
 							'II',
-							'ExtraLight 200',
+							'Thin 200',
 							{ en: 'Copper', fr: 'Cuivre' },
 							{ en: 'Round, reeded edge', fr: 'Ronde, tranche cannelée' },
 							{ en: '18.75 mm', fr: '18,75 mm' }
@@ -330,8 +330,8 @@ const PARADISE_COINAGE: Work = {
 			id: 'restrike',
 			title: { en: 'Struck again', fr: 'Frappée à nouveau' },
 			text: {
-				en: 'One coin, struck at every point of the weight axis from 100 to 900 and back. The figure in the middle reads its own weight. A Thin stem rises to a sharp ridge, a Black one to a plateau with sloping sides, as a punch would leave it.',
-				fr: 'Une seule pièce, frappée à chaque point de l’axe de graisse, de 100 à 900 et retour. Le chiffre au centre indique sa propre graisse. Un fût Thin s’élève en arête vive, un fût Black en plateau aux flancs inclinés, comme le laisserait un poinçon.'
+				en: 'One coin, struck at every point of the weight axis from 100 to 900 and back. The figure in the middle reads its own weight. A Hair stem rises to a sharp ridge, a Black one to a plateau with sloping sides, as a punch would leave it.',
+				fr: 'Une seule pièce, frappée à chaque point de l’axe de graisse, de 100 à 900 et retour. Le chiffre au centre indique sa propre graisse. Un fût Hair s’élève en arête vive, un fût Black en plateau aux flancs inclinés, comme le laisserait un poinçon.'
 			},
 			narrow: 0.5,
 			rows: [
@@ -349,7 +349,7 @@ const PARADISE_COINAGE: Work = {
 				[
 					{
 						media: still('restrike/weight-100.jpg', 1350, 1350, 'The weight coin struck at 100'),
-						caption: { en: '100 Thin', fr: '100 Thin' }
+						caption: { en: '100 Hair', fr: '100 Hair' }
 					},
 					{
 						media: still('restrike/weight-400.jpg', 1350, 1350, 'The weight coin struck at 400'),

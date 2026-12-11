@@ -55,7 +55,7 @@
 			<a class="Success__home" href={data.download}>Go to your download →</a>
 		{:else}
 			<p class="Success__body">
-				Thank you for purchasing Norma.
+				Thank you for your purchase.
 				{#if order?.email}
 					Your fonts, EULA, and license certificate will be delivered to
 					<strong>{order.email}</strong> within 24 hours.

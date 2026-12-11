@@ -67,7 +67,7 @@
 					les histoires, les cultures et les époques, en réinterprétons le contexte, et dessinons
 					des caractères à travers un regard contemporain. Ancrés dans nos familles de vente et nos
 					commandes sur mesure, nous continuons de chercher des formes encore jamais vues. Un
-					caractère typographique n'est jamais le sens lui-même. Il est le medium à travers lequel
+					caractère typographique n'est jamais le sens lui-même. Il est le médium à travers lequel
 					le sens circule — accomplissant le travail discret de porter une pensée d'un esprit à un
 					autre. Pour les marques et les institutions, nous dessinons des caractères sur mesure :
 					une voix propre, tracée du premier croquis à une famille pleinement aboutie.
@@ -114,7 +114,7 @@
 							<p class="fr" lang="fr">
 								Une famille de vente peut être modifiée — une lettre redessinée, une ligature sur
 								mesure, un jeu de chiffres alternatif, une graisse intermédiaire entre deux des
-								nôtres — puis licenciée en exclusivité pour vous.
+								nôtres — puis concédée sous licence exclusive pour vous.
 							</p>
 						</div>
 						<div class="About__item">
@@ -123,10 +123,10 @@
 								<span class="fr" lang="fr">Caractères de vente</span>
 							</h3>
 							<p class="en" lang="en">
-								TF Humorist, a nine-weight variable typeface, in development.
+								The PARADISE SUPER FAMILY — PARADISE Sans, Display and Flare, in development.
 							</p>
 							<p class="fr" lang="fr">
-								TF Humorist, une police variable en neuf graisses, en cours de développement.
+								La PARADISE SUPER FAMILY — PARADISE Sans, Display et Flare, en cours de développement.
 							</p>
 						</div>
 						<div class="About__item">
@@ -240,7 +240,7 @@
 						the quiet work of carrying a thought from one mind to another.
 					</p>
 					<p class="fr" lang="fr">
-						Un caractère typographique n'est jamais le sens lui-même. Il est le medium à travers
+						Un caractère typographique n'est jamais le sens lui-même. Il est le médium à travers
 						lequel le sens circule — accomplissant le travail discret de porter une pensée d'un
 						esprit à un autre.
 					</p>

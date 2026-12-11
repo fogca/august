@@ -75,6 +75,12 @@ export interface Typeface {
 	status: TypefaceStatus;
 	/** Temporarily hide from all listings (top page, /fonts, header menu) */
 	hidden?: boolean;
+	/** Out of every listing like `hidden` (home, /fonts, header menu, the other
+	 *  typefaces, /buy, the sitemap), but the page still opens at its address,
+	 *  marked noindex — for faces the user reviews before release (Maxa and
+	 *  Humorist, 2026-12-11: 「まだリリースできる段階ではないので、TopやFontsからでも
+	 *  見えないように」). */
+	unlisted?: boolean;
 	/** A name on the shelf before the face is finished (Maxica, Gigi Sans). Its
 	 *  page is the hero name, the spec lines, the description, a one-row Type
 	 *  Tester and "Coming soon" — no weights or glyphs to show, and none are
@@ -818,7 +824,7 @@ export const TYPEFACES: Typeface[] = [
 			'In time, classical serifs returned to inscriptional capitals, and this spare letter became a brief chapter in the history of lettering.\n\n' +
 			'PARADISE Sans takes up that chapter’s restraint. ' +
 			'It pares the forms back further still and rebuilds them, not as a revival, but as a sans serif for the present. ' +
-			'These capitals came with no lowercase, so PARADISE’s lowercase is drawn anew to stand beside them. ' +
+			'These capitals came with no lowercase, so PARADISE Sans’s lowercase is drawn anew to stand beside them. ' +
 			'At large sizes, words take on the presence of an inscription; in text, that lineage settles quietly into the rhythm of the line. ' +
 			'Drawn in seven weights, from Hair to Black, PARADISE Sans will be offered in OTF, TTF and WOFF2 formats.',
 		descriptionFr:
@@ -1053,6 +1059,7 @@ export const TYPEFACES: Typeface[] = [
 		category: 'Neo-grotesque sans-serif',
 		order: 3,
 		status: 'in-development',
+		unlisted: true,
 		placeholder: true,
 		// Its weight list beside the description, as Humorist's (2026-12-02, at the
 		// user's request — "HUMORISTページみたいにweight一覧を本文の横に").
@@ -1148,7 +1155,7 @@ export const TYPEFACES: Typeface[] = [
 		category: 'Geometric humanist sans-serif',
 		order: 4,
 		status: 'in-development',
-		hidden: false,
+		unlisted: true,
 		fontFamily: 'Ango',
 		tagline: 'Reticent and Ravenous.',
 		palette: PALETTES.humorist,
@@ -1365,6 +1372,11 @@ export const TYPEFACES: Typeface[] = [
 	}
 ];
 
+/** Shown in the listings: neither hidden nor unlisted. */
+export function isListed(tf: Pick<Typeface, 'hidden' | 'unlisted'>): boolean {
+	return !tf.hidden && !tf.unlisted;
+}
+
 export function getTypeface(slug: string): Typeface | undefined {
 	return TYPEFACES.find((tf) => tf.slug === slug);
 }
@@ -1565,7 +1577,7 @@ export function displayNameAsSet(tf: Typeface): string {
 export function homePanels(): HomePanel[] {
 	return HOME_PANEL_STYLES.flatMap(({ slug, uppercase, ...style }) => {
 		const tf = getTypeface(slug);
-		if (!tf || tf.hidden) return [];
+		if (!tf || !isListed(tf)) return [];
 		const panel: HomePanel = {
 			key: tf.slug,
 			href: `/fonts/${tf.slug}`,

@@ -156,7 +156,7 @@ export const TYPEFACE_PAGES: Record<string, TypefacePageContent> = {
 		// 順にして。Center表示で") until 2026-12-11, when every face took Medium,
 		// Regular, Light, centred (the page's own default now).
 		subhead:
-			'Letters cut to last, drawn for the present. Their contours were shaped by the tool and the material.',
+			'Letters cut to last, drawn for the present, their contours shaped by the tool and the material.',
 		body: PARADISE_TESTER_TEXT,
 		features: PARADISE_FEATURES,
 		tiles: PARADISE_TILES,

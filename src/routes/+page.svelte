@@ -110,10 +110,10 @@
 </script>
 
 <svelte:head>
-	<title>Paradise Type — TF Humorist</title>
+	<title>Paradise Type</title>
 	<meta
 		name="description"
-		content="Paradise Type — an independent type foundry. TF Humorist, a nine-weight geometric humanist variable typeface, in development."
+		content="Paradise Type — an independent type foundry. PARADISE Sans, Display and Flare — the PARADISE SUPER FAMILY, in development."
 	/>
 </svelte:head>
 

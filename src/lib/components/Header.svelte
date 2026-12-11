@@ -33,7 +33,7 @@
 	import { onScroll } from '$lib/scroll';
 	import { groundColour } from '$lib/headerGround';
 	import { beforeNavigate } from '$app/navigation';
-	import { TYPEFACES } from '$lib/data/typefaces';
+	import { TYPEFACES, isListed } from '$lib/data/typefaces';
 	import { SITE_NAV } from '$lib/data/nav';
 	import { lang, LANG_OPTIONS } from '$lib/state/lang.svelte';
 	import { page } from '$app/state';
@@ -83,7 +83,7 @@
 	let wordEls: HTMLElement[] = $state([]);
 	let slotEls: HTMLElement[] = [];
 
-	const fonts = TYPEFACES.filter((f) => !f.hidden).sort((a, b) => a.order - b.order);
+	const fonts = TYPEFACES.filter(isListed).sort((a, b) => a.order - b.order);
 	// The menu below 1060px is one stack of pills, after Kontrapunkt Type's: the
 	// site nav in its own order, with each typeface one step in under Fonts.
 	const MENU_ITEMS = SITE_NAV.flatMap((item) =>

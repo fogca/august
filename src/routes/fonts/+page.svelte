@@ -9,12 +9,12 @@
      The chrome (names, counts, pills) is in Ango (--font-en). The h1 is there
      for screen readers and search only. -->
 <script lang="ts">
-	import { TYPEFACES, displayName, displayNameAsSet } from '$lib/data/typefaces.js';
+	import { TYPEFACES, displayName, displayNameAsSet, isListed } from '$lib/data/typefaces.js';
 	import type { Typeface } from '$lib/data/typefaces.js';
 	import { getPackage, type TypefaceSlug } from '$lib/data/pricing.js';
 
 	// Sort by order (ascending) to guarantee display sequence
-	const typefaces = TYPEFACES.filter((f) => !f.hidden).sort((a, b) => a.order - b.order);
+	const typefaces = TYPEFACES.filter(isListed).sort((a, b) => a.order - b.order);
 	// "PF Humorist and upcoming releases" — the first of the visible ones
 	// (Norma is hidden; it leads again when it is shown).
 	const lead = typefaces[0]?.name ?? 'Typefaces';

@@ -362,7 +362,11 @@
 
 <svelte:head>
 	<title>{tf.name} — Paradise Type</title>
-	<meta name="description" content="{tf.tagline} {tf.classification}." />
+	<meta name="description" content="{tf.name} — {tf.category} by Paradise Type. {tf.tagline}" />
+	{#if tf.unlisted}
+		<!-- Reachable at its address for review, kept out of search engines. -->
+		<meta name="robots" content="noindex, nofollow" />
+	{/if}
 </svelte:head>
 
 <main
@@ -649,7 +653,7 @@
 					<p class="TesterRows__note">Click any line to edit</p>
 					{#if !isAvailable}
 						<p class="TesterRows__note">
-							{tf.testerNotice ?? `${tf.name} is in development. Preview shown in Norma.`}
+							{tf.testerNotice ?? `${tf.name} is in development. Characters not drawn yet are set in another face.`}
 						</p>
 					{/if}
 				</div>
@@ -771,7 +775,7 @@
 				<a class="FontBuy__cta" href={buyHref}>Purchase License →</a>
 				<p class="FontBuy__note">{stageNote ?? buyPackage?.detail}</p>
 			{:else}
-				<p class="FontBuy__eyebrow">Coming Soon</p>
+				<p class="FontBuy__eyebrow">Coming soon</p>
 				<h2 class="FontBuy__heading">{tf.name}</h2>
 				<p class="FontBuy__price">In development — released in due course.</p>
 				<a class="FontBuy__cta" href="/contact">Stay tuned →</a>

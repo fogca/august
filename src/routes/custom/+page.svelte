@@ -41,7 +41,7 @@
 		remaining unmistakably yours, and it does not expire when a licence does.
 	</p>
 	<p class="fr" lang="fr">
-		Au-delà de notre catalogue de caractères de vente, Paradise Type dessine des caractères sur
+		Au-delà de notre catalogue, Paradise Type dessine des caractères sur
 		mesure pour des marques et des institutions — une voix qui vous est propre, du premier croquis
 		jusqu'à une famille complète. Un caractère sur mesure est l'actif le plus durable qu'une marque
 		puisse posséder : il traverse tous les écrans, tous les supports et toutes les langues tout en
@@ -113,7 +113,7 @@
 	<p class="fr" lang="fr">
 		Toute identité n'a pas besoin d'un caractère dessiné à partir de rien. Une famille de vente peut
 		être modifiée — une lettre redessinée, une ligature sur mesure, un jeu de chiffres alternatif,
-		une graisse intermédiaire entre deux des nôtres — puis licenciée en exclusivité pour vous.
+		une graisse intermédiaire entre deux des nôtres — puis concédée sous licence exclusive pour vous.
 	</p>
 	<p class="en" lang="en">
 		It costs a fraction of a bespoke family and reaches most of the distance.
