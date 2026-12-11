@@ -76,7 +76,7 @@
 	<div class="PageSection__head">
 		<!-- `to` tracks --brand-weight, which is what this title rests at. -->
 		<svelte:element this={as} class="PageSection__title">
-			<WeightReveal text={title} to={400} onDone={() => (revealed = true)} />
+			<WeightReveal text={title} onDone={() => (revealed = true)} />
 		</svelte:element>
 		{#if subtitle}
 			<p class="PageSection__sub">{subtitle}</p>
@@ -95,7 +95,7 @@
 
 <style>
 	.PageSection {
-		--brand-weight: 400;
+		--brand-weight: var(--fw-regular);
 		/* The page's side inset — the wordmark's own margin (base.css --padding). */
 		--ps-inset-left: var(--padding);
 		--ps-inset-right: var(--padding);
@@ -197,8 +197,8 @@
 	.PageSection__body:not(.is-native) :global(h3) {
 		font-size: inherit;
 		line-height: inherit;
-		font-weight: 500;
-		font-variation-settings: 'wght' 500;
+		font-weight: var(--fw-regular);
+		font-variation-settings: 'wght' var(--fw-regular);
 		letter-spacing: 0;
 		margin: 1.75em 0 0.35em;
 	}

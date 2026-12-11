@@ -52,7 +52,7 @@
 	.Related__title {
 		margin: 0 0 20px;
 		font-size: 14px;
-		font-weight: var(--page-regular, var(--fw-base));
+		font-weight: var(--page-regular, var(--fw-regular));
 		color: var(--color-text-mute);
 	}
 

@@ -78,7 +78,7 @@
 		font-size: 15px;
 		line-height: 1.4;
 		letter-spacing: 0;
-		font-weight: 450;
+		font-weight: var(--fw-regular);
 		color: var(--color-text);
 	}
 
@@ -87,7 +87,7 @@
 		font-size: 15px;
 		line-height: 1.4;
 		letter-spacing: 0;
-		font-weight: var(--fw-light);
+		font-weight: var(--fw-regular);
 		color: var(--color-text);
 	}
 
@@ -106,7 +106,7 @@
 		font-size: 15px;
 		line-height: 1.4;
 		letter-spacing: 0;
-		font-weight: var(--fw-light);
+		font-weight: var(--fw-regular);
 		color: var(--color-text);
 	}
 

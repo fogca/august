@@ -226,7 +226,7 @@
 	}
 
 	.Licensing :global(strong) {
-		font-weight: 500;
-		font-variation-settings: 'wght' 500;
+		font-weight: var(--fw-regular);
+		font-variation-settings: 'wght' var(--fw-regular);
 	}
 </style>

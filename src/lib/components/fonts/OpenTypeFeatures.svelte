@@ -172,7 +172,7 @@
 	.OpenType__name {
 		font-family: 'Norma', sans-serif;
 		font-size: 12px;
-		font-weight: var(--fw-ui);
+		font-weight: var(--fw-regular);
 		letter-spacing: 0;
 		color: #fff;
 	}

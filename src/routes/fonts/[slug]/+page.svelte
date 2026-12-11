@@ -1017,7 +1017,7 @@
 	.TesterRows__title,
 	.TesterRows__note {
 		margin: 0;
-		font-weight: var(--page-regular, var(--fw-base));
+		font-weight: var(--page-regular, var(--fw-regular));
 		color: var(--color-text-mute);
 	}
 
@@ -1258,7 +1258,7 @@
 		font-size: 12px;
 		line-height: 1.3;
 		letter-spacing: 0;
-		font-weight: var(--page-regular, var(--fw-light));
+		font-weight: var(--page-regular, var(--fw-regular));
 		color: var(--color-text);
 		opacity: 0.5;
 		margin: 0 0 12px;
@@ -1268,7 +1268,7 @@
 		font-size: clamp(16px, 1.4vw, 20px);
 		line-height: 1.4;
 		letter-spacing: 0;
-		font-weight: var(--description-weight, var(--page-regular, var(--fw-light)));
+		font-weight: var(--description-weight, var(--page-regular, var(--fw-regular)));
 		color: var(--color-text);
 		max-width: none;
 		margin: 0;
@@ -1325,7 +1325,7 @@
 	.FontSpec__line dt,
 	.FontSpec__line dd {
 		margin: 0;
-		font-weight: var(--page-regular, var(--fw-light));
+		font-weight: var(--page-regular, var(--fw-regular));
 		color: var(--color-text);
 	}
 
@@ -1347,7 +1347,7 @@
 
 	/* Small caveat under the spec lines — a typeface still in development. */
 	.FontSpec__note {
-		font-weight: var(--page-regular, var(--fw-base));
+		font-weight: var(--page-regular, var(--fw-regular));
 		font-size: 11px;
 		line-height: 1.5;
 		letter-spacing: 0;
@@ -1659,7 +1659,7 @@
 	}
 
 	.FontInspiration .FontInspiration__text.fr {
-		font-weight: 300;
+		font-weight: var(--fw-regular);
 		font-size: 15px;
 	}
 
@@ -1679,7 +1679,7 @@
 	.FontBuy__eyebrow {
 		font-family: 'Norma', sans-serif;
 		font-size: 11px;
-		font-weight: var(--fw-ui);
+		font-weight: var(--fw-regular);
 		letter-spacing: 0.08em;
 		text-transform: uppercase;
 		color: var(--color-text-mute);
@@ -1705,7 +1705,7 @@
 		display: inline-block;
 		font-family: 'Norma', sans-serif;
 		font-size: 16px;
-		font-weight: var(--fw-ui);
+		font-weight: var(--fw-regular);
 		letter-spacing: 0;
 		text-decoration: none;
 		color: var(--color-bg);

@@ -278,7 +278,7 @@
 	.GlyphSet__type-name {
 		font-family: 'Norma', sans-serif;
 		font-size: var(--fs-h4);
-		font-weight: var(--fw-strong);
+		font-weight: var(--fw-regular);
 		letter-spacing: 0;
 		color: #fff;
 	}

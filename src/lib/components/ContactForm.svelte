@@ -354,8 +354,8 @@
 		align-self: flex-start;
 		font: inherit;
 		font-size: 14px;
-		font-weight: 500;
-		font-variation-settings: 'wght' 500;
+		font-weight: var(--fw-regular);
+		font-variation-settings: 'wght' var(--fw-regular);
 		color: var(--submit-fg);
 		background: var(--submit-bg);
 		border: 0;

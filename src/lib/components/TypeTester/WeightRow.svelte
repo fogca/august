@@ -350,7 +350,7 @@
 	}
 
 	.label-name {
-		font-weight: var(--fw-strong);
+		font-weight: var(--fw-regular);
 		min-width: 28px;
 	}
 

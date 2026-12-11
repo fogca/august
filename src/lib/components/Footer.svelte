@@ -91,7 +91,7 @@
 <style>
 	.Footer {
 		font-family: var(--font-en), sans-serif;
-		font-weight: var(--fw-ui);
+		font-weight: var(--fw-regular);
 		/* No background (was the same red as the Buy/licence section); text
 		   in the page theme's colour — black on the home page, the brand blue
 		   everywhere else (2026-10 redesign). */
@@ -155,7 +155,7 @@
 		/* 18px since 2026-11-11 (at the user's request — "Footerのリンクもっと
 		   小さく"); it was 28px. */
 		font-size: 18px;
-		font-weight: 450;
+		font-weight: var(--fw-regular);
 	}
 
 	/* Mobile shows the full five-item nav as a column; desktop swaps it for

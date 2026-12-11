@@ -16,13 +16,12 @@
 				var savedLang = sessionStorage.getItem('august-lang');
 				var browserLang = (navigator.language || '').toLowerCase();
 				var displayLang =
-					savedLang === 'en' || savedLang === 'fr' || savedLang === 'ja'
+					savedLang === 'en' || savedLang === 'fr'
 						? savedLang
 						: browserLang.startsWith('fr')
 							? 'fr'
-							: browserLang.startsWith('ja')
-								? 'ja'
-								: 'en';
+							: 'en';
+				// 'ja' is translated but not offered (lang.svelte.ts JA_ENABLED).
 				if (displayLang !== 'en') {
 					document.documentElement.dataset.lang = displayLang;
 				}
@@ -43,7 +42,7 @@
 		</script>
 		<!-- Per-page <meta name="description"> comes from each route's svelte:head -->
 		<!-- Global design tokens and reset (bump ?v= whenever base.css changes) -->
-		<link rel="stylesheet" href="%sveltekit.assets%/css/base.css?v=20261211b" />
+		<link rel="stylesheet" href="%sveltekit.assets%/css/base.css?v=20261211d" />
 		<!-- Norma VF — latest export (version in the filename). Renamed from
 		     "Steiner"/"Asger", then "Atom", 2026-08-30/31 (product renames);
 		     filename/version scheme unchanged. Declared under two family names

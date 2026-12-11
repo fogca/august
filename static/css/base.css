@@ -141,13 +141,21 @@ a {
   --heading-font: var(--font-en);
   --text-font:    var(--font-en);
 
-  /* --- Font weight tokens (Norma VF, wght 1–950) ---
-     Change --fw-base to reweight the entire site. Components must NOT
-     hardcode weights; use these tokens (or inherit). */
-  --fw-base:   400;  /* default text weight (body inherits everywhere); 320 until 2026-11-06 */
-  --fw-light:  260;  /* lighter body copy — sits between the Norma "SemiLight" (250) and "Light" (300) stops */
-  --fw-ui:     380;  /* UI accents: nav, buttons, labels */
-  --fw-strong: 500;  /* emphasis / sub-headings */
+  /* --- Font weight token ---
+     One weight for all site text (2026-12-11, at the user's request —
+     "fw-mediumに当ててたものを、fw-regularとして、450にして。太字は一旦なしで").
+     RULE: outside the typeface specimens (testers, samples, the hero wght
+     animation, the coin weights), never write a weight number in a
+     component — no `.Spec__name { font-weight: 400 }`. Use
+     `font-weight: var(--fw-regular)` (and `'wght' var(--fw-regular)` where a
+     rule needs font-variation-settings). Change the weight here only. */
+  --fw-regular: 450;
+  /* Legacy names, kept so code written before 2026-12-11 still resolves.
+     New code uses --fw-regular. */
+  --fw-base:   var(--fw-regular);
+  --fw-light:  var(--fw-regular);
+  --fw-ui:     var(--fw-regular);
+  --fw-strong: var(--fw-regular);
 
   /* --- Type scale (mobile) --- */
   --fs-h0:   24px;   /* Display larger than h1 if needed */
@@ -400,7 +408,7 @@ html.lenis body {
 
 body {
   font-family: var(--text-font);
-  font-weight: var(--fw-base);
+  font-weight: var(--fw-regular);
   font-size: var(--fs-body);
   line-height: var(--lh-body);
   color: var(--color-text);
@@ -431,49 +439,49 @@ tr, td, th, p, li {
 .h0 {
   font-size: var(--fs-h0);
   line-height: var(--lh-h1);
-  font-weight: var(--fw-base);
+  font-weight: var(--fw-regular);
 }
 
 h1, .h1 {
   font-family:  var(--heading-font);
   font-size:    var(--fs-h1);
   line-height:  var(--lh-h1);
-  font-weight: var(--fw-base);
+  font-weight: var(--fw-regular);
 }
 
 h2, .h2 {
   font-family:  var(--heading-font);
   font-size:    var(--fs-h2);
   line-height:  var(--lh-h2);
-  font-weight: var(--fw-base);
+  font-weight: var(--fw-regular);
 }
 
 h3, .h3 {
   font-family:  var(--heading-font);
   font-size:    var(--fs-h3);
   line-height:  var(--lh-h3);
-  font-weight: var(--fw-strong);
+  font-weight: var(--fw-regular);
 }
 
 h4, .h4 {
   font-family:  var(--heading-font);
   font-size:    var(--fs-h4);
   line-height:  var(--lh-h4);
-  font-weight: var(--fw-strong);
+  font-weight: var(--fw-regular);
 }
 
 h5, .h5 {
   font-family:  var(--heading-font);
   font-size:    var(--fs-h5);
   line-height:  var(--lh-h5);
-  font-weight: var(--fw-strong);
+  font-weight: var(--fw-regular);
 }
 
 h6, .h6 {
   font-family:  var(--heading-font);
   font-size:    var(--fs-h6);
   line-height:  var(--lh-h6);
-  font-weight: var(--fw-base);
+  font-weight: var(--fw-regular);
 }
 
 p, .p {
@@ -511,9 +519,13 @@ input::placeholder {
    ------------------------------------------------------------ */
 
 /* Weight */
-.regular { font-weight: var(--fw-base); }
-.medium  { font-weight: var(--fw-strong); }
-.bold    { font-weight: 700; }
+.regular { font-weight: var(--fw-regular); }
+/* No bold for now (2026-12-11): .medium, .bold, strong and b all sit at the
+   one weight. */
+.medium,
+.bold,
+strong,
+b { font-weight: var(--fw-regular); }
 
 /* Color */
 /* Text colour: black by default; add `.white` to any element and it (and every

@@ -20,7 +20,8 @@
 
 	interface Props {
 		text: string;
-		/** The weight to settle at — whatever the element rests at in CSS. */
+		/** The weight to settle at. Defaults to the site's one weight token,
+		 *  read from CSS at mount, so the reveal lands where the title rests. */
 		to?: number;
 		/** The weight to start from; clamped by the font's own axis floor. */
 		from?: number;
@@ -44,7 +45,7 @@
 	}
 	let {
 		text,
-		to = 350,
+		to = undefined,
 		from = 50, // Ango's axis floor since VF34 (2026-11-06; was 150)
 		delay = 500,
 		stagger = 45,
@@ -56,6 +57,11 @@
 	 *  caller is holding content hidden until onDone — a slow font must not
 	 *  be able to hold it indefinitely. */
 	const FONT_WAIT_CAP = 2500;
+
+	/** The CSS token a title rests at (base.css). */
+	const REST_TOKEN = '--fw-regular';
+	/** Used only if the token can't be read (it always can on this site). */
+	const REST_FALLBACK = 450;
 
 	const chars = $derived(Array.from(text));
 
@@ -75,6 +81,9 @@
 			onDone?.();
 			return;
 		}
+
+		const target =
+			to ?? (parseFloat(getComputedStyle(rootEl).getPropertyValue(REST_TOKEN)) || REST_FALLBACK);
 
 		let cancelled = false;
 		let started = false;
@@ -104,7 +113,7 @@
 						el.animate(
 							[
 								{ fontVariationSettings: `'wght' ${from}` },
-								{ fontVariationSettings: `'wght' ${to}` }
+								{ fontVariationSettings: `'wght' ${target}` }
 							],
 							{
 								duration,

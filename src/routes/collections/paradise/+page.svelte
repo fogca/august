@@ -411,7 +411,7 @@
 		margin: 0;
 		font-size: clamp(40px, 7vw, 104px);
 		line-height: 1.05;
-		font-weight: 400;
+		font-weight: var(--fw-regular);
 		letter-spacing: 0;
 	}
 
@@ -706,7 +706,7 @@
 		margin: 0 0 16px;
 		font-size: 20px;
 		line-height: 1.2;
-		font-weight: 400;
+		font-weight: var(--fw-regular);
 		letter-spacing: 0;
 	}
 

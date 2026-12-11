@@ -116,8 +116,8 @@
 		margin: 0 0 24px;
 		font-size: 32px;
 		line-height: 1.1;
-		font-weight: 450;
-		font-variation-settings: 'wght' 450;
+		font-weight: var(--fw-regular);
+		font-variation-settings: 'wght' var(--fw-regular);
 	}
 
 	.Download__facts {
@@ -153,8 +153,8 @@
 		gap: 12px;
 		margin: 0 0 8px;
 		font-size: 18px;
-		font-weight: 450;
-		font-variation-settings: 'wght' 450;
+		font-weight: var(--fw-regular);
+		font-variation-settings: 'wght' var(--fw-regular);
 	}
 
 	.Group__title span {

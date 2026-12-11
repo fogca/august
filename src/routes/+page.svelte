@@ -238,7 +238,7 @@
 	.Custom__eyebrow {
 		font-family: var(--font-en), sans-serif;
 		font-size: 11px;
-		font-weight: var(--fw-ui);
+		font-weight: var(--fw-regular);
 		letter-spacing: 0.08em;
 		text-transform: uppercase;
 		opacity: 0.7;
@@ -266,7 +266,7 @@
 	.Custom__body {
 		font-family: var(--font-en), sans-serif;
 		font-size: 15px;
-		font-variation-settings: 'wght' 360;
+		font-variation-settings: 'wght' var(--fw-regular);
 		line-height: 1.7;
 		letter-spacing: 0.02em;
 		/* Centred, not justified (2026-09, at the user's request —
@@ -288,8 +288,8 @@
 		padding: 16px 32px;
 		font-family: var(--font-en), sans-serif;
 		font-size: 15px;
-		font-weight: 500;
-		font-variation-settings: 'wght' 500;
+		font-weight: var(--fw-regular);
+		font-variation-settings: 'wght' var(--fw-regular);
 		color: #000000;
 		background: #ffffff;
 		border: 0;

@@ -111,7 +111,7 @@
 	<div class="PageStack__head">
 		<!-- `to` tracks --brand-weight, which is what this title rests at. -->
 		<svelte:element this={as} class="PageStack__title">
-			<WeightReveal text={title} to={400} onDone={() => (revealed = true)} />
+			<WeightReveal text={title} onDone={() => (revealed = true)} />
 		</svelte:element>
 		<p class="PageStack__subtitle" lang={lang.current} bind:this={subtitleEl}>{items[0]?.subtitle ?? ''}</p>
 	</div>
@@ -126,7 +126,7 @@
 
 <style>
 	.PageStack {
-		--brand-weight: 400;
+		--brand-weight: var(--fw-regular);
 		/* Bottom gap under the pinned title (11px in the 900px frame). */
 		--title-bottom: 11px;
 		/* Top: the layout's masthead spacer already clears the Header. */
@@ -195,8 +195,8 @@
 	}
 
 	.PageStack__item :global(h3) {
-		font-weight: 500;
-		font-variation-settings: 'wght' 500;
+		font-weight: var(--fw-regular);
+		font-variation-settings: 'wght' var(--fw-regular);
 		margin: 1.75em 0 0.35em;
 	}
 

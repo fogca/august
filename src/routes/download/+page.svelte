@@ -61,8 +61,8 @@
 		margin: 0 0 16px;
 		font-size: 32px;
 		line-height: 1.1;
-		font-weight: 450;
-		font-variation-settings: 'wght' 450;
+		font-weight: var(--fw-regular);
+		font-variation-settings: 'wght' var(--fw-regular);
 	}
 
 	.Resend__text {

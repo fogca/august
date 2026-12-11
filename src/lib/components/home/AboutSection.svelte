@@ -79,7 +79,7 @@
 	.HomeAbout__label {
 		font-family: var(--font-en), sans-serif;
 		font-size: 12px;
-		font-weight: var(--fw-ui);
+		font-weight: var(--fw-regular);
 		letter-spacing: 0.04em;
 		opacity: 0.75;
 		margin: 0;
@@ -97,7 +97,7 @@
 		font-size: clamp(26px, max(3.4vw, 4.6vh), 50px);
 		line-height: 1.16;
 		/* 2026-09, at the user's request — "Aboutセクションの文章はwght250にして". */
-		font-variation-settings: 'wght' 250;
+		font-variation-settings: 'wght' var(--fw-regular);
 		letter-spacing: -0.005em;
 		text-align: left;
 		/* First-line indent, as in the reference layout. */
@@ -162,8 +162,8 @@
 		padding: 16px 32px;
 		font-family: var(--font-en), sans-serif;
 		font-size: 15px;
-		font-weight: 500;
-		font-variation-settings: 'wght' 500;
+		font-weight: var(--fw-regular);
+		font-variation-settings: 'wght' var(--fw-regular);
 		color: #ffffff;
 		background: var(--brand-blue);
 		border: 0;

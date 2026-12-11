@@ -19,7 +19,7 @@
 		margin: 0;
 		font-size: 22px;
 		line-height: 1.2;
-		font-weight: 450;
+		font-weight: var(--fw-regular);
 		letter-spacing: 0;
 		color: var(--color-text);
 	}

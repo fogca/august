@@ -225,7 +225,7 @@
 		margin: 0;
 		font-size: 0;
 		line-height: 0;
-		font-weight: 400;
+		font-weight: var(--fw-regular);
 	}
 
 	.WorkTitle__text {
@@ -235,7 +235,7 @@
 		font-size: clamp(40px, 9vw, 220px);
 		line-height: 0.9;
 		letter-spacing: 0;
-		font-variation-settings: 'wght' 400;
+		font-variation-settings: 'wght' var(--fw-regular);
 	}
 
 	/* ── The rule, then 1 : 1 : 2 (the typeface pages' proportions) ── */
@@ -329,7 +329,7 @@
 		margin: 0;
 		font-size: clamp(22px, 2.8vw, 40px);
 		line-height: 1.15;
-		font-weight: 400;
+		font-weight: var(--fw-regular);
 		letter-spacing: 0;
 		text-wrap: balance;
 	}
@@ -371,7 +371,7 @@
 	}
 
 	.WorkTable th {
-		font-weight: 400;
+		font-weight: var(--fw-regular);
 		text-align: left;
 		opacity: 0.5;
 		font-size: 12px;

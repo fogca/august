@@ -1095,8 +1095,8 @@
 		margin: 0 0 16px;
 		font-size: 32px;
 		line-height: 1.1;
-		font-weight: 450;
-		font-variation-settings: 'wght' 450;
+		font-weight: var(--fw-regular);
+		font-variation-settings: 'wght' var(--fw-regular);
 		letter-spacing: 0;
 	}
 
@@ -1133,8 +1133,8 @@
 		margin: 0 0 6px;
 		font-size: 18px;
 		line-height: 1.3;
-		font-weight: 450;
-		font-variation-settings: 'wght' 450;
+		font-weight: var(--fw-regular);
+		font-variation-settings: 'wght' var(--fw-regular);
 	}
 
 	.Block__info {
@@ -1396,8 +1396,8 @@
 		padding-bottom: 14px;
 		border-bottom: 1px solid #fff;
 		font-size: 18px;
-		font-weight: 450;
-		font-variation-settings: 'wght' 450;
+		font-weight: var(--fw-regular);
+		font-variation-settings: 'wght' var(--fw-regular);
 	}
 
 	/* base.css pads every <section> with the page inset; the cart has its own. */
@@ -1449,8 +1449,8 @@
 	.Face__group {
 		margin: 18px 0 6px;
 		font-size: 15px;
-		font-weight: 450;
-		font-variation-settings: 'wght' 450;
+		font-weight: var(--fw-regular);
+		font-variation-settings: 'wght' var(--fw-regular);
 	}
 
 	/* An option: dot, name, the styles set in themselves, price. */

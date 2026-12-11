@@ -356,7 +356,7 @@
 	.About__label {
 		font-family: var(--font-en), sans-serif;
 		font-size: 12px;
-		font-weight: var(--fw-ui);
+		font-weight: var(--fw-regular);
 		letter-spacing: 0.04em;
 		opacity: 0.75;
 		margin: 0;
@@ -371,7 +371,7 @@
 		font-size: var(--about-fs);
 		line-height: 1.16;
 		/* 2026-09, at the user's request — "Aboutセクションの文章はwght250にして". */
-		font-variation-settings: 'wght' 250;
+		font-variation-settings: 'wght' var(--fw-regular);
 		letter-spacing: -0.005em;
 		text-align: left;
 		text-indent: 2.4em;
@@ -384,7 +384,7 @@
 	   so the Norma block below, which shares .About__body p, is left as it
 	   was; font-size is SP only (--about-fs in the media query). */
 	.About__statement .About__body p {
-		font-variation-settings: 'wght' 450;
+		font-variation-settings: 'wght' var(--fw-regular);
 		line-height: 1.1;
 		letter-spacing: 0.01em;
 		hyphens: auto;
@@ -415,8 +415,8 @@
 	.About__groupTitle {
 		font-family: var(--font-en), sans-serif;
 		font-size: var(--about-fs);
-		font-weight: 400;
-		font-variation-settings: 'wght' 450;
+		font-weight: var(--fw-regular);
+		font-variation-settings: 'wght' var(--fw-regular);
 		line-height: 1.1;
 		letter-spacing: 0.01em;
 		margin: 0;
@@ -432,8 +432,8 @@
 	.About__item p {
 		font-family: var(--font-en), sans-serif;
 		font-size: var(--about-item-fs);
-		font-weight: 400;
-		font-variation-settings: 'wght' 400;
+		font-weight: var(--fw-regular);
+		font-variation-settings: 'wght' var(--fw-regular);
 		line-height: 1.35;
 		letter-spacing: 0.005em;
 		margin: 0;
@@ -488,7 +488,7 @@
 	.About__normaTitle {
 		font-family: var(--font-ango), sans-serif;
 		font-size: clamp(28px, 3.6vw, 44px);
-		font-weight: 400;
+		font-weight: var(--fw-regular);
 		margin: 0 0 24px;
 	}
 
@@ -496,7 +496,7 @@
 		font-family: var(--font-ango), sans-serif;
 		font-size: 15px;
 		line-height: 1.55;
-		font-variation-settings: 'wght' 350;
+		font-variation-settings: 'wght' var(--fw-regular);
 		text-align: left;
 		margin: 0 0 1em;
 	}
@@ -517,7 +517,7 @@
 		padding: 16px 32px;
 		font-family: var(--font-ango), sans-serif;
 		font-size: 15px;
-		font-weight: var(--fw-ui);
+		font-weight: var(--fw-regular);
 		color: #ffffff;
 		background: var(--color-text);
 		border: 0;

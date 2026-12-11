@@ -337,14 +337,14 @@
 
 	.CartSummary__mobile-label {
 		font-size: 13px;
-		font-variation-settings: 'wght' 350;
+		font-variation-settings: 'wght' var(--fw-regular);
 		flex: 1;
 		text-align: left;
 	}
 
 	.CartSummary__mobile-total {
 		font-size: 15px;
-		font-weight: var(--fw-strong);
+		font-weight: var(--fw-regular);
 	}
 
 	.CartSummary__mobile-chevron {
@@ -415,7 +415,7 @@
 
 	.CartSummary__heading {
 		font-size: 12px;
-		font-weight: var(--fw-strong);
+		font-weight: var(--fw-regular);
 		letter-spacing: 0;
 		color: var(--color-text-mute);
 		margin: 0 0 10px;
@@ -449,7 +449,7 @@
 	}
 
 	.CartSummary__licence-type {
-		font-weight: var(--fw-ui);
+		font-weight: var(--fw-regular);
 		flex-shrink: 0;
 	}
 
@@ -457,7 +457,7 @@
 		flex-shrink: 0;
 		margin-left: auto;
 		font-size: 13px;
-		font-variation-settings: 'wght' 450;
+		font-variation-settings: 'wght' var(--fw-regular);
 		white-space: nowrap;
 	}
 
@@ -525,7 +525,7 @@
 	}
 
 	.CartSummary__package-name {
-		font-weight: var(--fw-ui);
+		font-weight: var(--fw-regular);
 	}
 
 	.CartSummary__package-detail {
@@ -552,7 +552,7 @@
 	}
 
 	.CartSummary__row-amount {
-		font-weight: var(--fw-strong);
+		font-weight: var(--fw-regular);
 		min-width: 80px;
 		text-align: right;
 	}
@@ -565,12 +565,12 @@
 		padding-top: 10px;
 		border-top: var(--border-line);
 		font-size: 18px;
-		font-weight: var(--fw-strong);
+		font-weight: var(--fw-regular);
 	}
 
 	.CartSummary__row--total .CartSummary__row-amount {
 		font-size: 18px;
-		font-weight: 550;
+		font-weight: var(--fw-regular);
 	}
 
 	/* ── Checkout ── */
@@ -582,7 +582,7 @@
 		color: var(--color-bg);
 		font-family: 'Norma', sans-serif;
 		font-size: 15px;
-		font-weight: var(--fw-strong);
+		font-weight: var(--fw-regular);
 		letter-spacing: 0;
 		border: 0;
 		cursor: pointer;

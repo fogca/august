@@ -199,8 +199,8 @@
 		}
 
 		.Eula__nav-link.is-active {
-			font-weight: 500;
-			font-variation-settings: 'wght' 500;
+			font-weight: var(--fw-regular);
+			font-variation-settings: 'wght' var(--fw-regular);
 		}
 	}
 
@@ -220,8 +220,8 @@
 	.Eula__heading {
 		font-size: clamp(28px, 2.8vw, 40px);
 		line-height: 1.2;
-		font-weight: 350;
-		font-variation-settings: 'wght' 350;
+		font-weight: var(--fw-regular);
+		font-variation-settings: 'wght' var(--fw-regular);
 		letter-spacing: 0;
 		margin: 0 0 20px;
 	}
@@ -239,8 +239,8 @@
 		padding-left: 1.6em;
 		font-size: 14px;
 		line-height: 1.6;
-		font-weight: 350;
-		font-variation-settings: 'wght' 350;
+		font-weight: var(--fw-regular);
+		font-variation-settings: 'wght' var(--fw-regular);
 	}
 
 	@media (min-width: 768px) {

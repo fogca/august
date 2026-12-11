@@ -94,7 +94,7 @@
 	.EducationalToggle__title {
 		font-family: 'Norma', sans-serif;
 		font-size: 13px;
-		font-weight: var(--fw-ui);
+		font-weight: var(--fw-regular);
 	}
 
 	.EducationalToggle__desc {
@@ -111,7 +111,7 @@
 		color: #2e7d32;
 		font-family: 'Norma', sans-serif;
 		font-size: 11px;
-		font-weight: var(--fw-ui);
+		font-weight: var(--fw-regular);
 		letter-spacing: 0;
 	}
 </style>

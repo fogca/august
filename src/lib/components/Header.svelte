@@ -500,8 +500,8 @@
 	.Header__link {
 		font-family: var(--font-ango), sans-serif;
 		font-size: inherit;
-		font-weight: 400;
-		font-variation-settings: 'wght' 400;
+		font-weight: var(--fw-regular);
+		font-variation-settings: 'wght' var(--fw-regular);
 		line-height: 1.25;
 		letter-spacing: 0;
 		text-decoration: none;
@@ -527,8 +527,8 @@
 		}
 
 		.Header__link {
-			font-weight: 450;
-			font-variation-settings: 'wght' 450;
+			font-weight: var(--fw-regular);
+			font-variation-settings: 'wght' var(--fw-regular);
 		}
 	}
 
@@ -768,8 +768,8 @@
 		color: var(--menu-ink);
 		font-family: var(--font-ango), sans-serif;
 		font-size: 14px;
-		font-weight: 400;
-		font-variation-settings: 'wght' 400;
+		font-weight: var(--fw-regular);
+		font-variation-settings: 'wght' var(--fw-regular);
 		line-height: 1.3;
 		letter-spacing: 0;
 		text-decoration: none;

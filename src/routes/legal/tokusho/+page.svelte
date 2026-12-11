@@ -180,6 +180,17 @@
 		line-height: 1.5;
 	}
 
+	/* The Japanese stands under the English in every language (2026-12-11): the
+	   site offers no JA, but this disclosure is for buyers in Japan. */
+	.Legal :global(.i18n > [lang='en']),
+	.Legal :global(.i18n > [lang='ja']) {
+		display: block;
+	}
+
+	.Legal :global(.i18n > [lang='ja']) {
+		margin-top: 0.3em;
+	}
+
 	@media (max-width: 640px) {
 		.Legal__fact {
 			grid-template-columns: 1fr;

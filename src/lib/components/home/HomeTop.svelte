@@ -516,8 +516,8 @@
 		margin: 0;
 		font-family: var(--font-ango), sans-serif;
 		font-size: 11px;
-		font-weight: 400;
-		font-variation-settings: 'wght' 400;
+		font-weight: var(--fw-regular);
+		font-variation-settings: 'wght' var(--fw-regular);
 		line-height: 1.4;
 		letter-spacing: 0;
 		color: var(--color-text);
@@ -705,8 +705,8 @@
 	.HomeHero__discover {
 		margin: 0;
 		font-family: var(--panel-font), var(--font-norma), sans-serif;
-		font-weight: 400;
-		font-variation-settings: 'wght' 400;
+		font-weight: var(--fw-regular);
+		font-variation-settings: 'wght' var(--fw-regular);
 		letter-spacing: 0;
 		color: var(--foot-ink);
 	}

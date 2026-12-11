@@ -85,7 +85,7 @@
 	.ErrorPage__body {
 		font-family: 'Norma', sans-serif;
 		font-size: 14px;
-		font-variation-settings: 'wght' 350;
+		font-variation-settings: 'wght' var(--fw-regular);
 		line-height: 1.65;
 		margin-bottom: 32px;
 	}
@@ -99,7 +99,7 @@
 	.ErrorPage__links a {
 		font-family: 'Norma', sans-serif;
 		font-size: 13px;
-		font-weight: var(--fw-ui);
+		font-weight: var(--fw-regular);
 		text-decoration: underline;
 		text-underline-offset: 3px;
 	}

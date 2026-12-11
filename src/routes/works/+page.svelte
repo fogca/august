@@ -84,7 +84,7 @@
 		margin: 0;
 		font-size: 0;
 		line-height: 0;
-		font-weight: 400;
+		font-weight: var(--fw-regular);
 	}
 
 	.WorksTitle__text {
@@ -147,7 +147,7 @@
 		font-family: var(--work-font), var(--font-en);
 		font-size: clamp(28px, 3.4vw, 52px);
 		line-height: 1.05;
-		font-weight: 400;
+		font-weight: var(--fw-regular);
 		letter-spacing: 0;
 		text-wrap: balance;
 	}

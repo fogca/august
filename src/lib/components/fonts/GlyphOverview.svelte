@@ -418,7 +418,7 @@
 		line-height: 1.3;
 		letter-spacing: 0;
 		color: var(--color-text);
-		font-variation-settings: 'wght' 350;
+		font-variation-settings: 'wght' var(--fw-regular);
 	}
 
 	/* ── The characters ── */

@@ -257,7 +257,7 @@
 	.StyleList__name {
 		font-family: 'Norma', sans-serif;
 		font-size: 12px;
-		font-variation-settings: 'wght' 400;
+		font-variation-settings: 'wght' var(--fw-regular);
 		line-height: 1.25;
 		color: var(--color-text);
 		letter-spacing: 0;

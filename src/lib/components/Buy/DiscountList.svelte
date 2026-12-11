@@ -40,12 +40,12 @@
 	}
 
 	.DiscountList__label {
-		font-variation-settings: 'wght' 350;
+		font-variation-settings: 'wght' var(--fw-regular);
 		color: var(--color-text-mute);
 	}
 
 	.DiscountList__amount {
-		font-weight: var(--fw-ui);
+		font-weight: var(--fw-regular);
 		color: var(--color-text);
 	}
 </style>

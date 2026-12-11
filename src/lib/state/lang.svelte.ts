@@ -31,11 +31,20 @@
 export type Lang = 'en' | 'fr' | 'ja';
 export type LangOption = { code: Lang; label: string; name: string };
 
-// The full set — Header and Footer both show all of it.
+/** Japanese is translated across the site (2026-12-11) but not offered: no JA
+ *  button and no detection (the same day, at the user's choice — "jaなしでいい
+ *  かもね"). Set true to bring it back; app.html's pre-paint script must then
+ *  accept and detect 'ja' again too. The Legal Notice shows its Japanese
+ *  regardless. */
+export const JA_ENABLED = false;
+
+const JA_OPTION: LangOption = { code: 'ja', label: 'JA', name: '日本語' };
+
+// The set Header and Footer show.
 export const LANG_OPTIONS: LangOption[] = [
 	{ code: 'en', label: 'EN', name: 'English' },
 	{ code: 'fr', label: 'FR', name: 'Français' },
-	{ code: 'ja', label: 'JA', name: '日本語' }
+	...(JA_ENABLED ? [JA_OPTION] : [])
 ];
 
 const ALL_LANGS: readonly Lang[] = LANG_OPTIONS.map((l) => l.code);
@@ -60,7 +69,7 @@ class LangState {
 		const browserLang = typeof navigator !== 'undefined' ? navigator.language?.toLowerCase() : '';
 		if (browserLang?.startsWith('fr')) this.current = 'fr';
 		// Japanese since the site was translated (2026-12-11).
-		else if (browserLang?.startsWith('ja')) this.current = 'ja';
+		else if (JA_ENABLED && browserLang?.startsWith('ja')) this.current = 'ja';
 	}
 
 	set(next: Lang) {

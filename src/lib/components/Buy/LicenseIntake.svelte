@@ -165,7 +165,7 @@
 	.LicenseIntake__label {
 		font-family: 'Norma', sans-serif;
 		font-size: 11px;
-		font-weight: var(--fw-ui);
+		font-weight: var(--fw-regular);
 		letter-spacing: 0;
 		color: var(--color-text-mute);
 	}
@@ -205,7 +205,7 @@
 	.LicenseIntake__resolved {
 		font-family: 'Norma', sans-serif;
 		font-size: 13px;
-		font-weight: var(--fw-ui);
+		font-weight: var(--fw-regular);
 		letter-spacing: 0;
 		margin: 4px 0 0;
 	}
@@ -215,13 +215,13 @@
 	.LicenseIntake__scope {
 		font-family: 'Norma', sans-serif;
 		font-size: 13px;
-		font-weight: var(--fw-strong);
+		font-weight: var(--fw-regular);
 		letter-spacing: 0;
 		margin: 2px 0 0;
 	}
 
 	.LicenseIntake__resolved--enterprise {
-		font-weight: var(--fw-light);
+		font-weight: var(--fw-regular);
 		font-size: 11px;
 	}
 
@@ -247,7 +247,7 @@
 		color: var(--color-bg);
 		font-family: 'Norma', sans-serif;
 		font-size: 12px;
-		font-weight: var(--fw-ui);
+		font-weight: var(--fw-regular);
 		letter-spacing: 0;
 		border: 0;
 		cursor: pointer;

@@ -162,7 +162,7 @@
 	.FontRow__count,
 	.FontRow__pill {
 		font-family: var(--font-en), sans-serif;
-		font-variation-settings: 'wght' 350;
+		font-variation-settings: 'wght' var(--fw-regular);
 		letter-spacing: 0;
 		color: var(--color-text);
 	}
