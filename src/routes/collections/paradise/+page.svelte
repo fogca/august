@@ -2,11 +2,12 @@
      ションの各書体を比較検討したいのでコレクションページ作って、同時に同じウェイトのも
      のを比較できるようにして"). The families that exist so far (Sans, Flare,
      Display; Serif and Humanist are still to come), one text at one weight in
-     all of them: a row each, or laid over one another in their own colours.
+     all of them: as running text in columns (2026-12-11 — "普通にテキストとして
+     比較したい"), large a row each, or laid over one another in their own colours.
      Then each family's particulars, from the same data as its page. -->
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { getTypeface, displayName } from '$lib/data/typefaces.js';
+	import { getTypeface, displayName, PARADISE_TESTER_TEXT } from '$lib/data/typefaces.js';
 	import type { Typeface } from '$lib/data/typefaces.js';
 
 	/** The collection's order (Serif, Sans, Flare, Display, Humanist), and each
@@ -35,23 +36,49 @@
 		{ label: 'Line', text: 'Letters cut to last, drawn for the present.' }
 	];
 
+	/** Running text: the PARADISE pages' own paragraph, then the alphabet. */
+	const PARAGRAPHS = [
+		{ label: 'Paragraph', text: PARADISE_TESTER_TEXT },
+		{
+			label: 'Alphabet',
+			text: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ\nabcdefghijklmnopqrstuvwxyz\n0123456789 (&) [.,:;!?] €£¥$ @#%*'
+		}
+	];
+
 	const SIZE_MIN = 16;
 	const SIZE_MAX = 320;
 	const SIZE_DESKTOP = 120;
 	const SIZE_MOBILE = 40;
+	const TEXT_SIZE_MIN = 10;
+	const TEXT_SIZE_MAX = 48;
+	const TEXT_SIZE_DESKTOP = 18;
+	const TEXT_SIZE_MOBILE = 16;
+	const LEADING_DEFAULT = 1.5;
 	const MOBILE_MAX = 767.98;
 
 	let text = $state(SAMPLES[1].text);
+	let paragraph = $state(PARAGRAPHS[0].text);
 	let wght = $state(REGULAR);
 	let size = $state(SIZE_DESKTOP);
-	let view = $state<'rows' | 'overlay'>('rows');
+	let textSize = $state(TEXT_SIZE_DESKTOP);
+	let leading = $state(LEADING_DEFAULT);
+	/** Running text first: what the collection is for, read at a reading size. */
+	let view = $state<'text' | 'rows' | 'overlay'>('text');
+	const VIEWS = [
+		{ value: 'text', label: 'Text' },
+		{ value: 'rows', label: 'Large' },
+		{ value: 'overlay', label: 'Overlay' }
+	] as const;
 	/** Which families the overlay shows (every one, to start with). */
 	let shown = $state<Record<string, boolean>>(
 		Object.fromEntries(families.map((f) => [f.tf.slug, true]))
 	);
 
 	onMount(() => {
-		if (window.matchMedia(`(max-width: ${MOBILE_MAX}px)`).matches) size = SIZE_MOBILE;
+		if (window.matchMedia(`(max-width: ${MOBILE_MAX}px)`).matches) {
+			size = SIZE_MOBILE;
+			textSize = TEXT_SIZE_MOBILE;
+		}
 	});
 
 	const weightName = $derived(weights.find((w) => w.axisValue === wght)?.label ?? String(wght));
@@ -76,7 +103,7 @@
 		name="description"
 		content="The PARADISE Collection: {families
 			.map((f) => f.tf.name)
-			.join(', ')} — compared at one weight, side by side or laid over one another."
+			.join(', ')} — compared at one weight, as running text, large or laid over one another."
 	/>
 </svelte:head>
 
@@ -91,22 +118,53 @@
 
 	<!-- The controls, held at the top of the screen while the lines scroll under. -->
 	<div class="Controls">
-		<label class="Controls__text">
-			<span class="Controls__label">Text</span>
-			<input type="text" bind:value={text} aria-label="Sample text" />
-		</label>
-
-		<div class="Controls__group" role="group" aria-label="Samples">
-			{#each SAMPLES as s (s.label)}
+		<div class="Controls__group" role="group" aria-label="View">
+			{#each VIEWS as v (v.value)}
 				<button
 					type="button"
 					class="Chip"
-					class:is-active={text === s.text}
-					aria-pressed={text === s.text}
-					onclick={() => (text = s.text)}>{s.label}</button
+					class:is-active={view === v.value}
+					aria-pressed={view === v.value}
+					onclick={() => (view = v.value)}>{v.label}</button
 				>
 			{/each}
 		</div>
+
+		{#if view === 'text'}
+			<label class="Controls__text">
+				<span class="Controls__label">Text</span>
+				<textarea rows="2" bind:value={paragraph} aria-label="Running text"></textarea>
+			</label>
+
+			<div class="Controls__group" role="group" aria-label="Samples">
+				{#each PARAGRAPHS as s (s.label)}
+					<button
+						type="button"
+						class="Chip"
+						class:is-active={paragraph === s.text}
+						aria-pressed={paragraph === s.text}
+						onclick={() => (paragraph = s.text)}>{s.label}</button
+					>
+				{/each}
+			</div>
+		{:else}
+			<label class="Controls__text">
+				<span class="Controls__label">Text</span>
+				<input type="text" bind:value={text} aria-label="Sample text" />
+			</label>
+
+			<div class="Controls__group" role="group" aria-label="Samples">
+				{#each SAMPLES as s (s.label)}
+					<button
+						type="button"
+						class="Chip"
+						class:is-active={text === s.text}
+						aria-pressed={text === s.text}
+						onclick={() => (text = s.text)}>{s.label}</button
+					>
+				{/each}
+			</div>
+		{/if}
 
 		<div class="Controls__group" role="group" aria-label="Weight">
 			{#each weights as w (w.id)}
@@ -120,31 +178,51 @@
 			{/each}
 		</div>
 
-		<label class="Controls__size">
-			<span class="Controls__label">Size</span>
-			<input type="range" min={SIZE_MIN} max={SIZE_MAX} bind:value={size} aria-label="Size" />
-			<span class="Controls__value">{size}px</span>
-		</label>
-
-		<div class="Controls__group" role="group" aria-label="View">
-			<button
-				type="button"
-				class="Chip"
-				class:is-active={view === 'rows'}
-				aria-pressed={view === 'rows'}
-				onclick={() => (view = 'rows')}>Side by side</button
-			>
-			<button
-				type="button"
-				class="Chip"
-				class:is-active={view === 'overlay'}
-				aria-pressed={view === 'overlay'}
-				onclick={() => (view = 'overlay')}>Overlay</button
-			>
-		</div>
+		{#if view === 'text'}
+			<label class="Controls__size">
+				<span class="Controls__label">Size</span>
+				<input
+					type="range"
+					min={TEXT_SIZE_MIN}
+					max={TEXT_SIZE_MAX}
+					bind:value={textSize}
+					aria-label="Size"
+				/>
+				<span class="Controls__value">{textSize}px</span>
+			</label>
+			<label class="Controls__size">
+				<span class="Controls__label">Line height</span>
+				<input type="range" min="1" max="2" step="0.05" bind:value={leading} aria-label="Line height" />
+				<span class="Controls__value">{leading.toFixed(2)}</span>
+			</label>
+		{:else}
+			<label class="Controls__size">
+				<span class="Controls__label">Size</span>
+				<input type="range" min={SIZE_MIN} max={SIZE_MAX} bind:value={size} aria-label="Size" />
+				<span class="Controls__value">{size}px</span>
+			</label>
+		{/if}
 	</div>
 
-	{#if view === 'rows'}
+	{#if view === 'text'}
+		<!-- The same running text in each family, a column each, at one weight. -->
+		<section class="Columns" aria-label="Running text, {weightName}">
+			{#each families as { tf } (tf.slug)}
+				<div class="Column">
+					<p class="Row__meta">
+						<a href="/fonts/{tf.slug}">{tf.name}</a>
+						<span>{weightName} · {wght}</span>
+					</p>
+					<p
+						class="Column__text"
+						style="font-family: '{tf.fontFamily}', sans-serif; font-variation-settings: 'wght' {wght}; font-weight: {wght}; font-size: {textSize}px; line-height: {leading};"
+					>
+						{paragraph || ' '}
+					</p>
+				</div>
+			{/each}
+		</section>
+	{:else if view === 'rows'}
 		<section class="Rows" aria-label="Side by side, {weightName}">
 			{#each families as { tf } (tf.slug)}
 				<div class="Row">
@@ -261,6 +339,17 @@
 		gap: 10px;
 	}
 
+	.Controls__text textarea {
+		flex: 1;
+		min-width: 0;
+		padding: 6px 10px;
+		border: var(--border-line);
+		border-radius: var(--radius-button);
+		font-size: 14px;
+		line-height: 1.4;
+		resize: vertical;
+	}
+
 	.Controls__text input {
 		flex: 1;
 		min-width: 0;
@@ -312,13 +401,37 @@
 	}
 
 	/* base.css pads every <section> with the page inset; <main> has it already. */
+	.Columns,
 	.Rows,
 	.Overlay,
 	.Specs {
 		padding-inline: 0;
 	}
 
-	/* ── Side by side ── */
+	/* ── Running text: three columns from the tablet up, one under another on a phone ── */
+	.Columns {
+		display: grid;
+		gap: 32px 40px;
+		padding-top: 24px;
+		padding-bottom: clamp(32px, 4vw, 56px);
+		border-bottom: var(--border-line);
+	}
+
+	@media (min-width: 768px) {
+		.Columns {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+	}
+
+	.Column__text {
+		margin: 0;
+		letter-spacing: 0;
+		overflow-wrap: break-word;
+		white-space: pre-line;
+		hyphens: manual;
+	}
+
+	/* ── Large, a row each ── */
 	.Row {
 		padding: 16px 0 clamp(20px, 3vw, 40px);
 		border-bottom: var(--border-line);
