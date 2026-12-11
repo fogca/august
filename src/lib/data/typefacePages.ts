@@ -64,7 +64,7 @@ const PARADISE_TILES: FeatureTile[] = [
 	{ tag: 'dlig', name: 'Discretionary Ligatures', text: '{THE}ATRE' },
 	{ tag: 'case', name: 'Case-Sensitive Forms', text: '{(}A{–}B{)} {[}C{]}' },
 	{ tag: 'onum', name: 'Oldstyle Figures', text: '1234567890' },
-	{ tag: 'ss01', name: 'Stylistic Set 01 — Alternate J', text: '{J}azz' },
+	// ss01 (Alternate J) left the collection on 2026-12-11 (代表: 「alt Jは全てなしで」).
 	{ tag: 'ss03', name: 'Stylistic Set 03 — Alternate Ampersand', text: 'Silk {&} Stone' }
 ];
 
@@ -74,7 +74,6 @@ const PARADISE_FEATURES: OtFeature[] = [
 	{ tag: 'case', label: 'Case-Sensitive Forms' },
 	{ tag: 'onum', label: 'Oldstyle Figures' },
 	{ tag: 'tnum', label: 'Tabular Figures' },
-	{ tag: 'ss01', label: 'Alternate J' },
 	{ tag: 'ss03', label: 'Alternate &' }
 ];
 

@@ -28,7 +28,6 @@ export const PARADISE_GLYPH_GROUPS: GlyphGroup[] = [
 	{ title: 'Numerators', chars: '0123456789', feature: 'numr' },
 	{ title: 'Oldstyle Figures', chars: '0123456789', feature: 'onum' },
 	{ title: 'Scientific Inferiors', chars: '0123456789', feature: 'sinf' },
-	{ title: 'Stylistic Set 01', chars: 'J', feature: 'ss01' },
 	{ title: 'Stylistic Set 03', chars: '&', feature: 'ss03' },
 	{ title: 'Subscript', chars: '0123456789', feature: 'subs' },
 	{ title: 'Superscript', chars: '0123456789', feature: 'sups' },
@@ -44,7 +43,7 @@ export const PARADISE_METRICS: MetricLine[] = [
 	{ label: 'Descender', value: -250 }
 ];
 
-export const PARADISE_FEATURES: string[] = ['Kerning', 'Mark Positioning', 'Mark to Mark Positioning', 'Access All Alternates', 'Contextual Alternates', 'Case-Sensitive Forms', 'Glyph Composition', 'Discretionary Ligatures', 'Denominators', 'Fractions', 'Standard Ligatures', 'Localized Forms', 'Numerators', 'Oldstyle Figures', 'Scientific Inferiors', 'Stylistic Set 01', 'Stylistic Set 03', 'Subscript', 'Superscript', 'Tabular Figures'];
+export const PARADISE_FEATURES: string[] = ['Kerning', 'Mark Positioning', 'Mark to Mark Positioning', 'Access All Alternates', 'Contextual Alternates', 'Case-Sensitive Forms', 'Glyph Composition', 'Discretionary Ligatures', 'Denominators', 'Fractions', 'Standard Ligatures', 'Localized Forms', 'Numerators', 'Oldstyle Figures', 'Scientific Inferiors', 'Stylistic Set 03', 'Subscript', 'Superscript', 'Tabular Figures'];
 
 export const PARADISE_LANGUAGES: string[] = [
 	'Afar',

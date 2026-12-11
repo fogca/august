@@ -857,8 +857,8 @@ export const TYPEFACES: Typeface[] = [
 			formats: 'OTF, TTF, WOFF2',
 			// Every glyph a user can reach — mapped characters plus the forms the
 			// OpenType features swap in — .notdef aside (2026-12-10, at the user's
-			// request — "全書体正確なグリフ数にして欲しい"). Measured from ParadiseSans-VF51.woff2.
-			glyphs: '519',
+			// request — "全書体正確なグリフ数にして欲しい"). Measured from ParadiseSans-VF52.woff2.
+			glyphs: '518',
 			languages: '108'
 		},
 		overview: { groups: PARADISE_GLYPH_GROUPS, metrics: PARADISE_METRICS },
@@ -938,8 +938,8 @@ export const TYPEFACES: Typeface[] = [
 			formats: 'OTF, TTF, WOFF2',
 			// Every glyph a user can reach — mapped characters plus the forms the
 			// OpenType features swap in — .notdef aside (2026-12-10, at the user's
-			// request — "全書体正確なグリフ数にして欲しい"). Measured from ParadiseDisplay-VF14.woff2.
-			glyphs: '529',
+			// request — "全書体正確なグリフ数にして欲しい"). Measured from ParadiseDisplay-VF15.woff2.
+			glyphs: '528',
 			languages: '108'
 		},
 		overview: { groups: PARADISE_DISPLAY_GLYPH_GROUPS, metrics: PARADISE_DISPLAY_METRICS },
@@ -1001,8 +1001,8 @@ export const TYPEFACES: Typeface[] = [
 			formats: 'OTF, TTF, WOFF2',
 			// Every glyph a user can reach — mapped characters plus the forms the
 			// OpenType features swap in — .notdef aside (2026-12-10, at the user's
-			// request — "全書体正確なグリフ数にして欲しい"). Measured from ParadiseFlare-VF17.woff2.
-			glyphs: '523',
+			// request — "全書体正確なグリフ数にして欲しい"). Measured from ParadiseFlare-VF18.woff2.
+			glyphs: '522',
 			languages: '108'
 		},
 		overview: { groups: PARADISE_FLARE_GLYPH_GROUPS, metrics: PARADISE_FLARE_METRICS },

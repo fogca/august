@@ -2,8 +2,8 @@
 // site's own variable fonts.
 
 export const FONTS = {
-	display: { family: 'PARADISE Display', file: 'ParadiseDisplay-VF14.woff2', weights: '100 900' },
-	sans: { family: 'PARADISE Sans', file: 'ParadiseSans-VF51.woff2', weights: '100 900' },
+	display: { family: 'PARADISE Display', file: 'ParadiseDisplay-VF15.woff2', weights: '100 900' },
+	sans: { family: 'PARADISE Sans', file: 'ParadiseSans-VF52.woff2', weights: '100 900' },
 	maxa: { family: 'Maxica', file: 'Maxica-VF49.woff2', weights: '50 950' },
 	humorist: { family: 'Ango', file: 'Ango-VF59.woff2', weights: '50 950' }
 };
