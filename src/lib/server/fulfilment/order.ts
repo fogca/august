@@ -39,12 +39,16 @@ function randomToken(): string {
 
 const LICENSE_ID_ALPHABET = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 
+/** The licence ID's prefix (2026-12-11, at the user's request — "PRDS-でOK"; it
+ *  was TF-, from Time & Form). IDs already issued keep their prefix. */
+const LICENSE_ID_PREFIX = 'PRDS';
+
 function newLicenseId(date: Date): string {
 	const day = date.toISOString().slice(2, 10).replace(/-/g, '');
 	const tail = [...crypto.getRandomValues(new Uint8Array(5))]
 		.map((b) => LICENSE_ID_ALPHABET[b % LICENSE_ID_ALPHABET.length])
 		.join('');
-	return `TF-${day}-${tail}`;
+	return `${LICENSE_ID_PREFIX}-${day}-${tail}`;
 }
 
 export interface EnsuredOrder {

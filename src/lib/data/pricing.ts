@@ -23,6 +23,7 @@ export interface TierDef {
 	index: number; // 1–7
 	name: string; // Duo / Team / Studio / Agency / Brand / Firm / Custom
 	label: string; // company-size range shown to buyers
+	labelJa: string; // the same range, in Japanese ("5名まで")
 	// Machine-readable headcount ceiling for this tier — null only for
 	// Custom (uncapped/Contact).
 	maxHeadcount: number | null;
@@ -39,13 +40,55 @@ export interface TierDef {
 // and went from 50 to 60, at the user's request. Every price shown or charged is also rounded to €10
 // (roundTen), so the rates need not be tidy multiples of one another.
 export const TIER_DEFS: TierDef[] = [
-	{ index: 1, name: 'Duo', label: '2 people', maxHeadcount: 2, perStyleEur: 60 },
-	{ index: 2, name: 'Team', label: 'Up to 5', maxHeadcount: 5, perStyleEur: 80 },
-	{ index: 3, name: 'Studio', label: 'Up to 10', maxHeadcount: 10, perStyleEur: 120 },
-	{ index: 4, name: 'Agency', label: 'Up to 50', maxHeadcount: 50, perStyleEur: 200 },
-	{ index: 5, name: 'Brand', label: 'Up to 100', maxHeadcount: 100, perStyleEur: 320 },
-	{ index: 6, name: 'Firm', label: 'Up to 500', maxHeadcount: 500, perStyleEur: 510 },
-	{ index: 7, name: 'Custom', label: '500+', maxHeadcount: null, perStyleEur: null }
+	{ index: 1, name: 'Duo', label: '2 people', labelJa: '2名', maxHeadcount: 2, perStyleEur: 60 },
+	{
+		index: 2,
+		name: 'Team',
+		label: 'Up to 5',
+		labelJa: '5名まで',
+		maxHeadcount: 5,
+		perStyleEur: 80
+	},
+	{
+		index: 3,
+		name: 'Studio',
+		label: 'Up to 10',
+		labelJa: '10名まで',
+		maxHeadcount: 10,
+		perStyleEur: 120
+	},
+	{
+		index: 4,
+		name: 'Agency',
+		label: 'Up to 50',
+		labelJa: '50名まで',
+		maxHeadcount: 50,
+		perStyleEur: 200
+	},
+	{
+		index: 5,
+		name: 'Brand',
+		label: 'Up to 100',
+		labelJa: '100名まで',
+		maxHeadcount: 100,
+		perStyleEur: 320
+	},
+	{
+		index: 6,
+		name: 'Firm',
+		label: 'Up to 500',
+		labelJa: '500名まで',
+		maxHeadcount: 500,
+		perStyleEur: 510
+	},
+	{
+		index: 7,
+		name: 'Custom',
+		label: '500+',
+		labelJa: '501名以上',
+		maxHeadcount: null,
+		perStyleEur: null
+	}
 ];
 
 // Duo (the first tier) is the one tier scoped to desktop-only use (print, PDF, locally
@@ -64,6 +107,11 @@ export const SCOPE_BLURB: Record<TierScope, string> = {
 	full: 'Includes Desktop, Web, App, and Book License.'
 };
 
+export const SCOPE_BLURB_JA: Record<TierScope, string> = {
+	desktop: 'デスクトップでの使用のみ（印刷物、PDF、パソコンにインストールしたアプリケーション）。',
+	full: 'デスクトップ、Web、アプリ、書籍のライセンスが含まれます。'
+};
+
 /** What a licence covers, in one line, for the licence model of its typeface:
  *  with toppings, the licence is ordinary design work and brands' uses are
  *  added per brand (see TOPPINGS). */
@@ -74,6 +122,15 @@ export function scopeBlurb(tierIndex: number, licensing: PackageDef['licensing']
 
 export const TOPPING_SCOPE_BLURB =
 	'Ordinary design work — print, packaging, signage, presentations. Add what else you use the fonts for.';
+
+export const TOPPING_SCOPE_BLURB_JA =
+	'印刷物、パッケージ、サイン、プレゼン資料など、通常のデザイン制作に使えます。そのほかの用途があれば追加してください。';
+
+/** scopeBlurb, in Japanese. */
+export function scopeBlurbJa(tierIndex: number, licensing: PackageDef['licensing']): string {
+	if (licensing === 'toppings') return TOPPING_SCOPE_BLURB_JA;
+	return SCOPE_BLURB_JA[getTierScope(tierIndex)];
+}
 
 export function getTierDef(tierIndex: number): TierDef | undefined {
 	return TIER_DEFS.find((t) => t.index === tierIndex);
@@ -94,13 +151,21 @@ export function isEnterpriseTier(tierIndex: number): boolean {
 
 // ── Package definitions ──────────────────────────────────────────────────────
 
-export type TypefaceSlug = 'norma' | 'paradise-sans' | 'tf-humorist' | 'tf-maxa';
+export type TypefaceSlug =
+	| 'norma'
+	| 'paradise-sans'
+	| 'paradise-display'
+	| 'paradise-flare'
+	| 'tf-humorist'
+	| 'tf-maxa';
 
 export interface PackageDef {
 	id: string;
 	label: string;
 	// Styles / weights included (display only)
 	detail: string;
+	// The same, in Japanese (display only — Stripe keeps `detail`).
+	detailJa?: string;
 	// The full style list — what "Complete Collection" selects, and the set
 	// a buyer picks a custom subset from.
 	styles?: string[];
@@ -192,6 +257,7 @@ export const TYPEFACE_PRICING: TypefacePricing[] = [
 				id: 'norma-complete',
 				label: 'Norma',
 				detail: '20 weights — Hairline to Ultra',
+				detailJa: '20ウェイト（Hairline〜Ultra）',
 				styles: STEINER_WEIGHTS,
 				italic: false,
 				selectable: true,
@@ -212,6 +278,7 @@ export const TYPEFACE_PRICING: TypefacePricing[] = [
 				id: 'tf-humorist-complete',
 				label: 'TF Humorist',
 				detail: '9 weights, upright and italic',
+				detailJa: '9ウェイト、正体とイタリック',
 				styles: ['10', '20', '30', '40', '50', '60', '70', '80', '90'].flatMap((w) => [
 					w,
 					`${w}${ITALIC_SUFFIX}`
@@ -238,6 +305,7 @@ export const TYPEFACE_PRICING: TypefacePricing[] = [
 				id: 'tf-maxa-complete',
 				label: 'TF Maxa',
 				detail: '10 weights, Hair to Black, and the variable font',
+				detailJa: '10ウェイト（Hair〜Black）とバリアブルフォント',
 				styles: ['5', '15', '25', '35', '45', '55', '65', '75', '85', '95'],
 				defaultStyle: '45', // Regular
 				// Regular, Medium and Bold.
@@ -251,16 +319,17 @@ export const TYPEFACE_PRICING: TypefacePricing[] = [
 		]
 	},
 	{
-		// PARADISE Sans, for review (2026-12-02): seven weights, upright only, all
-		// drawn (VF43). Sold on the brand-wide ladder (see discountRateFor) — the
-		// variable font comes with the Complete Collection alone. Early access,
-		// sold with toppings, checkout closed until the sale opens.
+		// PARADISE Sans (2026-12-02): seven weights, upright only, all drawn (VF43).
+		// Sold on the brand-wide ladder (see discountRateFor) — the variable font
+		// comes with the Complete Collection alone — with toppings. On sale since
+		// 2026-12-11 (no longer a preview), with Display and Flare.
 		slug: 'paradise-sans',
 		packages: [
 			{
 				id: 'paradise-sans-complete',
 				label: 'PARADISE Sans',
 				detail: '7 weights, Hair to Black, and the variable font',
+				detailJa: '7ウェイト（Hair〜Black）とバリアブルフォント',
 				styles: ['10', '20', '30', '40', '50', '70', '90'],
 				defaultStyle: '40', // Regular
 				// Light, Regular and Bold.
@@ -268,7 +337,48 @@ export const TYPEFACE_PRICING: TypefacePricing[] = [
 				italic: false,
 				selectable: true,
 				licensing: 'toppings',
-				preview: true,
+				baseEur: 60
+			}
+		]
+	},
+	{
+		// PARADISE Display and Flare go on sale with Sans (2026-12-11, at the
+		// user's request — "PARADISEは全て購入可能な状況にしよう"): the same seven
+		// weights, ladder and toppings. No files in fulfilment/files.ts yet, so
+		// their buyers are served by hand until the files are uploaded.
+		slug: 'paradise-display',
+		packages: [
+			{
+				id: 'paradise-display-complete',
+				label: 'PARADISE Display',
+				detail: '7 weights, Hair to Black, and the variable font',
+				detailJa: '7ウェイト（Hair〜Black）とバリアブルフォント',
+				styles: ['10', '20', '30', '40', '50', '70', '90'],
+				defaultStyle: '40', // Regular
+				// Light, Regular and Bold.
+				essentials: ['30', '40', '70'],
+				italic: false,
+				selectable: true,
+				licensing: 'toppings',
+				baseEur: 60
+			}
+		]
+	},
+	{
+		slug: 'paradise-flare',
+		packages: [
+			{
+				id: 'paradise-flare-complete',
+				label: 'PARADISE Flare',
+				detail: '7 weights, Hair to Black, and the variable font',
+				detailJa: '7ウェイト（Hair〜Black）とバリアブルフォント',
+				styles: ['10', '20', '30', '40', '50', '70', '90'],
+				defaultStyle: '40', // Regular
+				// Light, Regular and Bold.
+				essentials: ['30', '40', '70'],
+				italic: false,
+				selectable: true,
+				licensing: 'toppings',
 				baseEur: 60
 			}
 		]
@@ -303,6 +413,13 @@ export const STAGE_LABELS: Record<ReleaseStage, string> = {
 	beta: 'Beta',
 	rc: 'Release Candidate',
 	release: 'Release'
+};
+
+export const STAGE_LABELS_JA: Record<ReleaseStage, string> = {
+	early: 'アーリーアクセス',
+	beta: 'ベータ版',
+	rc: 'リリース候補版',
+	release: 'リリース'
 };
 
 export function packageStage(pkg: PackageDef): ReleaseStage {
@@ -354,6 +471,7 @@ export type ToppingId =
 export interface ToppingOption {
 	id: string;
 	label: string;
+	labelJa: string;
 	/** × the per-style rate, added to every style's price. */
 	ratio: number;
 }
@@ -361,8 +479,10 @@ export interface ToppingOption {
 export interface ToppingDef {
 	id: ToppingId;
 	label: string;
+	labelJa: string;
 	/** What it covers, in a line — the row's tooltip. */
 	blurb: string;
+	blurbJa: string;
 	/** Priced once for the license (ratio × the size's rate), not on every style:
 	 *  a logo costs the same whether it's set in one weight or in all of them
 	 *  (2026-12-02, the user's request). The package discounts don't touch it. */
@@ -378,64 +498,95 @@ export const TOPPINGS: ToppingDef[] = [
 	{
 		id: 'logo',
 		label: 'Logo',
+		labelJa: 'ロゴ',
 		blurb: 'Your logo or wordmark, set in the font or drawn from it.',
+		blurbJa: 'フォントで組んだ、またはフォントをもとに描いたロゴやワードマーク。',
 		fixed: true,
 		options: [
-			{ id: 'logo-1', label: '1 logo', ratio: 2 },
-			{ id: 'logo-3', label: 'Up to 3 logos', ratio: 4 }
+			{ id: 'logo-1', label: '1 logo', labelJa: 'ロゴ1点', ratio: 2 },
+			{ id: 'logo-3', label: 'Up to 3 logos', labelJa: 'ロゴ3点まで', ratio: 4 }
 		]
 	},
 	{
 		id: 'web',
 		label: 'Web',
+		labelJa: 'Web',
 		blurb: 'Your own website(s), by web font, registered by domain.',
+		blurbJa: '自社のWebサイトでのWebフォントとしての使用。ドメインごとに登録します。',
 		options: [
-			{ id: 'web-100k', label: 'Up to 100K views / month', ratio: 0.3 },
-			{ id: 'web-500k', label: 'Up to 500K views / month', ratio: 0.6 },
-			{ id: 'web-1m', label: 'Up to 1M views / month', ratio: 1 }
+			{ id: 'web-100k', label: 'Up to 100K views / month', labelJa: '月間10万PVまで', ratio: 0.3 },
+			{ id: 'web-500k', label: 'Up to 500K views / month', labelJa: '月間50万PVまで', ratio: 0.6 },
+			{ id: 'web-1m', label: 'Up to 1M views / month', labelJa: '月間100万PVまで', ratio: 1 }
 		]
 	},
 	{
 		id: 'social',
 		label: 'Social',
+		labelJa: 'SNS',
 		blurb: 'Your social media posts and profiles.',
+		blurbJa: '自社のSNSの投稿やプロフィールでの使用。',
 		options: [
-			{ id: 'social', label: 'Up to 3 accounts', ratio: 0.2 },
-			{ id: 'social-10', label: 'Up to 10 accounts', ratio: 0.4 }
+			{ id: 'social', label: 'Up to 3 accounts', labelJa: '3アカウントまで', ratio: 0.2 },
+			{ id: 'social-10', label: 'Up to 10 accounts', labelJa: '10アカウントまで', ratio: 0.4 }
 		]
 	},
 	{
 		id: 'youtube',
 		label: 'YouTube',
+		labelJa: 'YouTube',
 		blurb: 'Your YouTube channel — thumbnails, titles and captions in your videos.',
+		blurbJa: '自社のYouTubeチャンネルでの使用（サムネイル、タイトル、動画内のテロップ）。',
 		options: [
-			{ id: 'youtube', label: '1 channel', ratio: 0.2 },
-			{ id: 'youtube-3', label: 'Up to 3 channels', ratio: 0.4 }
+			{ id: 'youtube', label: '1 channel', labelJa: '1チャンネル', ratio: 0.2 },
+			{ id: 'youtube-3', label: 'Up to 3 channels', labelJa: '3チャンネルまで', ratio: 0.4 }
 		]
 	},
 	{
 		id: 'app',
 		label: 'App',
+		labelJa: 'アプリ',
 		blurb: 'Embedded in an app, or in software that sets text on a server.',
-		options: [{ id: 'app', label: 'Apps and server software', ratio: 1 }]
+		blurbJa: 'アプリへの埋め込み、またはサーバー上で文字を組むソフトウェアでの使用。',
+		options: [
+			{
+				id: 'app',
+				label: 'Apps and server software',
+				labelJa: 'アプリ・サーバー用ソフトウェア',
+				ratio: 1
+			}
+		]
 	},
 	{
 		id: 'game',
 		label: 'Game',
+		labelJa: 'ゲーム',
 		blurb: 'Embedded in a game.',
-		options: [{ id: 'game', label: 'Games', ratio: 1 }]
+		blurbJa: 'ゲームへの埋め込み。',
+		options: [{ id: 'game', label: 'Games', labelJa: 'ゲーム', ratio: 1 }]
 	},
 	{
 		id: 'book',
 		label: 'Book',
+		labelJa: '電子書籍',
 		blurb: 'Embedded in an e-book. Printed books are ordinary print work, already covered.',
-		options: [{ id: 'book', label: 'E-books', ratio: 0.5 }]
+		blurbJa:
+			'電子書籍への埋め込み。紙の書籍は通常の印刷物として、すでにライセンスに含まれています。',
+		options: [{ id: 'book', label: 'E-books', labelJa: '電子書籍', ratio: 0.5 }]
 	},
 	{
 		id: 'broadcast',
 		label: 'Broadcast',
+		labelJa: '映像・放送',
 		blurb: 'Film, television, streaming and paid advertising.',
-		options: [{ id: 'broadcast', label: 'Film, TV and advertising', ratio: 1.5 }]
+		blurbJa: '映画、テレビ、動画配信、有料広告での使用。',
+		options: [
+			{
+				id: 'broadcast',
+				label: 'Film, TV and advertising',
+				labelJa: '映画・テレビ・広告',
+				ratio: 1.5
+			}
+		]
 	}
 ];
 
@@ -512,6 +663,7 @@ export const COMPLETE_DISCOUNT = 0.5;
 
 /** What the Complete Collection has that nothing short of it does. */
 export const COMPLETE_EXTRA = 'Includes the variable font';
+export const COMPLETE_EXTRA_JA = 'バリアブルフォント付き';
 
 /** The second of a weight/italic pair costs half (2026-12-02, after Edito Type's
  *  license page, at the user's request): pick the Regular and its Italic is half

@@ -13,6 +13,8 @@
 	import { onMount } from 'svelte';
 	import { getTypeface, displayName, PARADISE_TESTER_TEXT } from '$lib/data/typefaces.js';
 	import type { Typeface } from '$lib/data/typefaces.js';
+	import T from '$lib/components/T.svelte';
+	import { t, type Translated } from '$lib/state/lang.svelte';
 
 	/** The collection's order (Serif, Sans, Flare, Display, Humanist), and each
 	 *  family's colour when the lines are laid over one another: Sans's
@@ -40,8 +42,8 @@
 		{ label: 'a–m', text: 'abcdefghijklm' },
 		{ label: 'n–z', text: 'nopqrstuvwxyz' },
 		{ label: '0–9', text: '0123456789' },
-		{ label: 'Name', text: 'PARADISE' },
-		{ label: 'Word', text: 'Hamburgefonstiv' }
+		{ label: 'Name', labelJa: '名前', text: 'PARADISE' },
+		{ label: 'Word', labelJa: '単語', text: 'Hamburgefonstiv' }
 	];
 	/** Large's lines fill this share of its width, the widest one does. */
 	const STACK_FILL = 0.9;
@@ -51,9 +53,10 @@
 
 	/** Running text: the PARADISE pages' own paragraph, then the alphabet. */
 	const PARAGRAPHS = [
-		{ label: 'Paragraph', text: PARADISE_TESTER_TEXT },
+		{ label: 'Paragraph', labelJa: '文章', text: PARADISE_TESTER_TEXT },
 		{
 			label: 'Alphabet',
+			labelJa: 'アルファベット',
 			text: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ\nabcdefghijklmnopqrstuvwxyz\n0123456789 (&) [.,:;!?] €£¥$ @#%*'
 		}
 	];
@@ -81,9 +84,9 @@
 	/** Running text first: what the collection is for, read at a reading size. */
 	let view = $state<'text' | 'rows' | 'overlay'>('text');
 	const VIEWS = [
-		{ value: 'text', label: 'Text' },
-		{ value: 'rows', label: 'Large' },
-		{ value: 'overlay', label: 'Overlay' }
+		{ value: 'text', label: 'Text', labelJa: 'テキスト' },
+		{ value: 'rows', label: 'Large', labelJa: '大きく' },
+		{ value: 'overlay', label: 'Overlay', labelJa: '重ねる' }
 	] as const;
 	/** Which families the overlay shows (every one, to start with). */
 	let shown = $state<Record<string, boolean>>(
@@ -125,16 +128,25 @@
 
 	const weightName = $derived(weights.find((w) => w.axisValue === wght)?.label ?? String(wght));
 
-	function specs(tf: Typeface): [string, string][] {
-		const rows: [string, string][] = [];
-		if (tf.category) rows.push(['Classification', tf.category]);
-		rows.push(['Styles', `${tf.weights.length} upright`]);
+	/** Label and value; a name or a number stays as it is in every language. */
+	function specs(tf: Typeface): [Translated, string | Translated][] {
+		const rows: [Translated, string | Translated][] = [];
+		if (tf.category) rows.push([{ en: 'Classification', ja: '分類' }, tf.category]);
+		rows.push([
+			{ en: 'Styles', ja: 'スタイル' },
+			{ en: `${tf.weights.length} upright`, ja: `${tf.weights.length}スタイル（正体）` }
+		]);
 		if (tf.info) {
-			rows.push(['Glyphs', tf.info.glyphs]);
-			rows.push(['Languages', tf.info.languages]);
-			rows.push(['Release', tf.info.release]);
+			rows.push([{ en: 'Glyphs', ja: 'グリフ数' }, tf.info.glyphs]);
+			rows.push([{ en: 'Languages', ja: '対応言語数' }, tf.info.languages]);
+			rows.push([{ en: 'Release', ja: 'リリース' }, tf.info.release]);
 		}
-		rows.push(['Status', tf.status === 'available' ? 'Available' : 'In development']);
+		rows.push([
+			{ en: 'Status', ja: 'ステータス' },
+			tf.status === 'available'
+				? { en: 'Available', ja: '販売中' }
+				: { en: 'In development', ja: '開発中' }
+		]);
 		return rows;
 	}
 </script>
@@ -143,72 +155,92 @@
 	<title>PARADISE SUPER FAMILY — Paradise Type</title>
 	<meta
 		name="description"
-		content="PARADISE SUPER FAMILY: {families
-			.map((f) => f.tf.name)
-			.join(', ')} — compared at one weight, as running text, large or laid over one another."
+		content={t({
+			en: `PARADISE SUPER FAMILY: ${families
+				.map((f) => f.tf.name)
+				.join(', ')} — compared at one weight, as running text, large or laid over one another.`,
+			ja: `PARADISE SUPER FAMILY（${families
+				.map((f) => f.tf.name)
+				.join('、')}）を、同じウェイトで本文、大きなサイズ、重ね合わせで比較できます。`
+		})}
 	/>
 </svelte:head>
 
 <main class="Collection">
 	<header class="Collection__head">
 		<h1 class="Collection__title">PARADISE SUPER FAMILY</h1>
-		<p class="Collection__lead">
-			Letters cut in stone and metal, long before type, set the outlines the collection starts from.
-			{families.length} families so far — compare them at one weight.
-		</p>
+		<div class="i18n">
+			<p class="Collection__lead" lang="en">
+				Letters cut in stone and metal, long before type, set the outlines the collection starts
+				from.
+				{families.length} families so far — compare them at one weight.
+			</p>
+			<p class="Collection__lead" lang="ja">
+				活字が生まれるずっと前に石や金属に刻まれていた文字の形が、このコレクションの出発点です。現在は{families.length}ファミリー。同じウェイトで並べて比較できます。
+			</p>
+		</div>
 	</header>
 
 	<!-- The controls, held at the top of the screen while the lines scroll under. -->
 	<div class="Controls">
-		<div class="Controls__group" role="group" aria-label="View">
+		<div class="Controls__group" role="group" aria-label={t({ en: 'View', ja: '表示' })}>
 			{#each VIEWS as v (v.value)}
 				<button
 					type="button"
 					class="Chip"
 					class:is-active={view === v.value}
 					aria-pressed={view === v.value}
-					onclick={() => (view = v.value)}>{v.label}</button
+					onclick={() => (view = v.value)}><T en={v.label} ja={v.labelJa} /></button
 				>
 			{/each}
 		</div>
 
 		{#if view === 'text'}
 			<label class="Controls__text">
-				<span class="Controls__label">Text</span>
-				<textarea rows="2" bind:value={paragraph} aria-label="Running text"></textarea>
+				<span class="Controls__label"><T en="Text" ja="テキスト" /></span>
+				<textarea
+					rows="2"
+					bind:value={paragraph}
+					aria-label={t({ en: 'Running text', ja: '本文' })}
+				></textarea>
 			</label>
 
-			<div class="Controls__group" role="group" aria-label="Samples">
+			<div class="Controls__group" role="group" aria-label={t({ en: 'Samples', ja: 'サンプル' })}>
 				{#each PARAGRAPHS as s (s.label)}
 					<button
 						type="button"
 						class="Chip"
 						class:is-active={paragraph === s.text}
 						aria-pressed={paragraph === s.text}
-						onclick={() => (paragraph = s.text)}>{s.label}</button
+						onclick={() => (paragraph = s.text)}><T en={s.label} ja={s.labelJa} /></button
 					>
 				{/each}
 			</div>
 		{:else}
 			<label class="Controls__text">
-				<span class="Controls__label">Text</span>
-				<input type="text" bind:value={text} aria-label="Sample text" />
+				<span class="Controls__label"><T en="Text" ja="テキスト" /></span>
+				<input
+					type="text"
+					bind:value={text}
+					aria-label={t({ en: 'Sample text', ja: 'サンプルテキスト' })}
+				/>
 			</label>
 
-			<div class="Controls__group" role="group" aria-label="Samples">
+			<div class="Controls__group" role="group" aria-label={t({ en: 'Samples', ja: 'サンプル' })}>
 				{#each SAMPLES as s (s.label)}
 					<button
 						type="button"
 						class="Chip"
 						class:is-active={text === s.text}
 						aria-pressed={text === s.text}
-						onclick={() => (text = s.text)}>{s.label}</button
+						onclick={() => (text = s.text)}
+						>{#if 'labelJa' in s}<T en={s.label} ja={s.labelJa} />{:else}{s.label}{/if}</button
 					>
 				{/each}
 			</div>
 		{/if}
 
-		<div class="Controls__group" role="group" aria-label="Weight">
+		<div class="Controls__group" role="group" aria-label={t({ en: 'Weight', ja: 'ウェイト' })}>
 			{#each weights as w (w.id)}
 				<button
 					type="button"
@@ -222,25 +254,38 @@
 
 		{#if view === 'text'}
 			<label class="Controls__size">
-				<span class="Controls__label">Size</span>
+				<span class="Controls__label"><T en="Size" ja="サイズ" /></span>
 				<input
 					type="range"
 					min={TEXT_SIZE_MIN}
 					max={TEXT_SIZE_MAX}
 					bind:value={textSize}
-					aria-label="Size"
+					aria-label={t({ en: 'Size', ja: 'サイズ' })}
 				/>
 				<span class="Controls__value">{textSize}px</span>
 			</label>
 			<label class="Controls__size">
-				<span class="Controls__label">Line height</span>
-				<input type="range" min="1" max="2" step="0.05" bind:value={leading} aria-label="Line height" />
+				<span class="Controls__label"><T en="Line height" ja="行間" /></span>
+				<input
+					type="range"
+					min="1"
+					max="2"
+					step="0.05"
+					bind:value={leading}
+					aria-label={t({ en: 'Line height', ja: '行間' })}
+				/>
 				<span class="Controls__value">{leading.toFixed(2)}</span>
 			</label>
 		{:else if view === 'overlay'}
 			<label class="Controls__size">
-				<span class="Controls__label">Size</span>
-				<input type="range" min={SIZE_MIN} max={SIZE_MAX} bind:value={size} aria-label="Size" />
+				<span class="Controls__label"><T en="Size" ja="サイズ" /></span>
+				<input
+					type="range"
+					min={SIZE_MIN}
+					max={SIZE_MAX}
+					bind:value={size}
+					aria-label={t({ en: 'Size', ja: 'サイズ' })}
+				/>
 				<span class="Controls__value">{size}px</span>
 			</label>
 		{/if}
@@ -248,7 +293,10 @@
 
 	{#if view === 'rows'}
 		<!-- Large: one line in each family, stacked tight and centred, all at one size. -->
-		<section class="Stack" aria-label="Large, {weightName}">
+		<section
+			class="Stack"
+			aria-label={t({ en: `Large, ${weightName}`, ja: `大きく表示（${weightName}）` })}
+		>
 			<div class="Stack__stage" bind:this={stackEl}>
 				{#each families as { tf } (tf.slug)}
 					<div class="Stack__row" aria-label={tf.name}>
@@ -277,7 +325,10 @@
 		</section>
 	{:else if view === 'text'}
 		<!-- The same running text in each family, a column each, at one weight. -->
-		<section class="Columns" aria-label="Running text, {weightName}">
+		<section
+			class="Columns"
+			aria-label={t({ en: `Running text, ${weightName}`, ja: `本文（${weightName}）` })}
+		>
 			{#each families as { tf } (tf.slug)}
 				<div class="Column">
 					<p class="Row__meta">
@@ -294,8 +345,15 @@
 			{/each}
 		</section>
 	{:else}
-		<section class="Overlay" aria-label="Overlay, {weightName}">
-			<div class="Overlay__legend" role="group" aria-label="Families shown">
+		<section
+			class="Overlay"
+			aria-label={t({ en: `Overlay, ${weightName}`, ja: `重ね合わせ（${weightName}）` })}
+		>
+			<div
+				class="Overlay__legend"
+				role="group"
+				aria-label={t({ en: 'Families shown', ja: '表示するファミリー' })}
+			>
 				{#each families as { tf, overlay } (tf.slug)}
 					<label class="Overlay__key">
 						<input type="checkbox" bind:checked={shown[tf.slug]} />
@@ -319,7 +377,7 @@
 		</section>
 	{/if}
 
-	<section class="Specs" aria-label="The families">
+	<section class="Specs" aria-label={t({ en: 'The families', ja: 'ファミリー' })}>
 		{#each families as { tf, overlay } (tf.slug)}
 			<article class="Spec">
 				<h2 class="Spec__name">
@@ -327,10 +385,10 @@
 					<a href="/fonts/{tf.slug}">{tf.name}</a>
 				</h2>
 				<dl class="Spec__list">
-					{#each specs(tf) as [label, value] (label)}
+					{#each specs(tf) as [label, value] (label.en)}
 						<div>
-							<dt>{label}</dt>
-							<dd>{value}</dd>
+							<dt><T {...label} /></dt>
+							<dd>{#if typeof value === 'string'}{value}{:else}<T {...value} />{/if}</dd>
 						</div>
 					{/each}
 				</dl>

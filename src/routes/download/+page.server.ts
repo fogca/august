@@ -17,7 +17,10 @@ export const actions: Actions = {
 			.trim()
 			.slice(0, MAX_EMAIL_LENGTH);
 		if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-			return fail(400, { message: 'Please enter the email address you bought with.' });
+			return fail(400, {
+				message: 'Please enter the email address you bought with.',
+				messageJa: 'ご購入時のメールアドレスを入力してください。'
+			});
 		}
 		const store = await getStore(platform, dev);
 		if (store) {

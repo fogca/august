@@ -59,8 +59,8 @@ class LangState {
 		// takes effect. Only for codes with a real translation behind them.
 		const browserLang = typeof navigator !== 'undefined' ? navigator.language?.toLowerCase() : '';
 		if (browserLang?.startsWith('fr')) this.current = 'fr';
-		// No 'ja' here until there is Japanese copy: detecting it now would
-		// show JA as the active language over an English page.
+		// Japanese since the site was translated (2026-12-11).
+		else if (browserLang?.startsWith('ja')) this.current = 'ja';
 	}
 
 	set(next: Lang) {
@@ -71,3 +71,18 @@ class LangState {
 }
 
 export const lang = new LangState();
+
+/** A string in each language the site has; English is the fallback. */
+export interface Translated {
+	en: string;
+	fr?: string;
+	ja?: string;
+}
+
+/** The current language's version of a string, for places the .i18n markup
+ *  can't reach — attributes (alt, aria-label, placeholder) and <title>/meta.
+ *  Reactive in templates (it reads lang.current). Markup should use the T
+ *  component, which paints the right language before hydration. */
+export function t(text: Translated): string {
+	return text[lang.current] ?? text.en;
+}

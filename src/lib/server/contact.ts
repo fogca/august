@@ -7,7 +7,7 @@
 // doesn't need it, and avoiding it keeps this clear of the Cloudflare Workers
 // runtime that adapter-cloudflare deploys onto. The real secret lives in
 // RESEND_API_KEY (see .env.example for what it needs: a Resend account with
-// august.tf verified as a sending domain). Without it, local dev logs the
+// the domain of CONTACT_EMAIL verified as a sending domain). Without it, local dev logs the
 // message to the console instead of sending, so the form is still exercisable
 // without the key; production instead fails the action clearly rather than
 // pretending to have sent something it didn't.

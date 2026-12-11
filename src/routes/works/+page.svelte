@@ -6,14 +6,19 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import { fitText } from '$lib/actions/fitText';
+	import T from '$lib/components/T.svelte';
 	import { WORKS } from '$lib/data/works.js';
+	import { t } from '$lib/state/lang.svelte';
 </script>
 
 <svelte:head>
-	<title>Works — Paradise Type</title>
+	<title>{'Works'} — Paradise Type</title>
 	<meta
 		name="description"
-		content="Case studies from Paradise Type: the foundry's typefaces put to use, from a fictional coinage struck in PARADISE Sans onwards."
+		content={t({
+			en: "Case studies from Paradise Type: the foundry's typefaces put to use, from a fictional coinage struck in PARADISE Sans onwards.",
+			ja: 'Paradise Typeの制作事例。PARADISE Sansで打刻した架空の通貨をはじめ、ファウンドリーの書体を実際に使った事例を紹介します。'
+		})}
 	/>
 </svelte:head>
 
@@ -35,7 +40,7 @@
 					<img
 						class="WorkCard__cover"
 						src={work.cover.src}
-						alt={work.cover.alt}
+						alt={t(work.cover.alt)}
 						width={work.cover.width}
 						height={work.cover.height}
 						loading={i === 0 ? 'eager' : 'lazy'}
@@ -44,15 +49,18 @@
 					<div class="WorkCard__text">
 						<h2 class="WorkCard__title">{work.title}</h2>
 						<dl class="WorkCard__specs">
-							{#each work.specs as [label, value] (label)}
+							{#each work.specs as [label, value] (label.en)}
 								<div class="WorkCard__spec">
-									<dt>{label}:</dt>
-									<dd>{value}</dd>
+									<dt><T {...label} />:</dt>
+									<dd>
+										{#if typeof value === 'string'}{value}{:else}<T {...value} />{/if}
+									</dd>
 								</div>
 							{/each}
 						</dl>
 						<p class="WorkCard__summary en">{work.summary.en.split('\n')[0]}</p>
 						<p class="WorkCard__summary fr" lang="fr">{work.summary.fr.split('\n')[0]}</p>
+						<p class="WorkCard__summary ja" lang="ja">{work.summary.ja.split('\n')[0]}</p>
 					</div>
 				</a>
 			</li>
@@ -173,15 +181,18 @@
 		max-width: 34em;
 	}
 
-	.Works .fr {
+	.Works .fr,
+	.Works .ja {
 		display: none;
 	}
 
-	:global([data-lang='fr']) .Works .en {
+	:global([data-lang='fr']) .Works .en,
+	:global([data-lang='ja']) .Works .en {
 		display: none;
 	}
 
-	:global([data-lang='fr']) .Works .fr {
+	:global([data-lang='fr']) .Works .fr,
+	:global([data-lang='ja']) .Works .ja {
 		display: block;
 	}
 </style>

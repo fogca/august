@@ -5,10 +5,12 @@
      Hyperglot list, and a particular with nothing behind it is not shown. -->
 <script lang="ts">
 	import SectionHeading from './SectionHeading.svelte';
+	import T from '$lib/components/T.svelte';
+	import { t, type Translated } from '$lib/state/lang.svelte';
 
 	interface Props {
-		/** [label, value] pairs, in order. */
-		details: [string, string][];
+		/** [label, value] pairs, in order; the label in each language. */
+		details: [Translated, string][];
 		features: string[];
 		languages: string[];
 	}
@@ -16,13 +18,13 @@
 	let { details, features, languages }: Props = $props();
 </script>
 
-<section class="FontInformation" aria-label="Information">
+<section class="FontInformation" aria-label={t({ en: 'Information', ja: '書体情報' })}>
 	<SectionHeading title="Information" />
 
 	<div class="FontInformation__cols">
 		<dl class="FontInformation__details">
-			{#each details as [label, value] (label)}
-				<dt>{label}</dt>
+			{#each details as [label, value] (label.en)}
+				<dt><T {...label} /></dt>
 				<dd>{value}</dd>
 			{/each}
 		</dl>
@@ -37,7 +39,7 @@
 		</div>
 
 		<div class="FontInformation__col">
-			<p class="FontInformation__label">Languages</p>
+			<p class="FontInformation__label"><T en="Languages" ja="対応言語" /></p>
 			<p class="FontInformation__langs">{languages.join(', ')}</p>
 		</div>
 	</div>

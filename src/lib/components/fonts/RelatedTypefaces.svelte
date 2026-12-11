@@ -4,6 +4,8 @@
 	import { resolve } from '$app/paths';
 	import { fitLines } from '$lib/actions/fitLines';
 	import { DEFAULT_PALETTE, TYPEFACES, displayNameAsSet, isListed } from '$lib/data/typefaces.js';
+	import T from '$lib/components/T.svelte';
+	import { t } from '$lib/state/lang.svelte';
 
 	/** The typeface whose page this is, left out of the tiles. */
 	let { current }: { current: string } = $props();
@@ -13,8 +15,8 @@
 	);
 </script>
 
-<section class="Related" aria-label="Other typefaces">
-	<h2 class="Related__title">Other typefaces</h2>
+<section class="Related" aria-label={t({ en: 'Other typefaces', ja: 'その他の書体' })}>
+	<h2 class="Related__title"><T en="Other typefaces" /></h2>
 	<ul class="Related__list">
 		{#each others as t (t.slug)}
 			{@const colours = t.palette ?? DEFAULT_PALETTE}

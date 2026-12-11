@@ -12,6 +12,8 @@
 <script lang="ts">
 	import PageSection from '$lib/components/PageSection.svelte';
 	import ContactForm from '$lib/components/ContactForm.svelte';
+	import T from '$lib/components/T.svelte';
+	import { t } from '$lib/state/lang.svelte';
 	import type { ActionData } from './$types';
 
 	// Only used for the no-JS path: with JS on, ContactForm owns its own state
@@ -20,10 +22,13 @@
 </script>
 
 <svelte:head>
-	<title>Contact — Paradise Type</title>
+	<title>{'Contact'} — Paradise Type</title>
 	<meta
 		name="description"
-		content="Contact Paradise Type — licensing questions, enterprise scale, custom typefaces, and general enquiries."
+		content={t({
+			en: 'Contact Paradise Type — licensing questions, enterprise scale, custom typefaces, and general enquiries.',
+			ja: 'Paradise Typeへのお問い合わせ。ライセンスに関するご質問、大規模な法人でのご利用、カスタム書体、その他のご相談を受け付けています。'
+		})}
 	/>
 </svelte:head>
 
@@ -33,8 +38,10 @@
 	     already says the same thing in full sentences. -->
 	<PageSection title="Contact" as="h1">
 		<p>
-			For license questions, enterprise requirements (1,000+ users / 100M+ PV), bespoke typefaces,
-			or anything else — please get in touch. We will respond within five business days.
+			<T
+				en="For license questions, companies of more than 500 people (Custom), bespoke typefaces, or anything else — please get in touch. We will respond within five business days."
+				ja="ライセンスに関するご質問、従業員500名を超える企業でのご利用（Custom）、オーダーメイド書体のご相談など、お気軽にお問い合わせください。5営業日以内にご返信します。"
+			/>
 		</p>
 
 		<ContactForm result={form} />

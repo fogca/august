@@ -66,12 +66,20 @@
 	import { NAME_PATHS } from '$lib/data/namePaths.js';
 	import { DESIGN_NOTES } from '$lib/data/designNotes.js';
 	import FontInformation from '$lib/components/fonts/FontInformation.svelte';
-	import { getPackage, packageStage, stageFactor, STAGE_LABELS } from '$lib/data/pricing.js';
+	import {
+		getPackage,
+		packageStage,
+		stageFactor,
+		STAGE_LABELS,
+		STAGE_LABELS_JA
+	} from '$lib/data/pricing.js';
 	import type { TypefaceSlug } from '$lib/data/pricing.js';
-	import { DEFAULT_PALETTE, displayName, displayNameAsSet } from '$lib/data/typefaces.js';
+	import { DEFAULT_PALETTE, displayName, displayNameAsSet, isListed } from '$lib/data/typefaces.js';
 	import { worksFor } from '$lib/data/works.js';
 	import type { GalleryItem } from '$lib/data/typefaces.js';
 	import type { PageData } from './$types.js';
+	import T from '$lib/components/T.svelte';
+	import { t, type Translated } from '$lib/state/lang.svelte';
 
 	let { data }: { data: PageData } = $props();
 
@@ -146,13 +154,11 @@
 	// Use $derived so these stay reactive if data changes on navigation
 	const tf = $derived(data.typeface);
 	const isAvailable = $derived(tf.status === 'available');
-	// What /buy can sell of it: a package in the pricing table. Both must hold —
-	// a typeface still in development never gets a way to pay, even if a price
-	// has been drawn up for it.
+	// What /buy can sell of it: a package in the pricing table, for a listed
+	// typeface (2026-12-11: the PARADISE families are on sale while in
+	// development; an unlisted one such as Maxa or Humorist is not).
 	const buyPackage = $derived(getPackage(tf.slug as TypefaceSlug, `${tf.slug}-complete`));
-	const canBuy = $derived(
-		(isAvailable || buyPackage?.preview === true) && buyPackage !== undefined
-	);
+	const canBuy = $derived(buyPackage !== undefined && isListed(tf));
 	// The purchase opens on this typeface (/buy?font=<slug>).
 	const buyHref = $derived(`${resolve('/buy')}?font=${tf.slug}`);
 	// Same "from" price as the /fonts catalogue's own fromPrice() — the
@@ -161,11 +167,33 @@
 	const fromPriceEur = $derived(
 		buyPackage ? Math.round(buyPackage.baseEur * stageFactor(buyPackage)) : null
 	);
-	const stageNote = $derived(
+	const stageNote = $derived<Translated | null>(
 		buyPackage && stageFactor(buyPackage) < 1
-			? `${STAGE_LABELS[packageStage(buyPackage)]}${buyPackage.version ? ` v${buyPackage.version}` : ''} — the price rises as the family is completed; every update is yours for good.`
+			? {
+					en: `${STAGE_LABELS[packageStage(buyPackage)]}${buyPackage.version ? ` v${buyPackage.version}` : ''} — the price rises as the family is completed; every update is yours for good.`,
+					ja: `${STAGE_LABELS_JA[packageStage(buyPackage)]}${buyPackage.version ? ` v${buyPackage.version}` : ''} — ファミリーの完成に合わせて価格が上がります。今後のアップデートはすべて無償で受け取れます。`
+				}
 			: null
 	);
+	// The buy block's price line, in each language.
+	const priceLine = $derived.by<Translated>(() => {
+		const toppings = buyPackage?.licensing === 'toppings';
+		if (fromPriceEur === null) {
+			return {
+				en: `Price on request${toppings ? ' a style · pay once, every update yours for good' : ' · pay once, every license included'}`,
+				ja: `価格はお問い合わせください${toppings ? ' · 買い切りで、今後のアップデートも無償' : ' · 買い切り、すべてのライセンス込み'}`
+			};
+		}
+		return toppings
+			? {
+					en: `From €${fromPriceEur} a style · pay once, every update yours for good`,
+					ja: `1スタイル€${fromPriceEur}から · 買い切りで、今後のアップデートも無償`
+				}
+			: {
+					en: `From €${fromPriceEur} · pay once, every license included`,
+					ja: `€${fromPriceEur}から · 買い切り、すべてのライセンス込み`
+				};
+	});
 	// Humorist (Ango) only has 52 letters and no OpenType features drawn yet —
 	// Glyph set / Beyond A-Z / OpenType below are swapped for a plain
 	// sample-text block on its page (see the {#if isHumorist} further down).
@@ -232,27 +260,51 @@
 	// lines (2026-12-01, the PARADISE coinage).
 	const works = $derived(worksFor(tf.slug));
 
+	// The labels of the spec lines and the Information section, and the status
+	// values, in each language.
+	const L = {
+		name: { en: 'Name', ja: '書体名' },
+		classification: { en: 'Classification', ja: '分類' },
+		collection: { en: 'Collection', ja: 'コレクション' },
+		styles: { en: 'Styles', ja: 'スタイル' },
+		status: { en: 'Status', ja: 'ステータス' },
+		available: { en: 'Available', ja: '販売中' },
+		inDevelopment: { en: 'In development', ja: '開発中' },
+		release: { en: 'Release', ja: 'リリース' },
+		formats: { en: 'Formats', ja: 'フォーマット' },
+		glyphs: { en: 'Glyphs', ja: 'グリフ数' },
+		languages: { en: 'Languages', ja: '対応言語数' },
+		weights: { en: 'Weights', ja: 'ウェイト数' },
+		design: { en: 'Design', ja: 'デザイン' }
+	} satisfies Record<string, Translated>;
+	/** Label, value (a name or number stays as it is), and a link where there is one. */
+	type SpecLine = [Translated, string | Translated, string?];
+
 	// The spec lines, in two columns. Only what the data holds: a line with
 	// nothing behind it is left out, never filled in. Styles are upright only
 	// (no italics are drawn).
 	const specColumns = $derived.by(() => {
 		// A third item, where there is one, links the value.
-		const a: [string, string, string?][] = [['Name', tf.name]];
-		if (tf.category) a.push(['Classification', tf.category]);
+		const a: SpecLine[] = [[L.name, tf.name]];
+		if (tf.category) a.push([L.classification, tf.category]);
 		// The collection, linked to the page that compares its families (2026-12-11).
-		if (tf.superFamily) a.push(['Collection', tf.superFamily.name, tf.superFamily.href]);
+		if (tf.superFamily) a.push([L.collection, tf.superFamily.name, tf.superFamily.href]);
 		// A placeholder with its own particulars (Gigi Sans) has real styles too.
-		if (!tf.placeholder || tf.info) a.push(['Styles', `${tf.weights.length} upright`]);
-		a.push(['Status', isAvailable ? 'Available' : 'In development']);
-		const b: [string, string, string?][] = [];
+		if (!tf.placeholder || tf.info)
+			a.push([
+				L.styles,
+				{ en: `${tf.weights.length} upright`, ja: `${tf.weights.length}スタイル（正体）` }
+			]);
+		a.push([L.status, isAvailable ? L.available : L.inDevelopment]);
+		const b: SpecLine[] = [];
 		// No designer line up top (2026-12-11, at the user's request — "designer
 		// takumi isobeはtopの詳細情報からは消してほしい。designerという項目ごと");
 		// the Information section below still names the design.
 		if (tf.info) {
-			b.push(['Release', tf.info.release]);
-			b.push(['Formats', tf.info.formats]);
-			b.push(['Glyphs', tf.info.glyphs]);
-			b.push(['Languages', tf.info.languages]);
+			b.push([L.release, tf.info.release]);
+			b.push([L.formats, tf.info.formats]);
+			b.push([L.glyphs, tf.info.glyphs]);
+			b.push([L.languages, tf.info.languages]);
 		}
 		return [a, b];
 	});
@@ -260,17 +312,17 @@
 	// Information section, first column: label over value. Only what the data
 	// holds (the same facts as the spec lines up top).
 	const informationDetails = $derived.by(() => {
-		const d: [string, string][] = [];
-		if (tf.category) d.push(['Classification', tf.category]);
-		if (tf.superFamily) d.push(['Collection', tf.superFamily.name]);
-		d.push(['Weights', String(tf.weights.length)]);
+		const d: [Translated, string][] = [];
+		if (tf.category) d.push([L.classification, tf.category]);
+		if (tf.superFamily) d.push([L.collection, tf.superFamily.name]);
+		d.push([L.weights, String(tf.weights.length)]);
 		if (tf.info) {
-			d.push(['Glyphs', tf.info.glyphs]);
-			d.push(['Formats', tf.info.formats]);
-			d.push(['Release', tf.info.release]);
+			d.push([L.glyphs, tf.info.glyphs]);
+			d.push([L.formats, tf.info.formats]);
+			d.push([L.release, tf.info.release]);
 			// The designer last (2026-12-11, at the user's request — "Informationの
 			// 方のDesignは優先度落として下の方に").
-			d.push(['Design', tf.info.design]);
+			d.push([L.design, tf.info.design]);
 		}
 		return d;
 	});
@@ -362,7 +414,13 @@
 
 <svelte:head>
 	<title>{tf.name} — Paradise Type</title>
-	<meta name="description" content="{tf.name} — {tf.category} by Paradise Type. {tf.tagline}" />
+	<meta
+		name="description"
+		content={t({
+			en: `${tf.name} — ${tf.category} by Paradise Type. ${tf.tagline}`,
+			ja: `${tf.name} — Paradise Typeの書体（${tf.category ?? ''}）。${isAvailable ? '' : '現在開発中です。'}`
+		})}
+	/>
 	{#if tf.unlisted}
 		<!-- Reachable at its address for review, kept out of search engines. -->
 		<meta name="robots" content="noindex, nofollow" />
@@ -396,16 +454,25 @@
 			{/if}
 		</h1>
 		<p class="FontTitle__meta">
-			{tf.category}{showWeights ? ` · ${tf.weights.length} weights` : ''}{isAvailable
-				? ''
-				: ' · In development'}
+			<T
+				en="{tf.category ?? ''}{showWeights ? ` · ${tf.weights.length} weights` : ''}{isAvailable
+					? ''
+					: ' · In development'}"
+				ja="{tf.category ?? ''}{showWeights ? ` · ${tf.weights.length}ウェイト` : ''}{isAvailable
+					? ''
+					: ' · 開発中'}"
+			/>
 		</p>
 	</section>
 
 	<!-- Styles, each set in itself at its own weight (Kontrapunkt Type's
 	     "KP Duo Sans Light, Italic ..." list); upright only. -->
 	{#snippet styles(under = false)}
-		<ul class="FontStyles" class:FontStyles--under={under} aria-label="Styles">
+		<ul
+			class="FontStyles"
+			class:FontStyles--under={under}
+			aria-label={t({ en: 'Styles', ja: 'スタイル' })}
+		>
 			{#each tf.weights as w (w.id)}
 				<li
 					class="FontStyles__item"
@@ -419,7 +486,11 @@
 	{/snippet}
 
 	<!-- Spec lines (two columns) and the description, under a rule -->
-	<section class="FontIntro" aria-label="About {tf.name}" data-tone="paper">
+	<section
+		class="FontIntro"
+		aria-label={t({ en: `About ${tf.name}`, ja: `${tf.name}について` })}
+		data-tone="paper"
+	>
 		<div class="FontIntro__cols">
 			{#if !tf.placeholder || tf.styleList}
 				<!-- Top left, across the first two columns -->
@@ -430,9 +501,16 @@
 				{#if !tf.placeholder}
 					<p class="FontIntro__tagline">{tf.tagline}</p>
 				{/if}
-				<p class="FontIntro__description" class:en={tf.descriptionFr}>{tf.description}</p>
+				<p
+					class="FontIntro__description"
+					class:en={tf.descriptionFr}
+					class:has-ja={tf.descriptionJa}
+				>{tf.description}</p>
 				{#if tf.descriptionFr}
 					<p class="FontIntro__description fr" lang="fr">{tf.descriptionFr}</p>
+				{/if}
+				{#if tf.descriptionJa}
+					<p class="FontIntro__description ja" lang="ja">{tf.descriptionJa}</p>
 				{/if}
 
 				{#if tf.styleListUnder}
@@ -442,12 +520,14 @@
 				<!-- The spec lines, under the description -->
 				<div class="FontSpecs">
 					{#each specColumns as column, ci (ci)}
-						<dl class="FontSpec" aria-label="Information">
-							{#each column as [label, value, href] (label)}
+						<dl class="FontSpec" aria-label={t({ en: 'Information', ja: '書体情報' })}>
+							{#each column as [label, value, href] (label.en)}
 								<div class="FontSpec__line">
-									<dt>{label}:</dt>
+									<dt><T en="{label.en}:" ja="{label.ja}：" /></dt>
 									<dd>
-										{#if href}<a class="FontWorks__link" {href}>{value}</a>{:else}{value}{/if}
+										{#if href}<a class="FontWorks__link" {href}>{value}</a>{:else if typeof value === 'string'}{value}{:else}<T
+												{...value}
+											/>{/if}
 									</dd>
 								</div>
 							{/each}
@@ -458,10 +538,10 @@
 					{/each}
 				</div>
 				{#if works.length}
-					<dl class="FontSpec FontWorks" aria-label="Case studies">
+					<dl class="FontSpec FontWorks" aria-label={t({ en: 'Case studies', ja: '事例' })}>
 						{#each works as w (w.slug)}
 							<div class="FontSpec__line">
-								<dt>Case study:</dt>
+								<dt><T en="Case study:" ja="事例：" /></dt>
 								<dd>
 									<a class="FontWorks__link" href={resolve('/works/[slug]', { slug: w.slug })}
 										>{w.title}</a
@@ -484,7 +564,10 @@
 			<div
 				class="FontGallery"
 				role="group"
-				aria-label="{tf.name} — scroll sideways for more"
+				aria-label={t({
+					en: `${tf.name} — scroll sideways for more`,
+					ja: `${tf.name}（横にスクロールして続きを表示）`
+				})}
 				tabindex="0"
 				use:dragScroll
 			>
@@ -527,7 +610,10 @@
 								playsinline
 								preload="auto"
 								disablepictureinpicture
-								aria-label="{tf.name} variable weight axis specimen"
+								aria-label={t({
+									en: `${tf.name} variable weight axis specimen`,
+									ja: `${tf.name}のウェイト軸の見本`
+								})}
 							></video>
 						</div>
 					{:else if item.kind === 'tagline'}
@@ -571,6 +657,7 @@
 						wght={regularWeight}
 						text={notes.en}
 						textFr={notes.fr}
+						textJa={notes.ja}
 						sizeDesktop={19}
 						sizeMobile={16}
 						lineHeight={1.55}
@@ -634,10 +721,15 @@
 				/>
 			</div>
 			{#if content.slides.length}
-				<Slider slides={content.slides} label="{tf.name} in use" />
+				<Slider
+					slides={content.slides}
+					label={t({ en: `${tf.name} in use`, ja: `${tf.name}の使用例` })}
+				/>
 			{/if}
 			{#if content.slidesNote}
-				<p class="SlidesNote">{content.slidesNote}</p>
+				<p class="SlidesNote">
+					<T en={content.slidesNote} ja={content.slidesNoteJa} />
+				</p>
 			{/if}
 		{/key}
 	{/if}
@@ -650,10 +742,19 @@
 			<section class="TesterRows" aria-label="Type Tester — {tf.name}">
 				<div class="TesterRows__header">
 					<h2 class="TesterRows__title">Type Tester</h2>
-					<p class="TesterRows__note">Click any line to edit</p>
+					<p class="TesterRows__note">
+						<T en="Click any line to edit" ja="各行をクリックすると編集できます" />
+					</p>
 					{#if !isAvailable}
 						<p class="TesterRows__note">
-							{tf.testerNotice ?? `${tf.name} is in development. Characters not drawn yet are set in another face.`}
+							<T
+								en={tf.testerNotice ??
+									`${tf.name} is in development. Characters not drawn yet are set in another face.`}
+								ja={tf.testerNoticeJa ??
+									(tf.testerNotice
+										? undefined
+										: `${tf.name}は現在開発中です。まだデザインしていない文字は、別の書体で表示されます。`)}
+							/>
 						</p>
 					{/if}
 				</div>
@@ -760,25 +861,38 @@
 	{/if}
 
 	<!-- On-page buy block -->
-	<section class="FontBuy" id="buy" aria-label="Buy {tf.name}" data-tone="accent">
+	<section
+		class="FontBuy"
+		id="buy"
+		aria-label={t({ en: `Buy ${tf.name}`, ja: `${tf.name}を購入` })}
+		data-tone="accent"
+	>
 		<div class="FontBuy__inner">
 			{#if canBuy}
-				<p class="FontBuy__eyebrow">License</p>
+				<p class="FontBuy__eyebrow"><T en="License" ja="ライセンス" /></p>
+				<h2 class="FontBuy__heading">{tf.name}</h2>
+				<p class="FontBuy__price"><T {...priceLine} /></p>
+				<a class="FontBuy__cta" href={buyHref}
+					><T en="Purchase License →" ja="ライセンスを購入する →" /></a
+				>
+				<p class="FontBuy__note">
+					{#if stageNote}<T {...stageNote} />{:else if buyPackage}<T
+							en={buyPackage.detail}
+							ja={buyPackage.detailJa}
+						/>{/if}
+				</p>
+			{:else}
+				<p class="FontBuy__eyebrow"><T en="Coming soon" ja="近日公開" /></p>
 				<h2 class="FontBuy__heading">{tf.name}</h2>
 				<p class="FontBuy__price">
-					{fromPriceEur !== null
-						? `From €${fromPriceEur}`
-						: 'Price on request'}{buyPackage?.licensing === 'toppings'
-						? ' a style · pay once, every update yours for good'
-						: ' · pay once, every license included'}
+					<T
+						en="In development — released in due course."
+						ja="現在開発中です。準備が整いしだいリリースします。"
+					/>
 				</p>
-				<a class="FontBuy__cta" href={buyHref}>Purchase License →</a>
-				<p class="FontBuy__note">{stageNote ?? buyPackage?.detail}</p>
-			{:else}
-				<p class="FontBuy__eyebrow">Coming soon</p>
-				<h2 class="FontBuy__heading">{tf.name}</h2>
-				<p class="FontBuy__price">In development — released in due course.</p>
-				<a class="FontBuy__cta" href="/contact">Stay tuned →</a>
+				<a class="FontBuy__cta" href="/contact"
+					><T en="Stay tuned →" ja="続報をお待ちください →" /></a
+				>
 			{/if}
 		</div>
 	</section>
@@ -797,7 +911,10 @@
 		aria-hidden={pillGone || undefined}
 		tabindex={pillGone ? -1 : undefined}
 	>
-		{canBuy ? `Buy ${tf.name}` : 'Coming soon'}
+		{#if canBuy}<T en="Buy {tf.name}" ja="{tf.name}を購入" />{:else}<T
+				en="Coming soon"
+				ja="近日公開"
+			/>{/if}
 	</a>
 </main>
 
@@ -1173,6 +1290,20 @@
 
 	:global([data-lang='fr']) .FontDetail .fr {
 		display: block;
+	}
+
+	/* Japanese the same way; the English hides only where it has a Japanese
+	   version beside it. */
+	.FontDetail .ja {
+		display: none;
+	}
+
+	:global([data-lang='ja']) .FontDetail .ja {
+		display: block;
+	}
+
+	:global([data-lang='ja']) .FontDetail .has-ja {
+		display: none;
 	}
 
 	/* "Label: value", one line each. */
@@ -1605,5 +1736,11 @@
 	   !important overrides the components' hardcoded 'Norma'. */
 	.FontDetail :global(*) {
 		font-family: var(--type-font, 'Norma'), 'Norma', sans-serif !important;
+	}
+
+	/* Japanese copy: the Latin in it still in the typeface, the kana and kanji
+	   in the site's Japanese face (the typeface has none of its own). */
+	.FontDetail :global(:lang(ja)) {
+		font-family: var(--type-font, 'Norma'), var(--font-ja) !important;
 	}
 </style>

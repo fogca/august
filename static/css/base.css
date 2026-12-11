@@ -766,3 +766,38 @@ input::placeholder {
   white-space: nowrap;
   border: 0;
 }
+
+/* ------------------------------------------------------------
+   Language variants (2026-12-11, Japanese added)
+   An element with class "i18n" holds one child per language, each with
+   its own lang attribute: <span class="i18n"><span lang="en">…</span>
+   <span lang="ja">…</span></span> (or the T component, which writes it).
+   English shows unless the chosen language (<html data-lang>) has its own
+   child, so a string not translated into French yet stays in English.
+   ------------------------------------------------------------ */
+.i18n > [lang]:not([lang='en']) {
+  display: none;
+}
+
+[data-lang='fr'] .i18n:has(> [lang='fr']) > [lang='en'],
+[data-lang='ja'] .i18n:has(> [lang='ja']) > [lang='en'] {
+  display: none;
+}
+
+[data-lang='fr'] .i18n > [lang='fr'],
+[data-lang='ja'] .i18n > [lang='ja'] {
+  display: revert;
+}
+
+/* The wrapper and its children take the colour and font of where they sit
+   (the span reset above would otherwise give them the heading font and the
+   text colour); Japanese gets the Japanese face. */
+.i18n,
+.i18n > [lang] {
+  color: inherit;
+  font-family: inherit;
+}
+
+.i18n > [lang='ja'] {
+  font-family: var(--font-ja);
+}

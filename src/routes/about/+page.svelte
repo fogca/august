@@ -32,7 +32,9 @@
      stays out of the copy (2026-09, "Tokyo Japanという情報はなるべく
      控えて"). -->
 <script lang="ts">
+	import T from '$lib/components/T.svelte';
 	import { getTypeface } from '$lib/data/typefaces';
+	import { t } from '$lib/state/lang.svelte';
 
 	// The Norma block, with its link to Norma's page, only shows while Norma
 	// is public (it is hidden for now, and its page 404s — 2026-10-11).
@@ -40,10 +42,13 @@
 </script>
 
 <svelte:head>
-	<title>About — Paradise Type</title>
+	<title>{'About'} — Paradise Type</title>
 	<meta
 		name="description"
-		content="Paradise Type — an independent type foundry. Studio statement and philosophy."
+		content={t({
+			en: 'Paradise Type — an independent type foundry. Studio statement and philosophy.',
+			ja: 'Paradise Typeは独立系のタイプファウンドリーです。スタジオの紹介と考え方。'
+		})}
 	/>
 </svelte:head>
 
@@ -72,6 +77,9 @@
 					autre. Pour les marques et les institutions, nous dessinons des caractères sur mesure :
 					une voix propre, tracée du premier croquis à une famille pleinement aboutie.
 				</p>
+				<p class="ja" lang="ja">
+					Paradise Typeは、2026年に設立した独立系のタイプファウンドリーです。さまざまな時代や文化の文字を、それが生まれた背景から読み解き直し、いまの視点で書体としてデザインしています。販売用の書体ファミリーとカスタム書体の制作を軸に、これまでにない文字のかたちを探し続けています。書体は、意味そのものではありません。意味を伝えるための媒体であり、書き手の考えを読み手に届ける役割を、目立たないところで担っています。企業や団体に向けては、最初のスケッチからファミリーの完成まで、そのブランド専用のカスタム書体を制作しています。
+				</p>
 			</div>
 
 			<!-- The information, gathered under titles (2026-10, at the user's
@@ -85,12 +93,16 @@
 			     copy). -->
 			<div class="About__groups">
 				<section class="About__group" aria-labelledby="about-services">
-					<h2 class="About__groupTitle" id="about-services">Services</h2>
+					<h2 class="About__groupTitle" id="about-services">
+						<span class="en" lang="en">Services</span>
+						<span class="ja" lang="en">Services</span>
+					</h2>
 					<div class="About__items">
 						<div class="About__item">
 							<h3 class="About__itemTitle">
 								<span class="en" lang="en">Custom Type</span>
 								<span class="fr" lang="fr">Caractères sur mesure</span>
+								<span class="ja" lang="en">Custom Type</span>
 							</h3>
 							<p class="en" lang="en">
 								We draw bespoke typefaces for brands and institutions — a proprietary voice, from
@@ -100,11 +112,15 @@
 								Nous dessinons des caractères sur mesure pour des marques et des institutions — une
 								voix qui vous est propre, du premier croquis jusqu'à une famille complète.
 							</p>
+							<p class="ja" lang="ja">
+								企業や団体のための専用書体を、最初のスケッチからファミリーの完成まで一貫して制作します。
+							</p>
 						</div>
 						<div class="About__item">
 							<h3 class="About__itemTitle">
 								<span class="en" lang="en">Modified Retail Families</span>
 								<span class="fr" lang="fr">Familles de vente modifiées</span>
+								<span class="ja" lang="en">Modified Retail Families</span>
 							</h3>
 							<p class="en" lang="en">
 								A retail family can be modified — a redrawn letter, a custom ligature, an alternate
@@ -116,11 +132,15 @@
 								mesure, un jeu de chiffres alternatif, une graisse intermédiaire entre deux des
 								nôtres — puis concédée sous licence exclusive pour vous.
 							</p>
+							<p class="ja" lang="ja">
+								販売中の書体ファミリーに手を加え、独占ライセンスでご提供することもできます。特定の文字の描き直し、オリジナルの合字、別仕様の数字、既存の2つのウェイトの中間にあたるウェイトの追加などに対応します。
+							</p>
 						</div>
 						<div class="About__item">
 							<h3 class="About__itemTitle">
 								<span class="en" lang="en">Retail Typefaces</span>
 								<span class="fr" lang="fr">Caractères de vente</span>
+								<span class="ja" lang="en">Retail Typefaces</span>
 							</h3>
 							<p class="en" lang="en">
 								The PARADISE SUPER FAMILY — PARADISE Sans, Display and Flare, in development.
@@ -128,19 +148,27 @@
 							<p class="fr" lang="fr">
 								La PARADISE SUPER FAMILY — PARADISE Sans, Display et Flare, en cours de développement.
 							</p>
+							<p class="ja" lang="ja">
+								PARADISE SUPER FAMILY（PARADISE Sans、Display、Flare）を開発中です。
+							</p>
 						</div>
 						<div class="About__item">
 							<h3 class="About__itemTitle">
 								<span class="en" lang="en">Licensing</span>
 								<span class="fr" lang="fr">Licences</span>
+								<span class="ja" lang="en">Licensing</span>
 							</h3>
 							<p class="en" lang="en">
-								Sold per company size, not per platform: from the Team tier upward, one licence
-								covers Desktop, Web, and App use.
+								One licence per company size, for desktop use. Logo, web, social, app, game,
+								e-book and broadcast use are add-ons, chosen as you need them.
 							</p>
 							<p class="fr" lang="fr">
-								Vendues selon la taille de l'entreprise et non par plateforme : à partir du niveau
-								Team, une seule licence couvre l'usage Desktop, Web et App.
+								Une licence par taille d'entreprise, pour l'usage Desktop. Logo, web, réseaux
+								sociaux, app, jeu, livre numérique et diffusion s'ajoutent en options, selon vos
+								besoins.
+							</p>
+							<p class="ja" lang="ja">
+								デスクトップでの使用を対象に、会社の規模ごとに1つのライセンスをご用意しています。ロゴ、ウェブ、SNS、アプリ、ゲーム、電子書籍、放送での使用は、必要に応じて追加できるアドオンです。
 							</p>
 						</div>
 					</div>
@@ -150,12 +178,14 @@
 					<h2 class="About__groupTitle" id="about-information">
 						<span class="en" lang="en">Information</span>
 						<span class="fr" lang="fr">Informations</span>
+						<span class="ja" lang="en">Information</span>
 					</h2>
 					<div class="About__items">
 						<div class="About__item">
 							<h3 class="About__itemTitle">
 								<span class="en" lang="en">Founded</span>
 								<span class="fr" lang="fr">Fondation</span>
+								<span class="ja" lang="en">Founded</span>
 							</h3>
 							<p>2026</p>
 						</div>
@@ -163,43 +193,53 @@
 							<h3 class="About__itemTitle">
 								<span class="en" lang="en">Focus</span>
 								<span class="fr" lang="fr">Orientation</span>
+								<span class="ja" lang="en">Focus</span>
 							</h3>
 							<p class="en" lang="en">Retail typefaces, custom type</p>
 							<p class="fr" lang="fr">Caractères de vente, caractères sur mesure</p>
+							<p class="ja" lang="ja">販売書体、カスタム書体</p>
 						</div>
 						<div class="About__item">
 							<h3 class="About__itemTitle">
 								<span class="en" lang="en">Documents</span>
 								<span class="fr" lang="fr">Documents</span>
+								<span class="ja" lang="en">Documents</span>
 							</h3>
 							<p class="About__links">
-								<a href="/licensing">Licensing</a>
-								<a href="/legal/eula">EULA</a>
-								<a href="/legal/privacy">Privacy</a>
-								<a href="/legal/tokusho">Legal Notice</a>
+								<a href="/licensing"><T en="Licensing" ja="ライセンス" /></a>
+								<a href="/legal/eula"><T en="EULA" ja="使用許諾契約（EULA）" /></a>
+								<a href="/legal/privacy"><T en="Privacy" ja="プライバシーポリシー" /></a>
+								<a href="/legal/tokusho"><T en="Legal Notice" ja="特定商取引法に基づく表記" /></a>
 							</p>
 						</div>
 					</div>
 				</section>
 
 				<section class="About__group" aria-labelledby="about-contact">
-					<h2 class="About__groupTitle" id="about-contact">Contact</h2>
+					<h2 class="About__groupTitle" id="about-contact">
+						<span class="en" lang="en">Contact</span>
+						<span class="ja" lang="en">Contact</span>
+					</h2>
 					<div class="About__items">
 						<div class="About__item">
 							<h3 class="About__itemTitle">
 								<span class="en" lang="en">Licensing, custom type, general enquiries</span>
 								<span class="fr" lang="fr">Licences, caractères sur mesure, demandes générales</span
 								>
+								<span class="ja" lang="en">Licensing, custom type, general enquiries</span>
 							</h3>
 							<p class="en" lang="en">
-								For license questions, enterprise requirements (1,000+ users / 100M+ PV), bespoke
+								For license questions, companies of more than 500 people (Custom), bespoke
 								typefaces, or anything else — please get in touch. We will respond within five
 								business days.
 							</p>
 							<p class="fr" lang="fr">
-								Pour toute question de licence, tout besoin d'entreprise (1 000+ utilisateurs / 100
-								M+ de pages vues), tout caractère sur mesure ou toute autre demande, écrivez-nous.
+								Pour toute question de licence, toute entreprise de plus de 500 personnes (Custom),
+								tout caractère sur mesure ou toute autre demande, écrivez-nous.
 								Nous répondons sous cinq jours ouvrés.
+							</p>
+							<p class="ja" lang="ja">
+								ライセンスに関するご質問、従業員500名を超える企業でのご利用（Custom）、カスタム書体のご相談、そのほかのお問い合わせは、お気軽にご連絡ください。5営業日以内にご返信します。
 							</p>
 						</div>
 						<div class="About__item">
@@ -207,6 +247,7 @@
 								<a href="/contact">
 									<span class="en" lang="en">Contact form</span>
 									<span class="fr" lang="fr">Formulaire de contact</span>
+									<span class="ja" lang="ja">お問い合わせフォーム</span>
 								</a>
 							</p>
 						</div>
@@ -235,6 +276,9 @@
 						affleure discrètement — l'alphabet du métro londonien de Johnston (1916), le Gill Sans,
 						le Neuzeit, le Rotis d'Otl Aicher — jamais en surface, seulement dans le terreau.
 					</p>
+					<p class="ja" lang="ja">
+						最初のリリースとなるNormaは、20ウェイトのネオヒューマニスト・サンセリフのバリアブルフォントです。組み立てたというより自然に育ったような文字を目指し、曲線には有機的な柔らかさを、プロポーションには人の手の感覚を持たせています。その背景には、ジョンストンが1916年にロンドン地下鉄のためにつくったアルファベット、Gill Sans、Neuzeit、オトル・アイヒャーのRotisといったヒューマニスト書体の系譜がありますが、表に出すことはせず、土台として生かしています。
+					</p>
 					<p class="en" lang="en">
 						A typeface is never the meaning itself. It is the medium meaning passes through — doing
 						the quiet work of carrying a thought from one mind to another.
@@ -244,8 +288,11 @@
 						lequel le sens circule — accomplissant le travail discret de porter une pensée d'un
 						esprit à un autre.
 					</p>
+					<p class="ja" lang="ja">
+						書体は、意味そのものではありません。意味を伝えるための媒体であり、書き手の考えを読み手に届ける役割を、目立たないところで担っています。
+					</p>
 				</div>
-				<a class="About__cta" href="/fonts/norma">Discover Norma</a>
+				<a class="About__cta" href="/fonts/norma"><T en="Discover Norma" ja="Normaを見る" /></a>
 			</div>
 		</section>
 	{/if}
@@ -254,15 +301,18 @@
 <style>
 	/* One language at a time — [data-lang] lives on <html>, set by the header
 	   switch. Positive match, not :not() — see AboutSection.svelte's own note. */
-	:global([data-lang='fr']) .About .en {
+	:global([data-lang='fr']) .About .en,
+	:global([data-lang='ja']) .About .en {
 		display: none;
 	}
 
-	.About .fr {
+	.About .fr,
+	.About .ja {
 		display: none;
 	}
 
-	:global([data-lang='fr']) .About .fr {
+	:global([data-lang='fr']) .About .fr,
+	:global([data-lang='ja']) .About .ja {
 		display: block;
 	}
 

@@ -2,6 +2,8 @@
 	// Order confirmation — only rendered for a verified, paid Stripe session
 	// (see +page.server.ts). `order` is null only in the local dev stub.
 	import type { PageData } from './$types';
+	import T from '$lib/components/T.svelte';
+	import { t } from '$lib/state/lang.svelte';
 
 	let { data }: { data: PageData } = $props();
 	const order = $derived(data.order);
@@ -13,35 +15,49 @@
 </script>
 
 <svelte:head>
-	<title>Order Received — Paradise Type</title>
-	<meta name="description" content="Order confirmation — Paradise Type." />
+	<title>{'Order Received'} — Paradise Type</title>
+	<meta
+		name="description"
+		content={t({
+			en: 'Order confirmation — Paradise Type.',
+			ja: 'ご注文の確認 — Paradise Type'
+		})}
+	/>
 	<meta name="robots" content="noindex" />
 </svelte:head>
 
 <main class="Success">
 	<div class="Success__inner">
-		<h1 class="Success__heading">Order Received</h1>
+		<h1 class="Success__heading"><T en="Order Received" /></h1>
 
 		{#if order}
 			<dl class="Success__facts">
 				<div class="Success__fact">
-					<dt>Order reference</dt>
+					<dt><T en="Order reference" ja="注文番号" /></dt>
 					<dd>{order.reference}</dd>
 				</div>
 				{#if order.licenses}
 					<div class="Success__fact">
-						<dt>Licenses</dt>
-						<dd>{order.licenses}{order.educational ? ' · Educational' : ''}</dd>
+						<dt><T en="Licenses" ja="ライセンス" /></dt>
+						<dd>
+							{order.licenses}{#if order.educational}
+								· <T en="Educational" ja="教育機関向け" />{/if}
+						</dd>
 					</div>
 				{/if}
 				{#if order.licenseeName}
 					<div class="Success__fact">
-						<dt>Licensed to</dt>
-						<dd>{order.licenseeName}{order.clientName ? ` (for ${order.clientName})` : ''}</dd>
+						<dt><T en="Licensed to" ja="ライセンス名義" /></dt>
+						<dd>
+							{order.licenseeName}{#if order.clientName}<T
+									en={` (for ${order.clientName})`}
+									ja={`（${order.clientName}向け）`}
+								/>{/if}
+						</dd>
 					</div>
 				{/if}
 				<div class="Success__fact">
-					<dt>Total</dt>
+					<dt><T en="Total" ja="合計" /></dt>
 					<dd>{formatAmount(order.amount)}</dd>
 				</div>
 			</dl>
@@ -49,29 +65,51 @@
 
 		{#if data.download}
 			<p class="Success__body">
-				Thank you. Your fonts, the license and the EULA are ready — we have also emailed the link to
-				you.
+				<T
+					en="Thank you. Your fonts, the license and the EULA are ready — we have also emailed the link to you."
+					ja="ご購入ありがとうございます。フォント、ライセンス、EULAの準備ができました。ダウンロード用のリンクはメールでもお送りしています。"
+				/>
 			</p>
-			<a class="Success__home" href={data.download}>Go to your download →</a>
+			<a class="Success__home" href={data.download}
+				><T en="Go to your download →" ja="ダウンロードページへ →" /></a
+			>
 		{:else}
 			<p class="Success__body">
-				Thank you for your purchase.
-				{#if order?.email}
-					Your fonts, EULA, and license certificate will be delivered to
-					<strong>{order.email}</strong> within 24 hours.
-				{:else}
-					Your fonts, EULA, and license certificate will be delivered by email within 24 hours.
-				{/if}
-				A Stripe receipt has been sent separately as immediate proof of purchase.
+				<span class="i18n"
+					><span lang="en"
+						>Thank you for your purchase.
+						{#if order?.email}
+							Your fonts, EULA, and license certificate will be delivered to
+							<strong>{order.email}</strong> within 24 hours.
+						{:else}
+							Your fonts, EULA, and license certificate will be delivered by email within 24 hours.
+						{/if}
+						A Stripe receipt has been sent separately as immediate proof of purchase.</span
+					><span lang="ja"
+						>ご購入ありがとうございます。{#if order?.email}フォント、EULA、ライセンス証明書は、24時間以内に<strong
+								>{order.email}</strong
+							>宛てにお送りします。{:else}フォント、EULA、ライセンス証明書は、24時間以内にメールでお送りします。{/if}購入の証明として、Stripeの領収書を別途お送りしています。</span
+					></span
+				>
 			</p>
 		{/if}
 
 		<p class="Success__support">
-			Questions, or nothing arrived? <a href="/contact">Get in touch</a>{#if order}, quoting your
-				order reference{/if}.
+			<span class="i18n"
+				><span lang="en"
+					>Questions, or nothing arrived? <a href="/contact">Get in touch</a>{#if order}, quoting
+						your order reference{/if}.</span
+				><span lang="ja"
+					>ご不明な点がある場合や、メールが届かない場合は{#if order}、注文番号を添えて{/if}<a
+						href="/contact">お問い合わせ</a
+					>ください。</span
+				></span
+			>
 		</p>
 
-		<a href="/" class="Success__home">← Back to Paradise Type</a>
+		<a href="/" class="Success__home"
+			><T en="← Back to Paradise Type" ja="← Paradise Typeのトップへ戻る" /></a
+		>
 	</div>
 </main>
 

@@ -27,6 +27,8 @@
 		type WeightDef
 	} from '$lib/components/TypeTester/presets.js';
 	import type { OtFeature } from '$lib/data/typefacePages.js';
+	import T from '$lib/components/T.svelte';
+	import { t } from '$lib/state/lang.svelte';
 
 	interface Props {
 		/** The face's name, as set in the bar. */
@@ -37,6 +39,8 @@
 		text: string;
 		/** Shown in its place when the site is in French. */
 		textFr?: string;
+		/** Shown in its place when the site is in Japanese. */
+		textJa?: string;
 		fit?: boolean;
 		/** Starting size in px: on a 1440px screen, and on a phone. */
 		sizeDesktop?: number;
@@ -59,6 +63,7 @@
 		wght,
 		text,
 		textFr,
+		textJa,
 		fit = false,
 		sizeDesktop = 24,
 		sizeMobile = 16,
@@ -80,12 +85,18 @@
 	const ALIGNS = ['left', 'center', 'right'] as const;
 	/** The case buttons: how each reads, and the CSS text-transform it sets. */
 	const CASES = [
-		{ label: 'AA', value: 'uppercase', name: 'Uppercase' },
-		{ label: 'Aa', value: 'capitalize', name: 'Capitalize' },
-		{ label: 'aa', value: 'lowercase', name: 'Lowercase' }
+		{ label: 'AA', value: 'uppercase', name: { en: 'Uppercase', ja: 'すべて大文字' } },
+		{ label: 'Aa', value: 'capitalize', name: { en: 'Capitalize', ja: '語頭を大文字' } },
+		{ label: 'aa', value: 'lowercase', name: { en: 'Lowercase', ja: 'すべて小文字' } }
 	] as const;
 	type CaseValue = (typeof CASES)[number]['value'];
 	/** The three strokes of each alignment's icon: where each starts and ends. */
+	/** The alignment buttons' names, for a screen reader. */
+	const ALIGN_NAMES = {
+		left: { en: 'Align left', ja: '左揃え' },
+		center: { en: 'Align center', ja: '中央揃え' },
+		right: { en: 'Align right', ja: '右揃え' }
+	};
 	const ALIGN_STROKES = {
 		left: [[0, 14], [0, 9], [0, 14]],
 		center: [[0, 14], [2.5, 11.5], [0, 14]],
@@ -155,7 +166,7 @@
 			<span class="Specimen__caption" aria-hidden="true">{label}</span>
 			<select
 				class="Specimen__select"
-				aria-label="{name} style"
+				aria-label={t({ en: `${name} style`, ja: `${name}のスタイル` })}
 				value={named.axisValue}
 				onchange={(e) => (current = Number(e.currentTarget.value))}
 			>
@@ -169,7 +180,7 @@
 			type="button"
 			class="Specimen__toggle"
 			aria-expanded={adjusting}
-			aria-label="Adjust"
+			aria-label={t({ en: 'Adjust', ja: '調整' })}
 			onclick={() => (adjusting = !adjusting)}
 		>
 			<span class="Specimen__plus" aria-hidden="true"></span>
@@ -177,7 +188,7 @@
 
 		<div class="Specimen__sliders">
 			<label class="Specimen__slider">
-				Size
+				<T en="Size" ja="サイズ" />
 				<input
 					type="range"
 					use:rangeDrag
@@ -191,11 +202,11 @@
 				/>
 			</label>
 			<label class="Specimen__slider">
-				Line height
+				<T en="Line height" ja="行間" />
 				<input type="range" use:rangeDrag min="0.8" max="2" step="0.05" bind:value={leading} />
 			</label>
 			<label class="Specimen__slider">
-				Spacing
+				<T en="Spacing" ja="字間" />
 				<input
 					type="range"
 					use:rangeDrag
@@ -203,32 +214,32 @@
 					max={LETTER_SPACING_MAX}
 					step={LETTER_SPACING_STEP}
 					bind:value={spacing}
-					aria-label="Letter spacing"
+					aria-label={t({ en: 'Letter spacing', ja: '字間' })}
 				/>
 			</label>
 		</div>
 
 		<div class="Specimen__end">
-			<div class="Specimen__case" role="group" aria-label="Letter case">
+			<div class="Specimen__case" role="group" aria-label={t({ en: 'Letter case', ja: '大文字・小文字' })}>
 				{#each CASES as c (c.value)}
 					<button
 						type="button"
 						class:is-active={casing === c.value}
 						aria-pressed={casing === c.value}
-						aria-label={c.name}
+						aria-label={t(c.name)}
 						onclick={() => (casing = casing === c.value ? null : c.value)}
 					>
 						{c.label}
 					</button>
 				{/each}
 			</div>
-			<div class="Specimen__align" role="group" aria-label="Text alignment">
+			<div class="Specimen__align" role="group" aria-label={t({ en: 'Text alignment', ja: '揃え' })}>
 				{#each ALIGNS as option (option)}
 					<button
 						type="button"
 						class:is-active={alignment === option}
 						aria-pressed={alignment === option}
-						aria-label="Align {option}"
+						aria-label={t(ALIGN_NAMES[option])}
 						onclick={() => (alignment = option)}
 					>
 						<svg viewBox="0 0 14 10" aria-hidden="true">
@@ -257,7 +268,7 @@
 				</details>
 			{/if}
 			{#if buyHref}
-				<a class="Specimen__buy" href={buyHref}>Buy</a>
+				<a class="Specimen__buy" href={buyHref}><T en="Buy" ja="購入" /></a>
 			{/if}
 		</div>
 	</div>
@@ -272,13 +283,17 @@
 			class="Specimen__text"
 			class:Specimen__text--fit={fit}
 			class:en={textFr}
+			class:has-ja={textJa}
 			contenteditable="plaintext-only"
 			spellcheck="false"
 			autocapitalize="off"
 			role="textbox"
 			tabindex="0"
 			aria-multiline="true"
-			aria-label="{name} {label} specimen — click to edit"
+			aria-label={t({
+				en: `${name} ${label} specimen — click to edit`,
+				ja: `${name} ${label}の見本（クリックして編集）`
+			})}
 			use:fitLines={fitting ? `${current} ${spacing}` : false}
 			style:font-size={size === null ? null : `${size}px`}
 			style:line-height={leading}
@@ -306,6 +321,25 @@
 				style:font-feature-settings={featureSettings}
 				style:--cols={columns}
 			>{textFr}</div>
+		{/if}
+		{#if textJa}
+			<div
+				class="Specimen__text ja"
+				lang="ja"
+				contenteditable="plaintext-only"
+				spellcheck="false"
+				role="textbox"
+				tabindex="0"
+				aria-multiline="true"
+				aria-label="{name} {label}の見本（クリックして編集）"
+				style:font-size={size === null ? null : `${size}px`}
+				style:line-height={leading}
+				style:letter-spacing="{spacing}em"
+				style:text-align={alignment}
+				style:text-transform={casing}
+				style:font-feature-settings={featureSettings}
+				style:--cols={columns}
+			>{textJa}</div>
 		{/if}
 	</div>
 </div>
@@ -667,6 +701,16 @@
 		padding-block: clamp(16px, 2.5vw, 36px) clamp(28px, 4vw, 56px);
 	}
 
+	/* Phones: a fitted headline a little smaller (2026-12-11, at the user's request —
+	   "SPは少し大見出しのサイズさげて"). The fit is to the container's width, so
+	   narrowing it by FIT_INSET_SP either side sets the longest line at 84%. */
+	@media (max-width: 767.98px) {
+		.Specimen__fit:has(.Specimen__text--fit) {
+			--fit-inset-sp: 8%;
+			padding-inline: var(--fit-inset-sp);
+		}
+	}
+
 	.Specimen__text {
 		/* Until the size is set on mount. */
 		font-size: 16px;
@@ -700,6 +744,19 @@
 	}
 
 	:global([data-lang='fr']) .en {
+		display: none;
+	}
+
+	.ja {
+		display: none;
+	}
+
+	:global([data-lang='ja']) .ja {
+		display: block;
+	}
+
+	/* The English hides only where there is Japanese to take its place. */
+	:global([data-lang='ja']) .has-ja {
 		display: none;
 	}
 </style>

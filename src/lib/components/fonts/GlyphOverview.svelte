@@ -19,6 +19,8 @@
 	import type { TypefaceWeight } from '$lib/data/typefaces.js';
 	import type { GlyphGroup, MetricLine } from '$lib/data/humoristOverview.js';
 	import SectionHeading from './SectionHeading.svelte';
+	import T from '$lib/components/T.svelte';
+	import { t } from '$lib/state/lang.svelte';
 
 	interface Props {
 		/** Public name, for the style names ("PF Humorist Regular"). */
@@ -58,7 +60,7 @@
 	/** A cell's name for a screen reader: the character (the space has nothing
 	 *  to read out), its code point and its feature group's title. */
 	const label = (c: string, group?: string) =>
-		`${c === ' ' ? 'Space' : c} ${hex(c)}${group ? `, ${group}` : ''}`;
+		`${c === ' ' ? t({ en: 'Space', ja: 'スペース' }) : c} ${hex(c)}${group ? `, ${group}` : ''}`;
 	/** font-feature-settings with the feature on. It goes on the element that
 	 *  holds the text: base.css sets the property on spans and buttons. */
 	const featureOn = (tag?: string) => (tag ? `"${tag}" 1` : undefined);
@@ -114,7 +116,7 @@
 	<div class="GlyphOverview__bar">
 		<select
 			class="GlyphOverview__select"
-			aria-label="Style"
+			aria-label={t({ en: 'Style', ja: 'スタイル' })}
 			value={weight.id}
 			onchange={(e) => (weightId = Number(e.currentTarget.value))}
 		>
@@ -134,7 +136,7 @@
 			<span class="GlyphOverview__track" aria-hidden="true"
 				><span class="GlyphOverview__knob"></span></span
 			>
-			Show metrics
+			<T en="Show metrics" ja="メトリクスを表示" />
 		</button>
 	</div>
 

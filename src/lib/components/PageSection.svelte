@@ -123,6 +123,13 @@
 		font-family: var(--font-ango), sans-serif;
 	}
 
+	/* Japanese copy keeps the Japanese face (2026-12-11). */
+	.PageSection__head :global([lang='ja']),
+	.PageSection__intro :global([lang='ja']),
+	.PageSection__body:not(.is-native) :global([lang='ja']) {
+		font-family: var(--font-ja);
+	}
+
 	.PageSection__head {
 		display: flex;
 		flex-direction: column;

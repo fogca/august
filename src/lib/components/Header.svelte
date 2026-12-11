@@ -35,15 +35,13 @@
 	import { beforeNavigate } from '$app/navigation';
 	import { TYPEFACES, isListed } from '$lib/data/typefaces';
 	import { SITE_NAV } from '$lib/data/nav';
-	import { lang, LANG_OPTIONS } from '$lib/state/lang.svelte';
+	import { lang, LANG_OPTIONS, t } from '$lib/state/lang.svelte';
 	import { page } from '$app/state';
 	import { fade } from 'svelte/transition';
 	import Logo from '$lib/components/Logo.svelte';
 
 	/** Scroll distance (px) past which the header switches to its compact state. */
 	const COMPACT_AFTER = 8;
-	/** How long the Cart's "not yet" note stays up. */
-	const CART_NOTE_MS = 3200;
 	/** Where the ground under the header is sampled: the middle of its row (px). */
 	const GROUND_SAMPLE_Y = 20;
 	/** How often it is sampled again, for grounds that change without a scroll. */
@@ -177,16 +175,6 @@
 		open = false;
 	}
 
-	// Cart/checkout isn't live yet: clicking reveals this note instead of
-	// doing nothing (2026-09, at the user's request).
-	let cartNoteVisible = $state(false);
-	let cartNoteTimer: ReturnType<typeof setTimeout> | undefined;
-	function showCartNote() {
-		cartNoteVisible = true;
-		clearTimeout(cartNoteTimer);
-		cartNoteTimer = setTimeout(() => (cartNoteVisible = false), CART_NOTE_MS);
-	}
-
 	function handleKeydown(e: KeyboardEvent) {
 		if (e.key === 'Escape' && open) close();
 	}
@@ -222,7 +210,7 @@
 	onfocusin={onFocusIn}
 	onfocusout={onFocusOut}
 >
-	<a class="Header__logo" href="/" onclick={close} aria-label="Paradise Type — home">
+	<a class="Header__logo" href="/" onclick={close} aria-label={t({ en: 'Paradise Type — home', ja: 'Paradise Type — ホーム' })}>
 		<Logo bind:wordEls />
 		<!-- Where the two words land in the compact state (see measure()). -->
 		<span class="Header__slot Header__slot--apres" bind:this={slotEls[0]}></span>
@@ -233,21 +221,17 @@
 	</a>
 
 	<!-- The page links, on the left; below 1060px the menu toggle carries them. -->
-	<nav class="Header__nav" aria-label="Primary navigation">
+	<nav class="Header__nav" aria-label={t({ en: 'Primary navigation', ja: 'メインナビゲーション' })}>
 		{#each HEADER_NAV as item (item.href)}
 			<a class="Header__link" href={item.href}>{item.label}</a>
 		{/each}
 	</nav>
 
-	<!-- Account and Cart, on the right, as the frame pairs them (Account was left
-	     out until now, 2026-11-05: the user listed it with Cart). Neither has a
-	     system behind it yet, so each reveals the note below. Account goes below
-	     768px, where the lockup leaves room for Cart alone. -->
+	<!-- Buy, on the right, where Account and Cart were (2026-12-11, at the user's
+	     request — "Accountは一旦作らない…CartではなくてBuyにして、購入画面に遷移"):
+	     there are no accounts, and an order is made on /buy. -->
 	<div class="Header__cart">
-		<button type="button" class="Header__link Header__account" onclick={showCartNote}>
-			Account
-		</button>
-		<button type="button" class="Header__link" onclick={showCartNote}>Cart (0)</button>
+		<a class="Header__link" href="/buy">Buy</a>
 	</div>
 
 	<button
@@ -256,7 +240,9 @@
 		onclick={toggle}
 		aria-expanded={open}
 		aria-controls="primary-nav"
-		aria-label={open ? 'Close menu' : 'Open menu'}
+		aria-label={open
+			? t({ en: 'Close menu', ja: 'メニューを閉じる' })
+			: t({ en: 'Open menu', ja: 'メニューを開く' })}
 	>
 		<span class="Header__toggle-icon" class:is-open={open} aria-hidden="true">
 			<span class="Header__toggle-bar"></span>
@@ -265,24 +251,18 @@
 	</button>
 </header>
 
-{#if cartNoteVisible}
-	<!-- Outside the header on purpose: the header is blended with `difference`,
-	     which would turn this blue box into its inverse. -->
-	<p class="CartNote" role="status" transition:fade={{ duration: 150 }}>Available from December</p>
-{/if}
-
 {#if open}
 	<!-- A veil in the page's own colour behind the pills, which also catches a
 	     tap outside them. -->
 	<button
 		class="MenuBackdrop"
 		type="button"
-		aria-label="Close menu"
+		aria-label={t({ en: 'Close menu', ja: 'メニューを閉じる' })}
 		onclick={close}
 		transition:fade={{ duration: 150 }}
 	></button>
 
-	<nav class="MenuPanel" id="primary-nav" aria-label="Menu" out:fade={{ duration: 140 }}>
+	<nav class="MenuPanel" id="primary-nav" aria-label={t({ en: 'Menu', ja: 'メニュー' })} out:fade={{ duration: 140 }}>
 		<ul class="MenuPanel__list">
 			{#each MENU_ITEMS as item, i (item.href)}
 				<li class="MenuPanel__item" class:is-child={item.depth > 0} style="--i: {i}">
@@ -290,7 +270,8 @@
 						class="MenuPanel__pill"
 						href={item.href}
 						aria-current={here === item.href ? 'page' : undefined}
-						onclick={close}>{item.label}</a
+						onclick={close}
+						>{item.label}</a
 					>
 				</li>
 			{/each}
@@ -301,7 +282,7 @@
 			class="MenuPanel__langs MenuPanel__item"
 			style="--i: {MENU_ITEMS.length}"
 			role="group"
-			aria-label="Language"
+			aria-label={t({ en: 'Language', ja: '言語' })}
 		>
 			{#each LANG_OPTIONS as l (l.code)}
 				<button
@@ -632,11 +613,6 @@
 			--lockup-w: 167px;
 			--lockup-top: 15px;
 		}
-
-		/* The lockup spans most of the width; Cart alone fits beside it. */
-		.Header__account {
-			display: none;
-		}
 	}
 
 	/* ── Below 1060px: menu toggle instead of the inline nav ── the PC nav
@@ -696,31 +672,6 @@
 
 		.Header__toggle-icon.is-open .Header__toggle-bar:last-child {
 			transform: translateY(-3.5px) rotate(-45deg);
-		}
-	}
-
-	/* The "not yet" note under Account and Cart. Fixed rather than inside the
-	   header, which is blended with `difference` (see .Header). */
-	.CartNote {
-		position: fixed;
-		z-index: 1201;
-		top: calc(var(--header-bar-h) - 20px + env(safe-area-inset-top, 0px));
-		right: var(--padding);
-		margin: 0;
-		padding: 6px 10px;
-		font-size: 11px;
-		line-height: 1.3;
-		white-space: nowrap;
-		background: var(--brand-blue);
-		color: #ffffff !important;
-	}
-
-	/* PC: under Cart as before, on the row moved up (2026-11-06) — the row's
-	   10px + its 17.5px line + the same 7.5px gap, on its 20px edge. */
-	@media (min-width: 1060px) {
-		.CartNote {
-			top: calc(35px + env(safe-area-inset-top, 0px));
-			right: 20px;
 		}
 	}
 

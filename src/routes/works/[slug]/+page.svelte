@@ -12,15 +12,19 @@
 	import WorkFigure from '$lib/components/works/WorkFigure.svelte';
 	import StrikeYourOwn from '$lib/components/works/StrikeYourOwn.svelte';
 	import Inscribed from '$lib/components/works/Inscribed.svelte';
+	import T from '$lib/components/T.svelte';
 	import { getTypeface } from '$lib/data/typefaces.js';
 	import { WORKS } from '$lib/data/works.js';
+	import { t } from '$lib/state/lang.svelte';
 	import type { PageData } from './$types.js';
 
 	let { data }: { data: PageData } = $props();
 	const work = $derived(data.work);
 	const typeface = $derived(getTypeface(work.typeface));
 	const others = $derived(WORKS.filter((w) => w.slug !== work.slug));
-	const description = $derived(work.summary.en.split('\n')[0]);
+	const description = $derived(
+		t({ en: work.summary.en.split('\n')[0], ja: work.summary.ja.split('\n')[0] })
+	);
 </script>
 
 <svelte:head>
@@ -39,17 +43,22 @@
 		</h1>
 	</section>
 
-	<section class="WorkIntro" aria-label="About {work.title}">
+	<section
+		class="WorkIntro"
+		aria-label={t({ en: `About ${work.title}`, ja: `${work.title}について` })}
+	>
 		<div class="WorkCols">
 			<dl class="WorkSpecs">
-				{#each work.specs as [label, value] (label)}
+				{#each work.specs as [label, value] (label.en)}
 					<div class="WorkSpecs__line">
-						<dt>{label}:</dt>
+						<dt><T {...label} />:</dt>
 						<dd>
-							{#if label === 'Typeface' && typeface}
+							{#if label.en === 'Typeface' && typeface && typeof value === 'string'}
 								<a href={resolve('/fonts/[slug]', { slug: typeface.slug })}>{value}</a>
-							{:else}
+							{:else if typeof value === 'string'}
 								{value}
+							{:else}
+								<T {...value} />
 							{/if}
 						</dd>
 					</div>
@@ -58,6 +67,7 @@
 			<div class="WorkCols__text">
 				<p class="WorkIntro__summary en">{work.summary.en}</p>
 				<p class="WorkIntro__summary fr" lang="fr">{work.summary.fr}</p>
+				<p class="WorkIntro__summary ja" lang="ja">{work.summary.ja}</p>
 			</div>
 		</div>
 	</section>
@@ -72,10 +82,12 @@
 				<h2 class="WorkPiece__title" id="{piece.id}-title">
 					<span class="en">{piece.title.en}</span>
 					<span class="fr" lang="fr">{piece.title.fr}</span>
+					<span class="ja" lang="ja">{piece.title.ja}</span>
 				</h2>
 				<div class="WorkCols__text">
 					<p class="WorkPiece__text en"><Inscribed text={piece.text.en} /></p>
 					<p class="WorkPiece__text fr" lang="fr"><Inscribed text={piece.text.fr} /></p>
+					<p class="WorkPiece__text ja" lang="ja"><Inscribed text={piece.text.ja} /></p>
 				</div>
 			</div>
 
@@ -92,13 +104,21 @@
 			{/each}
 
 			{#if piece.table}
-				<div class="WorkTable" role="region" aria-label="Particulars" tabindex="-1">
+				<div
+					class="WorkTable"
+					role="region"
+					aria-label={t({ en: 'Particulars', ja: '仕様' })}
+					tabindex="-1"
+				>
 					<table>
 						<thead>
 							<tr>
 								{#each piece.table.head as h (h.en)}
 									<th scope="col"
-										><span class="en">{h.en}</span><span class="fr" lang="fr">{h.fr}</span></th
+										><span class="en">{h.en}</span><span class="fr" lang="fr">{h.fr}</span><span
+											class="ja"
+											lang="ja">{h.ja}</span
+										></th
 									>
 								{/each}
 							</tr>
@@ -116,7 +136,8 @@
 											{#if typeof cell === 'string'}
 												{cell}
 											{:else}
-												<span class="en">{cell.en}</span><span class="fr" lang="fr">{cell.fr}</span>
+												<span class="en">{cell.en}</span><span class="fr" lang="fr">{cell.fr}</span
+												><span class="ja" lang="ja">{cell.ja}</span>
 											{/if}
 										</td>
 									{/each}
@@ -135,10 +156,12 @@
 				<h2 class="WorkPiece__title" id="strike-title">
 					<span class="en">{work.strike.title.en}</span>
 					<span class="fr" lang="fr">{work.strike.title.fr}</span>
+					<span class="ja" lang="ja">{work.strike.title.ja}</span>
 				</h2>
 				<div class="WorkCols__text">
 					<p class="WorkPiece__text en">{work.strike.text.en}</p>
 					<p class="WorkPiece__text fr" lang="fr">{work.strike.text.fr}</p>
+					<p class="WorkPiece__text ja" lang="ja">{work.strike.text.ja}</p>
 				</div>
 			</div>
 			<StrikeYourOwn />
@@ -150,17 +173,22 @@
 			<h2 class="WorkPiece__title" id="colophon-title">
 				<span class="en">{work.colophon.title.en}</span>
 				<span class="fr" lang="fr">{work.colophon.title.fr}</span>
+				<span class="ja" lang="ja">{work.colophon.title.ja}</span>
 			</h2>
 			<div class="WorkCols__text">
 				<p class="WorkPiece__text en">{work.colophon.text.en}</p>
 				<p class="WorkPiece__text fr" lang="fr">{work.colophon.text.fr}</p>
+				<p class="WorkPiece__text ja" lang="ja">{work.colophon.text.ja}</p>
 			</div>
 		</div>
 	</section>
 
-	<nav class="WorkMore" aria-label="More works">
+	<nav class="WorkMore" aria-label={t({ en: 'More works', ja: 'ほかの制作事例' })}>
 		<a class="WorkMore__link" href={resolve('/works')}>
-			<span class="en">All works</span><span class="fr" lang="fr">Tous les travaux</span>
+			<span class="en">All works</span><span class="fr" lang="fr">Tous les travaux</span><span
+				class="ja"
+				lang="ja">制作事例一覧</span
+			>
 		</a>
 		{#each others as other (other.slug)}
 			<a class="WorkMore__link" href={resolve('/works/[slug]', { slug: other.slug })}
@@ -390,20 +418,24 @@
 	}
 
 	/* One language at a time — [data-lang] lives on <html> (see the typeface
-	   page). French shows only on an exact match; Japanese reads English. */
-	.Work .fr {
+	   page). French and Japanese each show only on an exact match. */
+	.Work .fr,
+	.Work .ja {
 		display: none;
 	}
 
-	:global([data-lang='fr']) .Work .en {
+	:global([data-lang='fr']) .Work .en,
+	:global([data-lang='ja']) .Work .en {
 		display: none;
 	}
 
-	:global([data-lang='fr']) .Work p.fr {
+	:global([data-lang='fr']) .Work p.fr,
+	:global([data-lang='ja']) .Work p.ja {
 		display: block;
 	}
 
-	:global([data-lang='fr']) .Work span.fr {
+	:global([data-lang='fr']) .Work span.fr,
+	:global([data-lang='ja']) .Work span.ja {
 		display: inline;
 	}
 </style>

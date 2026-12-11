@@ -2,28 +2,46 @@
 	// "Send me my download links again" — see +page.server.ts.
 	import { enhance } from '$app/forms';
 	import type { ActionData } from './$types';
+	import T from '$lib/components/T.svelte';
+	import { t } from '$lib/state/lang.svelte';
 
 	let { form }: { form: ActionData } = $props();
 </script>
 
 <svelte:head>
-	<title>Your downloads — Paradise Type</title>
+	<title>{'Your downloads'} — Paradise Type</title>
 	<meta name="robots" content="noindex" />
 </svelte:head>
 
 <main class="Resend">
-	<h1 class="Resend__title">Your downloads.</h1>
+	<h1 class="Resend__title"><T en="Your downloads." /></h1>
 	{#if form?.sent}
 		<p class="Resend__text">
-			If that address has bought from us, an email with your download links is on its way.
+			<T
+				en="If that address has bought from us, an email with your download links is on its way."
+				ja="ご購入履歴のあるメールアドレスであれば、ダウンロード用のリンクをメールでお送りしました。"
+			/>
 		</p>
 	{:else}
-		<p class="Resend__text">Lost your link? Enter the email address you bought with.</p>
+		<p class="Resend__text">
+			<T
+				en="Lost your link? Enter the email address you bought with."
+				ja="リンクがわからなくなった場合は、ご購入時のメールアドレスを入力してください。"
+			/>
+		</p>
 		<form method="POST" use:enhance class="Resend__form">
-			<input type="email" name="email" placeholder="Email" autocomplete="email" required />
-			<button type="submit">Send</button>
+			<input
+				type="email"
+				name="email"
+				placeholder={t({ en: 'Email', ja: 'メールアドレス' })}
+				autocomplete="email"
+				required
+			/>
+			<button type="submit"><T en="Send" ja="送信" /></button>
 		</form>
-		{#if form?.message}<p class="Resend__error" role="alert">{form.message}</p>{/if}
+		{#if form?.message}<p class="Resend__error" role="alert">
+				<T en={form.message} ja={form.messageJa} />
+			</p>{/if}
 	{/if}
 </main>
 

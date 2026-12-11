@@ -16,6 +16,8 @@
      behave alike and each needs its colour stated. -->
 <script lang="ts">
 	import { enhance } from '$app/forms';
+	import T from '$lib/components/T.svelte';
+	import { t, type Translated } from '$lib/state/lang.svelte';
 
 	interface Props {
 		/** '' targets this route's default action; '?/contact' the home page's. */
@@ -40,7 +42,17 @@
 	}
 	let { action = '', tone = 'light', result = null }: Props = $props();
 
-	const REASONS = ['License question', 'Custom typeface', 'Enterprise / volume licensing'];
+	// The value sent is the English (what the enquiry mail shows); the label
+	// is in the reader's language.
+	const REASONS: { value: string; label: Translated }[] = [
+		{ value: 'License question', label: { en: 'License question', ja: 'ライセンスについて' } },
+		{ value: 'Custom typeface', label: { en: 'Custom typeface', ja: 'カスタム書体について' } },
+		{
+			value: 'Enterprise / volume licensing',
+			label: { en: 'Enterprise / volume licensing', ja: '法人・ボリュームライセンス' }
+		}
+	];
+	const OPTIONAL: Translated = { en: 'Optional', ja: '任意' };
 
 	const ERROR_CODES = ['missing', 'invalid_email', 'not_configured', 'send_failed'] as const;
 	type ErrorCode = (typeof ERROR_CODES)[number];
@@ -73,7 +85,10 @@
 	{#if sent}
 		<div class="ContactForm__done">
 			<p class="ContactForm__success" role="status" tabindex="-1" bind:this={successEl}>
-				Thanks — your message is on its way. We'll respond within five business days.
+				<T
+					en="Thanks — your message is on its way. We'll respond within five business days."
+					ja="ありがとうございます。メッセージを送信しました。5営業日以内にご返信します。"
+				/>
 			</p>
 			<button
 				class="ContactForm__again"
@@ -83,7 +98,7 @@
 					errorCode = null;
 				}}
 			>
-				Send another enquiry
+				<T en="Send another enquiry" ja="別のお問い合わせを送る" />
 			</button>
 		</div>
 	{:else}
@@ -117,7 +132,7 @@
 		>
 			<div class="ContactForm__row">
 				<label class="ContactForm__field">
-					<span>Name *</span>
+					<span><T en="Name *" ja="お名前 *" /></span>
 					<input
 						type="text"
 						name="name"
@@ -128,7 +143,7 @@
 					/>
 				</label>
 				<label class="ContactForm__field">
-					<span>Email *</span>
+					<span><T en="Email *" ja="メールアドレス *" /></span>
 					<input
 						type="email"
 						name="email"
@@ -142,39 +157,39 @@
 
 			<div class="ContactForm__row">
 				<label class="ContactForm__field">
-					<span>Company / Studio</span>
+					<span><T en="Company / Studio" ja="会社名・スタジオ名" /></span>
 					<input
 						type="text"
 						name="company"
 						autocomplete="organization"
-						placeholder="Optional"
+						placeholder={t(OPTIONAL)}
 						value={result?.company ?? ''}
 					/>
 				</label>
 				<label class="ContactForm__field">
-					<span>Website</span>
+					<span><T en="Website" ja="ウェブサイト" /></span>
 					<input
 						type="url"
 						name="companyUrl"
 						autocomplete="url"
-						placeholder="Optional"
+						placeholder={t(OPTIONAL)}
 						value={result?.companyUrl ?? ''}
 					/>
 				</label>
 			</div>
 
 			<label class="ContactForm__field">
-				<span>Reason</span>
+				<span><T en="Reason" ja="お問い合わせの種類" /></span>
 				<select name="reason" value={result?.reason ?? ''}>
-					<option value="">General enquiry</option>
-					{#each REASONS as r (r)}
-						<option value={r}>{r}</option>
+					<option value="">{t({ en: 'General enquiry', ja: '一般的なお問い合わせ' })}</option>
+					{#each REASONS as r (r.value)}
+						<option value={r.value}>{t(r.label)}</option>
 					{/each}
 				</select>
 			</label>
 
 			<label class="ContactForm__field">
-				<span>Message *</span>
+				<span><T en="Message *" ja="お問い合わせ内容 *" /></span>
 				<textarea name="message" rows="6" required oninput={() => (errorCode = null)}
 					>{result?.message ?? ''}</textarea
 				>
@@ -182,20 +197,33 @@
 
 			{#if errorCode === 'missing'}
 				<p class="ContactForm__error" role="alert">
-					Please fill in your name, email, and a message.
+					<T
+						en="Please fill in your name, email, and a message."
+						ja="お名前、メールアドレス、お問い合わせ内容を入力してください。"
+					/>
 				</p>
 			{:else if errorCode === 'invalid_email'}
 				<p class="ContactForm__error" role="alert">
-					That email address doesn't look right — please check it.
+					<T
+						en="That email address doesn't look right — please check it."
+						ja="メールアドレスの形式が正しくないようです。ご確認ください。"
+					/>
 				</p>
 			{:else if errorCode === 'not_configured' || errorCode === 'send_failed'}
 				<p class="ContactForm__error" role="alert">
-					Something went wrong sending this — please try again in a moment.
+					<T
+						en="Something went wrong sending this — please try again in a moment."
+						ja="送信できませんでした。しばらくしてからもう一度お試しください。"
+					/>
 				</p>
 			{/if}
 
 			<button class="ContactForm__submit" type="submit" disabled={submitting}>
-				{submitting ? 'Sending…' : 'Send message'}
+				{#if submitting}
+					<T en="Sending…" ja="送信中…" />
+				{:else}
+					<T en="Send message" ja="送信する" />
+				{/if}
 			</button>
 		</form>
 	{/if}
@@ -255,6 +283,15 @@
 	.ContactForm .ContactForm__field span {
 		color: var(--field-fg);
 		opacity: 0.6;
+	}
+
+	/* The language spans (T) take the colour of the element they sit in —
+	   base.css and PageSection paint one onto every span (the submit
+	   button's label would go black-on-black). span.i18n outranks
+	   PageSection's rule (see the wrapper note above). */
+	.ContactForm :global(span.i18n),
+	.ContactForm :global(span.i18n > [lang]) {
+		color: inherit;
 	}
 
 	/* Hairline-underline controls rather than boxed fields — matches the site's

@@ -1,7 +1,8 @@
 <!--
   End User Licence Agreement — one Article-numbered mini-agreement per
-  licence sold on /buy (Individual / Organisation / Project License),
-  matching the tiers in $lib/data/pricing.ts. Content lives in
+  licence sold on /buy (since 2026-12-11 a single licence: company-size
+  tiers Duo through Firm, desktop use plus add-ons), matching the tiers and
+  add-ons in $lib/data/pricing.ts. Content lives in
   $lib/data/eula.ts. Layout: Figma node 3:671 long-form (PageSection
   `flow`) — the title, version line and the scrollspy section nav stay put
   in the left column; the agreements run on down the right.
@@ -9,7 +10,9 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import PageSection from '$lib/components/PageSection.svelte';
+	import T from '$lib/components/T.svelte';
 	import { EULA_SECTIONS } from '$lib/data/eula.js';
+	import { t } from '$lib/state/lang.svelte';
 
 	let activeId = $state(EULA_SECTIONS[0].id);
 
@@ -41,10 +44,13 @@
 </script>
 
 <svelte:head>
-	<title>Licence (EULA) — Paradise Type</title>
+	<title>{'Licence (EULA)'} — Paradise Type</title>
 	<meta
 		name="description"
-		content="End User Licence Agreement for Paradise Type fonts — Individual, Organisation, and Project licenses."
+		content={t({
+			en: 'End User Licence Agreement for Paradise Type fonts — one licence per company size, with desktop use included and other uses as add-ons.',
+			ja: 'Paradise Typeのフォントのエンドユーザー使用許諾契約。ライセンスは会社の規模ごとで、デスクトップでの使用が含まれ、その他の用途はアドオンとして追加します。'
+		})}
 	/>
 </svelte:head>
 
@@ -52,11 +58,17 @@
 	<PageSection
 		title="EULA"
 		as="h1"
-		subtitle="End User Licence Agreement — Version 2.1, November 2026"
+		subtitle={t({
+			en: 'End User Licence Agreement — Version 2.2, December 2026',
+			ja: 'エンドユーザー使用許諾契約 — 第2.2版（2026年12月）'
+		})}
 		flow
 	>
 		{#snippet head()}
-			<nav class="Eula__nav" aria-label="Licence sections">
+			<nav
+				class="Eula__nav"
+				aria-label={t({ en: 'Licence sections', ja: 'ライセンスの項目' })}
+			>
 				<ul>
 					{#each EULA_SECTIONS as section (section.id)}
 						<li>
@@ -67,7 +79,7 @@
 								onclick={() => jumpTo(section.id)}
 								aria-current={activeId === section.id ? 'true' : undefined}
 							>
-								{section.navLabel}
+								<T en={section.navLabel} ja={section.ja.navLabel} />
 							</button>
 						</li>
 					{/each}
@@ -75,29 +87,58 @@
 			</nav>
 		{/snippet}
 
-		<div class="Eula__lead">
-			<p>
-				Paradise Type fonts are licensed, not sold. Each licence below — Individual, Organisation,
-				and Project License — is its own standalone agreement; your Sales Receipt records which one
-				you have bought and at what tier.
-			</p>
+		<div class="Eula__lead i18n">
+			<div lang="en">
+				<p>
+					Paradise Type fonts are licensed, not sold. The agreement below covers every licence bought
+					on our website; your Sales Receipt records your tier, your add-ons, and your
+					subcontractors.
+				</p>
+			</div>
+			<div lang="ja">
+				<p>この日本語訳は参考訳です。英語版と内容が異なる場合は、英語版が優先します。</p>
+				<p>
+					Paradise Typeのフォントは、販売ではなく使用を許諾するものです。以下の契約は、当社ウェブサイトで購入されたすべてのライセンスに適用されます。ティア、アドオン、外部委託先の数は、購入証明書に記録されます。
+				</p>
+			</div>
 		</div>
 
 		{#each EULA_SECTIONS as section, i (section.id)}
 			<section class="Eula__section" id={section.id}>
-				<h2 class="Eula__heading">{section.heading}</h2>
-				<p class="Eula__intro">{section.intro}</p>
+				<!-- One English child and one Japanese child (a reference translation;
+				     the English governs) — base.css shows the one for <html data-lang>. -->
+				<div class="i18n">
+					<div lang="en">
+						<h2 class="Eula__heading">{section.heading}</h2>
+						<p class="Eula__intro">{section.intro}</p>
 
-				{#each section.articles as article (article.number)}
-					<div class="Eula__article">
-						<h3>Article {article.number}: {article.title}</h3>
-						<ol class="Eula__clauses">
-							{#each article.clauses as clause}
-								<li>{clause}</li>
-							{/each}
-						</ol>
+						{#each section.articles as article (article.number)}
+							<div class="Eula__article">
+								<h3>Article {article.number}: {article.title}</h3>
+								<ol class="Eula__clauses">
+									{#each article.clauses as clause}
+										<li>{clause}</li>
+									{/each}
+								</ol>
+							</div>
+						{/each}
 					</div>
-				{/each}
+					<div lang="ja">
+						<h2 class="Eula__heading">{section.ja.heading}</h2>
+						<p class="Eula__intro">{section.ja.intro}</p>
+
+						{#each section.articles as article (article.number)}
+							<div class="Eula__article">
+								<h3>第{article.number}条（{article.ja.title}）</h3>
+								<ol class="Eula__clauses">
+									{#each article.ja.clauses as clause}
+										<li>{clause}</li>
+									{/each}
+								</ol>
+							</div>
+						{/each}
+					</div>
+				</div>
 			</section>
 			{#if i < EULA_SECTIONS.length - 1}
 				<div class="Eula__divider" aria-hidden="true"></div>

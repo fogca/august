@@ -3,6 +3,7 @@
      A finger swipes it natively (scroll-snap); the mouse swipes or uses the
      arrows. It moves on by itself while on screen and left alone. -->
 <script lang="ts">
+	import { t } from '$lib/state/lang.svelte';
 	import { onMount } from 'svelte';
 	import type { Slide } from '$lib/data/typefacePages.js';
 
@@ -82,7 +83,7 @@
 				{#if slide.kind === 'image'}
 					<img
 						src={slide.src}
-						alt={slide.alt}
+						alt={t({ en: slide.alt, ja: slide.altJa })}
 						loading={i === 0 ? 'lazy' : 'eager'}
 						fetchpriority={i === 0 ? undefined : 'low'}
 						decoding="async"
@@ -117,9 +118,15 @@
 
 	{#if slides.length > 1}
 		<div class="Slider__controls">
-			<button type="button" aria-label="Previous slide" onclick={() => go(index - 1)}>←</button>
+			<button
+				type="button"
+				aria-label={t({ en: 'Previous slide', ja: '前のスライド' })}
+				onclick={() => go(index - 1)}>←</button>
 			<span aria-live="polite">{index + 1} / {slides.length}</span>
-			<button type="button" aria-label="Next slide" onclick={() => go(index + 1)}>→</button>
+			<button
+				type="button"
+				aria-label={t({ en: 'Next slide', ja: '次のスライド' })}
+				onclick={() => go(index + 1)}>→</button>
 		</div>
 	{/if}
 </div>

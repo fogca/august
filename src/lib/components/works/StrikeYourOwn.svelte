@@ -6,6 +6,7 @@
      its own @font-face, so it follows each new build without an edit here. -->
 <script lang="ts">
 	import { onMount } from 'svelte';
+	import { t } from '$lib/state/lang.svelte';
 
 	let root: HTMLDivElement;
 	let failed = $state('');
@@ -51,7 +52,12 @@
 				const font = await fontFromBytes('PARADISE Sans Strike', new Uint8Array(bytes));
 				if (!gone) dispose = mountStrike(root, { font });
 			} catch (e) {
-				failed = `The coin could not be struck here: ${e instanceof Error ? e.message : e}`;
+				// The reason itself (e.message) stays in English.
+				const reason = e instanceof Error ? e.message : String(e);
+				failed = t({
+					en: `The coin could not be struck here: ${reason}`,
+					ja: `この環境ではコインを打刻できませんでした：${reason}`
+				});
 			}
 		};
 		const near = new IntersectionObserver(

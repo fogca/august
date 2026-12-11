@@ -58,6 +58,7 @@
 	import { homeIntro } from '$lib/state/homeIntro.svelte';
 	import { initScroll, getLenis } from '$lib/scroll';
 	import Logo from '$lib/components/Logo.svelte';
+	import T from '$lib/components/T.svelte';
 
 	interface Props {
 		panels: HomePanel[];
@@ -268,9 +269,10 @@
 		     brand name updated and "from Tokyo" left out, per the user's
 		     earlier request to keep the city out of the site's copy. -->
 		<p class="HomeLead__text">
-			Paradise Type is an independent type foundry. We draw humanist typefaces that treat the letter
-			as the medium meaning passes through — retail families and bespoke type for those who value
-			the power of design.
+			<T
+				en="Paradise Type is an independent type foundry. We draw humanist typefaces that treat the letter as the medium meaning passes through — retail families and bespoke type for those who value the power of design."
+				ja="Paradise Typeは独立系のタイプファウンドリーです。文字を、意味を伝えるための媒体と考え、ヒューマニスト書体をデザインしています。デザインの力を大切にする方に向けて、販売用の書体ファミリーとオーダーメイドの書体を提供しています。"
+			/>
 		</p>
 	</section>
 
@@ -329,7 +331,11 @@
 						<span class="HomeHero__meta">{panel.meta.join('  ')}</span>
 					</p>
 					{#if panel.href}
-						<span class="HomeHero__discover">{panel.title}&nbsp;&nbsp;|&nbsp;&nbsp;Discover</span>
+						<span class="HomeHero__discover"
+							>{panel.title}&nbsp;&nbsp;|&nbsp;&nbsp;<span class="i18n"
+								><span lang="en">Discover</span><span lang="ja">詳しく見る</span></span
+							></span
+						>
 					{/if}
 				</div>
 			</svelte:element>
@@ -707,6 +713,19 @@
 
 	.HomeHero__caption {
 		font-size: 10px;
+	}
+
+	/* "Discover" in each language: base.css sets a face and ink on every
+	   span, so the English takes the bar's again; the Japanese keeps
+	   base.css's Japanese face. */
+	.HomeHero__discover .i18n,
+	.HomeHero__discover .i18n > [lang] {
+		color: inherit;
+	}
+
+	.HomeHero__discover .i18n,
+	.HomeHero__discover .i18n > [lang='en'] {
+		font-family: inherit;
 	}
 
 	.HomeHero__caption > span {

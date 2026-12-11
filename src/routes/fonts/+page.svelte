@@ -12,6 +12,8 @@
 	import { TYPEFACES, displayName, displayNameAsSet, isListed } from '$lib/data/typefaces.js';
 	import type { Typeface } from '$lib/data/typefaces.js';
 	import { getPackage, type TypefaceSlug } from '$lib/data/pricing.js';
+	import T from '$lib/components/T.svelte';
+	import { t, type Translated } from '$lib/state/lang.svelte';
 
 	// Sort by order (ascending) to guarantee display sequence
 	const typefaces = TYPEFACES.filter(isListed).sort((a, b) => a.order - b.order);
@@ -21,25 +23,34 @@
 
 	// "1 family, 9 styles" — upright styles, as on the typeface page. A name
 	// with no drawings yet has no count to give, so it says what it is.
-	function caption(tf: Typeface): string {
-		return tf.placeholder ? 'In development' : `1 family, ${tf.weights.length} styles`;
+	function caption(tf: Typeface): Translated {
+		return tf.placeholder
+			? { en: 'In development', ja: '開発中' }
+			: { en: `1 family, ${tf.weights.length} styles`, ja: `1ファミリー・${tf.weights.length}スタイル` };
 	}
 </script>
 
 <svelte:head>
-	<title>Fonts — Paradise Type</title>
+	<title>{'Fonts'} — Paradise Type</title>
 	<meta
 		name="description"
-		content="Paradise Type typeface catalogue — {lead} and upcoming releases."
+		content={t({
+			en: `Paradise Type typeface catalogue — ${lead} and upcoming releases.`,
+			ja: `Paradise Typeの書体一覧。${lead}ほか、今後リリース予定の書体を掲載しています。`
+		})}
 	/>
 </svelte:head>
 
 <main class="Fonts">
-	<h1 class="Fonts__sr">Fonts</h1>
+	<h1 class="Fonts__sr"><T en="Fonts" /></h1>
 
-	<div class="Fonts__list" aria-label="Typeface catalogue">
+	<div class="Fonts__list" aria-label={t({ en: 'Typeface catalogue', ja: '書体カタログ' })}>
 		{#each typefaces as tf (tf.slug)}
-			<a href="/fonts/{tf.slug}" class="FontRow" aria-label="View {tf.name}">
+			<a
+				href="/fonts/{tf.slug}"
+				class="FontRow"
+				aria-label={t({ en: `View ${tf.name}`, ja: `${tf.name}を見る` })}
+			>
 				<!-- font-family inline on the element itself: base.css puts its own
 				     on every tag, which beats anything inherited. -->
 				<p
@@ -54,9 +65,14 @@
 				<div class="FontRow__foot">
 					<div class="FontRow__caption">
 						<span class="FontRow__title">{tf.name}</span>
-						<span class="FontRow__count">{caption(tf)}</span>
+						<span class="FontRow__count"><T {...caption(tf)} /></span>
 					</div>
-					<span class="FontRow__pill">{tf.status === 'available' || getPackage(tf.slug as TypefaceSlug, `${tf.slug}-complete`)?.preview ? 'Buy' : 'Coming soon'}</span>
+					<span class="FontRow__pill"
+						>{#if getPackage(tf.slug as TypefaceSlug, `${tf.slug}-complete`)}<T
+								en="Buy"
+								ja="購入"
+							/>{:else}<T en="Coming soon" ja="近日公開" />{/if}</span
+					>
 				</div>
 			</a>
 		{/each}

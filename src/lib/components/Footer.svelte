@@ -1,7 +1,7 @@
 <script lang="ts">
 	// Apres Guerre site footer.
 	// Holds site nav and legal links.
-	import { lang, LANG_OPTIONS } from '$lib/state/lang.svelte';
+	import { lang, LANG_OPTIONS, t } from '$lib/state/lang.svelte';
 	import { SITE_NAV } from '$lib/data/nav';
 
 	type LinkItem = { label: string; href: string };
@@ -42,7 +42,7 @@
 	     (full five-item column on mobile, Fonts/Custom/Contact-only row on
 	     desktop) and toggled by breakpoint in CSS — see FOOTER_NAV_DESKTOP's
 	     own comment above for why desktop drops License/About. -->
-	<nav class="Footer__nav" aria-label="Footer navigation">
+	<nav class="Footer__nav" aria-label={t({ en: 'Footer navigation', ja: 'フッターナビゲーション' })}>
 		<ul class="Footer__list Footer__list--mobile">
 			{#each SITE_NAV as item (item.href)}
 				<li><a href={item.href}>{item.label}</a></li>
@@ -62,7 +62,7 @@
 		<!-- Same four codes as the Header (see lang.svelte.ts's own comment) —
 		     DE/ES are buttons only for now, no site copy translated into them
 		     yet. -->
-		<div class="Footer__langs" role="group" aria-label="Language">
+		<div class="Footer__langs" role="group" aria-label={t({ en: 'Language', ja: '言語' })}>
 			{#each LANG_OPTIONS as l (l.code)}
 				<button
 					type="button"

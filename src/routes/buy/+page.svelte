@@ -41,11 +41,14 @@
 		normalizeDomain,
 		packageStage,
 		scopeBlurb,
+		scopeBlurbJa,
 		stageFactor,
 		stagedPrice,
 		type StyleSelection,
 		STAGE_LABELS,
+		STAGE_LABELS_JA,
 		COMPLETE_EXTRA,
+		COMPLETE_EXTRA_JA,
 		SUB_LICENSE_RATE,
 		SUB_OPTIONS,
 		TIER_DEFS,
@@ -56,9 +59,11 @@
 		type Use
 	} from '$lib/data/pricing';
 	import { TYPEFACES as CATALOGUE, LEGACY_SLUGS, getTypeface, isListed } from '$lib/data/typefaces';
-	import type { CartItem } from '$lib/data/discounts';
+	import type { AppliedDiscount, CartItem } from '$lib/data/discounts';
 	import { computeOrder } from '$lib/data/discounts';
 	import PageSection from '$lib/components/PageSection.svelte';
+	import T from '$lib/components/T.svelte';
+	import { t as tr, type Translated } from '$lib/state/lang.svelte';
 	import type { ActionData, PageData } from './$types';
 
 	// Checkout action result — carries the error message when the action fails.
@@ -68,7 +73,12 @@
 	// ── Typefaces ─────────────────────────────────────────────
 	// The first arrives from the URL; more can be added to the same order.
 
-	const TYPEFACES: FlatPackage[] = getFlatPackages();
+	// What can be bought: the packages of listed typefaces (a hidden or unlisted
+	// one, such as Maxa or Humorist, isn't for sale; its link opens the first).
+	const TYPEFACES: FlatPackage[] = getFlatPackages().filter((p) => {
+		const tf = getTypeface(p.typefaceSlug);
+		return tf !== undefined && isListed(tf);
+	});
 	// A link made before a rename (?font=apgr-humorist) still opens its typeface.
 	const fontParam = $derived(page.url.searchParams.get('font'));
 	const fontSlug = $derived(fontParam ? (LEGACY_SLUGS[fontParam] ?? fontParam) : null);
@@ -108,6 +118,7 @@
 	let domains = $state<string[]>([]);
 	let domainDraft = $state('');
 	let domainError = $state('');
+	const DOMAIN_ERROR_JA = '有効なWebサイトのアドレスを入力してください。';
 	let eula = $state(false);
 	// From the tf_first30 cookie (also read by the server); the first-visit popup
 	// that set it is gone, so this holds only for those who claimed it earlier.
@@ -128,7 +139,7 @@
 	function addDomain() {
 		const host = normalizeDomain(domainDraft);
 		if (!host) {
-			domainError = 'That isn’t a website address.';
+			domainError = 'That isn’t a website address.'; // shown with its Japanese (DOMAIN_ERROR_JA)
 			return;
 		}
 		if (!domains.includes(host) && domains.length < MAX_WEB_DOMAINS) domains = [...domains, host];
@@ -347,6 +358,27 @@
 				? (getTierDef(1)?.label ?? '')
 				: `${getTierDef(tier)?.label ?? ''} people`
 	);
+	const sizeLabelJa = $derived(tier === null ? '' : (getTierDef(tier)?.labelJa ?? ''));
+
+	/** A discount line's label in Japanese, from the English one computeTotal
+	 *  writes ("50% Package Discount · PARADISE Sans"): its kind, its rate, and
+	 *  whose it is when the order holds several typefaces. */
+	function discountLabelJa(d: AppliedDiscount): string {
+		const pct = Math.round(d.rate * 100);
+		const at = d.label.indexOf(' · ');
+		const whose = at >= 0 ? d.label.slice(at) : '';
+		let kind = '割引';
+		if (d.id === 'package') kind = 'パッケージ割引';
+		else if (d.id === 'educational') kind = '学割';
+		else if (d.id === 'early-bird') kind = '初回購入割引';
+		else if (d.id === 'early-access') {
+			const stage = (Object.keys(STAGE_LABELS) as (keyof typeof STAGE_LABELS)[]).find((key) =>
+				d.label.includes(` ${STAGE_LABELS[key]} Discount`)
+			);
+			kind = stage ? `${STAGE_LABELS_JA[stage]}割引` : '割引';
+		}
+		return `${kind}（${pct}%）${whose}`;
+	}
 
 	// A typeface shown for review on a deployment whose Stripe key is live: the
 	// whole flow is there to look at, the payment is not (the server says no too).
@@ -356,10 +388,16 @@
 	let submitting = $state(false);
 	const missing = $derived(
 		[
-			!eula && 'Accept the EULA',
-			lines.length === 0 && 'Choose at least one style',
-			isCustomQuote && 'Above 500 people, contact us for a quote'
-		].filter(Boolean) as string[]
+			!eula && { en: 'Accept the EULA', ja: 'EULAに同意してください' },
+			lines.length === 0 && {
+				en: 'Choose at least one style',
+				ja: 'スタイルを1つ以上選んでください'
+			},
+			isCustomQuote && {
+				en: 'Above 500 people, contact us for a quote',
+				ja: '500名を超える場合は、お問い合わせのうえお見積もりをご依頼ください'
+			}
+		].filter(Boolean) as Translated[]
 	);
 	const canCheckout = $derived(missing.length === 0 && !checkoutLocked && !submitting);
 
@@ -374,6 +412,7 @@
 		return () => mq.removeEventListener('change', sync);
 	});
 
+	// The tab title is English in every language (2026-12-11 — "タイトルは英語共通").
 	const pageTitle = $derived(selectedPackage ? `Buy ${selectedPackage.label}` : 'Buy');
 </script>
 
@@ -389,14 +428,22 @@
 		<title>{pageTitle} — Paradise Type</title>
 		<meta
 			name="description"
-			content="Buy a license for {selectedPackage?.label ??
-				'a typeface'}: one license per organisation size, with your logo, website and social media added as you need them."
+			content={tr({
+				en: `Buy a license for ${selectedPackage?.label ?? 'a typeface'}: one license per organisation size, with your logo, website and social media added as you need them.`,
+				ja: `${selectedPackage?.label ?? '書体'}のライセンスを購入できます。組織の規模ごとに1つのライセンスで、ロゴ、Webサイト、SNSなどの用途は必要に応じて追加できます。`
+			})}
 		/>
 	{:else}
 		<!-- Generic while closed: the default package here is a typeface that isn't
 		     shown on the site, so its name stays off the COMING SOON page. -->
 		<title>Buy — Paradise Type</title>
-		<meta name="description" content="Licences go on sale soon." />
+		<meta
+			name="description"
+			content={tr({
+				en: 'Licences go on sale soon.',
+				ja: 'ライセンスはまもなく販売を開始します。'
+			})}
+		/>
 	{/if}
 </svelte:head>
 
@@ -413,25 +460,38 @@
 		<div class="Buy__grid">
 			<!-- ── Left: the license ── -->
 			<div class="Buy__license">
-				<h1 class="Buy__title">Buy a license.</h1>
+				<h1 class="Buy__title"><T en="Buy a license." /></h1>
 				<ul class="Buy__claims">
-					<li>Pay once — yours to keep, with every update.</li>
-					<li>One license for your company, at its size.</li>
+					<li>
+						<T
+							en="Pay once — yours to keep, with every update."
+							ja="買い切りで、今後のアップデートもすべて受け取れます。"
+						/>
+					</li>
+					<li>
+						<T
+							en="One license for your company, at its size."
+							ja="会社の規模に合わせて、1社に1ライセンス。"
+						/>
+					</li>
 				</ul>
-				{#if isPreview}
-					<p class="Buy__note" role="note">
-						<strong>Preview</strong> — shown for review before the sale opens. Prices and wording
-						are not final{data.previewLocked ? ', and checkout is closed' : ''}.
-					</p>
-				{/if}
 
 				<!-- 1 — The size: picked from a list; nothing else shows until it is. -->
-				<section class="Block" aria-label="Company size">
-					<h2 class="Block__title">How many people work for your company?</h2>
+				<section class="Block" aria-label={tr({ en: 'Company size', ja: '会社の規模' })}>
+					<h2 class="Block__title">
+						<T en="How many people work for your company?" />
+					</h2>
 					<p class="Block__info">
-						The size of the whole licensing company, not only the people who use the fonts.
+						<T
+							en="The size of the whole licensing company, not only the people who use the fonts."
+							ja="フォントを使う人だけでなく、ライセンスを受ける会社全体の人数です。"
+						/>
 					</p>
-					<ul class="List" role="radiogroup" aria-label="Company size">
+					<ul
+						class="List"
+						role="radiogroup"
+						aria-label={tr({ en: 'Company size', ja: '会社の規模' })}
+					>
 						{#each TIER_DEFS as t (t.index)}
 							{@const on = tier === t.index}
 							<li>
@@ -447,11 +507,14 @@
 										<span class="Item__name">{t.name}</span>
 									</span>
 									<span class="Item__volume"
-										>{t.index === 7
-											? 'Over 500 people'
-											: t.index === 1
-												? t.label
-												: `${t.label} people`}</span
+										><T
+											en={t.index === 7
+												? 'Over 500 people'
+												: t.index === 1
+													? t.label
+													: `${t.label} people`}
+											ja={t.labelJa}
+										/></span
 									>
 								</button>
 							</li>
@@ -461,28 +524,54 @@
 
 				{#if tier !== null && isCustomQuote}
 					<p class="Buy__note">
-						Let’s make a custom plan — please <a href={resolve('/contact')}>contact us</a>.
+						<span class="i18n"
+							><span lang="en"
+								>Let’s make a custom plan — please <a href={resolve('/contact')}>contact us</a
+								>.</span
+							><span lang="ja"
+								>カスタムプランをご用意します。<a href={resolve('/contact')}>お問い合わせ</a
+								>ください。</span
+							></span
+						>
 					</p>
 				{:else if tier !== null}
 					<!-- 2 — The toppings, one compact list: name, volume at the right. -->
-					<section class="Block" aria-label="Add to your license">
-						<h2 class="Block__title">Add to your license</h2>
-						<p class="Block__info">{scopeBlurb(tier, selectedPackage.licensing)}</p>
+					<section
+						class="Block"
+						aria-label={tr({ en: 'Add to your license', ja: 'ライセンスに追加' })}
+					>
+						<h2 class="Block__title"><T en="Add to your license" /></h2>
+						<p class="Block__info">
+							<T
+								en={scopeBlurb(tier, selectedPackage.licensing)}
+								ja={scopeBlurbJa(tier, selectedPackage.licensing)}
+							/>
+						</p>
 						<ul class="List">
 							<!-- Desktop is the license itself: always in, nothing added. -->
-							<li class="Item" title="Installed on your computers — print, PDF, design work.">
+							<li
+								class="Item"
+								title={tr({
+									en: 'Installed on your computers — print, PDF, design work.',
+									ja: 'お使いのパソコンにインストールして使用（印刷物、PDF、デザイン制作）。'
+								})}
+							>
 								<span class="Item__lead Item__lead--fixed">
 									<span class="Dot is-on" aria-hidden="true"></span>
-									<span class="Item__name">Desktop</span>
+									<span class="Item__name"><T en="Desktop" ja="デスクトップ" /></span>
 								</span>
-								<span class="Item__volume">Included</span>
+								<span class="Item__volume"><T en="Included" ja="標準で含む" /></span>
 								<span class="Item__price"></span>
 							</li>
 							{#if hasToppings}
 								{#each TOPPINGS as topping (topping.id)}
 									{@const on = uses[topping.id] !== undefined}
 									{@const delta = rowDelta(topping.id)}
-									<li class="Item" class:is-off={!on} title={topping.blurb}>
+									<li
+										class="Item"
+										class:is-off={!on}
+										title={tr({ en: topping.blurb, ja: topping.blurbJa })}
+									>
 										<button
 											type="button"
 											class="Item__lead"
@@ -490,21 +579,26 @@
 											onclick={() => toggleTopping(topping)}
 										>
 											<span class="Dot" class:is-on={on} aria-hidden="true"></span>
-											<span class="Item__name">{topping.label}</span>
+											<span class="Item__name"><T en={topping.label} ja={topping.labelJa} /></span>
 										</button>
 										<span class="Item__volume">
 											{#if on && topping.options.length > 1}
 												<select
 													class="Mini"
-													aria-label="{topping.label} volume"
+													aria-label={tr({
+														en: `${topping.label} volume`,
+														ja: `${topping.labelJa}の利用規模`
+													})}
 													bind:value={uses[topping.id]}
 												>
 													{#each topping.options as option (option.id)}
-														<option value={option.id}>{option.label}</option>
+														<option value={option.id}
+															>{tr({ en: option.label, ja: option.labelJa })}</option
+														>
 													{/each}
 												</select>
 											{:else}
-												{topping.options[0].label}
+												<T en={topping.options[0].label} ja={topping.options[0].labelJa} />
 											{/if}
 										</span>
 										<span class="Item__price"
@@ -519,8 +613,14 @@
 													class="Field__input"
 													type="text"
 													inputmode="url"
-													placeholder="Register your website — https://"
-													aria-label="Register your website"
+													placeholder={tr({
+														en: 'Register your website — https://',
+														ja: 'Webサイトを登録 — https://'
+													})}
+													aria-label={tr({
+														en: 'Register your website',
+														ja: 'Webサイトを登録'
+													})}
 													bind:value={domainDraft}
 													onkeydown={(e) => {
 														if (e.key === 'Enter') {
@@ -529,9 +629,13 @@
 														}
 													}}
 												/>
-												<button type="button" class="Field__add" onclick={addDomain}>Add</button>
+												<button type="button" class="Field__add" onclick={addDomain}
+													><T en="Add" ja="追加" /></button
+												>
 											</span>
-											{#if domainError}<p class="Info Info--error">{domainError}</p>{/if}
+											{#if domainError}<p class="Info Info--error">
+													<T en={domainError} ja={DOMAIN_ERROR_JA} />
+												</p>{/if}
 											{#if domains.length > 0}
 												<ul class="Domains__list">
 													{#each domains as host (host)}
@@ -539,7 +643,7 @@
 															{host}
 															<button
 																type="button"
-																aria-label="Remove {host}"
+																aria-label={tr({ en: `Remove ${host}`, ja: `${host}を削除` })}
 																onclick={() => (domains = domains.filter((d) => d !== host))}
 																>×</button
 															>
@@ -547,7 +651,12 @@
 													{/each}
 												</ul>
 											{:else}
-												<p class="Info">You can also register it later.</p>
+												<p class="Info">
+													<T
+														en="You can also register it later."
+														ja="あとから登録することもできます。"
+													/>
+												</p>
 											{/if}
 										</li>
 									{/if}
@@ -558,7 +667,10 @@
 							<li
 								class="Item"
 								class:is-off={!subOn}
-								title="A freelancer or a printer who uses the fonts to produce your work."
+								title={tr({
+									en: 'A freelancer or a printer who uses the fonts to produce your work.',
+									ja: 'お客様の制作物のためにフォントを使用するフリーランスや印刷会社。'
+								})}
 							>
 								<button
 									type="button"
@@ -567,24 +679,27 @@
 									onclick={() => (subcontractors = subOn ? 0 : 1)}
 								>
 									<span class="Dot" class:is-on={subOn} aria-hidden="true"></span>
-									<span class="Item__name">Sub</span>
+									<span class="Item__name"><T en="Sub" ja="外部委託先" /></span>
 								</button>
 								<span class="Item__volume">
 									{#if subOn}
 										<select
 											class="Mini"
-											aria-label="Subcontractors"
+											aria-label={tr({ en: 'Subcontractors', ja: '外部委託先' })}
 											value={String(subcontractors)}
 											onchange={(e) => (subcontractors = Number(e.currentTarget.value))}
 										>
 											{#each SUB_OPTIONS as n (n)}
 												<option value={String(n)}
-													>{n} subcontractor{n === 1 ? '' : 's'} · +{n * SUB_PERCENT}%</option
+													>{tr({
+														en: `${n} subcontractor${n === 1 ? '' : 's'} · +${n * SUB_PERCENT}%`,
+														ja: `外部委託先${n}件 · +${n * SUB_PERCENT}%`
+													})}</option
 												>
 											{/each}
 										</select>
 									{:else}
-										+{SUB_PERCENT}% each
+										<T en={`+${SUB_PERCENT}% each`} ja={`1件につき+${SUB_PERCENT}%`} />
 									{/if}
 								</span>
 								<span class="Item__price"
@@ -597,13 +712,27 @@
 			</div>
 
 			<!-- ── Right: the cart ── -->
-			<aside class="Cart" aria-label="Cart" data-lenis-prevent={isWide ? '' : undefined}>
-				<h2 class="Cart__title">Cart</h2>
+			<aside
+				class="Cart"
+				aria-label={tr({ en: 'Cart', ja: 'カート' })}
+				data-lenis-prevent={isWide ? '' : undefined}
+			>
+				<h2 class="Cart__title"><T en="Cart" /></h2>
 
 				{#if tier === null}
-					<p class="Cart__hint">Choose your company size to see the prices.</p>
+					<p class="Cart__hint">
+						<T
+							en="Choose your company size to see the prices."
+							ja="会社の規模を選ぶと、価格が表示されます。"
+						/>
+					</p>
 				{:else if isCustomQuote}
-					<p class="Cart__hint">Let’s make a custom plan — please contact us.</p>
+					<p class="Cart__hint">
+						<T
+							en="Let’s make a custom plan — please contact us."
+							ja="カスタムプランをご用意します。お問い合わせください。"
+						/>
+					</p>
 				{:else}
 					{#each orderPackages as pkg (pkg.id)}
 						{@const toCome = unavailableStyles(pkg)}
@@ -613,18 +742,20 @@
 								<span class="Face__pill">{pkg.label}</span>
 								{#if pkg.id !== selectedPackage.id}
 									<button type="button" class="Face__remove" onclick={() => removeTypeface(pkg)}
-										>Remove</button
+										><T en="Remove" ja="削除" /></button
 									>
 								{/if}
 							</header>
 							{#if stageFactor(pkg) < 1}
 								<p class="Face__stage">
-									{STAGE_LABELS[packageStage(pkg)]}{pkg.version ? ` v${pkg.version}` : ''} — not finished
-									yet, so it costs less; the price rises as it is completed, and every update is yours.
+									<T
+										en={`${STAGE_LABELS[packageStage(pkg)]}${pkg.version ? ` v${pkg.version}` : ''} — not finished yet, so it costs less; the price rises as it is completed, and every update is yours.`}
+										ja={`${STAGE_LABELS_JA[packageStage(pkg)]}${pkg.version ? ` v${pkg.version}` : ''} — 制作途中のため割安です。完成に近づくにつれて価格が上がります。アップデートはすべて受け取れます。`}
+									/>
 								</p>
 							{/if}
 
-							<h3 class="Face__group">Packages</h3>
+							<h3 class="Face__group"><T en="Packages" /></h3>
 							<button
 								type="button"
 								class="Option"
@@ -635,9 +766,10 @@
 								<span class="Dot" class:is-on={isComplete(pkg)} aria-hidden="true"></span>
 								<span class="Option__name"
 									>Complete Family<span class="Option__sub"
-										>{allStyles(pkg).length} styles{toCome.length > 0
-											? `, ${toCome.length} still to come`
-											: ''} · {COMPLETE_EXTRA}</span
+										><T
+											en={`${allStyles(pkg).length} styles${toCome.length > 0 ? `, ${toCome.length} still to come` : ''} · ${COMPLETE_EXTRA}`}
+											ja={`${allStyles(pkg).length}スタイル${toCome.length > 0 ? `（うち${toCome.length}スタイルは今後追加）` : ''} · ${COMPLETE_EXTRA_JA}`}
+										/></span
 									></span
 								>
 								<span class="Option__samples">
@@ -662,7 +794,12 @@
 									<span class="Dot" class:is-on={isChosen(pkg, essentials)} aria-hidden="true"
 									></span>
 									<span class="Option__name"
-										>Essentials<span class="Option__sub">{essentials.length} styles</span></span
+										>Essentials<span class="Option__sub"
+											><T
+												en={`${essentials.length} styles`}
+												ja={`${essentials.length}スタイル`}
+											/></span
+										></span
 									>
 									<span class="Option__samples">
 										{#each essentials as id (id)}
@@ -674,7 +811,7 @@
 							{/if}
 
 							{#if pairs.length > 0}
-								<h3 class="Face__group">Pairs</h3>
+								<h3 class="Face__group"><T en="Pairs" /></h3>
 								{#each pairs as pair (pair[0])}
 									<button
 										type="button"
@@ -695,15 +832,18 @@
 								{/each}
 							{/if}
 
-							<h3 class="Face__group">Single Styles</h3>
+							<h3 class="Face__group"><T en="Single Styles" /></h3>
 							{#if !isComplete(pkg) && selectedOf(pkg).length > 0}
 								{@const picked = selectedOf(pkg)}
 								{@const total = optionPrice(pkg, picked)}
 								{@const cut = wasOf(pkg, picked.length, total)}
+								{@const each =
+									total !== null ? formatPrice(Math.round(total / picked.length)) : null}
 								<p class="Face__stage">
-									{picked.length} style{picked.length === 1 ? '' : 's'}{total !== null
-										? ` — ${formatPrice(Math.round(total / picked.length))} each`
-										: ''}{cut ? ` · −${cut.off}%` : ''}. Each style you add costs less.
+									<T
+										en={`${picked.length} style${picked.length === 1 ? '' : 's'}${each !== null ? ` — ${each} each` : ''}${cut ? ` · −${cut.off}%` : ''}. Each style you add costs less.`}
+										ja={`${picked.length}スタイル${each !== null ? ` — 1スタイルあたり${each}` : ''}${cut ? ` · −${cut.off}%` : ''}。スタイルを追加するほど単価が下がります。`}
+									/>
 								</p>
 							{/if}
 							{#each allStyles(pkg) as id (id)}
@@ -723,7 +863,8 @@
 										><span style={sampleStyle(pkg, id)}>{pkg.label} {styleName(pkg, id)}</span
 										></span
 									>
-									{#if soon}<span class="Option__price">With Complete</span
+									{#if soon}<span class="Option__price"
+											><T en="With Complete" ja="Complete Familyに含む" /></span
 										>{:else}{@render priceCell(pkg, [id], true)}{/if}
 								</button>
 							{/each}
@@ -731,19 +872,24 @@
 					{/each}
 
 					{#if addablePackages.some((p) => !addedIds.includes(p.id)) || upcomingTypefaces.length > 0}
-						<section class="More" aria-label="Add another typeface">
-							<h3 class="Face__group">Add another typeface</h3>
+						<section
+							class="More"
+							aria-label={tr({ en: 'Add another typeface', ja: 'ほかの書体を追加' })}
+						>
+							<h3 class="Face__group"><T en="Add another typeface" /></h3>
 							<ul>
 								{#each addablePackages.filter((p) => !addedIds.includes(p.id)) as pkg (pkg.id)}
 									<li>
 										<span>{pkg.label}</span>
 										<button type="button" class="More__add" onclick={() => addTypeface(pkg)}
-											>Add</button
+											><T en="Add" ja="追加" /></button
 										>
 									</li>
 								{/each}
 								{#each upcomingTypefaces as tf (tf.slug)}
-									<li class="is-soon"><span>{tf.name}</span><span>Coming soon</span></li>
+									<li class="is-soon">
+										<span>{tf.name}</span><span><T en="Coming soon" ja="近日発売" /></span>
+									</li>
 								{/each}
 							</ul>
 						</section>
@@ -753,54 +899,82 @@
 					<section class="Total" aria-live="polite">
 						{#if order && order.items.length > 0}
 							<div class="Total__row">
-								<span>Subtotal</span><span>{formatPrice(order.subtotal)}</span>
+								<span><T en="Subtotal" ja="小計" /></span><span>{formatPrice(order.subtotal)}</span>
 							</div>
 							{#each order.discounts as d (d.id + d.label)}
 								<div class="Total__row Total__row--mute">
-									<span>{d.label}</span><span>−{formatPrice(d.amount)}</span>
+									<span><T en={d.label} ja={discountLabelJa(d)} /></span><span
+										>−{formatPrice(d.amount)}</span
+									>
 								</div>
 							{/each}
 						{/if}
 
 						<ul class="Summary">
-							<li>{sizeLabel}</li>
+							<li><T en={sizeLabel} ja={sizeLabelJa} /></li>
 							{#if subcontractors > 0}
-								<li>{subcontractors} subcontractor{subcontractors === 1 ? '' : 's'}</li>
+								<li>
+									<T
+										en={`${subcontractors} subcontractor${subcontractors === 1 ? '' : 's'}`}
+										ja={`外部委託先${subcontractors}件`}
+									/>
+								</li>
 							{/if}
 							{#if hasToppings}
 								{#each usesList as use (use.topping)}
+									{@const topping = TOPPINGS.find((t) => t.id === use.topping)}
+									{@const where =
+										use.topping === 'web' && domains.length > 0 ? ` — ${domains.join(', ')}` : ''}
 									<li>
-										{TOPPINGS.find((t) => t.id === use.topping)?.label}{use.topping === 'web' &&
-										domains.length > 0
-											? ` — ${domains.join(', ')}`
-											: ''}
+										<T
+											en={`${topping?.label ?? ''}${where}`}
+											ja={`${topping?.labelJa ?? ''}${where}`}
+										/>
 									</li>
 								{/each}
 							{/if}
 							{#each lines as line (line.pkg.id)}
 								<li>
-									{line.pkg.label} ({isComplete(line.pkg)
-										? 'Complete'
-										: `${line.styles.length} style${line.styles.length === 1 ? '' : 's'}`})
+									<T
+										en={`${line.pkg.label} (${
+											isComplete(line.pkg)
+												? 'Complete'
+												: `${line.styles.length} style${line.styles.length === 1 ? '' : 's'}`
+										})`}
+										ja={`${line.pkg.label}（${
+											isComplete(line.pkg) ? 'Complete' : `${line.styles.length}スタイル`
+										}）`}
+									/>
 								</li>
 							{/each}
 						</ul>
 
 						<label class="Eula">
 							<input type="checkbox" bind:checked={eula} />
-							<span
-								>By completing your purchase, you agree to the <a href={resolve('/legal/eula')}
-									>EULA</a
-								>.</span
+							<span class="i18n"
+								><span lang="en"
+									>By completing your purchase, you agree to the <a href={resolve('/legal/eula')}
+										>EULA</a
+									>.</span
+								><span lang="ja"
+									>購入を完了することで、<a href={resolve('/legal/eula')}>EULA（使用許諾契約）</a
+									>に同意したものとします。</span
+								></span
 							>
 						</label>
 
 						<div class="Total__row Total__row--total">
-							<span>Total <small>(incl. VAT)</small></span>
+							<span class="i18n"
+								><span lang="en">Total <small>(incl. VAT)</small></span><span lang="ja"
+									>合計<small>（税込）</small></span
+								></span
+							>
 							<span>{order ? formatPrice(order.total) : '—'}</span>
 						</div>
 
-						{#if form?.message}<p class="Total__error" role="alert">{form.message}</p>{/if}
+						{#if form?.message}<p class="Total__error" role="alert">
+								<T en={form.message} ja={form.messageJa} />
+							</p>{/if}
 
 						<form
 							method="POST"
@@ -836,15 +1010,22 @@
 								{/each}
 							{/each}
 							<button type="submit" class="Checkout" disabled={!canCheckout}>
-								{checkoutLocked
-									? 'Checkout opens with the sale'
-									: submitting
-										? 'Redirecting…'
-										: 'Checkout'}
+								{#if checkoutLocked}
+									<T en="Checkout opens with the sale" ja="販売開始後に購入できます" />
+								{:else if submitting}
+									<T en="Redirecting…" ja="移動しています…" />
+								{:else}
+									<T en="Checkout" ja="購入手続きへ" />
+								{/if}
 							</button>
 						</form>
 						{#if missing.length > 0 && !checkoutLocked}
-							<p class="Total__hint">{missing.join(' · ')}</p>
+							<p class="Total__hint">
+								<T
+									en={missing.map((m) => m.en).join(' · ')}
+									ja={missing.map((m) => m.ja ?? m.en).join(' · ')}
+								/>
+							</p>
 						{/if}
 					</section>
 				{/if}
@@ -854,11 +1035,24 @@
 		<!-- Checkout closed (no Stripe key on this deployment yet): nothing to fill
 		     in, nothing to submit — the checkout action stays refused server-side
 		     too (it answers 503 without a key). -->
-		<PageSection title="Buy" as="h1" subtitle="Coming soon." full>
+		<PageSection
+			title="Buy"
+			as="h1"
+			subtitle={tr({ en: 'Coming soon.', ja: '近日発売' })}
+			full
+		>
 			{#snippet intro()}
-				<p>Licences go on sale soon.</p>
+				<p>
+					<T en="Licences go on sale soon." ja="ライセンスはまもなく販売を開始します。" />
+				</p>
 			{/snippet}
-			<p>For licensing questions, <a href={resolve('/contact')}>contact us</a>.</p>
+			<p class="i18n">
+				<span lang="en">For licensing questions, <a href={resolve('/contact')}>contact us</a>.</span
+				><span lang="ja"
+					>ライセンスに関するご質問は、<a href={resolve('/contact')}>お問い合わせ</a
+					>ください。</span
+				>
+			</p>
 		</PageSection>
 	{/if}
 </main>

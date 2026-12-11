@@ -7,6 +7,8 @@
 	import { WORDMARK_LETTERS } from '$lib/data/wordmark';
 	import { onScroll } from '$lib/scroll';
 	import { onMount } from 'svelte';
+	import T from '$lib/components/T.svelte';
+	import { t } from '$lib/state/lang.svelte';
 
 	// Top page (2026-10 Apres Guerre redesign, Figma "II-ii"):
 	//   opening + typeface heroes (HomeTop)  →  Custom (zoom)  →  Custom copy
@@ -113,7 +115,10 @@
 	<title>Paradise Type</title>
 	<meta
 		name="description"
-		content="Paradise Type — an independent type foundry. PARADISE Sans, Display and Flare — the PARADISE SUPER FAMILY, in development."
+		content={t({
+			en: 'Paradise Type — an independent type foundry. PARADISE Sans, Display and Flare — the PARADISE SUPER FAMILY, in development.',
+			ja: 'Paradise Typeは独立系のタイプファウンドリーです。PARADISE Sans、Display、Flareの3書体からなるPARADISE SUPER FAMILYを開発中です。'
+		})}
 	/>
 </svelte:head>
 
@@ -141,19 +146,25 @@
 	     field — "白背景・テキストエリア削除"). -->
 	<section class="Home__customCopy" aria-labelledby="custom-heading">
 		<div class="Custom__inner">
-			<p class="Custom__eyebrow">Bespoke</p>
+			<p class="Custom__eyebrow"><T en="Bespoke" ja="オーダーメイド" /></p>
 			<!-- Spans, not <br>: they stay inline on desktop and become the three
-			     designed lines on phones. -->
+			     designed lines on phones (.line — the language wrapper's own spans
+			     must keep base.css's show/hide display). -->
 			<h2 class="Custom__heading" id="custom-heading">
-				<span>Custom Type</span> <span>for Corporate</span> <span>Identity</span>
+				<span class="i18n"
+					><span lang="en"
+						><span class="line">Custom Type</span> <span class="line">for Corporate</span>
+						<span class="line">Identity</span></span
+					 ></span
+				>
 			</h2>
 			<p class="Custom__body">
-				Beyond our retail library, Paradise Type designs bespoke typefaces for brands and
-				institutions — a proprietary voice, drawn from the first sketch to a fully realised family.
-				A custom typeface is the most enduring asset a brand can own: it travels across every
-				screen, surface, and language while remaining unmistakably yours.
+				<T
+					en="Beyond our retail library, Paradise Type designs bespoke typefaces for brands and institutions — a proprietary voice, drawn from the first sketch to a fully realised family. A custom typeface is the most enduring asset a brand can own: it travels across every screen, surface, and language while remaining unmistakably yours."
+					ja="Paradise Typeでは、販売している書体のほかに、企業や団体のためのオリジナル書体も制作しています。最初のスケッチからファミリーの完成まで、そのブランド専用の書体として一から設計します。カスタム書体は、ブランドが長く使い続けられる資産です。画面や印刷物、言語が変わっても、そのブランドらしさを保ちます。"
+				/>
 			</p>
-			<a class="Custom__cta" href="/custom">Explore custom type</a>
+			<a class="Custom__cta" href="/custom"><T en="Explore custom type" ja="カスタム書体について" /></a>
 		</div>
 	</section>
 </main>
@@ -247,7 +258,7 @@
 
 	/* Phones: break to the designed three lines instead of wrapping freely. */
 	@media (max-width: 767.98px) {
-		.Custom__heading span {
+		.Custom__heading .line {
 			display: block;
 		}
 	}
@@ -285,6 +296,12 @@
 		border-radius: var(--radius-button);
 		text-decoration: none;
 		transition: opacity 0.15s ease;
+	}
+
+	/* The label's language spans (T) take the button's own black, not the
+	   section's paper colour above. */
+	.Home__customCopy .Custom__cta :global(*) {
+		color: inherit;
 	}
 
 	.Custom__cta:hover {

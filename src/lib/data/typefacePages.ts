@@ -17,8 +17,16 @@ import type { AlignValue } from '$lib/components/TypeTester/presets.js';
 export type SlideTone = 'ink' | 'paper' | 'accent' | 'stone';
 
 export type Slide =
-	/** A picture. `fit` 'contain' keeps the whole of it, on `bg`. */
-	| { kind: 'image'; src: string; alt: string; fit?: 'cover' | 'contain'; bg?: string }
+	/** A picture. `fit` 'contain' keeps the whole of it, on `bg`. `altJa`: the
+	 *  alt text in Japanese. */
+	| {
+			kind: 'image';
+			src: string;
+			alt: string;
+			altJa?: string;
+			fit?: 'cover' | 'contain';
+			bg?: string;
+	  }
 	/** Three sheets side by side on stone, a list set on each. */
 	| { kind: 'posters'; items: { text: string; weight: number; tone: SlideTone }[] }
 	/** One word or sign, large. `size` is in hundredths of the slide's width. */
@@ -49,6 +57,8 @@ export interface TypefacePageContent {
 	slides: Slide[];
 	/** A line under the slides: what the pictures are. */
 	slidesNote?: string;
+	/** The same line in Japanese. */
+	slidesNoteJa?: string;
 	features?: OtFeature[];
 	/** The OpenType section; none for a font with no features to switch. */
 	tiles?: FeatureTile[];
@@ -77,21 +87,23 @@ const PARADISE_FEATURES: OtFeature[] = [
 	{ tag: 'ss03', label: 'Alternate &' }
 ];
 
-const coin = (file: string, alt: string): Slide => ({
+const coin = (file: string, alt: string, altJa?: string): Slide => ({
 	kind: 'image',
 	src: `/works/paradise-coinage/${file}`,
-	alt
+	alt,
+	altJa
 });
 
 /** The pictures of a fictional project, in the order they are shown. */
 const concept = (
 	face: 'display' | 'sans' | 'maxa' | 'humorist',
-	shots: [name: string, alt: string][]
+	shots: [name: string, alt: string, altJa?: string][]
 ): Slide[] =>
-	shots.map(([name, alt]) => ({
+	shots.map(([name, alt, altJa]) => ({
 		kind: 'image',
 		src: `/images/brands/photo/${face}-${name}.jpg`,
-		alt
+		alt,
+		altJa
 	}));
 
 export const TYPEFACE_PAGES: Record<string, TypefacePageContent> = {
@@ -117,30 +129,44 @@ export const TYPEFACE_PAGES: Record<string, TypefacePageContent> = {
 		slides: concept('display', [
 			[
 				'wall',
-				'PARADISE Modern Art Museum, a fictional museum: its name lettered across a concrete wall in PARADISE Display'
+				'PARADISE Modern Art Museum, a fictional museum: its name lettered across a concrete wall in PARADISE Display',
+				'架空の美術館PARADISE Modern Art Museum。PARADISE Displayで館名を入れたコンクリートの壁'
 			],
-			['banner', 'The museum’s new season, 26 to 27, across a periwinkle hoarding on the street'],
+			[
+				'banner',
+				'The museum’s new season, 26 to 27, across a periwinkle hoarding on the street',
+				'美術館の新シーズン（26–27）を告知する、通り沿いのペリウィンクル色の仮囲い'
+			],
 			[
 				'poster',
-				'A framed oxblood poster for the exhibition Quiet Forms, with its dates, hours and the museum at the foot, leaning against a cane chair'
+				'A framed oxblood poster for the exhibition Quiet Forms, with its dates, hours and the museum at the foot, leaning against a cane chair',
+				'展覧会「Quiet Forms」のオックスブラッド色のポスター。下部に会期、開館時間、館名。額装して籐の椅子に立てかけたところ'
 			],
 			[
 				'catalogue',
-				'The museum’s oxblood collection catalogue, its cover carrying an arch, floating on white'
+				'The museum’s oxblood collection catalogue, its cover carrying an arch, floating on white',
+				'表紙にアーチをあしらった、美術館のオックスブラッド色の収蔵品カタログ。白背景'
 			],
-			['letter', 'A PARADISE Modern Art Museum letter drawn from its periwinkle envelope'],
+			[
+				'letter',
+				'A PARADISE Modern Art Museum letter drawn from its periwinkle envelope',
+				'ペリウィンクル色の封筒から取り出した、PARADISE Modern Art Museumのレター'
+			],
 			[
 				'cards',
-				'A stack of periwinkle PARADISE Modern Art Museum cards and an oxblood card for its curator, on a desk'
+				'A stack of periwinkle PARADISE Modern Art Museum cards and an oxblood card for its curator, on a desk',
+				'机の上に置いた、PARADISE Modern Art Museumのペリウィンクル色のカードの束と、オックスブラッド色のキュレーターの名刺'
 			]
 		]),
-		slidesNote: 'Concept work. PARADISE Modern Art Museum is a fictional museum.'
+		slidesNote: 'Concept work. PARADISE Modern Art Museum is a fictional museum.',
+		slidesNoteJa: 'コンセプトワーク。PARADISE Modern Art Museumは架空の美術館です。'
 	},
 	'paradise-flare': {
-		// PARADISE Flare's page (2026-12-10). The headline, the subhead and the empty
-		// slides are Sam's placeholders until 代表 gives Flare its fictional project
-		// (as Display's museum and Sans's running club).
-		headline: 'PARADISE\nFLARE',
+		// PARADISE Flare's page (2026-12-10). The headline is the user's (2026-12-11,
+		// a phone screenshot of it typed into the tester — "テキストこちらに変更");
+		// the subhead and the empty slides are Sam's placeholders until 代表 gives
+		// Flare its fictional project (as Display's museum and Sans's running club).
+		headline: 'WE ARE\nPARADISE\nSUPER FAMILY',
 		subhead:
 			'Cut, not drawn: each stroke ends a little wider than it runs, and the line holds the light.',
 		body: PARADISE_TESTER_TEXT,
@@ -164,17 +190,43 @@ export const TYPEFACE_PAGES: Record<string, TypefacePageContent> = {
 			...concept('sans', [
 				[
 					'bus',
-					'PARADISE Running Club London, a fictional running club: a yellow bus-stop poster at night, “6:45 every Tuesday”'
+					'PARADISE Running Club London, a fictional running club: a yellow bus-stop poster at night, “6:45 every Tuesday”',
+					'架空のランニングクラブPARADISE Running Club London。夜のバス停に貼られた黄色のポスター（「6:45 every Tuesday」）'
 				],
-				['posters', 'A run of PARADISE Running Club posters pasted along a brick wall'],
-				['cards', 'Two stacks of the club’s cards, one yellow and one white'],
-				['cups', 'PARADISE Running Club paper cups in white and black, tumbling over yellow'],
-				['stationery', 'The club’s letter, envelope and cards, with “6:45” across the letter'],
-				['tee', 'A yellow PARADISE Running Club T-shirt on a hanger']
+				[
+					'posters',
+					'A run of PARADISE Running Club posters pasted along a brick wall',
+					'レンガの壁に並べて貼ったPARADISE Running Clubのポスター'
+				],
+				[
+					'cards',
+					'Two stacks of the club’s cards, one yellow and one white',
+					'クラブのカードの束がふたつ。黄色と白'
+				],
+				[
+					'cups',
+					'PARADISE Running Club paper cups in white and black, tumbling over yellow',
+					'黄色の背景に転がる、白と黒のPARADISE Running Clubの紙コップ'
+				],
+				[
+					'stationery',
+					'The club’s letter, envelope and cards, with “6:45” across the letter',
+					'クラブのレター、封筒、カード。レターには大きく「6:45」'
+				],
+				[
+					'tee',
+					'A yellow PARADISE Running Club T-shirt on a hanger',
+					'ハンガーに掛けた黄色のPARADISE Running ClubのTシャツ'
+				]
 			]),
-			coin('cover.jpg', 'Twenty-seven letter tokens in gold, cupronickel and copper')
+			coin(
+				'cover.jpg',
+				'Twenty-seven letter tokens in gold, cupronickel and copper',
+				'金、白銅、銅でつくった27枚の文字のトークン'
+			)
 		],
-		slidesNote: 'Concept work. PARADISE Running Club London is a fictional club.'
+		slidesNote: 'Concept work. PARADISE Running Club London is a fictional club.',
+		slidesNoteJa: 'コンセプトワーク。PARADISE Running Club Londonは架空のクラブです。'
 	},
 	'tf-maxa': {
 		headline: 'MID-CENTURY',

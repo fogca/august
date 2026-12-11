@@ -102,6 +102,8 @@ export interface Typeface {
 	description: string;
 	/** French running translation of the description (shown under the English). */
 	descriptionFr?: string;
+	/** Japanese translation of the description, shown in its place when the site is in Japanese. */
+	descriptionJa?: string;
 	/** wght of the description on the typeface page, both languages; unset, it
 	 *  takes the page's own weight (the typeface's Regular). */
 	descriptionWeight?: number;
@@ -145,6 +147,8 @@ export interface Typeface {
 	 *  development. Preview shown in Norma.") isn't true — a placeholder that
 	 *  borrows a face, or a face still missing characters. */
 	testerNotice?: string;
+	/** The same notice in Japanese. */
+	testerNoticeJa?: string;
 	/** Catalogue specimen: a museum-exhibition label set in the face itself,
 	 *  rather than the typeface's own name (referenced from increments.cc's
 	 *  Vorkurs card: "1964–1969 / JOSEF ALBERS / New Works"). Usually three
@@ -841,6 +845,19 @@ export const TYPEFACES: Typeface[] = [
 			'Ces capitales n’ayant pas de minuscules pour les accompagner, celles de PARADISE ont été dessinées à neuf. ' +
 			'En grand corps, les mots prennent la présence d’une inscription ; dans le texte courant, cette filiation se fond discrètement dans le rythme de la ligne. ' +
 			'Dessiné en sept graisses, du Hair au Black, PARADISE Sans sera proposé aux formats OTF, TTF et WOFF2.',
+		descriptionJa:
+			'PARADISE Sansは、碑文の文字が持つ格調と、現代のサンセリフの明快さをあわせ持つ書体です。' +
+			'活字が生まれるずっと前から、文字は長く残るように石や金属に刻まれ、その輪郭は道具と素材によって形づくられてきました。' +
+			'PARADISE Sansは、いまも残る碑文の文字を出発点にしています。\n\n' +
+			'とくに参照したのは、中世が終わりに近づき、古典古代への関心が高まっていた時期の碑文です。' +
+			'古い教会や遺跡が身近にあった土地で、職人たちはゴシック体から離れ、「古代」の文字を求めました。ただし、彼らが刻んだのは古代ローマのキャピタルの写しではありません。' +
+			'周囲に残るロマネスク期の碑文の影響を受けた、古代と中世が混ざり合った新しいキャピタルでした。' +
+			'やがて碑文のキャピタルには古典的なセリフが戻り、この簡素な文字はレタリングの歴史の短い一章となりました。\n\n' +
+			'PARADISE Sansは、その一章が持つ抑制を受け継いでいます。' +
+			'形をさらに削ぎ落として組み立て直し、復刻ではなく現代のサンセリフとして仕上げました。' +
+			'もとのキャピタルには小文字がなかったため、PARADISE Sansの小文字はキャピタルに合わせて新たにデザインしています。' +
+			'大きなサイズでは言葉に碑文のような存在感が生まれ、本文サイズでは、その背景が目立つことなく行のリズムになじみます。' +
+			'ウェイトはHairからBlackまでの7種類で、OTF、TTF、WOFF2形式で提供する予定です。',
 		// Set a step lighter than Regular (2026-11-30, at the user's request).
 		descriptionWeight: PARADISE_DESCRIPTION_WEIGHT,
 		classification: 'Sans-serif · In development',
@@ -884,6 +901,8 @@ export const TYPEFACES: Typeface[] = [
 		// the build leaves those out, so the page sets them in another face.
 		testerNotice:
 			'PARADISE Sans is in development. Characters not drawn yet are set in another face.',
+		testerNoticeJa:
+			'PARADISE Sansは現在開発中です。まだデザインしていない文字は、別の書体で表示されます。',
 		specimen: ['ABCDEFGHIJKLMNOP', 'QRSTUVWXYZabcdefg', 'hijklmnopqrstuvwxyz'],
 		thumbnail: '/images/fonts/gq.png',
 		theme: { bg: '#EDEAE3', fg: '#1a1a1a' },
@@ -929,6 +948,12 @@ export const TYPEFACES: Typeface[] = [
 			'and the letters a stronger contrast between thick and thin. ' +
 			'In the Hair the flares are fine and sharp; in the Black they grow into broad, curved feet. ' +
 			'One weight axis runs from Hair to Black.',
+		descriptionJa:
+			'PARADISE Displayは、PARADISE Sansと対になる見出し用の書体です。' +
+			'Sansの骨格とプロポーションはそのままに、ストロークの端に小さく広がるセリフを加え、' +
+			'太い線と細い線のコントラストを強めています。' +
+			'Hairではセリフが細く鋭く、Blackでは幅の広い、カーブを描く足になります。' +
+			'ウェイトはHairからBlackまで、ひとつの軸で連続して変化します。',
 		classification: 'Display serif · In development',
 		// The weight names follow the stops' (Ultra was renamed Black with VF04, at
 		// the user's request — "SansもDisplayもHair, Thin, Light, Regular, Medium,
@@ -964,6 +989,8 @@ export const TYPEFACES: Typeface[] = [
 		information: { features: PARADISE_DISPLAY_FEATURES, languages: PARADISE_DISPLAY_LANGUAGES },
 		testerNotice:
 			'PARADISE Display is in development. Characters not drawn yet are set in another face.',
+		testerNoticeJa:
+			'PARADISE Displayは現在開発中です。まだデザインしていない文字は、別の書体で表示されます。',
 		specimen: ['ABCDEFGHIJKLM', 'NOPQRSTUVWXYZ', 'abcdefghijklm', 'nopqrstuvwxyz'],
 		theme: { bg: '#EDEAE3', fg: '#1a1a1a' },
 		hero: {
@@ -1005,6 +1032,12 @@ export const TYPEFACES: Typeface[] = [
 			'so that the letters read as cut, not drawn, while the contrast stays low and the proportions are the sans’s. ' +
 			'It is the glyphic voice of the family, close to the flared capitals of the inscriptional tradition. ' +
 			'One weight axis runs from Hair to Black.',
+		descriptionJa:
+			'PARADISE Flareは、PARADISE Sansのストロークの端を広げた書体です。' +
+			'ステム、アーム、足は、ノミを離すあたりで幅が広がり、丸い文字は上下がわずかに細くなっています。' +
+			'そのため、文字は描いたものではなく刻んだものに見えます。一方でコントラストは低く抑え、プロポーションはSansと同じです。' +
+			'ファミリーの中ではグリフィック体にあたり、碑文の伝統にあるフレア・キャピタルに近い書体です。' +
+			'ウェイトはHairからBlackまで、ひとつの軸で連続して変化します。',
 		classification: 'Glyphic sans-serif · In development',
 		weights: PARADISE_WEIGHTS,
 		weightMenu: PARADISE_WEIGHTS,
@@ -1028,6 +1061,8 @@ export const TYPEFACES: Typeface[] = [
 		information: { features: PARADISE_FLARE_FEATURES, languages: PARADISE_FLARE_LANGUAGES },
 		testerNotice:
 			'PARADISE Flare is in development. Characters not drawn yet are set in another face.',
+		testerNoticeJa:
+			'PARADISE Flareは現在開発中です。まだデザインしていない文字は、別の書体で表示されます。',
 		specimen: ['ABCDEFGHIJKLM', 'NOPQRSTUVWXYZ', 'abcdefghijklm', 'nopqrstuvwxyz'],
 		theme: { bg: '#EDEAE3', fg: '#1a1a1a' },
 		hero: {

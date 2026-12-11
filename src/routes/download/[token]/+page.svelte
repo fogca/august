@@ -2,6 +2,8 @@
 	// A buyer's download page (2026-12-02): their license, and every file of their
 	// order. Reached from the link in their email or from the order confirmation.
 	import type { PageData } from './$types';
+	import T from '$lib/components/T.svelte';
+	import { t } from '$lib/state/lang.svelte';
 
 	let { data }: { data: PageData } = $props();
 
@@ -10,35 +12,40 @@
 		web: 'Web',
 		variable: 'Variable font'
 	};
+	const KIND_NOTE_JA: Record<string, string> = {
+		desktop: 'デスクトップ・印刷用',
+		web: 'Web用',
+		variable: 'バリアブルフォント'
+	};
 </script>
 
 <svelte:head>
-	<title>Your download — Paradise Type</title>
+	<title>{'Your download'} — Paradise Type</title>
 	<meta name="robots" content="noindex" />
 </svelte:head>
 
 <main class="Download">
-	<h1 class="Download__title">Your download.</h1>
+	<h1 class="Download__title"><T en="Your download." /></h1>
 
 	<dl class="Download__facts">
 		<div>
-			<dt>License ID</dt>
+			<dt><T en="License ID" ja="ライセンスID" /></dt>
 			<dd>{data.licenseId}</dd>
 		</div>
 		{#if data.licenseeName}<div>
-				<dt>Licensed to</dt>
+				<dt><T en="Licensed to" ja="ライセンス名義" /></dt>
 				<dd>{data.licenseeName}</dd>
 			</div>{/if}
 		{#if data.sizeLabel}<div>
-				<dt>Size</dt>
+				<dt><T en="Size" ja="規模" /></dt>
 				<dd>{data.sizeLabel}</dd>
 			</div>{/if}
 		{#if data.uses}<div>
-				<dt>Uses</dt>
+				<dt><T en="Uses" ja="用途" /></dt>
 				<dd>{data.uses}</dd>
 			</div>{/if}
 		{#if data.domains.length > 0}<div>
-				<dt>Websites</dt>
+				<dt><T en="Websites" ja="Webサイト" /></dt>
 				<dd>{data.domains.join(', ')}</dd>
 			</div>{/if}
 	</dl>
@@ -54,27 +61,42 @@
 						<li>
 							<a href="/download/{data.token}/files/{file.name}" download>
 								<span>{file.label}</span>
-								<span class="Files__note">{KIND_NOTE[file.kind]}</span>
+								<span class="Files__note"
+									><T en={KIND_NOTE[file.kind]} ja={KIND_NOTE_JA[file.kind]} /></span
+								>
 							</a>
 						</li>
 					{/each}
 				</ul>
 			{:else}
 				<p class="Download__info">
-					These files are being prepared. We will email them to you within 24 hours.
+					<T
+						en="These files are being prepared. We will email them to you within 24 hours."
+						ja="ファイルを準備しています。24時間以内にメールでお送りします。"
+					/>
 				</p>
 			{/if}
 		</section>
 	{/each}
 
 	{#if data.groups.some((g) => g.ready)}
-		<a class="Download__all" href="/download/{data.token}/all">Download everything (.zip)</a>
+		<a class="Download__all" href="/download/{data.token}/all"
+			><T en="Download everything (.zip)" ja="すべてダウンロード（.zip）" /></a
+		>
 	{/if}
 
 	<p class="Download__info">
-		Keep this page’s link to yourself — it is your license. It stays valid, and every update to the
-		family will be here. The EULA is <a href="/legal/eula">here</a>. Questions? Quote your license
-		ID to <a href="/contact">contact</a>.
+		<span class="i18n"
+			><span lang="en"
+				>Keep this page’s link to yourself — it is your license. It stays valid, and every update to
+				the family will be here. The EULA is <a href="/legal/eula">here</a>. Questions? Quote your
+				license ID to <a href="/contact">contact</a>.</span
+			><span lang="ja"
+				>このページのリンクはライセンスそのものです。ほかの人と共有しないでください。リンクは無期限で有効で、ファミリーのアップデートもすべてここに追加されます。EULAは<a
+					href="/legal/eula">こちら</a
+				>です。ご不明な点は、ライセンスIDを添えて<a href="/contact">お問い合わせ</a>ください。</span
+			></span
+		>
 	</p>
 </main>
 

@@ -1,29 +1,33 @@
-// End User Licence Agreement content — Time & Form.
+// End User Licence Agreement content — Paradise Type.
 // Structured as one Article-numbered mini-agreement per licence sold on
-// /buy: Individual, Organisation (Team through Global, bundling full
-// commercial use into one tier priced by company size), and Project
-// (flat-priced, single-brand scope for a studio/agency buying on behalf of
-// a client) — see $lib/data/pricing.ts. Rewritten 2026-08 to match the move
-// away from four independent Desktop/Web/App/Books licences toward one
-// unified licence per tier; the original four-section draft is superseded.
-// Layout/structure reference: a screenshot of another foundry's EULA
-// (sidebar nav + numbered Articles). Prose tone reference: increments.cc
-// (plain, practical, not dense boilerplate).
+// /buy. Since 2026-12-11 that is a single licence, realigned to the /buy
+// purchase flow (the source of truth for the licence model, the user's
+// decision): one licence per company size (Duo through Firm; Custom above
+// 500 people is quoted individually), desktop use included, every other use
+// (Logo, Web, Social, YouTube, App, Game, Book, Broadcast) an add-on listed on
+// the Sales Receipt, and subcontractors a share of the licence's price — see
+// $lib/data/pricing.ts. The former Individual and Project licences, which
+// /buy no longer sells, were removed. Layout/structure reference: a
+// screenshot of another foundry's EULA (sidebar nav + numbered Articles).
+// Prose tone reference: increments.cc (plain, practical, not dense
+// boilerplate).
 //
 // ⚠️ This is drafted content, not reviewed by a lawyer. Several clauses
 // (liability cap, warranty disclaimer, cure periods, "no derivative
-// typeface" restriction, the Organisation-Size definition, the Project
-// License's Purchaser/Brand mechanic) were added by standard font-industry
-// convention or from the business logic discussed rather than confirmed
-// against Apres Guerre's actual policy — flagged inline below each section as
-// `flagsForReview`. Recommend a lawyer's pass before treating this as
-// final, especially the liability/warranty articles and anything touching
-// Japan's Consumer Contract Act / APPI.
+// typeface" restriction, the Organisation-Size definition, the add-on and
+// subcontractor mechanics) were added by standard font-industry convention
+// or from the business logic discussed rather than confirmed against
+// Paradise Type's actual policy — flagged below as `flagsForReview`.
+// Recommend a lawyer's pass before treating this as final, especially the
+// liability/warranty articles and anything touching Japan's Consumer
+// Contract Act / APPI.
 
 export interface EulaArticle {
 	number: number;
 	title: string;
 	clauses: string[];
+	/** Japanese reference translation (2026-12-11) — the English governs. */
+	ja: { title: string; clauses: string[] };
 }
 
 export interface EulaSection {
@@ -31,172 +35,161 @@ export interface EulaSection {
 	navLabel: string;
 	heading: string;
 	intro: string;
+	/** Japanese reference translation (2026-12-11) — the English governs.
+	 *  Each article carries its own `ja`. */
+	ja: { navLabel: string; heading: string; intro: string };
 	articles: EulaArticle[];
 	flagsForReview: string[];
 }
 
 export const EULA_SECTIONS: EulaSection[] = [
 	{
-		id: 'individual',
-		navLabel: 'Individual',
-		heading: 'End User Licence Agreement (Individual License)',
+		id: 'licence',
+		navLabel: 'Licence',
+		heading: 'End User Licence Agreement (Duo through Firm)',
 		intro:
-			"This section covers the Individual License for Paradise Type's fonts — the " +
-			'smallest tier, for one person using the OpenType and TrueType files on their own ' +
-			'computers to design and produce static work: posters, packaging, brand identities, ' +
-			'PDFs, presentations, print, and exported images. It does not cover self-hosting ' +
-			'webfonts, embedding in an app, or broadcast/streaming use — those need an ' +
-			'Organisation License (see the next section). If you have bought more than one ' +
-			'licence, each is governed by its own section of this EULA.',
+			'This Agreement covers the Paradise Type licence sold on our website — one licence ' +
+			'per organisation, priced by company size, at every tier from Duo through Firm (see ' +
+			'your Sales Receipt for the tier you hold; organisations of more than 500 people are ' +
+			'quoted individually as Custom, see Article 2.7). Every licence covers desktop use. ' +
+			'Logo, web, social media, YouTube, app, game, e-book and broadcast use are Add-ons, ' +
+			'each covered only if it is listed on your Sales Receipt. The licence covers your ' +
+			"organisation's own use across as many projects as you like — it does not extend to " +
+			"a client's separate company.",
+		ja: {
+			navLabel: 'ライセンス',
+			heading: 'エンドユーザー使用許諾契約（Duo〜Firm）',
+			intro:
+				'本契約は、当社ウェブサイトで販売するParadise Typeのライセンスに適用される。' +
+				'ライセンスは組織ごとに1つとし、価格は会社の規模によって決まる。本契約は、DuoからFirmまでのすべてのティアに適用される' +
+				'（ライセンシーが保有するティアは購入証明書を参照のこと。500名を超える組織は、Customとして個別に見積もる。第2条第7項参照）。' +
+				'すべてのライセンスには、デスクトップでの使用が含まれる。ロゴ、ウェブ、ソーシャルメディア、YouTube、アプリ、ゲーム、' +
+				'電子書籍および放送での使用はアドオンとし、それぞれ購入証明書に記載されている場合に限り許諾の対象となる。' +
+				'本ライセンスは、プロジェクトの数を問わずライセンシーの組織自身による使用を対象とし、クライアントである別会社には及ばない。'
+		},
 		articles: [
 			{
 				number: 1,
 				title: 'Definitions',
 				clauses: [
 					'"Licensor", "we", "us", or "Paradise Type" means Mirai Service Co., Ltd., a company registered in Japan and trading as Paradise Type.',
-					'"Licensee" or "you" means the individual named on the Sales Receipt.',
-					'"Fonts" means the Paradise Type font software covered by your Sales Receipt, supplied as OpenType (.otf) or TrueType (.ttf) files for installation on desktop devices.',
-					'"Sales Receipt" means the order confirmation we issue at checkout, recording the licence tier, price paid, and date — it is the master record of what you are licensed for.'
-				]
+					'"Licensee" or "you" means the company or person named on the Sales Receipt.',
+					'"Fonts" means the Paradise Type font software covered by your Sales Receipt — OpenType and TrueType files for desktop use, and WOFF2 files where your licence includes the Web Add-on.',
+					'"Organisation Size" means the total number of people who work for Licensee, full-time or part-time — the whole organisation, not only the people who use the Fonts.',
+					'"Licensed Tier" means the tier named on your Sales Receipt (Duo, Team, Studio, Agency, Brand, or Firm) and its associated Organisation Size ceiling.',
+					'"Add-on" means a use beyond desktop use that you selected at checkout and that is listed on your Sales Receipt — Logo, Web, Social, YouTube, App, Game, Book, or Broadcast — at the volume shown there (for example, a number of logos, monthly page views, accounts, or channels).',
+					'"Subcontractor" means a freelancer or production partner outside Licensee, such as a printer, who uses the Fonts to produce Licensee\'s work, up to the number listed on your Sales Receipt.',
+					'"Sales Receipt" means the order confirmation we issue at checkout, recording your Licensed Tier, Add-ons, number of Subcontractors, price paid, and date — it is the master record of what you are licensed for.'
+				],
+				ja: {
+					title: '定義',
+					clauses: [
+						'「ライセンサー」、「当社」または「Paradise Type」とは、日本において登記された会社であり、Paradise Typeの屋号で事業を行うMirai Service Co., Ltd.をいう。',
+						'「ライセンシー」とは、購入証明書に記載された会社または個人をいう。',
+						'「本書体ソフトウェア」とは、購入証明書の対象となるParadise Typeのフォントソフトウェアをいい、デスクトップ用のOpenTypeファイルおよびTrueTypeファイル、ならびにライセンスにWebアドオンが含まれる場合のWOFF2ファイルがこれにあたる。',
+						'「組織規模」とは、フルタイム・パートタイムを問わず、ライセンシーのために働く者の総数をいう。本書体ソフトウェアを使用する者に限らず、組織全体の人数とする。',
+						'「ライセンスティア」とは、購入証明書に記載されたティア（Duo、Team、Studio、Agency、BrandまたはFirm）、およびこれに対応する組織規模の上限をいう。',
+						'「アドオン」とは、デスクトップでの使用以外の用途で、ライセンシーが購入手続きの際に選択し、購入証明書に記載されたもの（Logo、Web、Social、YouTube、App、Game、BookまたはBroadcast）をいい、購入証明書に記載された数量（ロゴの数、月間ページビュー数、アカウント数、チャンネル数など）を上限とする。',
+						'「外部委託先」とは、印刷会社など、ライセンシーの外部にあって本書体ソフトウェアを使用してライセンシーの制作物を制作するフリーランスまたは制作パートナーをいい、購入証明書に記載された数を上限とする。',
+						'「購入証明書」（Sales Receipt）とは、購入手続きの際に当社が発行する注文確認書をいい、ライセンスティア、アドオン、外部委託先の数、支払金額および日付を記録する。購入証明書は、ライセンシーが許諾を受けている内容を示す基本の記録とする。'
+					]
+				}
 			},
 			{
 				number: 2,
 				title: 'Formation of Agreement & Scope of Licensed Usage',
 				clauses: [
 					'This Agreement forms the moment your payment is processed through Stripe and we issue you a Sales Receipt.',
-					'It is a one-time purchase, not a subscription: once paid, your Individual License has no expiry date or renewal fee.',
-					"It is a non-exclusive, non-transferable licence granted to you alone — it doesn't carry over to anyone else, and it can't be resold or handed off without our written consent.",
-					'This licence is scoped to one person and to desktop use only. It does not cover self-hosting webfonts, embedding in an app or game, or broadcast/streaming use — an Organisation License covers all of those, bundled into one tier priced by company size.'
-				]
-			},
-			{
-				number: 3,
-				title: 'Permitted Use',
-				clauses: [
-					'You may install the Fonts on any devices you personally use — for example, a work desktop and a personal laptop — the licence follows you, not one machine.',
-					'You may use the Fonts to design and produce static artwork and documents: branding and logos, print and packaging, editorial and presentation layouts, PDFs, and exported images (JPG, PNG, and similar).',
-					"You may deliver finished, flattened output — a print-ready PDF, an exported image, a packaging die-line — to clients, printers, or the public; it's the output that travels, not the font software itself.",
-					'You may use the Fonts across as many projects as you like, for as long as your licence lasts.'
-				]
-			},
-			{
-				number: 4,
-				title: 'Restrictions & Prohibited Use',
-				clauses: [
-					"Don't share, distribute, sell, rent, sublicense, or otherwise make the font software files available to anyone else — including uploading them to a public repository, an open shared drive, or handing them to a freelancer, employer, or agency who hasn't bought their own licence.",
-					"Don't use the Fonts to self-host webfonts on a website, embed them in an app or game, or use them in broadcast or streaming content — those uses need an Organisation License.",
-					"Don't modify the font software to build and redistribute a derivative typeface, and don't claim authorship of the font design itself.",
-					"Don't use the Fonts to produce a logo, wordmark, or graphic that is itself sold or licensed on as a font or lettering product.",
-					'If you are producing work for an employer or a client rather than yourself, an Individual License is not the right tier — see the Organisation License or Project License sections.'
-				]
-			},
-			{
-				number: 5,
-				title: 'Term & Termination',
-				clauses: [
-					"Your Individual License is perpetual: once your Sales Receipt is issued, your right to use the Fonts within this licence's scope doesn't expire.",
-					"We may terminate this Agreement if you materially breach it — for example, sharing the font files or using them beyond desktop scope — and don't correct it within a reasonable time after we notify you.",
-					'If this Agreement is terminated for breach, you must stop using the Fonts and delete all copies from your devices.',
-					"Termination doesn't entitle you to a refund of fees already paid."
-				]
-			},
-			{
-				number: 6,
-				title: 'Warranty & Liability',
-				clauses: [
-					"The Fonts are provided \"as is\" — we don't guarantee they'll be error-free or suit every use beyond ordinary design and production work.",
-					'We warrant that we have the right to license the Fonts to you under this Agreement.',
-					'To the extent permitted by law, our total liability arising from this Agreement is capped at the amount you actually paid for the licence, as shown on your Sales Receipt.',
-					"We aren't liable for indirect, incidental, or consequential losses, including lost profits or lost work, arising from your use of the Fonts."
-				]
-			},
-			{
-				number: 7,
-				title: 'Governing Law & Contact',
-				clauses: [
-					'This Agreement is governed by the laws of Japan.',
-					'Licensor is Mirai Service Co., Ltd. (trading as Paradise Type), 1-16 Hinokuchi-cho, Nishi-ku, Nagoya, Aichi 451-0034, Japan.',
-					'For licensing questions, contact us through the contact form on our website.',
-					'We may update this Agreement from time to time; the version in effect on the date of your Sales Receipt governs your licence.'
-				]
-			}
-		],
-		flagsForReview: [
-			'Article 4.4/4.5 (no derivative typeface, no logo-resale-as-font) carried over from the original Desktop-licence draft by convention — confirm they match how Paradise Type wants client logo work treated.',
-			"Article 6 (warranty/liability cap) and Article 5 (termination/cure) are substantive legal clauses — recommend a lawyer's review before publishing, particularly the liability cap and the undefined 'reasonable time to cure'.",
-			'No specific court/venue is named for disputes (only "governed by the laws of Japan") — add one (e.g. Nagoya District Court) if a named jurisdiction is wanted.'
-		]
-	},
-	{
-		id: 'organisation',
-		navLabel: 'Organisation',
-		heading: 'End User Licence Agreement (Organisation License — Team through Global)',
-		intro:
-			'This section covers the Organisation License — every tier from Team through Firm, ' +
-			'priced and scoped by company size (see your Sales Receipt for which tier you hold; ' +
-			'Global is quoted individually, see Article 2.5). Unlike the Individual License, one ' +
-			'Organisation License bundles full commercial use: desktop, self-hosted web, app/game ' +
-			"embedding, and broadcast/streaming, all under one agreement. It covers your " +
-			"organisation's own ongoing use across as many projects as you like — it does not " +
-			"extend to a client's separate company (see the Project License section for that).",
-		articles: [
-			{
-				number: 1,
-				title: 'Definitions',
-				clauses: [
-					'"Licensor", "we", "us", or "Paradise Type" means Mirai Service Co., Ltd., a company registered in Japan and trading as Paradise Type.',
-					'"Licensee" or "you" means the organisation named on the Sales Receipt.',
-					'"Fonts" means the Paradise Type font software covered by your Sales Receipt — OpenType, TrueType, and WOFF2 files as applicable to desktop, web, and app use.',
-					'"Organisation Size" means the total number of people at Licensee — full-time and part-time — authorised to use the Fonts under this licence, including staff, contractors, and freelancers working on Licensee\'s behalf.',
-					'"Licensed Tier" means the tier named on your Sales Receipt (Team, Studio, Agency, Brand, or Firm) and its associated Organisation Size ceiling.',
-					'"Sales Receipt" means the order confirmation we issue at checkout, recording your Licensed Tier, price paid, and date — it is the master record of what you are licensed for.'
-				]
-			},
-			{
-				number: 2,
-				title: 'Formation of Agreement & Scope of Licensed Usage',
-				clauses: [
-					'This Agreement forms the moment your payment is processed through Stripe and we issue you a Sales Receipt.',
-					'It is a one-time purchase, not a subscription: once paid, your Organisation License has no expiry date or renewal fee.',
+					'It is a one-time purchase, not a subscription: once paid, your licence has no expiry date or renewal fee.',
 					"It is a non-exclusive, non-transferable licence granted to Licensee only — it doesn't carry over to a different company if Licensee is sold, merged, or restructured, and it can't be resold or handed off without our written consent.",
-					'Your licensed scope is full commercial use — desktop, self-hosted web, app/game embedding, and broadcast/streaming — across as many of your own projects, products, sites, and apps as you like, within your Licensed Tier.',
-					"If your Organisation Size grows past your Licensed Tier's ceiling, you'll need to upgrade to a tier that covers your new headcount within 30 days.",
-					'Organisations larger than the Firm tier (500 people) are not self-serve — contact us for a Global quote.'
-				]
+					'Every licence covers desktop use: installing the Fonts on computers used for Licensee\'s work to design and produce ordinary design work — print, packaging, signage, presentations, PDFs, and exported images — across as many of your own projects as you like, within your Licensed Tier.',
+					'Any other use — a logo or wordmark, websites, social media, YouTube, apps or server software, games, e-books, and film, television, streaming, or paid advertising — is covered only by the matching Add-on, at the volume listed on your Sales Receipt.',
+					"If your Organisation Size grows past your Licensed Tier's ceiling, you'll need to upgrade to a tier that covers your new headcount within 30 days. Use beyond the volume of an Add-on is not covered until the licence is extended.",
+					'Organisations larger than the Firm tier (more than 500 people) are not self-serve — contact us for a Custom quote.'
+				],
+				ja: {
+					title: '契約の成立および許諾の範囲',
+					clauses: [
+						'本契約は、Stripeを通じてライセンシーの支払いが処理され、当社が購入証明書を発行した時点で成立する。',
+						'本ライセンスは買い切りであり、サブスクリプションではない。支払い後、本ライセンスに有効期限はなく、更新料も発生しない。',
+						'本ライセンスは、ライセンシーのみに許諾される非独占的かつ譲渡不能のライセンスである。ライセンシーが売却、合併または組織再編された場合でも別会社に引き継がれることはなく、当社の書面による同意なく転売または譲渡することはできない。',
+						'すべてのライセンスには、デスクトップでの使用が含まれる。すなわち、ライセンシーの業務に使用するコンピューターに本書体ソフトウェアをインストールし、印刷物、パッケージ、サイン、プレゼンテーション資料、PDF、書き出した画像などの通常のデザイン制作物をデザイン・制作することを、ライセンスティアの範囲内で、ライセンシー自身のプロジェクトの数を問わず行うことができる。',
+						'その他の用途（ロゴまたはワードマーク、ウェブサイト、ソーシャルメディア、YouTube、アプリまたはサーバーソフトウェア、ゲーム、電子書籍、ならびに映画、テレビ、配信または有料広告）は、対応するアドオンによってのみ、購入証明書に記載された数量の範囲で許諾される。',
+						'ライセンシーの組織規模がライセンスティアの上限を超えた場合、ライセンシーは30日以内に、新しい人数に対応するティアへアップグレードしなければならない。アドオンの数量を超える使用は、ライセンスを拡張するまで許諾の対象とならない。',
+						'Firmティアを超える組織（500名超）は、ウェブサイトでの購入の対象外とする。Customの見積もりについては当社に問い合わせるものとする。'
+					]
+				}
 			},
 			{
 				number: 3,
 				title: 'Permitted Use',
 				clauses: [
-					"Each authorised person at Licensee may install the Fonts on any devices they use for Licensee's work.",
-					'You may self-host the supplied WOFF2 files on your own server or a CDN you control, and load them with @font-face on any website or web app you operate.',
-					'You may embed the Fonts in any mobile or desktop application, or game, that you develop and ship.',
-					'You may use the Fonts in broadcast, streaming, video, motion, and other audiovisual content you produce.',
-					'You may use the Fonts to design and produce static artwork and documents — branding, print, packaging, presentations, PDFs, and exported images — the same as an Individual License.',
-					'All of the above is covered under this one licence, across as many projects, products, sites, and apps as you like, for as long as your licence lasts within your Licensed Tier.',
+					"Each person who works for Licensee may install the Fonts on any devices they use for Licensee's work.",
+					'You may use the Fonts to design and produce static artwork and documents — print, packaging, signage, presentations, PDFs, and exported images.',
+					'With the Logo Add-on, you may use the Fonts in, or draw from them, the number of your own logos or wordmarks listed on your Sales Receipt.',
+					'With the Web Add-on, you may self-host the supplied WOFF2 files on your own server or a CDN you control, and load them with @font-face on the website domains registered to your licence, up to the monthly page views listed on your Sales Receipt.',
+					'With the Social or YouTube Add-on, you may use the Fonts in your social media posts and profiles, or in your YouTube thumbnails, titles, and video captions, on the number of accounts or channels listed on your Sales Receipt.',
+					'With the App Add-on, you may embed the Fonts in an app, or in software that sets text on a server; with the Game Add-on, in a game; with the Book Add-on, in an e-book. Printed books are desktop use and need no Add-on.',
+					'With the Broadcast Add-on, you may use the Fonts in film, television, streaming, and paid advertising.',
+					'You may give the Fonts to the number of Subcontractors listed on your Sales Receipt, for producing your work only; they must not keep or reuse the font files afterwards.',
 					"You may deliver finished output — flattened files, compiled apps, rendered video, a live website — to clients, printers, app stores, CDNs, and the public; it's the output that travels, not the font software itself."
-				]
+				],
+				ja: {
+					title: '許諾される使用',
+					clauses: [
+						'ライセンシーのために働く者は、それぞれ、ライセンシーの業務に使用するあらゆる端末に本書体ソフトウェアをインストールすることができる。',
+						'ライセンシーは、本書体ソフトウェアを使用して、印刷物、パッケージ、サイン、プレゼンテーション資料、PDF、書き出した画像などの静的なアートワークおよび文書をデザイン・制作することができる。',
+						'Logoアドオンがある場合、ライセンシーは、購入証明書に記載された数の自社のロゴまたはワードマークに本書体ソフトウェアを使用し、または本書体ソフトウェアをもとに描画することができる。',
+						'Webアドオンがある場合、ライセンシーは、提供されたWOFF2ファイルを自社のサーバーまたは自ら管理するCDNでセルフホストし、ライセンスに登録されたウェブサイトのドメインにおいて@font-faceで読み込むことができる。ただし、購入証明書に記載された月間ページビュー数を上限とする。',
+						'SocialアドオンまたはYouTubeアドオンがある場合、ライセンシーは、購入証明書に記載された数のアカウントまたはチャンネルにおいて、ソーシャルメディアの投稿およびプロフィール、またはYouTubeのサムネイル、タイトルおよび動画内の字幕に本書体ソフトウェアを使用することができる。',
+						'Appアドオンがある場合、ライセンシーは、本書体ソフトウェアをアプリ、またはサーバー上で文字を組むソフトウェアに組み込むことができる。Gameアドオンがある場合はゲームに、Bookアドオンがある場合は電子書籍に組み込むことができる。紙の書籍はデスクトップでの使用にあたり、アドオンを必要としない。',
+						'Broadcastアドオンがある場合、ライセンシーは、映画、テレビ、配信および有料広告に本書体ソフトウェアを使用することができる。',
+						'ライセンシーは、購入証明書に記載された数の外部委託先に対し、ライセンシーの制作物を制作する目的に限り、本書体ソフトウェアを提供することができる。外部委託先は、制作後にフォントファイルを保持または再利用してはならない。',
+						'ライセンシーは、完成した成果物（フラット化したファイル、コンパイル済みのアプリ、レンダリング済みの映像、公開中のウェブサイトなど）を、クライアント、印刷会社、アプリストア、CDNおよび一般に提供することができる。提供されるのは成果物であり、フォントソフトウェアそのものではない。'
+					]
+				}
 			},
 			{
 				number: 4,
 				title: 'Restrictions & Prohibited Use',
 				clauses: [
-					"Don't authorise more people to use the Fonts than your Licensed Tier's Organisation Size covers, without first upgrading.",
-					"Don't share, distribute, sell, rent, sublicense, or otherwise make the font software files available to anyone outside Licensee — including uploading them to a public repository, an open shared drive, or handing them to a freelancer or agency who hasn't bought their own licence.",
-					"Don't use this licence to cover a client's separate legal entity — a client who needs to hold their own rights to the Fonts (for example, to use them in-house after your engagement ends) needs their own Project License or Organisation License, not a sublicence of yours.",
+					"Don't use the Fonts once Licensee's Organisation Size is larger than your Licensed Tier covers, without first upgrading.",
+					"Don't use the Fonts for a use listed in Article 2.5 unless the matching Add-on is on your Sales Receipt, or beyond the volume listed there.",
+					"Don't share, distribute, sell, rent, sublicense, or otherwise make the font software files available to anyone outside Licensee — including uploading them to a public repository, an open shared drive, or handing them to a freelancer or agency — other than the Subcontractors listed on your Sales Receipt.",
+					"Don't use this licence to cover a client's separate legal entity — a client who needs to hold their own rights to the Fonts (for example, to use them in-house after your engagement ends) needs its own licence, not a sublicence of yours.",
 					"Don't modify the font software to build and redistribute a derivative typeface, and don't claim authorship of the font design itself.",
 					"Don't use the Fonts to produce a logo, wordmark, or graphic that is itself sold or licensed on as a font or lettering product."
-				]
+				],
+				ja: {
+					title: '制限事項および禁止事項',
+					clauses: [
+						'ライセンシーの組織規模がライセンスティアの対象範囲を超えた場合、事前にアップグレードすることなく本書体ソフトウェアを使用してはならない。',
+						'対応するアドオンが購入証明書に記載されていない限り、第2条第5項に定める用途に本書体ソフトウェアを使用してはならない。また、購入証明書に記載された数量を超えて使用してはならない。',
+						'購入証明書に記載された外部委託先を除き、フォントソフトウェアのファイルをライセンシー以外の者に共有、頒布、販売、貸与もしくは再許諾し、またはその他の方法で利用可能にしてはならない。公開リポジトリや誰でもアクセスできる共有ドライブへのアップロード、フリーランスや代理店への受け渡しもこれに含まれる。',
+						'本ライセンスを、クライアントである別法人のために用いてはならない。本書体ソフトウェアに対する独自の権利を必要とするクライアント（たとえば、ライセンシーとの業務の終了後に社内で使用する場合）は、ライセンシーのライセンスの再許諾ではなく、自らのライセンスを取得する必要がある。',
+						'フォントソフトウェアを改変して派生書体を作成し、再頒布してはならない。また、書体デザインそのものの著作者であると主張してはならない。',
+						'本書体ソフトウェアを使用して、それ自体がフォントまたはレタリング製品として販売またはライセンスされるロゴ、ワードマークまたはグラフィックを制作してはならない。'
+					]
+				}
 			},
 			{
 				number: 5,
 				title: 'Term & Termination',
 				clauses: [
-					"Your Organisation License is perpetual: once your Sales Receipt is issued, your right to use the Fonts within your Licensed Tier doesn't expire.",
-					"We may terminate this Agreement if you materially breach it — for example, exceeding your Organisation Size without upgrading, or distributing the font files — and don't correct it within a reasonable time after we notify you.",
+					"Your licence is perpetual: once your Sales Receipt is issued, your right to use the Fonts within your Licensed Tier and Add-ons doesn't expire.",
+					"We may terminate this Agreement if you materially breach it — for example, exceeding your Organisation Size without upgrading, using the Fonts beyond your Add-ons, or distributing the font files — and don't correct it within a reasonable time after we notify you.",
 					'If this Agreement is terminated for breach, you must stop using the Fonts and delete all copies from your systems and devices.',
 					"Termination doesn't entitle you to a refund of fees already paid."
-				]
+				],
+				ja: {
+					title: '契約期間および解除',
+					clauses: [
+						'本ライセンスは永続的なものである。購入証明書の発行後、ライセンスティアおよびアドオンの範囲内で本書体ソフトウェアを使用する権利に期限はない。',
+						'ライセンシーが本契約に重大な違反をし（たとえば、アップグレードせずに組織規模の上限を超えること、アドオンの範囲を超えて本書体ソフトウェアを使用すること、フォントファイルを頒布することなど）、当社からの通知後、合理的な期間内にこれを是正しない場合、当社は本契約を解除することができる。',
+						'違反により本契約が解除された場合、ライセンシーは本書体ソフトウェアの使用を中止し、システムおよび端末からすべての複製を削除しなければならない。',
+						'本契約が解除された場合でも、ライセンシーは支払済みの料金の返金を受けることはできない。'
+					]
+				}
 			},
 			{
 				number: 6,
@@ -206,7 +199,16 @@ export const EULA_SECTIONS: EulaSection[] = [
 					'We warrant that we have the right to license the Fonts to you under this Agreement.',
 					'To the extent permitted by law, our total liability arising from this Agreement is capped at the amount you actually paid for the licence, as shown on your Sales Receipt.',
 					"We aren't liable for indirect, incidental, or consequential losses, including lost profits or lost work, arising from your use of the Fonts."
-				]
+				],
+				ja: {
+					title: '保証および責任',
+					clauses: [
+						'本書体ソフトウェアは「現状のまま」提供される。当社は、本書体ソフトウェアに誤りがないこと、またはあらゆる用途に適合することを保証しない。',
+						'当社は、本契約に基づき本書体ソフトウェアをライセンシーに許諾する権利を有することを保証する。',
+						'法令で認められる範囲において、本契約に起因する当社の責任の総額は、購入証明書に記載された、ライセンシーが本ライセンスに対して実際に支払った金額を上限とする。',
+						'当社は、本書体ソフトウェアの使用に起因する間接的、付随的または結果的な損害（逸失利益および作業内容の喪失を含む）について責任を負わない。'
+					]
+				}
 			},
 			{
 				number: 7,
@@ -214,112 +216,31 @@ export const EULA_SECTIONS: EulaSection[] = [
 				clauses: [
 					'This Agreement is governed by the laws of Japan.',
 					'Licensor is Mirai Service Co., Ltd. (trading as Paradise Type), 1-16 Hinokuchi-cho, Nishi-ku, Nagoya, Aichi 451-0034, Japan.',
-					'For licensing questions, including upgrades or a Global quote, contact us through the contact form on our website.',
+					'For licensing questions, including upgrades, further Add-ons, or a Custom quote, contact us through the contact form on our website.',
 					'We may update this Agreement from time to time; the version in effect on the date of your Sales Receipt governs your licence.'
-				]
+				],
+				ja: {
+					title: '準拠法および連絡先',
+					clauses: [
+						'本契約は日本法に準拠する。',
+						// TODO(owner): check the Japanese address (樋の口町, read from "Hinokuchi-cho").
+						'ライセンサーは、Mirai Service Co., Ltd.（屋号：Paradise Type、〒451-0034 愛知県名古屋市西区樋の口町1-16）である。',
+						'アップグレード、アドオンの追加、Customの見積もりなど、ライセンスに関するお問い合わせは、当社ウェブサイトのお問い合わせフォームから行うものとする。',
+						'当社は本契約を随時改定することがある。ライセンシーのライセンスには、購入証明書の日付時点で有効な版が適用される。'
+					]
+				}
 			}
 		],
 		flagsForReview: [
-			"Article 2.5's 30-day upgrade grace period is a convention (matching common industry practice, including the reference EULA reviewed during pricing research), not confirmed as Paradise Type's official policy — decide and state a number explicitly.",
-			"Article 4.3 (can't use an Organisation License to cover a client's separate entity) is the key clause connecting this section to the Project License section below — worth double-checking the two sections don't contradict each other as both evolve.",
-			'"Organisation Size" (Article 1.4) counting contractors/freelancers alongside staff is a judgment call, not a stated fact — confirm this is the intended measurement.',
-			"Liability cap and termination clauses (Articles 5–6) are real legal disclaimers — recommend a lawyer's review pass, same Consumer Contract Act / APPI considerations as the other sections.",
-			'No specific court/venue named for disputes beyond "governed by the laws of Japan".'
-		]
-	},
-	{
-		id: 'project',
-		navLabel: 'Project License',
-		heading: 'End User Licence Agreement (Project License)',
-		intro:
-			'This section covers the Project License — a flat-priced licence scoped to one named ' +
-			'Brand, typically bought by a design studio or agency on behalf of a client. It ' +
-			'carries the same full commercial use as an Organisation License — desktop, web, ' +
-			'app/game, broadcast/streaming — but only for the one Brand named on the Sales ' +
-			"Receipt, not for the purchasing studio or agency's other work. If you need a licence " +
-			"for your own studio or agency's general use instead, see the Individual or " +
-			'Organisation License sections.',
-		articles: [
-			{
-				number: 1,
-				title: 'Definitions',
-				clauses: [
-					'"Licensor", "we", "us", or "Paradise Type" means Mirai Service Co., Ltd., a company registered in Japan and trading as Paradise Type.',
-					'"Purchaser" means the person or company named on the Sales Receipt as having bought this licence — often a design studio or agency buying on behalf of a client.',
-					'"Brand" means the single named business, brand identity, or client project stated on the Sales Receipt, which this licence is scoped to.',
-					'"Fonts" means the Paradise Type font software covered by your Sales Receipt.',
-					'"Sales Receipt" means the order confirmation we issue at checkout, recording the named Brand, price paid, and date — it is the master record of what this licence covers.'
-				]
-			},
-			{
-				number: 2,
-				title: 'Formation of Agreement & Scope of Licensed Usage',
-				clauses: [
-					'This Agreement forms the moment payment is processed through Stripe and we issue a Sales Receipt naming the Brand.',
-					'It is a one-time purchase, not a subscription: once paid, this licence has no expiry date or renewal fee.',
-					"It is a non-exclusive, non-transferable licence scoped to the one Brand named on the Sales Receipt — it does not extend to the Purchaser's other clients, projects, or brands, and it does not extend to the Brand's own use of any other business it separately owns or operates.",
-					"The licensed scope is full commercial use — desktop, self-hosted web, app/game embedding, and broadcast/streaming — for the named Brand's own identity, materials, and channels, without a company-size ceiling.",
-					"Both the Purchaser and the Brand named on the Sales Receipt may rely on this licence: the Purchaser to produce the Brand's materials, and the Brand itself to use the Fonts in its own ongoing operation of that one identity, including after the Purchaser's engagement with the Brand ends."
-				]
-			},
-			{
-				number: 3,
-				title: 'Permitted Use',
-				clauses: [
-					"The Fonts may be used across the named Brand's own branding, marketing, website(s), app(s), and broadcast/video content — the same full range of use as an Organisation License, but limited to that one Brand.",
-					'The Purchaser may install and use the Fonts to design, produce, and deliver the Brand\'s materials as part of fulfilling a design or development engagement for that Brand.',
-					"The Brand itself may install and use the Fonts directly for its own materials, on its own devices, website, and channels, under this same one licence.",
-					"Either party may deliver finished output — flattened files, a live website, a compiled app, rendered video — to printers, hosting providers, app stores, and the public; it's the output that travels, not the font software itself."
-				]
-			},
-			{
-				number: 4,
-				title: 'Restrictions & Prohibited Use',
-				clauses: [
-					"Don't use the Fonts under this licence for any brand, business, or entity other than the one named on the Sales Receipt — a different client or project needs its own Project License.",
-					"The Purchaser may not use this licence for its own unrelated work, other clients, or internal materials — that needs the Purchaser's own Individual or Organisation License.",
-					"Don't share the font software files beyond what's needed to produce the named Brand's materials — for example, a printer or production partner may hold them temporarily for that purpose only, and must not retain or reuse them.",
-					"Don't sell, sublicense, or otherwise pass this licence on to a different brand or entity, whether or not related to the original Brand.",
-					"Don't modify the font software to build and redistribute a derivative typeface, and don't claim authorship of the font design itself."
-				]
-			},
-			{
-				number: 5,
-				title: 'Term & Termination',
-				clauses: [
-					"This licence is perpetual for the named Brand: once the Sales Receipt is issued, the right to use the Fonts for that Brand doesn't expire, and continues even after the Purchaser's engagement with the Brand ends.",
-					"We may terminate this Agreement if either party materially breaches it — in particular, using the Fonts for a brand other than the one named — and doesn't correct the breach within a reasonable time after we notify them.",
-					"If this Agreement is terminated for breach, use of the Fonts for the named Brand must stop and all copies must be deleted from the breaching party's systems and devices.",
-					"Termination doesn't entitle either party to a refund of fees already paid."
-				]
-			},
-			{
-				number: 6,
-				title: 'Warranty & Liability',
-				clauses: [
-					"The Fonts are provided \"as is\" — we don't guarantee they'll be error-free or fit for every use.",
-					'We warrant that we have the right to license the Fonts under this Agreement.',
-					'To the extent permitted by law, our total liability arising from this Agreement is capped at the amount actually paid for the licence, as shown on the Sales Receipt.',
-					"We aren't liable for indirect, incidental, or consequential losses, including lost profits or lost work, arising from use of the Fonts."
-				]
-			},
-			{
-				number: 7,
-				title: 'Governing Law & Contact',
-				clauses: [
-					'This Agreement is governed by the laws of Japan.',
-					'Licensor is Mirai Service Co., Ltd. (trading as Paradise Type), 1-16 Hinokuchi-cho, Nishi-ku, Nagoya, Aichi 451-0034, Japan.',
-					'For licensing questions — including extending a Project License to a company-wide Organisation License — contact us through the contact form on our website.',
-					'We may update this Agreement from time to time; the version in effect on the date of your Sales Receipt governs your licence.'
-				]
-			}
-		],
-		flagsForReview: [
-			"Article 2.5 (both Purchaser and Brand can independently rely on the licence, surviving the end of their engagement) is the core mechanic of this licence and was drafted from the business logic discussed, not from a supplied legal fact — worth a careful read to confirm it says what Paradise Type intends, especially the 'survives the engagement ending' part.",
-			'There is no stated mechanism for verifying who the named Brand actually is, or for resolving a dispute between Purchaser and Brand over the Fonts (e.g. if the relationship between them turns adversarial) — worth deciding whether this needs its own clause.',
-			'No formal upgrade-credit path to an Organisation License is stated (Article 7.3 only offers to discuss it) — if a specific credit or discount is intended, it should be written here explicitly rather than handled ad hoc.',
-			"Liability cap and termination clauses (Articles 5–6) are real legal disclaimers — recommend a lawyer's review pass, same Consumer Contract Act / APPI considerations as the other sections.",
-			'No specific court/venue named for disputes beyond "governed by the laws of Japan".'
+			'Realigned to the /buy purchase model on 2026-12-11 (one licence per company size, Duo through Firm, Custom above 500; desktop use included; Logo, Web, Social, YouTube, App, Game, Book and Broadcast as Add-ons; Subcontractors as a share of the price; the Individual and Project licences removed). The rewritten Articles 1–5 have not been reviewed by a lawyer — have them reviewed before the sale opens.',
+			"Article 2.6's 30-day upgrade grace period is a convention (matching common industry practice, including the reference EULA reviewed during pricing research), not confirmed as Paradise Type's official policy — decide and state a number explicitly.",
+			'"Organisation Size" (Article 1.4) now follows /buy ("the size of the whole licensing company, not only the people who use the fonts"). Freelancers working on the licensee\'s behalf are no longer counted in it; they are Subcontractors (Article 1.7) — confirm this is the intended measurement.',
+			"Article 3.8 (Subcontractors must not keep or reuse the font files) is carried over from the former Project License's printer clause — confirm it.",
+			"Article 4.4 (a client's separate entity needs its own licence) replaces the reference to the former Project License; /buy has no way to buy on a client's behalf, so agency/client work goes through the client's own licence or a Custom quote — confirm this is intended.",
+			'Where Desktop (exported images) ends and the Social / YouTube Add-ons begin is not spelled out beyond "your posts and profiles" — worth a sentence if it causes questions.',
+			'Article 4.5/4.6 (no derivative typeface, no logo-resale-as-font) carried over from the original Desktop-licence draft by convention — confirm they match how Paradise Type wants client logo work treated.',
+			"Liability cap and termination clauses (Articles 5–6) are real legal disclaimers — recommend a lawyer's review pass, particularly the liability cap, the undefined 'reasonable time to cure', and Japan's Consumer Contract Act / APPI.",
+			'No specific court/venue is named for disputes (only "governed by the laws of Japan") — add one (e.g. Nagoya District Court) if a named jurisdiction is wanted.'
 		]
 	}
 ];

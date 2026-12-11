@@ -46,7 +46,7 @@ describe('ensureOrder', () => {
 		const first = await ensureOrder(session(ALL, true), store);
 		expect(first?.created).toBe(true);
 		expect(first?.record.items[0]).toMatchObject({ complete: true, styles: ALL });
-		expect(first?.record.licenseId).toMatch(/^TF-\d{6}-[A-Z2-9]{5}$/);
+		expect(first?.record.licenseId).toMatch(/^PRDS-\d{6}-[A-Z2-9]{5}$/);
 		const again = await ensureOrder(session(ALL, true), store);
 		expect(again?.created).toBe(false);
 		expect(again?.record.token).toBe(first?.record.token);

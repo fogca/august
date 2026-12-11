@@ -16,6 +16,8 @@
 export interface DesignNotes {
 	en: string;
 	fr: string;
+	/** Japanese, for the PARADISE families (2026-12-11). */
+	ja?: string;
 }
 
 const paragraphs = (...p: string[]) => p.join('\n\n');
@@ -35,6 +37,13 @@ export const DESIGN_NOTES: Record<string, DesignNotes> = {
 			'Le contraste fait le reste. Les barres, les bras, le haut et le bas des rondes sont plus légers que les fûts, et les diagonales fines les suivent. Les terminaisons du C, du G et du S s’épaississent vers leur extrémité ; les traits inférieurs du c, du e et du t font l’inverse et s’affinent jusqu’à la pointe. La ligne y gagne une pulsation dont le sans-serif, fait pour être égal, se passe.',
 			'Un seul axe va du Hair au Black en sept graisses nommées. Les deux extrémités ne sont pas un même dessin allégé ou alourdi. Dans le Hair, les évasements sont fins et aigus, à peine un changement de direction au bout d’un fil. Dans le Black, ils deviennent de larges pieds courbes qui font descendre le poids du fût jusqu’à la ligne de base. Entre les deux, le Regular les garde visibles dans un titre sans qu’ils insistent.',
 			'Employez-le en grand. Il est fait pour les noms d’une étiquette, la tête d’une affiche, l’ouverture d’un chapitre, la ligne d’un emballage dont on doit se souvenir. Quand vient le paragraphe, passez la main à PARADISE Sans : les deux partagent leurs proportions, et le titre comme la page qu’il surmonte parlent d’une même voix à deux distances.'
+		),
+		ja: paragraphs(
+			'石に刻む線は、どこかで終わらせなければなりません。そのまま断ち切ることもできれば、終わり際をわずかに広げて、エッジに光が当たるようにすることもできます。碑文の印象の多くは、この各ストロークの最後の数ミリで決まります。',
+			'PARADISE Displayは、この終わり方に着目してデザインした書体です。PARADISE Sansと対になる見出し用の書体で、Sansの骨格とプロポーション（幅が広くふくよかな丸い文字、細身のE・F・L、開いた小文字）を受け継いでいます。違いはストロークの終わり方です。Sansでは角で止まるステムが、ここではベースラインや上端に近づくところで広がります。カーブはステムの終わり近くで始まり、最後の最後で外へ開きます。',
+			'残りはコントラストが担います。横画、アーム、丸い文字の上下はステムより細く、細い斜線もそれにならいます。C、G、Sのターミナルは先端に向かって太くなり、c、e、tの下側のストロークは逆に細くなって尖ります。均一さを目指したSansにはない抑揚が、文字の並びに生まれます。',
+			'ウェイト軸はHairからBlackまでで、名前のついたウェイトが7つあります。両端は、同じデザインを細くしたり太くしたりしただけのものではありません。Hairのフレアは細く鋭く、糸のような線の先でわずかに向きが変わる程度です。Blackでは幅の広いカーブした足になり、ステムの重さをベースラインまで受け止めます。その間のRegularでは、見出しに使ったときにフレアが見え、かつ主張しすぎない程度に抑えています。',
+			'大きなサイズで使うための書体です。ラベルの名前、ポスターの見出し、章の冒頭、パッケージで覚えてもらいたい一行などに向いています。本文にはPARADISE Sansを使ってください。2書体はプロポーションが共通しているので、見出しと本文を組み合わせても、ひとつの声として自然に読めます。'
 		)
 	},
 
@@ -56,6 +65,13 @@ export const DESIGN_NOTES: Record<string, DesignNotes> = {
 			'Les rondes changent moins. L’intérieur d’un O, d’un C ou d’un e s’amincit un peu en haut et en bas, comme dans les lettres à contraste, et les jonctions du n, du m et du h quittent le fût plus finement ; le contraste reste faible. A, V et W se terminent en pointe, une pointe qui s’émousse peu à peu du Bold au Black, et le bras du milieu du E et du F est plus court que les autres.',
 			'Un seul axe va du Hair au Black en sept graisses nommées. L’évasement garde à peu près la même taille de l’une à l’autre, un peu plus fin dans le Hair et plus doux dans le Black : il se voit dans le Hair et reste, dans le Black, un évasement et non une égyptienne.',
 			'Employez-le là où les lettres doivent paraître taillées : les noms sur pierre et sur métal, une étiquette, le titre d’un livre, une affiche, une enseigne. Il compose aussi du texte. Il partage les proportions de PARADISE Sans, et l’on peut donc passer de l’un à l’autre ligne à ligne, l’évasé pour le titre et le sans pour le paragraphe.'
+		),
+		ja: paragraphs(
+			'文字には描かれたものと刻まれたものがあり、その違いはストロークの端に表れます。描いた線は、ペンを離したところで終わります。刻んだ線はノミで仕上げられ、職人は終わり際で線をわずかに広げて、エッジにしっかりとした形を持たせます。フレア・キャピタルはこの手の動きから生まれた文字で、セリフはないものの、足がないわけではありません。',
+			'PARADISE Flareは、PARADISE Sansにこの終わり方を与えた書体です。それ以外は変えていません。骨格、プロポーション、収録文字はSansと同じで、変化はすべてストロークの端に集まっています。ステムは最後の区間で長くゆるやかなブラケットを描いて広がり、端と鋭い角で交わります。小文字ではその広がりがやや控えめです。E、F、L、T、Zのアームは全長にわたって少しずつ広がり、細長いくさび形になります。A、K、Xのようにベースライン上で外に傾く足は、外側を直線のまま保ち、内側を垂直に起こしています。',
+			'丸い文字の変化はそれより小さめです。O、C、eの内側は、ストレスのある文字のように上下がわずかに細くなり、n、m、hの接合部もステムから細く分かれますが、コントラストは低いままです。A、V、Wの頂点は尖っていて、BoldからBlackにかけて少しずつ鈍くなります。また、EとFの中央のアームはほかより短くしています。',
+			'ウェイト軸はHairからBlackまでで、名前のついたウェイトが7つあります。フレアの大きさはどのウェイトでもほぼ同じで、Hairではやや細く、Blackではややなだらかにしています。そのため、Hairでもフレアがきちんと見え、Blackでもスラブセリフのようにならず、フレアのまま保たれます。',
+			'石や金属に入れる名前、ラベル、本のタイトル、ポスター、サインなど、文字を刻まれたように見せたい場面に向いています。本文にも使えます。PARADISE Sansとプロポーションが共通しているので、見出しはFlare、本文はSansのように、行単位で入れ替えて使えます。'
 		)
 	},
 
@@ -73,6 +89,13 @@ export const DESIGN_NOTES: Record<string, DesignNotes> = {
 			'Elle ne dura pas. Avec le temps, les empattements classiques revinrent sur les capitales des inscriptions, et cette lettre dépouillée devint un bref chapitre de l’histoire de la lettre. C’est en partie ce qui la rend précieuse : un style qui n’a pas été mené à son terme laisse la place de se demander où il aurait pu aller encore.',
 			'PARADISE Sans reprend la retenue de ce chapitre et la pousse plus loin. Les formes sont épurées puis reconstruites, non comme une restitution mais comme un sans-serif pour aujourd’hui. Sans empattements sur quoi s’appuyer, le caractère doit venir des proportions et du trait lui-même. Les rondes sont larges et pleines ; le E, le F et le L se tiennent étroits auprès d’elles ; les diagonales fortes s’amincissent en chemin, comme un trait entaillé.',
 			'Il convient aux travaux où une chose doit paraître faite pour durer sans paraître ancienne : l’identité d’un musée ou d’une maison d’édition, la signalétique sur pierre et métal, la jaquette et le texte d’un livre, une monnaie, une étiquette, un écran. Pour les titres qui veulent une voix plus ouverte, PARADISE Display évase le même squelette, et les deux partagent volontiers une page.'
+		),
+		ja: paragraphs(
+			'文字は、活字として鋳造されるより前に、刻まれるものでした。職人は石や金属に線を割り付け、道具を手に取り、一画ずつ一度で刻みました。道具が得意とした動きも、素材が許さなかったことも、そのまま文字の形に残っています。PARADISE Sansは、いまも残る碑文の、そうした文字から出発しています。',
+			'とくに参照したのは、中世が終わりに近づき、古典古代への関心が高まっていた時期です。古い教会や遺跡を身近に見ていた職人たちは、ゴシック体から離れ、「古代」の文字を求めました。ただし、彼らが刻んだのは古代ローマのキャピタルの写しではありません。周囲に残るロマネスク期の碑文の影響を受けた、古代と中世が混ざり合った新しいキャピタルでした。',
+			'この様式は長くは続きませんでした。やがて碑文のキャピタルには古典的なセリフが戻り、この簡素な文字はレタリングの歴史の短い一章となりました。そこにこの文字のおもしろさがあります。最後まで発展しきらなかった様式には、ほかにどんな方向へ進めたのかを考える余地が残されています。',
+			'PARADISE Sansは、その一章が持つ抑制を受け継ぎ、さらに推し進めています。形を削ぎ落として組み立て直し、復刻ではなく現代のサンセリフとして仕上げました。頼れるセリフがないため、個性はプロポーションとストロークそのものから生み出す必要があります。丸い文字は幅が広くふくよかで、E、F、Lはその横で細身に立ちます。太い斜線は、刻んだ線のように先へ行くほど細くなります。',
+			'古びて見せずに、長く残るものとして見せたい仕事に向いています。美術館や出版社のアイデンティティ、石や金属のサイン、本のカバーと本文、コイン、ラベル、画面などです。もう少し表情のある見出しが必要な場合は、同じ骨格にフレアを加えたPARADISE Displayがあり、2書体を同じページで組み合わせられます。'
 		)
 	},
 

@@ -14,6 +14,7 @@
      Falls back to a plain text swap under prefers-reduced-motion or before
      gsap has loaded (see setSubtitleText's own comment). -->
 <script lang="ts">
+	import { lang } from '$lib/state/lang.svelte';
 	import type { Snippet } from 'svelte';
 	import { onMount } from 'svelte';
 	import WeightReveal from '$lib/components/WeightReveal.svelte';
@@ -112,7 +113,7 @@
 		<svelte:element this={as} class="PageStack__title">
 			<WeightReveal text={title} to={400} onDone={() => (revealed = true)} />
 		</svelte:element>
-		<p class="PageStack__subtitle" bind:this={subtitleEl}>{items[0]?.subtitle ?? ''}</p>
+		<p class="PageStack__subtitle" lang={lang.current} bind:this={subtitleEl}>{items[0]?.subtitle ?? ''}</p>
 	</div>
 	<div class="PageStack__body">
 		{#each items as item, i (i)}
@@ -137,6 +138,11 @@
 	.PageStack :global(*) {
 		color: var(--color-text);
 		font-family: var(--font-ango), sans-serif;
+	}
+
+	/* Japanese copy keeps the Japanese face (2026-12-11). */
+	.PageStack :global([lang='ja']) {
+		font-family: var(--font-ja);
 	}
 
 	.PageStack__head {

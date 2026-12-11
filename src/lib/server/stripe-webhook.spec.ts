@@ -76,7 +76,7 @@ describe('handleStripeWebhook', () => {
 		expect(url).toBe('https://api.resend.com/emails');
 		expect(init.headers.Authorization).toBe('Bearer re_dummy');
 		const sent = JSON.parse(init.body);
-		expect(sent.to).toEqual(['hi@august.tf']);
+		expect(sent.to).toEqual(['hello@takumiisobe.com']);
 		expect(sent.subject).toContain('Studio X');
 	});
 
