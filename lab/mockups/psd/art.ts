@@ -624,15 +624,156 @@ function pellmoor(): Kit {
 	};
 }
 
+// ── St. Paradise & Anne Cathedral (PARADISE Flare) ───────────────────────────
+// Flare's fictional project (2026-12-11, at the user's request — "Flareは
+// St. Paradise & Anne Cathedral とかを大見出しにして、ケーススタディもそっち系で").
+// Flare comes from cut letters, so the set starts with the name carved; then
+// the banners, the hymn book, a recital poster, the shop's candle and a letter.
+function cathedral(): Kit {
+	const R = PALETTES.paradiseFlare.ink;
+	const INK = '#000000';
+	const caps = { weight: 500, tracking: 0.14 };
+	const FULL = 'St. Paradise & Anne Cathedral';
+	const CLOSE = '1 Cathedral Close';
+	/** The name in two lines, as on the typeface page: the longer line set to `width`. */
+	const name = (
+		s: Sheet,
+		x: number,
+		y: number,
+		width: number,
+		color: string,
+		align: 'left' | 'center' = 'center',
+		weight = 500
+	) => {
+		const style = { weight, color, align };
+		const size = s.fit('& Anne Cathedral', width, style);
+		lines(s, ['St. Paradise', '& Anne Cathedral'], x, y + size * 0.78, size * 1.02, { ...style, size });
+		return size * 2.04;
+	};
+	/** A thin rule, centred on x = 50. */
+	const rule = (s: Sheet, y: number, width: number, color: string, weight = 0.2) =>
+		s.rect(50 - width / 2, y, width, weight, color);
+
+	/** A tall banner: a small line at the head, words stacked large, a line at the foot. */
+	const banner = (bg: string, ink: string, head: string, words: string[], foot: string[]) =>
+		piece(840, 2335, bg, (s, h) => {
+			s.text(head, 50, 18, { ...caps, size: 7.4, color: ink, align: 'center' });
+			const style = { weight: 600, color: ink, align: 'center' as const };
+			const widest = words.reduce((a, b) => (s.measure(a, { ...style, size: 1 }) > s.measure(b, { ...style, size: 1 }) ? a : b));
+			const size = s.fit(widest, 76, style);
+			const block = size * 0.98 * words.length;
+			lines(s, words, 50, h * 0.42 - block / 2 + size * 0.8, size * 0.98, { ...style, size });
+			rule(s, h - 46, 30, ink, 0.5);
+			lines(s, foot, 50, h - 33, 10.4, { size: 8, color: ink, align: 'center' });
+		});
+
+	return {
+		// The name cut into a stone-coloured sheet: capitals, as an inscription is,
+		// and the year in numerals. A mask: black is what is pressed.
+		carved: piece(4500, 3000, CLEAR, (s, h) => {
+			const style = { weight: 500, color: INK, align: 'center' as const, tracking: 0.06 };
+			const size = s.fit('CATHEDRAL', 40, style);
+			lines(s, ['ST. PARADISE', '& ANNE', 'CATHEDRAL'], 50, h * 0.5 - size * 0.9, size * 1.08, {
+				...style,
+				size
+			});
+			rule(s, h * 0.5 + size * 2.05, 8, INK, 0.12);
+			s.text('FOUNDED MCCLXVIII', 50, h * 0.5 + size * 2.75, { ...caps, size: 1.3, color: INK, align: 'center' });
+		}),
+		bannerName: banner(R, PAPER, 'Cathedral', ['St.', 'Paradise', '& Anne'], ['Founded 1268', 'Open daily']),
+		bannerFeast: banner(PAPER, R, 'Feast of St. Anne', ['26', 'July'], ['Sung Eucharist', 'at 10:30']),
+		bannerEvensong: banner(R, PAPER, 'Daily', ['Even-', 'song'], ['at 17:30', 'All welcome']),
+		// The hymn book: a rust paperback lettered in white, and its spine.
+		hymnCover: piece(1772, 2480, R, (s, h) => {
+			s.text(FULL.toUpperCase(), 50, 11, { ...caps, size: 2.6, color: PAPER, align: 'center' });
+			const style = { weight: 600, color: PAPER, align: 'center' as const };
+			const size = s.fit('Hymns', 70, style);
+			lines(s, ['Hymns', '& Psalms'], 50, h * 0.48, size * 0.96, { ...style, size });
+			rule(s, h - 24, 20, PAPER, 0.3);
+			s.text('Words edition', 50, h - 15, { size: 4, color: PAPER, align: 'center' });
+		}),
+		hymnSpine: piece(240, 1963, R, (s, h) => {
+			turned(s, 'Hymns & Psalms', 52, h * 0.42, { weight: 600, size: 44, color: PAPER });
+			turned(s, 'St. Paradise & Anne', 52, h * 0.82, { size: 26, color: PAPER });
+		}),
+		// Saturday organ recitals: the season's players, the hour, and the name at the foot.
+		recitals: piece(2052, 3000, R, (s, h) => {
+			s.text('SATURDAYS AT 12:30', 8, 10, { ...caps, size: 2.6, color: PAPER });
+			s.text('FREE', 92, 10, { ...caps, size: 2.6, color: PAPER, align: 'right' });
+			const style = { weight: 600, color: PAPER };
+			const size = s.fit('Recitals', 84, style);
+			lines(s, ['Organ', 'Recitals'], 8, 16 + size * 0.8, size * 0.96, { ...style, size });
+			let y = 16 + size * 2.2;
+			for (const [date, who, what] of [
+				['7 Feb', 'Clara Whitlock', 'Bach, Franck'],
+				['14 Feb', 'Tobias Rennard', 'Buxtehude, Messiaen'],
+				['21 Feb', 'Hannah Okoye', 'Vierne, Howells'],
+				['28 Feb', 'The Cathedral Organist', 'Widor, Bach']
+			]) {
+				s.rect(8, y - 4.6, 84, 0.2, PAPER);
+				s.text(date, 8, y, { weight: 500, size: 3.2, color: PAPER });
+				s.text(who, 30, y, { weight: 500, size: 3.2, color: PAPER });
+				s.text(what, 92, y, { size: 3.2, color: PAPER, align: 'right' });
+				y += 7.6;
+			}
+			s.rect(8, h - 24, 84, 0.2, PAPER);
+			name(s, 8, h - 19, 44, PAPER, 'left');
+			s.text(CLOSE, 92, h - 14.6, { size: 2.6, color: PAPER, align: 'right' });
+			s.text('Retiring collection', 92, h - 10.8, { size: 2.6, color: PAPER, align: 'right' });
+		}),
+		// The shop's altar candle: its box printed white and pressed. A mask.
+		candle: piece(1123, 1439, CLEAR, (s, h) => {
+			s.text('ST. PARADISE & ANNE', 50, 14, { ...caps, size: 3.4, color: INK, align: 'center' });
+			s.text('CATHEDRAL', 50, 19, { ...caps, size: 3.4, color: INK, align: 'center' });
+			const style = { weight: 600, color: INK, align: 'center' as const };
+			const size = s.fit('Candle', 60, style);
+			lines(s, ['Altar', 'Candle'], 50, h * 0.52, size * 0.96, { ...style, size });
+			rule(s, h - 26, 16, INK, 0.3);
+			lines(s, ['Beeswax, dipped in', 'the cathedral workshop'], 50, h - 18, 5, {
+				size: 3.6,
+				color: INK,
+				align: 'center'
+			});
+		}),
+		// A letter from the Dean, and its rust envelope.
+		letter: piece(1470, 1920, PAPER, (s, h) => {
+			name(s, 50, 8, 40, R);
+			s.text(CLOSE, 50, 25, { size: 2.4, color: R, align: 'center' });
+			s.text('Dear Mr Halloran,', 10, 38, { size: 2.9, color: R });
+			let y = 45;
+			for (const p of [
+				'Thank you for the gift towards the new bells. The founders have cast the tenor, and it will be hung in the north tower before the feast of St. Anne.',
+				'You will hear it first on the evening of 25 July, when the bells ring in the feast. A place has been kept for you at Evensong.'
+			])
+				y = s.para(p, 10, y, 80, 4.4, { size: 2.9, color: R }) + 2.6;
+			s.text('Yours sincerely,', 10, y + 4, { size: 2.9, color: R });
+			s.text('The Dean', 10, y + 14, { weight: 500, size: 4.2, color: R });
+			rule(s, h - 9, 80, R, 0.15);
+			s.text('Founded 1268', 10, h - 4.5, { size: 2.2, color: R });
+			s.text('Open daily', 90, h - 4.5, { size: 2.2, color: R, align: 'right' });
+		}),
+		envelope: piece(1338, 1920, R, (s, h) => {
+			// The mockup turns this face a quarter; kept clear of its corner and edge.
+			name(s, 46, 20, 40, PAPER, 'left');
+			lines(s, ['Mr J. Halloran', '12 Chapter Row', 'Westgate'], 16, h - 30, 5, {
+				size: 3.6,
+				color: PAPER
+			});
+		})
+	};
+}
+
 export const ART: Record<string, () => Kit> = {
 	sans: club,
 	display: museum,
 	maxa: orbe,
-	humorist: pellmoor
+	humorist: pellmoor,
+	flare: cathedral
 };
 export const ART_FONTS: Record<string, string> = {
 	sans: FONTS.sans.family,
 	display: FONTS.display.family,
 	maxa: FONTS.maxa.family,
-	humorist: FONTS.humorist.family
+	humorist: FONTS.humorist.family,
+	flare: FONTS.flare.family
 };

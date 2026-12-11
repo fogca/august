@@ -82,12 +82,14 @@
 		color: var(--color-text);
 	}
 
+	/* The values are body text, the labels titles: values light (2026-12-11, at
+	   the user's request — "タイトルではなく内容の方はvarのlight指定して"). */
 	.FontInformation__details dd {
 		margin: 0 0 10px;
 		font-size: 15px;
 		line-height: 1.4;
 		letter-spacing: 0;
-		font-weight: var(--fw-regular);
+		font-weight: var(--fw-light);
 		color: var(--color-text);
 	}
 
@@ -106,7 +108,7 @@
 		font-size: 15px;
 		line-height: 1.4;
 		letter-spacing: 0;
-		font-weight: var(--fw-regular);
+		font-weight: var(--fw-light);
 		color: var(--color-text);
 	}
 

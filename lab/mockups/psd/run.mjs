@@ -36,7 +36,7 @@ async function art() {
 		await page.goto(new URL('psd/index.html', server.resolvedUrls.local[0]).href);
 		await page.waitForFunction(() => window.__ready);
 		await page.evaluate(() => window.__ready);
-		for (const brand of asked.length ? asked : ['sans', 'display', 'maxa', 'humorist']) {
+		for (const brand of asked.length ? asked : ['sans', 'display', 'maxa', 'humorist', 'flare']) {
 			fs.mkdirSync(path.join(artDir, brand), { recursive: true });
 			for (const name of await page.evaluate((b) => window.__names(b), brand)) {
 				const url = await page.evaluate(([b, n]) => window.__draw(b, n), [brand, name]);

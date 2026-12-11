@@ -23,6 +23,8 @@ const R = '#ffffff';
 const M = '#23317a';
 const L = '#f29c80';
 const WHITE = '#ffffff';
+// Flare: rust and white (palettes.ts).
+const F = '#952400';
 
 export const JOBS = [
 	// ── PARADISE Running Club London ──
@@ -129,6 +131,56 @@ export const JOBS = [
 		psd: 'Print/Business Card/4532_business_card_mockup.psd',
 		art: { '37b6a729': 'deck', '6b076bf5': 'card' },
 		fill: [[['Deck Color'], P]]
+	},
+
+	// ── St. Paradise & Anne Cathedral (PARADISE Flare) ──
+	// Flare's fictional project (2026-12-11, at the user's request — "Flareは
+	// St. Paradise & Anne Cathedral…ケーススタディもそっち系で"): rust and white.
+	{
+		brand: 'flare',
+		name: 'flare-carved',
+		psd: 'Print/Emboss & Deboss/9234_debossed_paper_logo_mockup.psd',
+		// The pressed shape and its shading share one content.
+		art: { '43787902': 'carved' }
+	},
+	{
+		brand: 'flare',
+		name: 'flare-banners',
+		psd: 'Signage/Banner/11749_vertical_fabric_banners_mockup.psd',
+		art: { d47a5c9f: 'bannerName', d2681f79: 'bannerFeast', bbae4295: 'bannerEvensong' },
+		fill: [
+			[['Color Control', 'Individual Color', 'Left Banner copy'], F],
+			[['Color Control', 'Individual Color', 'Mid Banner'], WHITE],
+			[['Color Control', 'Individual Color', 'Right Banner copy'], F]
+		]
+	},
+	{
+		brand: 'flare',
+		name: 'flare-hymns',
+		psd: 'Print/Book/5536_paperback_book_mockup.psd',
+		art: { ad721b22: 'hymnCover', c51017b6: 'hymnSpine' }
+	},
+	{
+		brand: 'flare',
+		name: 'flare-recitals',
+		psd: 'Print/Poster/6776_wall_poster_mockup.psd',
+		art: { f6098f25: 'recitals' }
+	},
+	{
+		brand: 'flare',
+		name: 'flare-candle',
+		psd: 'Packaging/Box/3707_minimalist_perfume_box_mockup.psd',
+		// The box sits inside the scene's own smart object; its face is a mask
+		// printed flat white and pressed in.
+		art: { '73a2a7a3>98794532': 'candle' },
+		within: { '73a2a7a3': { fill: [[['COLOR BOX', 'COLOR BOX'], F]] } }
+	},
+	{
+		brand: 'flare',
+		name: 'flare-letter',
+		psd: 'Print/Stationery/7821_letterhead_envelope_mockup_on_desk.psd',
+		art: { df5038ce: 'letter', a571d5d4: 'envelope' },
+		fill: [[['Mockup', 'Envelope', 'Flap / Change color'], F]]
 	},
 
 	// ── PARADISE Hall ──

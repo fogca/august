@@ -141,8 +141,8 @@ a {
   --heading-font: var(--font-en);
   --text-font:    var(--font-en);
 
-  /* --- Font weight token ---
-     One weight for all site text (2026-12-11, at the user's request —
+  /* --- Font weight tokens ---
+     One weight for site text, --fw-regular (2026-12-11, at the user's request —
      "fw-mediumに当ててたものを、fw-regularとして、450にして。太字は一旦なしで").
      RULE: outside the typeface specimens (testers, samples, the hero wght
      animation, the coin weights), never write a weight number in a
@@ -150,10 +150,12 @@ a {
      `font-weight: var(--fw-regular)` (and `'wght' var(--fw-regular)` where a
      rule needs font-variation-settings). Change the weight here only. */
   --fw-regular: 450;
+  /* Light, for body text set under a title (2026-12-11, at the user's request —
+     the Information section's values: "varのlight指定して、350にして"). */
+  --fw-light:  350;
   /* Legacy names, kept so code written before 2026-12-11 still resolves.
      New code uses --fw-regular. */
   --fw-base:   var(--fw-regular);
-  --fw-light:  var(--fw-regular);
   --fw-ui:     var(--fw-regular);
   --fw-strong: var(--fw-regular);
 

@@ -96,7 +96,7 @@ const coin = (file: string, alt: string, altJa?: string): Slide => ({
 
 /** The pictures of a fictional project, in the order they are shown. */
 const concept = (
-	face: 'display' | 'sans' | 'maxa' | 'humorist',
+	face: 'display' | 'sans' | 'maxa' | 'humorist' | 'flare',
 	shots: [name: string, alt: string, altJa?: string][]
 ): Slide[] =>
 	shots.map(([name, alt, altJa]) => ({
@@ -162,17 +162,52 @@ export const TYPEFACE_PAGES: Record<string, TypefacePageContent> = {
 		slidesNoteJa: 'コンセプトワーク。PARADISE Modern Art Museumは架空の美術館です。'
 	},
 	'paradise-flare': {
-		// PARADISE Flare's page (2026-12-10). The headline is the user's (2026-12-11,
-		// a phone screenshot of it typed into the tester — "テキストこちらに変更");
-		// the subhead and the empty slides are Sam's placeholders until 代表 gives
-		// Flare its fictional project (as Display's museum and Sans's running club).
-		headline: 'WE ARE\nPARADISE\nSUPER FAMILY',
+		// PARADISE Flare's page (2026-12-10). The headline names Flare's fictional
+		// project, a cathedral (2026-12-11, at the user's request — "St. Paradise
+		// & Anne Cathedralとかを大見出しにして、ケーススタディもそっち系で"); it
+		// was WE ARE PARADISE SUPER FAMILY earlier the same day. The slides are the
+		// cathedral's work, as Display's are the museum's and Sans's the running
+		// club's (lab/mockups/psd); the subhead is still Sam's placeholder.
+		headline: 'St. Paradise\n& Anne Cathedral',
 		subhead:
 			'Cut, not drawn: each stroke ends a little wider than it runs, and the line holds the light.',
 		body: PARADISE_TESTER_TEXT,
 		features: PARADISE_FEATURES,
 		tiles: PARADISE_TILES,
-		slides: []
+		slides: concept('flare', [
+			[
+				'carved',
+				'St. Paradise & Anne Cathedral, a fictional cathedral: its name cut in capitals, with the year of its founding',
+				'架空の大聖堂St. Paradise & Anne Cathedral。大文字で刻んだ名前と、創建の年'
+			],
+			[
+				'banners',
+				'Three banners between the columns of the cathedral’s portico: its name, the feast of St. Anne on 26 July, and daily Evensong',
+				'大聖堂の柱廊に掛けた3枚のバナー。名前、7月26日の聖アンナの祝日、毎日の夕べの祈り'
+			],
+			[
+				'hymns',
+				'The cathedral’s rust paperback hymn book, Hymns & Psalms, floating on grey',
+				'大聖堂の赤茶色のペーパーバックの聖歌集「Hymns & Psalms」。グレーの背景'
+			],
+			[
+				'recitals',
+				'A poster for the Saturday organ recitals, with the season’s players, in a frame under the porch',
+				'土曜のオルガン・リサイタルのポスター。今季の奏者を並べ、ポーチの下に額装したところ'
+			],
+			[
+				'candle',
+				'An altar candle from the cathedral shop: its rust box printed in white and pressed',
+				'大聖堂の売店の祭壇用キャンドル。白で印刷し、型押しした赤茶色の箱'
+			],
+			[
+				'letter',
+				'A letter from the Dean about the new bells, and its rust envelope, on a desk',
+				'新しい鐘について首席司祭から届いた手紙と、赤茶色の封筒。机の上'
+			]
+		]),
+		slidesNote: 'Concept work. St. Paradise & Anne Cathedral is a fictional cathedral.',
+		slidesNoteJa: 'コンセプトワーク。St. Paradise & Anne Cathedralは架空の大聖堂です。'
 	},
 	'paradise-sans': {
 		// Was INSCRIPTION until 2026-12-09, at the user's request (a screenshot of
