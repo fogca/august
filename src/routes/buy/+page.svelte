@@ -1087,7 +1087,7 @@
 		background-position: right 10px center;
 		background-size: 10px 6px;
 		border: 1px solid var(--color-text);
-		border-radius: 0;
+		border-radius: var(--radius-button);
 		padding: 3px 30px 3px 10px;
 		font: inherit;
 		font-size: 13px;
@@ -1119,7 +1119,7 @@
 		background: var(--color-text);
 		color: var(--color-bg) !important;
 		border: 0;
-		border-radius: 0;
+		border-radius: var(--radius-button);
 		padding: 8px 18px;
 		font: inherit;
 		font-size: 14px;
@@ -1225,7 +1225,7 @@
 		display: inline-block;
 		background: #fff;
 		color: #000 !important;
-		border-radius: 0;
+		border-radius: var(--radius-button);
 		padding: 6px 16px;
 		font-size: 22px;
 		line-height: 1.1;
@@ -1449,7 +1449,7 @@
 		margin-top: 18px;
 		padding: 12px;
 		border: 1px solid #fff;
-		border-radius: 0;
+		border-radius: var(--radius-button);
 		background: #fff;
 		color: #000 !important;
 		font: inherit;

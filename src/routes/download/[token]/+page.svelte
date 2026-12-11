@@ -173,7 +173,7 @@
 		text-align: center;
 		background: var(--color-text);
 		color: var(--color-bg) !important;
-		border-radius: 0;
+		border-radius: var(--radius-button);
 		text-decoration: none;
 	}
 

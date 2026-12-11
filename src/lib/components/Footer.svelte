@@ -193,6 +193,7 @@
 		font-size: 14px;
 		opacity: 0.85;
 		transition: opacity 0.15s ease;
+		border-radius: var(--radius-button);
 	}
 
 	.Footer__list a:hover,

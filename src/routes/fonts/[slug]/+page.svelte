@@ -121,6 +121,28 @@
 		};
 	});
 
+	// The pill goes once the Glyph Overview is behind (2026-12-11, at the user's
+	// request — "Coming Soonや購入ボタンはGlyph Overviewセクションが終わったら非表示
+	// になるように"): when that band's foot has risen past the foot of the screen.
+	// A page without the overview keeps it until the buy block comes in.
+	let pillGone = $state(false);
+	onMount(() => {
+		const update = () => {
+			const glyphs = document.getElementById('glyphs');
+			const end = glyphs
+				? glyphs.getBoundingClientRect().bottom
+				: (document.getElementById('buy')?.getBoundingClientRect().top ?? Infinity);
+			pillGone = end < window.innerHeight;
+		};
+		update();
+		window.addEventListener('scroll', update, { passive: true });
+		window.addEventListener('resize', update);
+		return () => {
+			window.removeEventListener('scroll', update);
+			window.removeEventListener('resize', update);
+		};
+	});
+
 	// Use $derived so these stay reactive if data changes on navigation
 	const tf = $derived(data.typeface);
 	const isAvailable = $derived(tf.status === 'available');
@@ -236,13 +258,15 @@
 	// holds (the same facts as the spec lines up top).
 	const informationDetails = $derived.by(() => {
 		const d: [string, string][] = [];
-		if (tf.info) d.push(['Design', tf.info.design]);
 		if (tf.category) d.push(['Classification', tf.category]);
 		d.push(['Weights', String(tf.weights.length)]);
 		if (tf.info) {
 			d.push(['Glyphs', tf.info.glyphs]);
 			d.push(['Formats', tf.info.formats]);
 			d.push(['Release', tf.info.release]);
+			// The designer last (2026-12-11, at the user's request — "Informationの
+			// 方のDesignは優先度落として下の方に").
+			d.push(['Design', tf.info.design]);
 		}
 		return d;
 	});
@@ -279,17 +303,21 @@
 	const setting = $derived(SPECIMEN_PATHS[tf.slug]);
 	const weightCalled = (name: string, fallback: number) =>
 		tf.weights.find((w) => new RegExp(`(^| )${name}$`).test(w.word ?? w.label))?.axisValue ?? fallback;
-	const boldWeight = $derived(weightCalled('Bold', 700));
-	const mediumWeight = $derived(weightCalled('Medium', 500));
-	// The three specimens' weights: Bold, Medium, Regular unless the page says otherwise.
+	// The three specimens' weights: Medium, Regular, Light, centred, on every face
+	// unless the page says otherwise (2026-12-11, at the user's request — "全書体で
+	// 大見出し、小見出し、本文をBold, Medium, Regularとしていた箇所だけど、Medium,
+	// Regular, Lightとして、全てcenter表示で"; Bold, Medium, Regular, left until then).
+	const SPECIMEN_WORDS = [
+		['Medium', 500],
+		['Regular', 400],
+		['Light', 300]
+	] as const;
 	const specimenWeights = $derived(
-		(['Bold', 'Medium', 'Regular'] as const).map((word, i) => {
-			const asked = content?.specimens?.weights[i];
-			if (!asked) return { Bold: boldWeight, Medium: mediumWeight, Regular: regularWeight }[word];
-			return weightCalled(asked, 400);
-		})
+		SPECIMEN_WORDS.map(([word, fallback], i) =>
+			weightCalled(content?.specimens?.weights[i] ?? word, fallback)
+		)
 	);
-	const specimenAlign = $derived(content?.specimens?.align ?? 'left');
+	const specimenAlign = $derived(content?.specimens?.align ?? 'center');
 	// The name that is animated, and the long text under it.
 	const nameSetting = $derived(NAME_PATHS[tf.slug]);
 	const notes = $derived(DESIGN_NOTES[tf.slug]);
@@ -554,7 +582,7 @@
 		</div>
 	{/if}
 
-	<!-- On dark: Bold, Medium, Regular; then the slides, the width of the screen. -->
+	<!-- On dark: Medium, Regular, Light; then the slides, the width of the screen. -->
 	{#if content}
 		{#key tf.slug}
 			<div class="FontBand" data-tone="ink">
@@ -749,10 +777,16 @@
 		<RelatedTypefaces current={tf.slug} />
 	</div>
 
-	<!-- Always on screen, fixed at the foot: centred on SP, bottom right on PC.
+	<!-- Fixed at the foot, until the Glyph Overview is behind: centred on SP, bottom right on PC.
 	     It opens the purchase (a typeface still in development has none, so its
 	     pill points to the "Coming soon" block above instead). -->
-	<a class="FontPill" href={canBuy ? buyHref : '#buy'}>
+	<a
+		class="FontPill"
+		class:is-gone={pillGone}
+		href={canBuy ? buyHref : '#buy'}
+		aria-hidden={pillGone || undefined}
+		tabindex={pillGone ? -1 : undefined}
+	>
 		{canBuy ? `Buy ${tf.name}` : 'Coming soon'}
 	</a>
 </main>
@@ -1204,7 +1238,7 @@
 		transform: translateX(-50%);
 		z-index: 1000;
 		padding: 8px 16px;
-		border-radius: 0;
+		border-radius: var(--radius-button);
 		background: var(--tf-ink);
 		color: var(--tf-paper);
 		/* A hairline in the page's own light, so the pill still reads on a black
@@ -1220,6 +1254,15 @@
 
 	.FontPill:hover {
 		opacity: 0.85;
+	}
+
+	.FontPill.is-gone {
+		opacity: 0;
+		visibility: hidden;
+		pointer-events: none;
+		transition:
+			opacity 0.2s ease,
+			visibility 0s linear 0.2s;
 	}
 
 	/* The pill is always on screen, so at the very end of the page it would sit on
@@ -1530,6 +1573,7 @@
 		border: 0;
 		cursor: pointer;
 		transition: opacity 0.15s ease;
+		border-radius: var(--radius-button);
 	}
 
 	.FontBuy__cta:hover {

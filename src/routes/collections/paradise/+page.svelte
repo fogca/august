@@ -1,0 +1,468 @@
+<!-- The PARADISE Collection (2026-12-11, at the user's request — "パラダイスコレク
+     ションの各書体を比較検討したいのでコレクションページ作って、同時に同じウェイトのも
+     のを比較できるようにして"). The families that exist so far (Sans, Flare,
+     Display; Serif and Humanist are still to come), one text at one weight in
+     all of them: a row each, or laid over one another in their own colours.
+     Then each family's particulars, from the same data as its page. -->
+<script lang="ts">
+	import { onMount } from 'svelte';
+	import { getTypeface, displayName } from '$lib/data/typefaces.js';
+	import type { Typeface } from '$lib/data/typefaces.js';
+
+	/** The collection's order (Serif, Sans, Flare, Display, Humanist), and each
+	 *  family's colour when the lines are laid over one another: Sans's
+	 *  yellow-orange (deepened, to read as a line on white), Flare's rust,
+	 *  Display's periwinkle (palettes.ts). */
+	const MEMBERS = [
+		{ slug: 'paradise-sans', overlay: '#e09a00' },
+		{ slug: 'paradise-flare', overlay: '#952400' },
+		{ slug: 'paradise-display', overlay: '#8e9fe0' }
+	];
+	const families = MEMBERS.flatMap(({ slug, overlay }) => {
+		const tf = getTypeface(slug);
+		return tf ? [{ tf, overlay }] : [];
+	});
+
+	/** Every member shares one weight scale (PARADISE_WEIGHTS): Sans's. */
+	const weights = families[0]?.tf.weights ?? [];
+	const REGULAR = 400;
+
+	const SAMPLES = [
+		{ label: 'Name', text: 'PARADISE' },
+		{ label: 'Word', text: 'Hamburgefonstiv' },
+		{ label: 'Letters', text: 'RQGJ&agy' },
+		{ label: 'Figures', text: '0123456789' },
+		{ label: 'Line', text: 'Letters cut to last, drawn for the present.' }
+	];
+
+	const SIZE_MIN = 16;
+	const SIZE_MAX = 320;
+	const SIZE_DESKTOP = 120;
+	const SIZE_MOBILE = 40;
+	const MOBILE_MAX = 767.98;
+
+	let text = $state(SAMPLES[1].text);
+	let wght = $state(REGULAR);
+	let size = $state(SIZE_DESKTOP);
+	let view = $state<'rows' | 'overlay'>('rows');
+	/** Which families the overlay shows (every one, to start with). */
+	let shown = $state<Record<string, boolean>>(
+		Object.fromEntries(families.map((f) => [f.tf.slug, true]))
+	);
+
+	onMount(() => {
+		if (window.matchMedia(`(max-width: ${MOBILE_MAX}px)`).matches) size = SIZE_MOBILE;
+	});
+
+	const weightName = $derived(weights.find((w) => w.axisValue === wght)?.label ?? String(wght));
+
+	function specs(tf: Typeface): [string, string][] {
+		const rows: [string, string][] = [];
+		if (tf.category) rows.push(['Classification', tf.category]);
+		rows.push(['Styles', `${tf.weights.length} upright`]);
+		if (tf.info) {
+			rows.push(['Glyphs', tf.info.glyphs]);
+			rows.push(['Languages', tf.info.languages]);
+			rows.push(['Release', tf.info.release]);
+		}
+		rows.push(['Status', tf.status === 'available' ? 'Available' : 'In development']);
+		return rows;
+	}
+</script>
+
+<svelte:head>
+	<title>PARADISE Collection — Paradise Type</title>
+	<meta
+		name="description"
+		content="The PARADISE Collection: {families
+			.map((f) => f.tf.name)
+			.join(', ')} — compared at one weight, side by side or laid over one another."
+	/>
+</svelte:head>
+
+<main class="Collection">
+	<header class="Collection__head">
+		<h1 class="Collection__title">PARADISE Collection</h1>
+		<p class="Collection__lead">
+			Letters cut in stone and metal, long before type, set the outlines the collection starts from.
+			{families.length} families so far — compare them at one weight.
+		</p>
+	</header>
+
+	<!-- The controls, held at the top of the screen while the lines scroll under. -->
+	<div class="Controls">
+		<label class="Controls__text">
+			<span class="Controls__label">Text</span>
+			<input type="text" bind:value={text} aria-label="Sample text" />
+		</label>
+
+		<div class="Controls__group" role="group" aria-label="Samples">
+			{#each SAMPLES as s (s.label)}
+				<button
+					type="button"
+					class="Chip"
+					class:is-active={text === s.text}
+					aria-pressed={text === s.text}
+					onclick={() => (text = s.text)}>{s.label}</button
+				>
+			{/each}
+		</div>
+
+		<div class="Controls__group" role="group" aria-label="Weight">
+			{#each weights as w (w.id)}
+				<button
+					type="button"
+					class="Chip"
+					class:is-active={wght === w.axisValue}
+					aria-pressed={wght === w.axisValue}
+					onclick={() => (wght = w.axisValue)}>{w.label}</button
+				>
+			{/each}
+		</div>
+
+		<label class="Controls__size">
+			<span class="Controls__label">Size</span>
+			<input type="range" min={SIZE_MIN} max={SIZE_MAX} bind:value={size} aria-label="Size" />
+			<span class="Controls__value">{size}px</span>
+		</label>
+
+		<div class="Controls__group" role="group" aria-label="View">
+			<button
+				type="button"
+				class="Chip"
+				class:is-active={view === 'rows'}
+				aria-pressed={view === 'rows'}
+				onclick={() => (view = 'rows')}>Side by side</button
+			>
+			<button
+				type="button"
+				class="Chip"
+				class:is-active={view === 'overlay'}
+				aria-pressed={view === 'overlay'}
+				onclick={() => (view = 'overlay')}>Overlay</button
+			>
+		</div>
+	</div>
+
+	{#if view === 'rows'}
+		<section class="Rows" aria-label="Side by side, {weightName}">
+			{#each families as { tf } (tf.slug)}
+				<div class="Row">
+					<p class="Row__meta">
+						<a href="/fonts/{tf.slug}">{tf.name}</a>
+						<span>{weightName} · {wght}</span>
+					</p>
+					<p
+						class="Row__text"
+						style="font-family: '{tf.fontFamily}', sans-serif; font-variation-settings: 'wght' {wght}; font-weight: {wght}; font-size: {size}px;"
+					>
+						{text || ' '}
+					</p>
+				</div>
+			{/each}
+		</section>
+	{:else}
+		<section class="Overlay" aria-label="Overlay, {weightName}">
+			<div class="Overlay__legend" role="group" aria-label="Families shown">
+				{#each families as { tf, overlay } (tf.slug)}
+					<label class="Overlay__key">
+						<input type="checkbox" bind:checked={shown[tf.slug]} />
+						<span class="Overlay__swatch" style:background={overlay}></span>
+						{displayName(tf)}
+					</label>
+				{/each}
+			</div>
+			<div class="Overlay__stage" style:font-size="{size}px">
+				{#each families as { tf, overlay } (tf.slug)}
+					<p
+						class="Overlay__line"
+						class:is-hidden={!shown[tf.slug]}
+						aria-hidden={!shown[tf.slug]}
+						style="font-family: '{tf.fontFamily}', sans-serif; font-variation-settings: 'wght' {wght}; font-weight: {wght}; color: {overlay};"
+					>
+						{text || ' '}
+					</p>
+				{/each}
+			</div>
+		</section>
+	{/if}
+
+	<section class="Specs" aria-label="The families">
+		{#each families as { tf, overlay } (tf.slug)}
+			<article class="Spec">
+				<h2 class="Spec__name">
+					<span class="Spec__swatch" style:background={overlay}></span>
+					<a href="/fonts/{tf.slug}">{tf.name}</a>
+				</h2>
+				<dl class="Spec__list">
+					{#each specs(tf) as [label, value] (label)}
+						<div>
+							<dt>{label}</dt>
+							<dd>{value}</dd>
+						</div>
+					{/each}
+				</dl>
+			</article>
+		{/each}
+	</section>
+</main>
+
+<style>
+	.Collection {
+		padding: 0 var(--padding) 120px;
+		color: var(--color-text);
+	}
+
+	.Collection__head {
+		padding: clamp(40px, 6vw, 96px) 0 clamp(32px, 4vw, 56px);
+	}
+
+	.Collection__title {
+		margin: 0;
+		font-size: clamp(40px, 7vw, 104px);
+		line-height: 1.05;
+		font-weight: 400;
+		letter-spacing: 0;
+	}
+
+	.Collection__lead {
+		max-width: 52ch;
+		margin: 20px 0 0;
+		font-size: 16px;
+		line-height: 1.5;
+		letter-spacing: 0;
+	}
+
+	/* ── Controls ── */
+	.Controls {
+		position: sticky;
+		top: 0;
+		z-index: 5;
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 12px 28px;
+		padding: 14px 0;
+		background: var(--color-bg);
+		border-top: var(--border-line);
+		border-bottom: var(--border-line);
+		font-size: 13px;
+		line-height: 1.3;
+	}
+
+	.Controls__label {
+		opacity: 0.55;
+	}
+
+	.Controls__text {
+		display: flex;
+		flex: 1 1 260px;
+		align-items: center;
+		gap: 10px;
+	}
+
+	.Controls__text input {
+		flex: 1;
+		min-width: 0;
+		padding: 6px 10px;
+		border: var(--border-line);
+		border-radius: var(--radius-button);
+		font-size: 16px;
+	}
+
+	.Controls__group {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 4px;
+	}
+
+	.Chip {
+		padding: 5px 10px;
+		border: 1px solid var(--color-line, rgba(0, 0, 0, 0.15));
+		border-radius: var(--radius-button);
+		background: transparent;
+		color: inherit;
+		font: inherit;
+		opacity: 0.6;
+	}
+
+	.Chip:hover {
+		opacity: 1;
+	}
+
+	.Chip.is-active {
+		border-color: currentColor;
+		opacity: 1;
+	}
+
+	.Controls__size {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+	}
+
+	.Controls__size input {
+		width: clamp(100px, 12vw, 180px);
+		accent-color: var(--color-text);
+	}
+
+	.Controls__value {
+		min-width: 4ch;
+		font-variant-numeric: tabular-nums;
+	}
+
+	/* base.css pads every <section> with the page inset; <main> has it already. */
+	.Rows,
+	.Overlay,
+	.Specs {
+		padding-inline: 0;
+	}
+
+	/* ── Side by side ── */
+	.Row {
+		padding: 16px 0 clamp(20px, 3vw, 40px);
+		border-bottom: var(--border-line);
+	}
+
+	.Row__meta {
+		display: flex;
+		justify-content: space-between;
+		gap: 16px;
+		margin: 0 0 8px;
+		font-size: 13px;
+		line-height: 1.3;
+		letter-spacing: 0;
+	}
+
+	.Row__meta span {
+		opacity: 0.55;
+	}
+
+	.Row__meta a {
+		text-decoration: none;
+	}
+
+	.Row__meta a:hover {
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
+	}
+
+	.Row__text {
+		margin: 0;
+		line-height: 1.15;
+		letter-spacing: 0;
+		overflow-wrap: break-word;
+		white-space: pre-wrap;
+	}
+
+	/* ── Overlay: the lines in one box, each in its family's colour ── */
+	.Overlay {
+		padding-top: 20px;
+	}
+
+	.Overlay__legend {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px 24px;
+		font-size: 13px;
+	}
+
+	.Overlay__key {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		cursor: pointer;
+	}
+
+	.Overlay__key input {
+		accent-color: var(--color-text);
+	}
+
+	.Overlay__swatch,
+	.Spec__swatch {
+		display: inline-block;
+		width: 12px;
+		height: 12px;
+		border-radius: 50%;
+	}
+
+	.Overlay__stage {
+		display: grid;
+		padding: clamp(24px, 4vw, 64px) 0;
+		border-bottom: var(--border-line);
+	}
+
+	/* Every line in the same grid cell, so they lie on one another, drawn as
+	   outlines so each shape stays readable through the others. */
+	.Overlay__line {
+		grid-area: 1 / 1;
+		margin: 0;
+		font-size: inherit;
+		line-height: 1.15;
+		letter-spacing: 0;
+		overflow-wrap: break-word;
+		white-space: pre-wrap;
+		-webkit-text-fill-color: transparent;
+		-webkit-text-stroke: max(1px, 0.01em) currentColor;
+	}
+
+	.Overlay__line.is-hidden {
+		visibility: hidden;
+	}
+
+	/* ── The families' particulars ── */
+	.Specs {
+		display: grid;
+		gap: 40px 24px;
+		margin-top: clamp(56px, 7vw, 112px);
+	}
+
+	@media (min-width: 768px) {
+		.Specs {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+	}
+
+	.Spec__name {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		margin: 0 0 16px;
+		font-size: 20px;
+		line-height: 1.2;
+		font-weight: 400;
+		letter-spacing: 0;
+	}
+
+	.Spec__name a {
+		text-decoration: none;
+	}
+
+	.Spec__name a:hover {
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
+	}
+
+	.Spec__list {
+		margin: 0;
+	}
+
+	.Spec__list div {
+		display: flex;
+		justify-content: space-between;
+		gap: 16px;
+		padding: 6px 0;
+		border-top: var(--border-line);
+		font-size: 14px;
+		line-height: 1.4;
+	}
+
+	.Spec__list dt {
+		opacity: 0.55;
+	}
+
+	.Spec__list dd {
+		margin: 0;
+		text-align: right;
+	}
+</style>

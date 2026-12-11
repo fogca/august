@@ -427,15 +427,13 @@
 
 	/* The phone's bar (2026-12-10, at the user's request — "テスターのウェイト変更は
 	   詳細+に隠さず、表に出しておいて。Weightが左、中心に+、右にOTで"): the weight on
-	   the left, Adjust in the middle, OT Features and Buy on the right. Open, the
+	   the left, then OT Features, Buy and, at the right end, Adjust (2026-12-11 —
+	   "テスターの+は右端に寄せて、OTはその左に少し間を空けて配置"; in the middle
+	   until then). Open, the
 	   case and alignment take a second line and the sliders a third. The end group
 	   lets its children into the bar's own order (display: contents); the bar's
 	   ::before is the break before the second line. */
 	@media (max-width: 767.98px) {
-		.Specimen__bar {
-			position: relative;
-		}
-
 		/* More specific than the base .Specimen__end rule further down. */
 		.Specimen__bar .Specimen__end {
 			display: contents;
@@ -446,14 +444,14 @@
 			margin-right: auto;
 		}
 
-		/* In the middle of the bar, whatever stands either side of it; level with
-		   the first line (12px of padding, a 17px line, a 24px button). */
+		/* The right end: the mark on the bar's edge, 16px clear of what stands
+		   before it (the bar's 24px gap, -21px, then the button's 13px of room
+		   left of the mark), the button clear of OT Features. */
 		.Specimen__toggle {
-			position: absolute;
-			top: 8.5px;
-			left: 50%;
-			margin: 0;
-			transform: translateX(-50%);
+			order: 3;
+			justify-content: flex-end;
+			width: 24px;
+			margin-left: -21px;
 		}
 
 		.Specimen__features {
@@ -464,10 +462,10 @@
 			order: 2;
 		}
 
-		/* The first line is full (weight, Adjust, OT Features, Buy); this breaks to the second. */
+		/* The first line is full (weight, OT Features, Buy, Adjust); this breaks to the second. */
 		.Specimen__bar.is-open::before {
 			content: '';
-			order: 3;
+			order: 4;
 			flex-basis: 100%;
 			height: 0;
 			margin: -8px 0;
@@ -594,6 +592,7 @@
 		background: transparent;
 		cursor: pointer;
 		opacity: 0.5;
+		border-radius: var(--radius-button);
 	}
 
 	.Specimen__align button.is-active,

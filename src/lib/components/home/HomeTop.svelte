@@ -735,6 +735,7 @@
 		white-space: nowrap;
 		background: var(--bar-bg);
 		color: var(--bar-ink);
+		border-radius: var(--radius-button);
 	}
 
 	.HomeHero:focus-visible {

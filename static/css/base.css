@@ -102,6 +102,9 @@ a {
      Not applied to the outlines that carry meaning — the pills and toggles in
      the text colour, the red error/selected borders, the focus rings. */
   --border-line:     1px solid rgba(200, 200, 200, 0.3);
+  /* Every button's corners (2026-12-11, at the user's request — "ボタンは現在radius
+     なしだが、全体でborder-radius5pxつくようにして"). */
+  --radius-button:   5px;
   /* Sharper signal red — top-page redesign (2026-08) + Header logo. Distinct
      from the older, muted --color-accent above; do not merge the two. */
   --color-signal:    #e0231c;

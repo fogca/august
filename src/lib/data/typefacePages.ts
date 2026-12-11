@@ -53,7 +53,7 @@ export interface TypefacePageContent {
 	/** The OpenType section; none for a font with no features to switch. */
 	tiles?: FeatureTile[];
 	/** The three specimens' weights (the words) and alignment, where they are not
-	 *  Bold, Medium, Regular and left. */
+	 *  Medium, Regular, Light and centred. */
 	specimens?: { weights: [string, string, string]; align: AlignValue };
 }
 
@@ -153,9 +153,9 @@ export const TYPEFACE_PAGES: Record<string, TypefacePageContent> = {
 		// Was INSCRIPTION until 2026-12-09, at the user's request (a screenshot of
 		// these three lines; "Paradise sansはこれを").
 		headline: 'PARADISE\nRUNNING CLUB\nLONDON',
-		// Medium, Regular, Regular, centred (2026-12-09, at the user's request —
-		// "Medium Regular Regularの順にして。Center表示で").
-		specimens: { weights: ['Medium', 'Regular', 'Regular'], align: 'center' },
+		// Medium, Regular, Regular, centred from 2026-12-09 ("Medium Regular Regularの
+		// 順にして。Center表示で") until 2026-12-11, when every face took Medium,
+		// Regular, Light, centred (the page's own default now).
 		subhead:
 			'Letters cut to last, drawn for the present. Their contours were shaped by the tool and the material.',
 		body: PARADISE_TESTER_TEXT,

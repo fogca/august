@@ -74,7 +74,7 @@
 		background: var(--color-text);
 		color: var(--color-bg) !important;
 		border: 0;
-		border-radius: 0;
+		border-radius: var(--radius-button);
 		padding: 10px 20px;
 		font: inherit;
 		font-size: 14px;

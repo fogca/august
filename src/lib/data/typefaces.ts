@@ -1510,6 +1510,17 @@ const HOME_PANEL_STYLES: {
 		fg: PALETTES.paradiseSans.ink,
 		motion: 'none'
 	},
+	// PARADISE Flare after Sans (2026-12-11, at the user's request — "Flareも
+	// トップページに表示して"): on its page's rust, lettered white, in its Regular.
+	// "PARADISE Flare" is 6.75em wide in the Regular (VF17), so 5.29 / 6.75.
+	{
+		slug: 'paradise-flare',
+		weight: 400,
+		nameScale: 0.78,
+		bg: PALETTES.paradiseFlare.ink,
+		fg: PALETTES.paradiseFlare.accent,
+		motion: 'none'
+	},
 	{
 		slug: 'tf-maxa',
 		weight: 400,

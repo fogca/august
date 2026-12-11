@@ -380,7 +380,7 @@
 		line-height: 1;
 		padding: 9px 16px;
 		border: 1px solid var(--color-text);
-		border-radius: 0;
+		border-radius: var(--radius-button);
 	}
 
 	.WorkMore__link:hover,

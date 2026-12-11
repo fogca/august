@@ -588,6 +588,7 @@
 		cursor: pointer;
 		text-align: center;
 		transition: opacity 150ms;
+		border-radius: var(--radius-button);
 	}
 
 	.CartSummary__checkout-btn:hover {

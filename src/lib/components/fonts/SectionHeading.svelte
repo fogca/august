@@ -1,6 +1,7 @@
 <!-- A section heading in the typeface page's lower half, after Kontrapunkt
-     Type's ("Glyph Overview", "Information"): a rule, the heading, a rule.
-     The rules are the page's text colour, like the one under the name. -->
+     Type's ("Glyph Overview", "Information"). The rules above and below it went
+     on 2026-12-11, at the user's request ("OpenType Featuresセクションのタイトル
+     上下の細い線不要。Glyph Overview、Informationなども同様"). -->
 <script lang="ts">
 	let { title }: { title: string } = $props();
 </script>
@@ -11,8 +12,6 @@
 
 <style>
 	.SectionHeading {
-		border-top: var(--border-line);
-		border-bottom: var(--border-line);
 		padding: 10px 0 12px;
 	}
 

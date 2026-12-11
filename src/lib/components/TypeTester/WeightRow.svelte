@@ -499,6 +499,7 @@
 			color 0.12s,
 			border-color 0.12s;
 		background: transparent;
+		border-radius: var(--radius-button);
 	}
 
 	.align-btn:hover {

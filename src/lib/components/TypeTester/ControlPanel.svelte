@@ -242,6 +242,7 @@
 		color: var(--color-text-mute);
 		transition: color var(--duration-fast), border-color var(--duration-fast);
 		cursor: pointer;
+		border-radius: var(--radius-button);
 	}
 
 	.align-btn.is-active {
@@ -295,6 +296,7 @@
 		color: var(--color-text-mute);
 		transition: color var(--duration-fast), border-color var(--duration-fast);
 		cursor: pointer;
+		border-radius: var(--radius-button);
 	}
 
 	.preset-btn:hover {

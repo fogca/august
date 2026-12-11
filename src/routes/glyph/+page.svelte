@@ -272,6 +272,7 @@
 		transition:
 			opacity 0.15s ease,
 			background-color 0.15s ease;
+		border-radius: var(--radius-button);
 	}
 
 	.GlyphCheck__transform button:hover {

@@ -322,7 +322,7 @@
 		color: var(--submit-fg);
 		background: var(--submit-bg);
 		border: 0;
-		border-radius: 0;
+		border-radius: var(--radius-button);
 		padding: 12px 28px;
 		cursor: pointer;
 		transition: opacity 0.15s ease;
@@ -364,7 +364,7 @@
 		color: var(--field-fg);
 		background: transparent;
 		border: 1px solid var(--field-line);
-		border-radius: 0;
+		border-radius: var(--radius-button);
 		padding: 10px 22px;
 		cursor: pointer;
 		transition: opacity 0.15s ease;

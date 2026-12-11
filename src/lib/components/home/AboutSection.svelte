@@ -167,7 +167,7 @@
 		color: #ffffff;
 		background: var(--brand-blue);
 		border: 0;
-		border-radius: 0;
+		border-radius: var(--radius-button);
 		text-decoration: none;
 		transition: opacity 0.15s ease;
 	}

@@ -170,7 +170,7 @@
 		line-height: 1.2;
 		color: var(--color-bg);
 		background: var(--color-text);
-		border-radius: 0;
+		border-radius: var(--radius-button);
 		padding: 8px 16px;
 		white-space: nowrap;
 	}

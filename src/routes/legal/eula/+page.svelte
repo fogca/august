@@ -130,7 +130,7 @@
 		opacity: 0.55;
 		background: transparent;
 		border: var(--border-line);
-		border-radius: 0;
+		border-radius: var(--radius-button);
 		padding: 6px 14px;
 		cursor: pointer;
 		transition:
@@ -153,7 +153,7 @@
 			font-size: 14px;
 			text-align: left;
 			border: none;
-			border-radius: 0;
+			border-radius: var(--radius-button);
 			padding: 0;
 		}
 

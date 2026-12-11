@@ -216,7 +216,7 @@
 		line-height: 1;
 		color: var(--color-text);
 		border: 1px solid var(--color-text);
-		border-radius: 0;
+		border-radius: var(--radius-button);
 		padding: 8px 14px;
 	}
 
