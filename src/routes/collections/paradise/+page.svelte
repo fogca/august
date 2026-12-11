@@ -1,9 +1,13 @@
-<!-- The PARADISE Collection (2026-12-11, at the user's request — "パラダイスコレク
+<!-- PARADISE SUPER FAMILY, the PARADISE Collection until the name was set the same
+     day (typefaces.ts PARADISE_SUPER_FAMILY) (2026-12-11, at the user's request — "パラダイスコレク
      ションの各書体を比較検討したいのでコレクションページ作って、同時に同じウェイトのも
      のを比較できるようにして"). The families that exist so far (Sans, Flare,
      Display; Serif and Humanist are still to come), one text at one weight in
      all of them: as running text in columns (2026-12-11 — "普通にテキストとして
-     比較したい"), large a row each, or laid over one another in their own colours.
+     比較したい"), large, or laid over one another in their own colours. Large is
+     one line in each, stacked tight and centred on grey at one size, after the
+     user's own picture (2026-12-11 — "こういう感じでわかりやすく比較したい" /
+     "Largeを修正して、対応して"; a row each, with a rule between, until then).
      Then each family's particulars, from the same data as its page. -->
 <script lang="ts">
 	import { onMount } from 'svelte';
@@ -28,13 +32,22 @@
 	const weights = families[0]?.tf.weights ?? [];
 	const REGULAR = 400;
 
+	/** Large's and Overlay's lines: the alphabet in halves, as in the user's
+	 *  picture, then the figures, the name and a word. */
 	const SAMPLES = [
+		{ label: 'A–N', text: 'ABCDEFGHIJKLMN' },
+		{ label: 'O–Z', text: 'OPQRSTUVWXYZ&' },
+		{ label: 'a–m', text: 'abcdefghijklm' },
+		{ label: 'n–z', text: 'nopqrstuvwxyz' },
+		{ label: '0–9', text: '0123456789' },
 		{ label: 'Name', text: 'PARADISE' },
-		{ label: 'Word', text: 'Hamburgefonstiv' },
-		{ label: 'Letters', text: 'RQGJ&agy' },
-		{ label: 'Figures', text: '0123456789' },
-		{ label: 'Line', text: 'Letters cut to last, drawn for the present.' }
+		{ label: 'Word', text: 'Hamburgefonstiv' }
 	];
+	/** Large's lines fill this share of its width, the widest one does. */
+	const STACK_FILL = 0.9;
+	const STACK_SIZE_MAX = 260;
+	/** The size the probe lines are set at, to measure from. */
+	const PROBE_SIZE = 100;
 
 	/** Running text: the PARADISE pages' own paragraph, then the alphabet. */
 	const PARAGRAPHS = [
@@ -56,7 +69,10 @@
 	const LEADING_DEFAULT = 1.5;
 	const MOBILE_MAX = 767.98;
 
-	let text = $state(SAMPLES[1].text);
+	let text = $state(SAMPLES[0].text);
+	let stackSize = $state(PROBE_SIZE);
+	let stackEl: HTMLElement | undefined = $state();
+	let probeEl: HTMLElement | undefined = $state();
 	let paragraph = $state(PARAGRAPHS[0].text);
 	let wght = $state(REGULAR);
 	let size = $state(SIZE_DESKTOP);
@@ -81,6 +97,32 @@
 		}
 	});
 
+	/** One size for every line of Large, so they compare: the widest line
+	 *  (measured on hidden copies set at PROBE_SIZE) fills STACK_FILL of the width. */
+	function fitStack() {
+		if (!stackEl || !probeEl) return;
+		const widest = Math.max(
+			...[...probeEl.children].map((c) => c.getBoundingClientRect().width)
+		);
+		const room = stackEl.clientWidth * STACK_FILL;
+		if (widest > 0) stackSize = Math.min(STACK_SIZE_MAX, (PROBE_SIZE * room) / widest);
+	}
+
+	$effect(() => {
+		// Again whenever the line or the weight changes, or the stage is resized.
+		void text;
+		void wght;
+		if (!stackEl) return;
+		const frame = requestAnimationFrame(fitStack);
+		document.fonts?.ready.then(fitStack);
+		const ro = new ResizeObserver(fitStack);
+		ro.observe(stackEl);
+		return () => {
+			cancelAnimationFrame(frame);
+			ro.disconnect();
+		};
+	});
+
 	const weightName = $derived(weights.find((w) => w.axisValue === wght)?.label ?? String(wght));
 
 	function specs(tf: Typeface): [string, string][] {
@@ -98,10 +140,10 @@
 </script>
 
 <svelte:head>
-	<title>PARADISE Collection — Paradise Type</title>
+	<title>PARADISE SUPER FAMILY — Paradise Type</title>
 	<meta
 		name="description"
-		content="The PARADISE Collection: {families
+		content="PARADISE SUPER FAMILY: {families
 			.map((f) => f.tf.name)
 			.join(', ')} — compared at one weight, as running text, large or laid over one another."
 	/>
@@ -109,7 +151,7 @@
 
 <main class="Collection">
 	<header class="Collection__head">
-		<h1 class="Collection__title">PARADISE Collection</h1>
+		<h1 class="Collection__title">PARADISE SUPER FAMILY</h1>
 		<p class="Collection__lead">
 			Letters cut in stone and metal, long before type, set the outlines the collection starts from.
 			{families.length} families so far — compare them at one weight.
@@ -195,7 +237,7 @@
 				<input type="range" min="1" max="2" step="0.05" bind:value={leading} aria-label="Line height" />
 				<span class="Controls__value">{leading.toFixed(2)}</span>
 			</label>
-		{:else}
+		{:else if view === 'overlay'}
 			<label class="Controls__size">
 				<span class="Controls__label">Size</span>
 				<input type="range" min={SIZE_MIN} max={SIZE_MAX} bind:value={size} aria-label="Size" />
@@ -204,7 +246,36 @@
 		{/if}
 	</div>
 
-	{#if view === 'text'}
+	{#if view === 'rows'}
+		<!-- Large: one line in each family, stacked tight and centred, all at one size. -->
+		<section class="Stack" aria-label="Large, {weightName}">
+			<div class="Stack__stage" bind:this={stackEl}>
+				{#each families as { tf } (tf.slug)}
+					<div class="Stack__row" aria-label={tf.name}>
+						<span
+							class="Stack__text"
+							style="font-family: '{tf.fontFamily}', sans-serif; font-variation-settings: 'wght' {wght}; font-weight: {wght}; font-size: {stackSize}px;"
+							>{text || ' '}</span
+						>
+					</div>
+				{/each}
+				<div class="Stack__probe" bind:this={probeEl} aria-hidden="true">
+					{#each families as { tf } (tf.slug)}
+						<span
+							style="font-family: '{tf.fontFamily}', sans-serif; font-variation-settings: 'wght' {wght}; font-weight: {wght}; font-size: {PROBE_SIZE}px;"
+							>{text || ' '}</span
+						>
+					{/each}
+				</div>
+			</div>
+			<!-- Which line is which, under the grey: the letters keep the stage to themselves. -->
+			<ol class="Stack__legend">
+				{#each families as { tf } (tf.slug)}
+					<li>{tf.name}</li>
+				{/each}
+			</ol>
+		</section>
+	{:else if view === 'text'}
 		<!-- The same running text in each family, a column each, at one weight. -->
 		<section class="Columns" aria-label="Running text, {weightName}">
 			{#each families as { tf } (tf.slug)}
@@ -218,23 +289,6 @@
 						style="font-family: '{tf.fontFamily}', sans-serif; font-variation-settings: 'wght' {wght}; font-weight: {wght}; font-size: {textSize}px; line-height: {leading};"
 					>
 						{paragraph || ' '}
-					</p>
-				</div>
-			{/each}
-		</section>
-	{:else if view === 'rows'}
-		<section class="Rows" aria-label="Side by side, {weightName}">
-			{#each families as { tf } (tf.slug)}
-				<div class="Row">
-					<p class="Row__meta">
-						<a href="/fonts/{tf.slug}">{tf.name}</a>
-						<span>{weightName} · {wght}</span>
-					</p>
-					<p
-						class="Row__text"
-						style="font-family: '{tf.fontFamily}', sans-serif; font-variation-settings: 'wght' {wght}; font-weight: {wght}; font-size: {size}px;"
-					>
-						{text || ' '}
 					</p>
 				</div>
 			{/each}
@@ -401,11 +455,75 @@
 	}
 
 	/* base.css pads every <section> with the page inset; <main> has it already. */
+	.Stack,
 	.Columns,
-	.Rows,
 	.Overlay,
 	.Specs {
 		padding-inline: 0;
+	}
+
+	/* ── Large: white on grey, as the user's picture ── */
+	.Stack {
+		padding-top: 24px;
+	}
+
+	.Stack__stage {
+		position: relative;
+		overflow: hidden;
+		padding: clamp(40px, 7vw, 120px) 0;
+		background: #c6c6c6;
+		color: #ffffff;
+		border-radius: var(--radius-button);
+	}
+
+	.Stack__row {
+		position: relative;
+		display: flex;
+		justify-content: center;
+	}
+
+	.Stack__text {
+		line-height: 1.12;
+		letter-spacing: 0;
+		white-space: nowrap;
+		color: #ffffff;
+	}
+
+	/* Top to bottom, the families' names. */
+	.Stack__legend {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 4px 24px;
+		margin: 12px 0 0;
+		padding: 0;
+		font-size: 13px;
+		line-height: 1.3;
+		letter-spacing: 0;
+		counter-reset: stack;
+	}
+
+	.Stack__legend li {
+		counter-increment: stack;
+	}
+
+	.Stack__legend li::before {
+		content: counter(stack) '  ';
+		opacity: 0.55;
+	}
+
+	.Stack__probe {
+		position: absolute;
+		top: 0;
+		left: 0;
+		visibility: hidden;
+		pointer-events: none;
+	}
+
+	.Stack__probe span {
+		display: block;
+		width: max-content;
+		white-space: nowrap;
+		letter-spacing: 0;
 	}
 
 	/* ── Running text: three columns from the tablet up, one under another on a phone ── */
@@ -431,12 +549,7 @@
 		hyphens: manual;
 	}
 
-	/* ── Large, a row each ── */
-	.Row {
-		padding: 16px 0 clamp(20px, 3vw, 40px);
-		border-bottom: var(--border-line);
-	}
-
+	/* The family and the weight over each column of running text. */
 	.Row__meta {
 		display: flex;
 		justify-content: space-between;
@@ -458,14 +571,6 @@
 	.Row__meta a:hover {
 		text-decoration: underline;
 		text-underline-offset: 0.2em;
-	}
-
-	.Row__text {
-		margin: 0;
-		line-height: 1.15;
-		letter-spacing: 0;
-		overflow-wrap: break-word;
-		white-space: pre-wrap;
 	}
 
 	/* ── Overlay: the lines in one box, each in its family's colour ── */

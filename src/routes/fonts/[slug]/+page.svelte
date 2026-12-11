@@ -236,12 +236,15 @@
 	// nothing behind it is left out, never filled in. Styles are upright only
 	// (no italics are drawn).
 	const specColumns = $derived.by(() => {
-		const a: [string, string][] = [['Name', tf.name]];
+		// A third item, where there is one, links the value.
+		const a: [string, string, string?][] = [['Name', tf.name]];
 		if (tf.category) a.push(['Classification', tf.category]);
+		// The collection, linked to the page that compares its families (2026-12-11).
+		if (tf.superFamily) a.push(['Collection', tf.superFamily.name, tf.superFamily.href]);
 		// A placeholder with its own particulars (Gigi Sans) has real styles too.
 		if (!tf.placeholder || tf.info) a.push(['Styles', `${tf.weights.length} upright`]);
 		a.push(['Status', isAvailable ? 'Available' : 'In development']);
-		const b: [string, string][] = [];
+		const b: [string, string, string?][] = [];
 		// No designer line up top (2026-12-11, at the user's request — "designer
 		// takumi isobeはtopの詳細情報からは消してほしい。designerという項目ごと");
 		// the Information section below still names the design.
@@ -259,6 +262,7 @@
 	const informationDetails = $derived.by(() => {
 		const d: [string, string][] = [];
 		if (tf.category) d.push(['Classification', tf.category]);
+		if (tf.superFamily) d.push(['Collection', tf.superFamily.name]);
 		d.push(['Weights', String(tf.weights.length)]);
 		if (tf.info) {
 			d.push(['Glyphs', tf.info.glyphs]);
@@ -435,10 +439,12 @@
 				<div class="FontSpecs">
 					{#each specColumns as column, ci (ci)}
 						<dl class="FontSpec" aria-label="Information">
-							{#each column as [label, value] (label)}
+							{#each column as [label, value, href] (label)}
 								<div class="FontSpec__line">
 									<dt>{label}:</dt>
-									<dd>{value}</dd>
+									<dd>
+										{#if href}<a class="FontWorks__link" {href}>{value}</a>{:else}{value}{/if}
+									</dd>
 								</div>
 							{/each}
 							{#if ci === 1 && tf.info?.note}

@@ -101,6 +101,8 @@ export interface Typeface {
 	descriptionWeight?: number;
 	/** e.g. 'Humanist Sans · 12 weights' */
 	classification: string;
+	/** The collection the family belongs to, and the page comparing its families. */
+	superFamily?: { name: string; href: string };
 	/** Spec table shown beside the description on the typeface page. */
 	info?: {
 		design: string;
@@ -618,6 +620,14 @@ const MAXICA_TESTER_LINES: TesterLine[] = [
 	{ text: prideText(24), wght: 250, sizeDesktop: 14, sizeMobile: 20, lineHeight: 1.4, columns: 3 }
 ];
 
+/** The PARADISE families' collection name (2026-12-11, at the user's request —
+ *  "PARADISE系の書体にはコレクション名、PARADISE SUPER FAMILYとして"), linking
+ *  to the page that compares them. */
+export const PARADISE_SUPER_FAMILY = {
+	name: 'PARADISE SUPER FAMILY',
+	href: '/collections/paradise'
+};
+
 export const TYPEFACES: Typeface[] = [
 	{
 		slug: 'norma',
@@ -781,6 +791,7 @@ export const TYPEFACES: Typeface[] = [
 		// 名称変更"). Before that GODET Sans since 2026-11-30, at the user's request ("またGigi SansからGODET
 		// Sansに変更"): name, slug, CSS family, file and the font's own names.
 		slug: 'paradise-sans',
+		superFamily: PARADISE_SUPER_FAMILY,
 		name: 'PARADISE Sans',
 		category: 'Sans-serif',
 		order: 2,
@@ -894,6 +905,7 @@ export const TYPEFACES: Typeface[] = [
 		// The description is Sam's first draft, approved as it is by the user
 		// (2026-12-04, "下書きでOK").
 		slug: 'paradise-display',
+		superFamily: PARADISE_SUPER_FAMILY,
 		name: 'PARADISE Display',
 		category: 'Display serif',
 		order: 1.5,
@@ -971,6 +983,7 @@ export const TYPEFACES: Typeface[] = [
 		// (Serif, Sans, Flare, Display, Humanist) apart from Display's place first.
 		// The description is Sam's first draft; the user has the last word on it.
 		slug: 'paradise-flare',
+		superFamily: PARADISE_SUPER_FAMILY,
 		name: 'PARADISE Flare',
 		category: 'Glyphic sans-serif',
 		order: 2.5,
