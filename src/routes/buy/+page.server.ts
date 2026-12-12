@@ -42,11 +42,20 @@ function toStripeAmount(amount: number): number {
 // previewLocked says so on the page.
 export const load: PageServerLoad = ({ url }) => {
 	const font = url.searchParams.get('font') ?? '';
-	const preview = getPackage(font as TypefaceSlug, `${font}-complete`)?.preview === true;
+	const pkg = getPackage(font as TypefaceSlug, `${font}-complete`);
+	const preview = pkg?.preview === true;
 	const open = isCheckoutOpen(env, dev);
+	// A listed typeface opens the licence page even with no Stripe key
+	// (2026-12-12, at the user's request — "買おうとすると、これまでのライセンス
+	// とかのページに行かない"): it can be looked at, and `salesClosed` turns the
+	// button into "Checkout opens with the sale". The action still refuses
+	// without a key (503), so nothing can be paid.
+	const face = getTypeface(font);
+	const listed = Boolean(pkg) && face !== undefined && isListed(face);
 	return {
-		checkoutOpen: open || preview,
-		previewLocked: isLiveStripeKey(env) || !open
+		checkoutOpen: open || preview || listed,
+		previewLocked: isLiveStripeKey(env) || !open,
+		salesClosed: !open
 	};
 };
 

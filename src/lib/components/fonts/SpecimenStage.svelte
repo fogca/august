@@ -125,6 +125,15 @@
 		padding-block: clamp(40px, 5.5vw, 80px);
 	}
 
+	/* A phone: more room above and below, so the dark band does not meet the
+	   sections either side at the words (2026-12-12, at the user's request —
+	   "SPのStageの上下余白をもう少し取って"). */
+	@media (max-width: 767.98px) {
+		:global(.FontDetail .FontBand:has(> .Stage)) {
+			padding-block: 88px;
+		}
+	}
+
 	/* One column on a phone, and narrower than the screen: its box is as tall as
 	   it is wide, so the setting was a screen tall (2026-12-12, "SPでもっと小さくして"). */
 	@media (max-width: 599.98px) {

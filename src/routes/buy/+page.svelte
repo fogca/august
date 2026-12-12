@@ -383,7 +383,7 @@
 	// A typeface shown for review on a deployment whose Stripe key is live: the
 	// whole flow is there to look at, the payment is not (the server says no too).
 	const isPreview = $derived(orderPackages.some((pkg) => pkg.preview));
-	const checkoutLocked = $derived(isPreview && data.previewLocked);
+	const checkoutLocked = $derived((isPreview && data.previewLocked) || data.salesClosed);
 
 	let submitting = $state(false);
 	const missing = $derived(

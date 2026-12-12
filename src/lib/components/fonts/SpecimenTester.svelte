@@ -53,7 +53,7 @@
 		/** Columns on a wide screen. */
 		columns?: number;
 		features?: OtFeature[];
-		/** Where "Buy" goes; none for a face that is not on sale. */
+		/** Not used now that the tester shows no Buy link; callers may still pass it. */
 		buyHref?: string;
 	}
 
@@ -71,8 +71,7 @@
 		tracking = 0,
 		align = 'left',
 		columns = 1,
-		features,
-		buyHref
+		features
 	}: Props = $props();
 
 	const PHONE_MAX_PX = 767.98;
@@ -106,7 +105,10 @@
 	let current = $state(untrack(() => wght));
 	let leading = $state(untrack(() => lineHeight));
 	let spacing = $state(untrack(() => tracking));
-	let alignment = $state<AlignValue>(untrack(() => align));
+	/** What the visitor picked; null until then (a phone starts centred). */
+	let pickedAlign = $state<AlignValue | null>(null);
+	let phone = $state(false);
+	const alignment = $derived<AlignValue>(pickedAlign ?? (phone ? 'center' : align));
 	/** Display case; null leaves the text as typed. */
 	let casing = $state<CaseValue | null>(null);
 	/** Set once the starting size is known, or the slider moved. */
@@ -127,6 +129,10 @@
 		)
 	);
 	const label = $derived(named.label);
+	/** The weight label and "OT Features" are set in the tester's own weight
+	 *  (2026-12-12, at the user's request — "Weight表記やOT Featuresはそのテスターの
+	 *  ウェイトと合わせて"). */
+	const barWeight = $derived(`font-variation-settings: 'wght' ${current}; font-weight: ${current};`);
 	const isOn = (f: OtFeature) => (off[f.tag] === undefined ? Boolean(f.on) : !off[f.tag]);
 	const featureSettings = $derived(
 		features?.map((f) => `"${f.tag}" ${isOn(f) ? 1 : 0}`).join(', ')
@@ -134,6 +140,7 @@
 
 	onMount(() => {
 		const width = window.innerWidth;
+		phone = width <= PHONE_MAX_PX;
 		if (!fit) {
 			size =
 				width <= PHONE_MAX_PX
@@ -162,7 +169,7 @@
 <div class="Specimen">
 	<div class="Specimen__bar" class:is-open={adjusting}>
 		<span class="Specimen__name">{name}</span>
-		<label class="Specimen__style">
+		<label class="Specimen__style" style={barWeight}>
 			<span class="Specimen__caption" aria-hidden="true">{label}</span>
 			<select
 				class="Specimen__select"
@@ -240,7 +247,7 @@
 						class:is-active={alignment === option}
 						aria-pressed={alignment === option}
 						aria-label={t(ALIGN_NAMES[option])}
-						onclick={() => (alignment = option)}
+						onclick={() => (pickedAlign = option)}
 					>
 						<svg viewBox="0 0 14 10" aria-hidden="true">
 							{#each ALIGN_STROKES[option] as [from, to], line (line)}
@@ -251,7 +258,7 @@
 				{/each}
 			</div>
 			{#if features?.length}
-				<details class="Specimen__features" bind:this={menu}>
+				<details class="Specimen__features" bind:this={menu} style={barWeight}>
 					<summary class="Specimen__caption">OT Features</summary>
 					<div class="Specimen__menu">
 						{#each features as f (f.tag)}
@@ -267,9 +274,7 @@
 					</div>
 				</details>
 			{/if}
-			{#if buyHref}
-				<a class="Specimen__buy" href={buyHref}><T en="Buy" ja="購入" /></a>
-			{/if}
+			<!-- The "Buy" link here is gone (2026-12-12, "Buy表記も全て消してOK"). -->
 		</div>
 	</div>
 
@@ -298,10 +303,11 @@
 			style:font-size={size === null ? null : `${size}px`}
 			style:line-height={leading}
 			style:letter-spacing="{spacing}em"
-			style:text-align={alignment}
+			style:text-align={pickedAlign}
 			style:text-transform={casing}
 			style:font-feature-settings={featureSettings}
 			style:--cols={columns}
+			style:--default-align={align}
 		>{text}</div>
 		{#if textFr}
 			<div
@@ -316,10 +322,11 @@
 				style:font-size={size === null ? null : `${size}px`}
 				style:line-height={leading}
 				style:letter-spacing="{spacing}em"
-				style:text-align={alignment}
+				style:text-align={pickedAlign}
 				style:text-transform={casing}
 				style:font-feature-settings={featureSettings}
 				style:--cols={columns}
+			style:--default-align={align}
 			>{textFr}</div>
 		{/if}
 		{#if textJa}
@@ -335,10 +342,11 @@
 				style:font-size={size === null ? null : `${size}px`}
 				style:line-height={leading}
 				style:letter-spacing="{spacing}em"
-				style:text-align={alignment}
+				style:text-align={pickedAlign}
 				style:text-transform={casing}
 				style:font-feature-settings={featureSettings}
 				style:--cols={columns}
+			style:--default-align={align}
 			>{textJa}</div>
 		{/if}
 	</div>
@@ -473,7 +481,7 @@
 			display: contents;
 		}
 
-		/* Whatever follows the weight (OT Features, Buy, or Buy alone) goes right. */
+		/* Whatever follows the weight (OT Features) goes right. */
 		.Specimen__style {
 			margin-right: auto;
 		}
@@ -490,10 +498,6 @@
 
 		.Specimen__features {
 			order: 1;
-		}
-
-		.Specimen__buy {
-			order: 2;
 		}
 
 		/* The first line is full (weight, OT Features, Buy, Adjust); this breaks to the second. */
@@ -691,11 +695,6 @@
 		accent-color: var(--color-text);
 	}
 
-	.Specimen__buy:hover {
-		text-decoration: underline;
-		text-underline-offset: 0.2em;
-	}
-
 	.Specimen__fit {
 		container-type: inline-size;
 		padding-block: clamp(16px, 2.5vw, 36px) clamp(28px, 4vw, 56px);
@@ -717,9 +716,19 @@
 		white-space: pre-wrap;
 		overflow-wrap: break-word;
 		color: var(--color-text);
+		text-align: var(--default-align, left);
 		caret-color: currentColor;
 		outline: none;
 		cursor: text;
+	}
+
+	/* A phone's text starts centred, whatever the face's own default is, until
+	   the alignment buttons are used (2026-12-12, at the user's request — "SPのテス
+	   ター文章、全てcenterにして"). An inline text-align (a pick) wins over this. */
+	@media (max-width: 767.98px) {
+		.Specimen__text {
+			--default-align: center !important;
+		}
 	}
 
 	/* Until fitLines has measured. */
