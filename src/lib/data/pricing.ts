@@ -21,7 +21,7 @@ export function formatPrice(price: Price): string {
 
 export interface TierDef {
 	index: number; // 1–7
-	name: string; // Duo / Team / Studio / Agency / Brand / Firm / Custom
+	name: string; // Solo / S / M / L / XL / Custom
 	label: string; // company-size range shown to buyers
 	labelJa: string; // the same range, in Japanese ("5名まで")
 	// Machine-readable headcount ceiling for this tier — null only for
@@ -37,13 +37,24 @@ export interface TierDef {
 // Per-style rate curve (2026-12-02: ×1.5 of the earlier 30/50/80/130/210/340,
 // at the user's request, then settled on round tens: 45/75/120/195/315/510 →
 // 50/80/120/200/320/510). 2026-12-03: the first tier became Duo (2 people)
-// and went from 50 to 60, at the user's request. Every price shown or charged is also rounded to €10
+// and went from 50 to 60, at the user's request. 2026-12-12 (at the user's
+// request — "Solo=1, S=~5, M~10, L~50, XL~100 Custom=100~でお問い合わせ"): the tiers
+// are Solo (1 person, €60), S (5), M (10), L (50), XL (100) and Custom above 100,
+// which is a quote; Duo / Team / Studio / Agency / Brand became Solo / S / M / L /
+// XL at the same rates, and Firm (500) went. Every price shown or charged is also rounded to €10
 // (roundTen), so the rates need not be tidy multiples of one another.
 export const TIER_DEFS: TierDef[] = [
-	{ index: 1, name: 'Duo', label: '2 people', labelJa: '2名', maxHeadcount: 2, perStyleEur: 60 },
+	{
+		index: 1,
+		name: 'Solo',
+		label: '1 person',
+		labelJa: '1名',
+		maxHeadcount: 1,
+		perStyleEur: 60
+	},
 	{
 		index: 2,
-		name: 'Team',
+		name: 'S',
 		label: 'Up to 5',
 		labelJa: '5名まで',
 		maxHeadcount: 5,
@@ -51,7 +62,7 @@ export const TIER_DEFS: TierDef[] = [
 	},
 	{
 		index: 3,
-		name: 'Studio',
+		name: 'M',
 		label: 'Up to 10',
 		labelJa: '10名まで',
 		maxHeadcount: 10,
@@ -59,7 +70,7 @@ export const TIER_DEFS: TierDef[] = [
 	},
 	{
 		index: 4,
-		name: 'Agency',
+		name: 'L',
 		label: 'Up to 50',
 		labelJa: '50名まで',
 		maxHeadcount: 50,
@@ -67,25 +78,18 @@ export const TIER_DEFS: TierDef[] = [
 	},
 	{
 		index: 5,
-		name: 'Brand',
+		name: 'XL',
 		label: 'Up to 100',
 		labelJa: '100名まで',
 		maxHeadcount: 100,
 		perStyleEur: 320
 	},
-	{
-		index: 6,
-		name: 'Firm',
-		label: 'Up to 500',
-		labelJa: '500名まで',
-		maxHeadcount: 500,
-		perStyleEur: 510
-	},
+	// Index 6 (Firm, up to 500) is gone: above 100 people is a quote.
 	{
 		index: 7,
 		name: 'Custom',
-		label: '500+',
-		labelJa: '501名以上',
+		label: '100+',
+		labelJa: '101名以上',
 		maxHeadcount: null,
 		perStyleEur: null
 	}

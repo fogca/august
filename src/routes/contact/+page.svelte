@@ -39,8 +39,8 @@
 	<PageSection title="Contact" as="h1">
 		<p>
 			<T
-				en="For license questions, companies of more than 500 people (Custom), bespoke typefaces, or anything else — please get in touch. We will respond within five business days."
-				ja="ライセンスに関するご質問、従業員500名を超える企業でのご利用（Custom）、オーダーメイド書体のご相談など、お気軽にお問い合わせください。5営業日以内にご返信します。"
+				en="For license questions, companies of more than 100 people (Custom), bespoke typefaces, or anything else — please get in touch. We will respond within five business days."
+				ja="ライセンスに関するご質問、従業員100名を超える企業でのご利用（Custom）、オーダーメイド書体のご相談など、お気軽にお問い合わせください。5営業日以内にご返信します。"
 			/>
 		</p>
 

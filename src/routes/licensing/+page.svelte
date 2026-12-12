@@ -7,8 +7,8 @@
      shipped fonts' own OpenType nameID 13/14 metadata.
 
      2026-12-11: realigned to the /buy purchase flow, which is the source of
-     truth for the licence model — one licence per company size (Duo through
-     Firm, Custom above 500), desktop use included, every other use an add-on.
+     truth for the licence model — one licence per company size (Solo through
+     XL, Custom above 100), desktop use included, every other use an add-on.
      The Individual and Project licences are gone.
 
      PageStack layout (2026-09: "左側のセクションは全て位置固定で本文が
@@ -21,13 +21,13 @@
 	import { TIER_DEFS } from '$lib/data/pricing.js';
 	import { t } from '$lib/state/lang.svelte';
 
-	// The self-serve tiers, worded as /buy words them ("2 people", "Up to 5
+	// The self-serve tiers, worded as /buy words them ("1 person", "Up to 5
 	// people"); Custom (no self-serve rate) is covered on its own below.
 	const selfServeTiers = TIER_DEFS.filter((t) => t.perStyleEur !== null);
 	const tierLine = selfServeTiers
 		.map((t) => `${t.name} (${t.index === 1 ? t.label : `${t.label.toLowerCase()} people`})`)
 		.join(' · ');
-	// The same line in Japanese: "Duo（2名）、Team（5名まで）…".
+	// The same line in Japanese: "Solo（1名）、S（5名まで）…".
 	const tierLineJa = selfServeTiers
 		.map((t) => `${t.name}（${t.index === 1 ? `${t.maxHeadcount}名` : `${t.maxHeadcount}名まで`}）`)
 		.join('、');

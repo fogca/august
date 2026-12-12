@@ -1,8 +1,8 @@
 import { describe, it, expect } from 'vitest';
-import { getPrice, getTierDef, ladderRate, type PackageDef } from './pricing';
+import { getPrice, getTierDef, ladderRate, TIER_DEFS, type PackageDef } from './pricing';
 
-const DUO = 1; // €60 a style
-const TEAM = 2; // €80 a style
+const SOLO = 1; // €60 a style
+const TEAM = 2; // S, €80 a style
 
 // Three weights, each upright and italic; the Essentials are the first two.
 const FAMILY: PackageDef = {
@@ -70,10 +70,18 @@ describe('a weight and its italic', () => {
 	});
 });
 
-describe('the first tier is Duo', () => {
-	it('is for 2 people and costs €60 for one style, less than Team', () => {
-		expect(getTierDef(DUO)).toMatchObject({ name: 'Duo', label: '2 people', maxHeadcount: 2 });
-		expect(getPrice(UPRIGHT, DUO, 1)).toBe(60);
-		expect(getPrice(UPRIGHT, DUO, 1)).toBeLessThan(getPrice(UPRIGHT, TEAM, 1) ?? 0);
+describe('the tiers: Solo, S, M, L, XL, then Custom above 100', () => {
+	it('lists them with a quote, not a price, above 100 people', () => {
+		expect(TIER_DEFS.map((t) => t.name)).toEqual(['Solo', 'S', 'M', 'L', 'XL', 'Custom']);
+		expect(TIER_DEFS.at(-1)).toMatchObject({ perStyleEur: null, maxHeadcount: null });
+		expect(TIER_DEFS.at(-2)?.maxHeadcount).toBe(100);
+	});
+});
+
+describe('the first tier is Solo', () => {
+	it('is for 1 person and costs €60 for one style, less than S', () => {
+		expect(getTierDef(SOLO)).toMatchObject({ name: 'Solo', label: '1 person', maxHeadcount: 1 });
+		expect(getPrice(UPRIGHT, SOLO, 1)).toBe(60);
+		expect(getPrice(UPRIGHT, SOLO, 1)).toBeLessThan(getPrice(UPRIGHT, TEAM, 1) ?? 0);
 	});
 });

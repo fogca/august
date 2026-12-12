@@ -229,7 +229,7 @@
 								<span class="ja" lang="en">Licensing, custom type, general enquiries</span>
 							</h3>
 							<p class="en" lang="en">
-								For license questions, companies of more than 500 people (Custom), bespoke
+								For license questions, companies of more than 100 people (Custom), bespoke
 								typefaces, or anything else — please get in touch. We will respond within five
 								business days.
 							</p>
@@ -239,7 +239,7 @@
 								Nous répondons sous cinq jours ouvrés.
 							</p>
 							<p class="ja" lang="ja">
-								ライセンスに関するご質問、従業員500名を超える企業でのご利用（Custom）、カスタム書体のご相談、そのほかのお問い合わせは、お気軽にご連絡ください。5営業日以内にご返信します。
+								ライセンスに関するご質問、従業員100名を超える企業でのご利用（Custom）、カスタム書体のご相談、そのほかのお問い合わせは、お気軽にご連絡ください。5営業日以内にご返信します。
 							</p>
 						</div>
 						<div class="About__item">

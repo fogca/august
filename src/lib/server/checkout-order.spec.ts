@@ -88,7 +88,7 @@ describe('buildOrder — one typeface', () => {
 		if (!result.ok) throw new Error(result.message);
 		expect(orderProductName(result.order)).toBe('Alpha — 4 weights');
 		expect(orderStylesSummary(result.order)).toBe('10,30');
-		expect(result.order.descriptions).toEqual(['Team (Up to 5) — 2 styles — Acme Studio']);
+		expect(result.order.descriptions).toEqual(['S (Up to 5) — 2 styles — Acme Studio']);
 	});
 
 	it('reads the form as it was before orders could hold several typefaces', () => {
@@ -303,7 +303,7 @@ describe('buildOrder — the logo is priced once, not on every style', () => {
 			const r = buildOrder(gamma(styles, logo(option)), CATALOGUE);
 			return r.ok ? r.order.total : NaN;
 		};
-		// Team: 2 × €80 = €160 for one logo, 4 × €80 = €320 for up to three — the
+		// S (was Team): 2 × €80 = €160 for one logo, 4 × €80 = €320 for up to three — the
 		// early-access fixture takes its ×0.4 off the lot.
 		expect(withLogo(['10']) - bare(['10'])).toBe(64);
 		expect(withLogo(ALL_GAMMA) - bare(ALL_GAMMA)).toBe(64);

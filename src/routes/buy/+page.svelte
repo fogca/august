@@ -22,7 +22,7 @@
 	// either. Every price shown is the one the server will charge: it recomputes
 	// the order from the same functions (see $lib/server/checkout-order).
 
-	import { onMount } from 'svelte';
+	import { onMount, untrack } from 'svelte';
 	import { enhance } from '$app/forms';
 	import { page } from '$app/state';
 	import { resolve } from '$app/paths';
@@ -58,7 +58,14 @@
 		type ToppingDef,
 		type Use
 	} from '$lib/data/pricing';
-	import { TYPEFACES as CATALOGUE, LEGACY_SLUGS, getTypeface, isListed } from '$lib/data/typefaces';
+	import {
+		DEFAULT_PALETTE,
+		TYPEFACES as CATALOGUE,
+		LEGACY_SLUGS,
+		displayNameAsSet,
+		getTypeface,
+		isListed
+	} from '$lib/data/typefaces';
 	import type { AppliedDiscount, CartItem } from '$lib/data/discounts';
 	import { computeOrder } from '$lib/data/discounts';
 	import PageSection from '$lib/components/PageSection.svelte';
@@ -82,30 +89,27 @@
 	// A link made before a rename (?font=apgr-humorist) still opens its typeface.
 	const fontParam = $derived(page.url.searchParams.get('font'));
 	const fontSlug = $derived(fontParam ? (LEGACY_SLUGS[fontParam] ?? fontParam) : null);
-	const selectedPackage = $derived(
-		TYPEFACES.find((p) => p.typefaceSlug === fontSlug) ?? TYPEFACES[0] ?? null
-	);
-	// Every other typeface on sale and listed (a hidden or unlisted one is unannounced) …
-	const addablePackages = $derived(
-		TYPEFACES.filter((p) => {
-			const tf = getTypeface(p.typefaceSlug);
-			return p.id !== selectedPackage?.id && (!tf || isListed(tf));
-		})
-	);
-	// … and, listed but not selectable, the ones still in development.
-	const upcomingTypefaces = $derived(
-		CATALOGUE.filter(
-			(tf) =>
-				isListed(tf) &&
-				tf.slug !== selectedPackage?.typefaceSlug &&
-				!TYPEFACES.some((p) => p.typefaceSlug === tf.slug)
-		)
-	);
-	let addedIds = $state<string[]>([]);
+	// The order's typefaces, in the order they were picked. A link from a
+	// typeface's page (?font=) starts with that one; the Buy link alone starts
+	// with none, and the banners at the top add them (2026-12-12, at the user's
+	// request — "Buyから商品を追加することができるように").
+	const idsForSlug = (slug: string | null) => {
+		const found = TYPEFACES.find((p) => p.typefaceSlug === slug);
+		return found ? [found.id] : [];
+	};
+	let selectedIds = $state<string[]>(untrack(() => idsForSlug(fontSlug)));
 	const orderPackages = $derived(
-		selectedPackage
-			? [selectedPackage, ...addablePackages.filter((p) => addedIds.includes(p.id))]
-			: []
+		selectedIds
+			.map((id) => TYPEFACES.find((p) => p.id === id))
+			.filter((p): p is FlatPackage => p !== undefined)
+	);
+	const selectedPackage = $derived(orderPackages[0] ?? null);
+	// The banners: every listed typeface, on sale or still to come.
+	const banners = $derived(
+		CATALOGUE.filter(isListed)
+			.slice()
+			.sort((a, b) => a.order - b.order)
+			.map((tf) => ({ tf, pkg: TYPEFACES.find((p) => p.typefaceSlug === tf.slug) ?? null }))
 	);
 	const hasToppings = $derived(orderPackages.some((p) => p.licensing === 'toppings'));
 
@@ -148,29 +152,47 @@
 	}
 
 	// ── Styles (right) — each typeface starts on its Complete Collection ──
-	let selection = $state<Record<string, string[]>>({});
-
 	const allStyles = (pkg: FlatPackage) => pkg.styles ?? [];
+	let selection = $state<Record<string, string[]>>(
+		untrack(() =>
+			Object.fromEntries(
+				selectedIds.map((id) => [id, [...allStyles(TYPEFACES.find((p) => p.id === id)!)]])
+			)
+		)
+	);
+
 	const selectedOf = (pkg: FlatPackage) => selection[pkg.id] ?? [];
 	const isComplete = (pkg: FlatPackage) =>
 		allStyles(pkg).length > 0 && selectedOf(pkg).length === allStyles(pkg).length;
 
-	// A new first typeface starts the order over, on the preset selection.
-	$effect(() => {
-		if (!selectedPackage) return;
-		selection = { [selectedPackage.id]: [...allStyles(selectedPackage)] };
-		addedIds = [];
-	});
-
+	// Each typeface starts on its Complete Collection.
 	function addTypeface(pkg: FlatPackage) {
-		addedIds = [...addedIds, pkg.id];
+		if (selectedIds.includes(pkg.id)) return;
+		selectedIds = [...selectedIds, pkg.id];
 		selection[pkg.id] = [...allStyles(pkg)];
 	}
 
 	function removeTypeface(pkg: FlatPackage) {
-		addedIds = addedIds.filter((id) => id !== pkg.id);
+		selectedIds = selectedIds.filter((id) => id !== pkg.id);
 		delete selection[pkg.id];
 	}
+
+	function toggleTypeface(pkg: FlatPackage) {
+		if (selectedIds.includes(pkg.id)) removeTypeface(pkg);
+		else addTypeface(pkg);
+	}
+
+	// A link to another typeface (?font= changed while the page stays) starts the
+	// order over on that one.
+	let lastSlug = untrack(() => fontSlug);
+	$effect(() => {
+		if (fontSlug === lastSlug) return;
+		lastSlug = fontSlug;
+		selectedIds = idsForSlug(fontSlug);
+		selection = Object.fromEntries(
+			selectedIds.map((id) => [id, [...allStyles(TYPEFACES.find((p) => p.id === id)!)]])
+		);
+	});
 
 	// Complete toggles the whole family. A pair or a single style, picked while
 	// the whole family is selected, becomes the selection on its own; otherwise
@@ -389,13 +411,15 @@
 	const missing = $derived(
 		[
 			!eula && { en: 'Accept the EULA', ja: 'EULAに同意してください' },
-			lines.length === 0 && {
+			orderPackages.length === 0 && { en: 'Choose a typeface', ja: '書体を選んでください' },
+			orderPackages.length > 0 &&
+				lines.length === 0 && {
 				en: 'Choose at least one style',
 				ja: 'スタイルを1つ以上選んでください'
 			},
 			isCustomQuote && {
-				en: 'Above 500 people, contact us for a quote',
-				ja: '500名を超える場合は、お問い合わせのうえお見積もりをご依頼ください'
+				en: 'Above 100 people, contact us for a quote',
+				ja: '100名を超える場合は、お問い合わせのうえお見積もりをご依頼ください'
 			}
 		].filter(Boolean) as Translated[]
 	);
@@ -456,37 +480,57 @@
 {/snippet}
 
 <main class="Buy">
-	{#if data.checkoutOpen && selectedPackage}
+	{#if data.checkoutOpen}
+		<h1 class="sr-only">Buy</h1>
+		<!-- The typefaces: 3:1 banners side by side. A click adds one to the order,
+		     the × takes it off. -->
+		<ul class="Banners" aria-label={tr({ en: 'Typefaces', ja: '書体' })}>
+			{#each banners as { tf, pkg } (tf.slug)}
+				{@const colours = tf.palette ?? DEFAULT_PALETTE}
+				{@const weight = tf.specimenWeight ?? 400}
+				{@const on = pkg !== null && selectedIds.includes(pkg.id)}
+				<li class="Banner" class:is-on={on} class:is-soon={pkg === null}>
+					<button
+						type="button"
+						class="Banner__tile"
+						disabled={pkg === null}
+						aria-pressed={on}
+						aria-label={tr({
+							en: `${on ? 'Added' : 'Add'} ${tf.name}`,
+							ja: `${tf.name}${on ? 'は追加済み' : 'を追加'}`
+						})}
+						style="--type-font: '{tf.fontFamily}'; background: {colours.band ??
+							colours.ink}; color: {colours.onBand ?? colours.paper};"
+						onclick={() => pkg && toggleTypeface(pkg)}
+					>
+						<span
+							class="Banner__name"
+							style:font-variation-settings="'wght' {weight}"
+							style:font-weight={weight}
+							style:color={colours.highlight}>{displayNameAsSet(tf)}</span
+						>
+						{#if pkg === null}
+							<span class="Banner__meta"><T en="Coming soon" ja="近日発売" /></span>
+						{/if}
+					</button>
+					{#if on && pkg}
+						<button
+							type="button"
+							class="Banner__remove"
+							aria-label={tr({ en: `Remove ${tf.name}`, ja: `${tf.name}を削除` })}
+							onclick={() => removeTypeface(pkg)}>×</button
+						>
+					{/if}
+				</li>
+			{/each}
+		</ul>
+
 		<div class="Buy__grid">
 			<!-- ── Left: the license ── -->
 			<div class="Buy__license">
-				<h1 class="Buy__title"><T en="Buy a license." /></h1>
-				<ul class="Buy__claims">
-					<li>
-						<T
-							en="Pay once — yours to keep, with every update."
-							ja="買い切りで、今後のアップデートもすべて受け取れます。"
-						/>
-					</li>
-					<li>
-						<T
-							en="One license for your company, at its size."
-							ja="会社の規模に合わせて、1社に1ライセンス。"
-						/>
-					</li>
-				</ul>
-
 				<!-- 1 — The size: picked from a list; nothing else shows until it is. -->
 				<section class="Block" aria-label={tr({ en: 'Company size', ja: '会社の規模' })}>
-					<h2 class="Block__title">
-						<T en="How many people work for your company?" />
-					</h2>
-					<p class="Block__info">
-						<T
-							en="The size of the whole licensing company, not only the people who use the fonts."
-							ja="フォントを使う人だけでなく、ライセンスを受ける会社全体の人数です。"
-						/>
-					</p>
+					<h2 class="Block__title"><T en="Company Size" ja="会社の規模" /></h2>
 					<ul
 						class="List"
 						role="radiogroup"
@@ -509,7 +553,7 @@
 									<span class="Item__volume"
 										><T
 											en={t.index === 7
-												? 'Over 500 people'
+												? 'Over 100 people'
 												: t.index === 1
 													? t.label
 													: `${t.label} people`}
@@ -543,8 +587,8 @@
 						<h2 class="Block__title"><T en="Add to your license" /></h2>
 						<p class="Block__info">
 							<T
-								en={scopeBlurb(tier, selectedPackage.licensing)}
-								ja={scopeBlurbJa(tier, selectedPackage.licensing)}
+								en={scopeBlurb(tier, selectedPackage?.licensing)}
+								ja={scopeBlurbJa(tier, selectedPackage?.licensing)}
 							/>
 						</p>
 						<ul class="List">
@@ -733,6 +777,10 @@
 							ja="カスタムプランをご用意します。お問い合わせください。"
 						/>
 					</p>
+				{:else if orderPackages.length === 0}
+					<p class="Cart__hint">
+						<T en="Choose a typeface above." ja="上から書体を選んでください。" />
+					</p>
 				{:else}
 					{#each orderPackages as pkg (pkg.id)}
 						{@const toCome = unavailableStyles(pkg)}
@@ -740,11 +788,9 @@
 						<section class="Face" aria-label={pkg.label}>
 							<header class="Face__head">
 								<span class="Face__pill">{pkg.label}</span>
-								{#if pkg.id !== selectedPackage.id}
-									<button type="button" class="Face__remove" onclick={() => removeTypeface(pkg)}
-										><T en="Remove" ja="削除" /></button
-									>
-								{/if}
+								<button type="button" class="Face__remove" onclick={() => removeTypeface(pkg)}
+									><T en="Remove" ja="削除" /></button
+								>
 							</header>
 							{#if stageFactor(pkg) < 1}
 								<p class="Face__stage">
@@ -870,30 +916,6 @@
 							{/each}
 						</section>
 					{/each}
-
-					{#if addablePackages.some((p) => !addedIds.includes(p.id)) || upcomingTypefaces.length > 0}
-						<section
-							class="More"
-							aria-label={tr({ en: 'Add another typeface', ja: 'ほかの書体を追加' })}
-						>
-							<h3 class="Face__group"><T en="Add another typeface" /></h3>
-							<ul>
-								{#each addablePackages.filter((p) => !addedIds.includes(p.id)) as pkg (pkg.id)}
-									<li>
-										<span>{pkg.label}</span>
-										<button type="button" class="More__add" onclick={() => addTypeface(pkg)}
-											><T en="Add" ja="追加" /></button
-										>
-									</li>
-								{/each}
-								{#each upcomingTypefaces as tf (tf.slug)}
-									<li class="is-soon">
-										<span>{tf.name}</span><span><T en="Coming soon" ja="近日発売" /></span>
-									</li>
-								{/each}
-							</ul>
-						</section>
-					{/if}
 
 					<!-- Totals and checkout -->
 					<section class="Total" aria-live="polite">
@@ -1069,6 +1091,93 @@
 		color: inherit;
 	}
 
+	/* ── The typefaces to add: 3:1 banners side by side, scrolling sideways when
+	   they do not fit. A click adds one; the × on an added one takes it off. ── */
+	.Banners {
+		display: flex;
+		gap: 10px;
+		margin: 0;
+		padding: 24px var(--padding) 40px;
+		list-style: none;
+		overflow-x: auto;
+		scrollbar-width: none;
+	}
+
+	.Banners::-webkit-scrollbar {
+		display: none;
+	}
+
+	.Banner {
+		position: relative;
+		flex: 0 0 auto;
+		width: min(420px, 78vw);
+		aspect-ratio: 3 / 1;
+		padding: 0;
+	}
+
+	.Banner__tile {
+		container-type: inline-size;
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		justify-content: flex-end;
+		gap: 4px;
+		width: 100%;
+		height: 100%;
+		padding: 5cqw 6cqw;
+		border: 0;
+		border-radius: 0;
+		font: inherit;
+		text-align: left;
+		cursor: pointer;
+		/* Not yet in the order: quiet, until pointed at. */
+		opacity: 0.42;
+		transition: opacity 0.15s;
+	}
+
+	.Banner__tile:hover,
+	.Banner.is-on .Banner__tile {
+		opacity: 1;
+	}
+
+	.Banner.is-soon .Banner__tile {
+		cursor: default;
+		opacity: 0.3;
+	}
+
+	/* The face's own name, in its own face and its second colour. */
+	.Banner__name {
+		font-family: var(--type-font), 'Norma', sans-serif !important;
+		font-size: 12cqw;
+		line-height: 1;
+		white-space: nowrap;
+	}
+
+	.Banner__meta {
+		font-size: 12px;
+		opacity: 0.8;
+	}
+
+	.Banner__remove {
+		position: absolute;
+		top: 8px;
+		right: 8px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 28px;
+		height: 28px;
+		padding: 0;
+		border: 0;
+		border-radius: 50%;
+		background: #fff;
+		color: #000 !important;
+		font: inherit;
+		font-size: 18px;
+		line-height: 1;
+		cursor: pointer;
+	}
+
 	/* ── Two columns from 1060px (the Header's PC width): the license on the
 	   left, the cart on the right — as tall as the screen under the header and
 	   scrolling on its own. Below that, they stack. ── */
@@ -1089,27 +1198,6 @@
 		.Buy__license {
 			padding-right: 40px;
 		}
-	}
-
-	.Buy__title {
-		margin: 0 0 16px;
-		font-size: 32px;
-		line-height: 1.1;
-		font-weight: var(--fw-regular);
-		font-variation-settings: 'wght' var(--fw-regular);
-		letter-spacing: 0;
-	}
-
-	.Buy__claims {
-		list-style: none;
-		margin: 0 0 24px;
-		padding: 0;
-		font-size: 15px;
-		line-height: 1.5;
-	}
-
-	.Buy__claims li::before {
-		content: '✓ ';
 	}
 
 	.Buy__note {
@@ -1401,8 +1489,7 @@
 	}
 
 	/* base.css pads every <section> with the page inset; the cart has its own. */
-	.Face,
-	.More {
+	.Face {
 		padding: 0;
 	}
 
@@ -1428,8 +1515,7 @@
 		line-height: 1.1;
 	}
 
-	.Face__remove,
-	.More__add {
+	.Face__remove {
 		background: transparent;
 		border: 0;
 		font: inherit;
@@ -1556,24 +1642,6 @@
 			grid-column: 2 / 3;
 			grid-row: 2;
 		}
-	}
-
-	.More ul {
-		list-style: none;
-		margin: 0;
-		padding: 0;
-	}
-
-	.More li {
-		display: flex;
-		justify-content: space-between;
-		padding: 8px 0;
-		border-top: 1px solid var(--rule);
-		font-size: 15px;
-	}
-
-	.More li.is-soon span {
-		color: var(--mute) !important;
 	}
 
 	.Total {

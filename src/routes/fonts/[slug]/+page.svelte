@@ -1078,8 +1078,18 @@
 		padding-top: clamp(48px, 7vw, 112px);
 	}
 
+	/* The tester's band: 80px clear of the Stage above, little room inside, and
+	   no line over the first tester's bar (2026-12-12, at the user's request —
+	   "Stage下の背景色ありのテスターセクション … 一番上のborder-topなし、padding-top:
+	   20px、padding-bottom: 40px、margin-top: 80px"). */
 	.FontBand--tester {
-		padding-top: calc(var(--band) - 60px);
+		margin-top: 80px;
+		padding-top: 20px;
+		padding-bottom: 40px;
+	}
+
+	.FontBand--tester :global(.TesterRows__header + .Specimen .Specimen__bar) {
+		border-top: 0;
 	}
 
 	.TesterRows__header {

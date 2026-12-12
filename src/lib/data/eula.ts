@@ -2,8 +2,8 @@
 // Structured as one Article-numbered mini-agreement per licence sold on
 // /buy. Since 2026-12-11 that is a single licence, realigned to the /buy
 // purchase flow (the source of truth for the licence model, the user's
-// decision): one licence per company size (Duo through Firm; Custom above
-// 500 people is quoted individually), desktop use included, every other use
+// decision): one licence per company size (Solo through XL; Custom above
+// 100 people is quoted individually), desktop use included, every other use
 // (Logo, Web, Social, YouTube, App, Game, Book, Broadcast) an add-on listed on
 // the Sales Receipt, and subcontractors a share of the licence's price — see
 // $lib/data/pricing.ts. The former Individual and Project licences, which
@@ -46,11 +46,11 @@ export const EULA_SECTIONS: EulaSection[] = [
 	{
 		id: 'licence',
 		navLabel: 'Licence',
-		heading: 'End User Licence Agreement (Duo through Firm)',
+		heading: 'End User Licence Agreement (Solo through XL)',
 		intro:
 			'This Agreement covers the Paradise Type licence sold on our website — one licence ' +
-			'per organisation, priced by company size, at every tier from Duo through Firm (see ' +
-			'your Sales Receipt for the tier you hold; organisations of more than 500 people are ' +
+			'per organisation, priced by company size, at every tier from Solo through XL (see ' +
+			'your Sales Receipt for the tier you hold; organisations of more than 100 people are ' +
 			'quoted individually as Custom, see Article 2.7). Every licence covers desktop use. ' +
 			'Logo, web, social media, YouTube, app, game, e-book and broadcast use are Add-ons, ' +
 			'each covered only if it is listed on your Sales Receipt. The licence covers your ' +
@@ -58,11 +58,11 @@ export const EULA_SECTIONS: EulaSection[] = [
 			"a client's separate company.",
 		ja: {
 			navLabel: 'ライセンス',
-			heading: 'エンドユーザー使用許諾契約（Duo〜Firm）',
+			heading: 'エンドユーザー使用許諾契約（Solo〜XL）',
 			intro:
 				'本契約は、当社ウェブサイトで販売するParadise Typeのライセンスに適用される。' +
-				'ライセンスは組織ごとに1つとし、価格は会社の規模によって決まる。本契約は、DuoからFirmまでのすべてのティアに適用される' +
-				'（ライセンシーが保有するティアは購入証明書を参照のこと。500名を超える組織は、Customとして個別に見積もる。第2条第7項参照）。' +
+				'ライセンスは組織ごとに1つとし、価格は会社の規模によって決まる。本契約は、SoloからXLまでのすべてのティアに適用される' +
+				'（ライセンシーが保有するティアは購入証明書を参照のこと。100名を超える組織は、Customとして個別に見積もる。第2条第7項参照）。' +
 				'すべてのライセンスには、デスクトップでの使用が含まれる。ロゴ、ウェブ、ソーシャルメディア、YouTube、アプリ、ゲーム、' +
 				'電子書籍および放送での使用はアドオンとし、それぞれ購入証明書に記載されている場合に限り許諾の対象となる。' +
 				'本ライセンスは、プロジェクトの数を問わずライセンシーの組織自身による使用を対象とし、クライアントである別会社には及ばない。'
@@ -76,7 +76,7 @@ export const EULA_SECTIONS: EulaSection[] = [
 					'"Licensee" or "you" means the company or person named on the Sales Receipt.',
 					'"Fonts" means the Paradise Type font software covered by your Sales Receipt — OpenType and TrueType files for desktop use, and WOFF2 files where your licence includes the Web Add-on.',
 					'"Organisation Size" means the total number of people who work for Licensee, full-time or part-time — the whole organisation, not only the people who use the Fonts.',
-					'"Licensed Tier" means the tier named on your Sales Receipt (Duo, Team, Studio, Agency, Brand, or Firm) and its associated Organisation Size ceiling.',
+					'"Licensed Tier" means the tier named on your Sales Receipt (Solo, S, M, L, or XL) and its associated Organisation Size ceiling.',
 					'"Add-on" means a use beyond desktop use that you selected at checkout and that is listed on your Sales Receipt — Logo, Web, Social, YouTube, App, Game, Book, or Broadcast — at the volume shown there (for example, a number of logos, monthly page views, accounts, or channels).',
 					'"Subcontractor" means a freelancer or production partner outside Licensee, such as a printer, who uses the Fonts to produce Licensee\'s work, up to the number listed on your Sales Receipt.',
 					'"Sales Receipt" means the order confirmation we issue at checkout, recording your Licensed Tier, Add-ons, number of Subcontractors, price paid, and date — it is the master record of what you are licensed for.'
@@ -88,7 +88,7 @@ export const EULA_SECTIONS: EulaSection[] = [
 						'「ライセンシー」とは、購入証明書に記載された会社または個人をいう。',
 						'「本書体ソフトウェア」とは、購入証明書の対象となるParadise Typeのフォントソフトウェアをいい、デスクトップ用のOpenTypeファイルおよびTrueTypeファイル、ならびにライセンスにWebアドオンが含まれる場合のWOFF2ファイルがこれにあたる。',
 						'「組織規模」とは、フルタイム・パートタイムを問わず、ライセンシーのために働く者の総数をいう。本書体ソフトウェアを使用する者に限らず、組織全体の人数とする。',
-						'「ライセンスティア」とは、購入証明書に記載されたティア（Duo、Team、Studio、Agency、BrandまたはFirm）、およびこれに対応する組織規模の上限をいう。',
+						'「ライセンスティア」とは、購入証明書に記載されたティア（Solo、S、M、LまたはXL）、およびこれに対応する組織規模の上限をいう。',
 						'「アドオン」とは、デスクトップでの使用以外の用途で、ライセンシーが購入手続きの際に選択し、購入証明書に記載されたもの（Logo、Web、Social、YouTube、App、Game、BookまたはBroadcast）をいい、購入証明書に記載された数量（ロゴの数、月間ページビュー数、アカウント数、チャンネル数など）を上限とする。',
 						'「外部委託先」とは、印刷会社など、ライセンシーの外部にあって本書体ソフトウェアを使用してライセンシーの制作物を制作するフリーランスまたは制作パートナーをいい、購入証明書に記載された数を上限とする。',
 						'「購入証明書」（Sales Receipt）とは、購入手続きの際に当社が発行する注文確認書をいい、ライセンスティア、アドオン、外部委託先の数、支払金額および日付を記録する。購入証明書は、ライセンシーが許諾を受けている内容を示す基本の記録とする。'
@@ -105,7 +105,7 @@ export const EULA_SECTIONS: EulaSection[] = [
 					'Every licence covers desktop use: installing the Fonts on computers used for Licensee\'s work to design and produce ordinary design work — print, packaging, signage, presentations, PDFs, and exported images — across as many of your own projects as you like, within your Licensed Tier.',
 					'Any other use — a logo or wordmark, websites, social media, YouTube, apps or server software, games, e-books, and film, television, streaming, or paid advertising — is covered only by the matching Add-on, at the volume listed on your Sales Receipt.',
 					"If your Organisation Size grows past your Licensed Tier's ceiling, you'll need to upgrade to a tier that covers your new headcount within 30 days. Use beyond the volume of an Add-on is not covered until the licence is extended.",
-					'Organisations larger than the Firm tier (more than 500 people) are not self-serve — contact us for a Custom quote.'
+					'Organisations larger than the XL tier (more than 100 people) are not self-serve — contact us for a Custom quote.'
 				],
 				ja: {
 					title: '契約の成立および許諾の範囲',
@@ -116,7 +116,7 @@ export const EULA_SECTIONS: EulaSection[] = [
 						'すべてのライセンスには、デスクトップでの使用が含まれる。すなわち、ライセンシーの業務に使用するコンピューターに本書体ソフトウェアをインストールし、印刷物、パッケージ、サイン、プレゼンテーション資料、PDF、書き出した画像などの通常のデザイン制作物をデザイン・制作することを、ライセンスティアの範囲内で、ライセンシー自身のプロジェクトの数を問わず行うことができる。',
 						'その他の用途（ロゴまたはワードマーク、ウェブサイト、ソーシャルメディア、YouTube、アプリまたはサーバーソフトウェア、ゲーム、電子書籍、ならびに映画、テレビ、配信または有料広告）は、対応するアドオンによってのみ、購入証明書に記載された数量の範囲で許諾される。',
 						'ライセンシーの組織規模がライセンスティアの上限を超えた場合、ライセンシーは30日以内に、新しい人数に対応するティアへアップグレードしなければならない。アドオンの数量を超える使用は、ライセンスを拡張するまで許諾の対象とならない。',
-						'Firmティアを超える組織（500名超）は、ウェブサイトでの購入の対象外とする。Customの見積もりについては当社に問い合わせるものとする。'
+						'XLティアを超える組織（100名超）は、ウェブサイトでの購入の対象外とする。Customの見積もりについては当社に問い合わせるものとする。'
 					]
 				}
 			},
@@ -232,7 +232,7 @@ export const EULA_SECTIONS: EulaSection[] = [
 			}
 		],
 		flagsForReview: [
-			'Realigned to the /buy purchase model on 2026-12-11 (one licence per company size, Duo through Firm, Custom above 500; desktop use included; Logo, Web, Social, YouTube, App, Game, Book and Broadcast as Add-ons; Subcontractors as a share of the price; the Individual and Project licences removed). The rewritten Articles 1–5 have not been reviewed by a lawyer — have them reviewed before the sale opens.',
+			'Realigned to the /buy purchase model on 2026-12-11 (one licence per company size, Solo through XL, Custom above 100; desktop use included; Logo, Web, Social, YouTube, App, Game, Book and Broadcast as Add-ons; Subcontractors as a share of the price; the Individual and Project licences removed). The rewritten Articles 1–5 have not been reviewed by a lawyer — have them reviewed before the sale opens.',
 			"Article 2.6's 30-day upgrade grace period is a convention (matching common industry practice, including the reference EULA reviewed during pricing research), not confirmed as Paradise Type's official policy — decide and state a number explicitly.",
 			'"Organisation Size" (Article 1.4) now follows /buy ("the size of the whole licensing company, not only the people who use the fonts"). Freelancers working on the licensee\'s behalf are no longer counted in it; they are Subcontractors (Article 1.7) — confirm this is the intended measurement.',
 			"Article 3.8 (Subcontractors must not keep or reuse the font files) is carried over from the former Project License's printer clause — confirm it.",
@@ -240,7 +240,8 @@ export const EULA_SECTIONS: EulaSection[] = [
 			'Where Desktop (exported images) ends and the Social / YouTube Add-ons begin is not spelled out beyond "your posts and profiles" — worth a sentence if it causes questions.',
 			'Article 4.5/4.6 (no derivative typeface, no logo-resale-as-font) carried over from the original Desktop-licence draft by convention — confirm they match how Paradise Type wants client logo work treated.',
 			"Liability cap and termination clauses (Articles 5–6) are real legal disclaimers — recommend a lawyer's review pass, particularly the liability cap, the undefined 'reasonable time to cure', and Japan's Consumer Contract Act / APPI.",
-			'No specific court/venue is named for disputes (only "governed by the laws of Japan") — add one (e.g. Nagoya District Court) if a named jurisdiction is wanted.'
+			'No specific court/venue is named for disputes (only "governed by the laws of Japan") — add one (e.g. Nagoya District Court) if a named jurisdiction is wanted.',
+			'Tiers renamed on 2026-12-12 (Solo 1 person, S up to 5, M up to 10, L up to 50, XL up to 100; Custom above 100 is a quote; Firm removed). Articles 1.x and 2.7 and the heading were reworded to match; the lawyer review above should cover them.'
 		]
 	}
 ];

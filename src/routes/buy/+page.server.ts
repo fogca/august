@@ -51,7 +51,8 @@ export const load: PageServerLoad = ({ url }) => {
 	// button into "Checkout opens with the sale". The action still refuses
 	// without a key (503), so nothing can be paid.
 	const face = getTypeface(font);
-	const listed = Boolean(pkg) && face !== undefined && isListed(face);
+	// The Buy link alone (no ?font=) opens it too: the banners add the typefaces.
+	const listed = font === '' || (Boolean(pkg) && face !== undefined && isListed(face));
 	return {
 		checkoutOpen: open || preview || listed,
 		previewLocked: isLiveStripeKey(env) || !open,
