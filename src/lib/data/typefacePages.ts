@@ -203,8 +203,8 @@ export const TYPEFACE_PAGES: Record<string, TypefacePageContent> = {
 		// Projects/brands/August/00_Typeface/PARADISE_Flare/Specimen_Cathedral.
 		top: {
 			kind: 'video',
-			src: '/videos/flare_cathedral_top_v2_1920x1280_30fps.mp4',
-			poster: '/videos/flare_cathedral_top_v2_poster.jpg',
+			src: '/videos/flare_cathedral_top_v3_1920x1280_30fps.mp4',
+			poster: '/videos/flare_cathedral_top_v3_poster.jpg',
 			width: 1920,
 			height: 1280,
 			alt: 'A film for St. Paradise & Anne Cathedral: portraits, sculpture, paintings and interiors cut in quick succession under the cathedral’s name',
