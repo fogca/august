@@ -1,7 +1,7 @@
 <!--
   End User Licence Agreement — one Article-numbered mini-agreement per
   licence sold on /buy (since 2026-12-11 a single licence: company-size
-  tiers Solo through XL, desktop use plus add-ons), matching the tiers and
+  tiers SS through XL, desktop use plus add-ons), matching the tiers and
   add-ons in $lib/data/pricing.ts. Content lives in
   $lib/data/eula.ts. Layout: Figma node 3:671 long-form (PageSection
   `flow`) — the title, version line and the scrollspy section nav stay put

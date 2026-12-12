@@ -41,8 +41,6 @@
 		MAX_WEB_DOMAINS,
 		normalizeDomain,
 		packageStage,
-		scopeBlurb,
-		scopeBlurbJa,
 		stageFactor,
 		stagedPrice,
 		type StyleSelection,
@@ -499,6 +497,15 @@
 	{/if}
 </svelte:head>
 
+{#snippet help(text: string)}
+	<span class="Help">
+		<button type="button" class="Help__btn" aria-label={tr({ en: 'What this covers', ja: '対象の説明' })}
+			>?</button
+		>
+		<span class="Help__tip" role="tooltip">{text}</span>
+	</span>
+{/snippet}
+
 {#snippet priceCell(pkg: FlatPackage, ids: string[], row: boolean)}
 	{@const cell = cellFor(pkg, ids, row)}
 	<span class="Option__price">
@@ -567,27 +574,25 @@
 					<!-- 2 — The toppings, one compact list: name, volume at the right. -->
 					<section
 						class="Block"
-						aria-label={tr({ en: 'Add to your license', ja: 'ライセンスに追加' })}
+						aria-label={tr({ en: 'Custom Your License', ja: 'ライセンスをカスタム' })}
 					>
-						<h2 class="Block__title"><T en="Add to your license" /></h2>
-						<p class="Block__info">
-							<T
-								en={scopeBlurb(tier, selectedPackage?.licensing)}
-								ja={scopeBlurbJa(tier, selectedPackage?.licensing)}
-							/>
-						</p>
+						<h2 class="Block__title">
+							<T en="Custom Your License" ja="ライセンスをカスタム" />
+						</h2>
 						<ul class="List">
 							<!-- Desktop is the license itself: always in, nothing added. -->
-							<li
-								class="Item"
-								title={tr({
-									en: 'Installed on your computers — print, PDF, design work.',
-									ja: 'お使いのパソコンにインストールして使用（印刷物、PDF、デザイン制作）。'
-								})}
-							>
-								<span class="Item__lead Item__lead--fixed">
-									<span class="Dot is-on" aria-hidden="true"></span>
-									<span class="Item__name"><T en="Desktop" ja="デスクトップ" /></span>
+							<li class="Item">
+								<span class="Item__who">
+									<span class="Item__lead Item__lead--fixed">
+										<span class="Dot is-on" aria-hidden="true"></span>
+										<span class="Item__name"><T en="Desktop" ja="デスクトップ" /></span>
+									</span>
+									{@render help(
+										tr({
+											en: 'Ordinary design work on your own computers — print, packaging, signage, presentations, PDF. Always included.',
+											ja: 'お使いのパソコンでの通常のデザイン制作（印刷物、パッケージ、サイン、プレゼン資料、PDF）。標準で含まれます。'
+										})
+									)}
 								</span>
 								<span class="Item__volume"><T en="Included" ja="標準で含む" /></span>
 								<span class="Item__price"></span>
@@ -596,20 +601,19 @@
 								{#each TOPPINGS as topping (topping.id)}
 									{@const on = uses[topping.id] !== undefined}
 									{@const delta = rowDelta(topping.id)}
-									<li
-										class="Item"
-										class:is-off={!on}
-										title={tr({ en: topping.blurb, ja: topping.blurbJa })}
-									>
-										<button
-											type="button"
-											class="Item__lead"
-											aria-pressed={on}
-											onclick={() => toggleTopping(topping)}
-										>
-											<span class="Dot" class:is-on={on} aria-hidden="true"></span>
-											<span class="Item__name"><T en={topping.label} ja={topping.labelJa} /></span>
-										</button>
+									<li class="Item" class:is-off={!on}>
+										<span class="Item__who">
+											<button
+												type="button"
+												class="Item__lead"
+												aria-pressed={on}
+												onclick={() => toggleTopping(topping)}
+											>
+												<span class="Dot" class:is-on={on} aria-hidden="true"></span>
+												<span class="Item__name"><T en={topping.label} ja={topping.labelJa} /></span>
+											</button>
+											{@render help(tr({ en: topping.blurb, ja: topping.blurbJa }))}
+										</span>
 										<span class="Item__volume">
 											{#if on && topping.options.length > 1}
 												<select
@@ -693,23 +697,24 @@
 							{/if}
 
 							<!-- Sub — each subcontractor is a share of the license's price. -->
-							<li
-								class="Item"
-								class:is-off={!subOn}
-								title={tr({
-									en: 'A freelancer or a printer who uses the fonts to produce your work.',
-									ja: 'お客様の制作物のためにフォントを使用するフリーランスや印刷会社。'
-								})}
-							>
-								<button
-									type="button"
-									class="Item__lead"
-									aria-pressed={subOn}
-									onclick={() => (subcontractors = subOn ? 0 : 1)}
-								>
-									<span class="Dot" class:is-on={subOn} aria-hidden="true"></span>
-									<span class="Item__name"><T en="Sub" ja="外部委託先" /></span>
-								</button>
+							<li class="Item" class:is-off={!subOn}>
+								<span class="Item__who">
+									<button
+										type="button"
+										class="Item__lead"
+										aria-pressed={subOn}
+										onclick={() => (subcontractors = subOn ? 0 : 1)}
+									>
+										<span class="Dot" class:is-on={subOn} aria-hidden="true"></span>
+										<span class="Item__name"><T en="Sub" ja="外部委託先" /></span>
+									</button>
+									{@render help(
+										tr({
+											en: 'A freelancer or a printer who uses the fonts to produce your work.',
+											ja: 'お客様の制作物のためにフォントを使用するフリーランスや印刷会社。'
+										})
+									)}
+								</span>
 								<span class="Item__volume">
 									{#if subOn}
 										<select
@@ -1255,7 +1260,7 @@
 	.Block {
 		/* base.css pads every <section> with the page inset. */
 		padding: 0;
-		margin-bottom: 40px;
+		margin-bottom: 28px;
 	}
 
 	.Block__title {
@@ -1264,13 +1269,6 @@
 		line-height: 1.3;
 		font-weight: var(--fw-regular);
 		font-variation-settings: 'wght' var(--fw-regular);
-	}
-
-	.Block__info {
-		margin: 0 0 14px;
-		font-size: 12px;
-		line-height: 1.5;
-		color: var(--color-text-mute) !important;
 	}
 
 	.List {
@@ -1285,7 +1283,7 @@
 		grid-template-columns: minmax(0, 1fr) auto 76px;
 		align-items: center;
 		gap: 4px 16px;
-		padding: 9px 0;
+		padding: 5px 0;
 		border-bottom: var(--border-line);
 	}
 
@@ -1313,13 +1311,69 @@
 		border: 0;
 		padding: 0;
 		font: inherit;
-		font-size: 15px;
+		font-size: 14px;
 		text-align: left;
 		cursor: pointer;
 	}
 
 	.Item__lead--fixed {
 		cursor: default;
+	}
+
+	/* The name and its small ? side by side. */
+	.Item__who {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		min-width: 0;
+	}
+
+	/* A restrained ?: what the row covers shows on hover, focus or a tap. */
+	.Help {
+		position: relative;
+		display: inline-flex;
+	}
+
+	.Help__btn {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 15px;
+		height: 15px;
+		padding: 0;
+		border: 1px solid currentColor;
+		border-radius: 50%;
+		background: transparent;
+		color: var(--color-text-mute) !important;
+		font: inherit;
+		font-size: 9px;
+		line-height: 1;
+		cursor: help;
+		opacity: 0.7;
+	}
+
+	.Help__tip {
+		position: absolute;
+		z-index: 6;
+		left: -8px;
+		top: calc(100% + 6px);
+		width: min(260px, 72vw);
+		padding: 8px 10px;
+		border-radius: 8px;
+		background: #000;
+		color: #fff !important;
+		font-size: 12px;
+		line-height: 1.45;
+		pointer-events: none;
+		visibility: hidden;
+		opacity: 0;
+		transition: opacity 0.12s;
+	}
+
+	.Help:hover .Help__tip,
+	.Help:focus-within .Help__tip {
+		visibility: visible;
+		opacity: 1;
 	}
 
 	.Item__volume {
@@ -1339,21 +1393,19 @@
 	}
 
 	@media (max-width: 767.98px) {
-		/* The volume drops under the name, in line with it (past the dot). */
+		/* One line to a row, to keep the list short: the name, its volume (cut with
+		   an ellipsis if it must be) and the price. */
 		.Item:not(.Item--pick) {
-			grid-template-columns: minmax(0, 1fr) auto;
+			grid-template-columns: auto minmax(0, 1fr) 54px;
+			gap: 4px 8px;
 		}
 
 		.Item:not(.Item--pick) .Item__volume {
-			grid-column: 1;
-			grid-row: 2;
-			text-align: left;
-			padding-left: 26px;
-		}
-
-		.Item:not(.Item--pick) .Item__price {
-			grid-column: 2;
-			grid-row: 1;
+			min-width: 0;
+			overflow: hidden;
+			font-size: 12px;
+			white-space: nowrap;
+			text-overflow: ellipsis;
 		}
 	}
 
@@ -1522,7 +1574,8 @@
 			position: sticky;
 			top: 0;
 			height: 100vh;
-			margin: 0;
+			/* Up under the header: no blank band above the grey. */
+			margin: calc(-1 * var(--masthead-h)) 0 0;
 			gap: 0;
 			overflow-y: auto;
 			overscroll-behavior: contain;

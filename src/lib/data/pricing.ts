@@ -21,7 +21,7 @@ export function formatPrice(price: Price): string {
 
 export interface TierDef {
 	index: number; // 1–7
-	name: string; // Solo / S / M / L / XL / Custom
+	name: string; // SS / S / M / L / XL / Custom
 	label: string; // company-size range shown to buyers
 	labelJa: string; // the same range, in Japanese ("5名まで")
 	// Machine-readable headcount ceiling for this tier — null only for
@@ -39,16 +39,16 @@ export interface TierDef {
 // 50/80/120/200/320/510). 2026-12-03: the first tier became Duo (2 people)
 // and went from 50 to 60, at the user's request. 2026-12-12 (at the user's
 // request — "Solo=1, S=~5, M~10, L~50, XL~100 Custom=100~でお問い合わせ"): the tiers
-// are Solo (1 person, €60), S (5), M (10), L (50), XL (100) and Custom above 100,
-// which is a quote; Duo / Team / Studio / Agency / Brand became Solo / S / M / L /
+// are SS (Solo & Student, 1 person, €60), S (5), M (10), L (50), XL (100) and Custom above 100,
+// which is a quote; Duo / Team / Studio / Agency / Brand became SS / S / M / L /
 // XL at the same rates, and Firm (500) went. Every price shown or charged is also rounded to €10
 // (roundTen), so the rates need not be tidy multiples of one another.
 export const TIER_DEFS: TierDef[] = [
 	{
 		index: 1,
-		name: 'Solo',
-		label: '1 person',
-		labelJa: '1名',
+		name: 'SS',
+		label: 'Solo & Student',
+		labelJa: '個人・学生（1名）',
 		maxHeadcount: 1,
 		perStyleEur: 60
 	},

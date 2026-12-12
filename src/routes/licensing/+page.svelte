@@ -7,7 +7,7 @@
      shipped fonts' own OpenType nameID 13/14 metadata.
 
      2026-12-11: realigned to the /buy purchase flow, which is the source of
-     truth for the licence model — one licence per company size (Solo through
+     truth for the licence model — one licence per company size (SS through
      XL, Custom above 100), desktop use included, every other use an add-on.
      The Individual and Project licences are gone.
 
@@ -27,7 +27,7 @@
 	const tierLine = selfServeTiers
 		.map((t) => `${t.name} (${t.index === 1 ? t.label : `${t.label.toLowerCase()} people`})`)
 		.join(' · ');
-	// The same line in Japanese: "Solo（1名）、S（5名まで）…".
+	// The same line in Japanese: "SS（1名）、S（5名まで）…".
 	const tierLineJa = selfServeTiers
 		.map((t) => `${t.name}（${t.index === 1 ? `${t.maxHeadcount}名` : `${t.maxHeadcount}名まで`}）`)
 		.join('、');

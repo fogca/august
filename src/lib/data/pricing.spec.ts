@@ -70,17 +70,17 @@ describe('a weight and its italic', () => {
 	});
 });
 
-describe('the tiers: Solo, S, M, L, XL, then Custom above 100', () => {
+describe('the tiers: SS, S, M, L, XL, then Custom above 100', () => {
 	it('lists them with a quote, not a price, above 100 people', () => {
-		expect(TIER_DEFS.map((t) => t.name)).toEqual(['Solo', 'S', 'M', 'L', 'XL', 'Custom']);
+		expect(TIER_DEFS.map((t) => t.name)).toEqual(['SS', 'S', 'M', 'L', 'XL', 'Custom']);
 		expect(TIER_DEFS.at(-1)).toMatchObject({ perStyleEur: null, maxHeadcount: null });
 		expect(TIER_DEFS.at(-2)?.maxHeadcount).toBe(100);
 	});
 });
 
-describe('the first tier is Solo', () => {
-	it('is for 1 person and costs €60 for one style, less than S', () => {
-		expect(getTierDef(SOLO)).toMatchObject({ name: 'Solo', label: '1 person', maxHeadcount: 1 });
+describe('the first tier is SS (Solo & Student)', () => {
+	it('is for one person and costs €60 for one style, less than S', () => {
+		expect(getTierDef(SOLO)).toMatchObject({ name: 'SS', label: 'Solo & Student', maxHeadcount: 1 });
 		expect(getPrice(UPRIGHT, SOLO, 1)).toBe(60);
 		expect(getPrice(UPRIGHT, SOLO, 1)).toBeLessThan(getPrice(UPRIGHT, TEAM, 1) ?? 0);
 	});
