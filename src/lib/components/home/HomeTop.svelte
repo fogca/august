@@ -788,8 +788,11 @@
 
 	@media (max-width: 767.98px) {
 		.HomeTop {
-			/* The Figma frame, 395 x 700, at the screen's width. */
-			--hero-h: calc(100vw * 700 / 395);
+			/* Three quarters of the screen (2026-12-12, at the user's request — "SPでは、
+			   Topページの各書体の紹介、75vhとかにして"). It was the Figma frame's
+			   proportion, 395 x 700 at the screen's width (about 82vh). */
+			--hero-h: 75vh;
+			--hero-h: 75svh;
 			/* Small viewport: the hero's top lands at the middle of what is
 			   actually visible, URL bar and all. */
 			--lead-h: 50svh;

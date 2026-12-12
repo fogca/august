@@ -1579,7 +1579,13 @@ const HOME_PANEL_STYLES: {
 		nameScale: 0.78,
 		bg: PALETTES.paradiseFlare.ink,
 		fg: PALETTES.paradiseFlare.accent,
-		motion: 'none'
+		motion: 'none',
+		// Rembrandt's old man in red, the cathedral's wordmark over his beard in the
+		// film's Rembrandt pink (#E99F9F). Cut from the 3840 x 5010 file in
+		// Projects/brands/August/00_Typeface/PARADISE_Flare/Specimen_Cathedral/refs/hires
+		// (2026-12-12, "この画像でTopページの書体セクションにして").
+		image: '/images/home/paradise-flare.jpg',
+		imagePc: '/images/home/paradise-flare-pc.jpg'
 	},
 	{
 		slug: 'tf-maxa',
