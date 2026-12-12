@@ -47,7 +47,7 @@
 	import { dragScroll } from '$lib/actions/dragScroll';
 	import { fitText } from '$lib/actions/fitText';
 	import { playInView } from '$lib/actions/playInView';
-	import { filmMark } from '$lib/actions/filmMark';
+	import { filmCanvas } from '$lib/actions/filmCanvas';
 	import { CATHEDRAL_MARK } from '$lib/data/cathedralMark.js';
 	import TitleOutline from '$lib/components/fonts/TitleOutline.svelte';
 	import { TITLE_PATHS } from '$lib/data/titlePaths.js';
@@ -137,6 +137,8 @@
 	// になるように"): when that band's foot has risen past the foot of the screen.
 	// A page without the overview keeps it until the buy block comes in.
 	let pillGone = $state(false);
+	/** The page's top film, once mounted (the canvas that draws the wordmark over it needs it). */
+	let filmEl = $state<HTMLVideoElement>();
 	onMount(() => {
 		const update = () => {
 			const glyphs = document.getElementById('glyphs');
@@ -461,19 +463,25 @@
 					disablepictureinpicture
 					aria-label={t({ en: top.alt, ja: top.altJa })}
 					use:playInView
-					use:filmMark={top.mark ?? { colors: [], step: 1 }}
+					bind:this={filmEl}
 				></video>
-				{#if top.mark}
-					<!-- The wordmark, a vector over the film so it stays sharp at any
-					     size; its colour follows the shot (filmMark). -->
-					<svg
-						class="FontTop__mark"
-						viewBox={CATHEDRAL_MARK.viewBox}
+				{#if top.mark && filmEl}
+					<!-- The film and the wordmark, drawn together frame by frame, so the
+					     wordmark's colour changes on the very frame of each cut
+					     (filmCanvas). The <video> beneath keeps playing. -->
+					<canvas
+						class="FontTop__canvas"
 						aria-hidden="true"
-						focusable="false"
-					>
-						<path d={CATHEDRAL_MARK.d} fill="currentColor" />
-					</svg>
+						use:filmCanvas={{
+							video: filmEl,
+							colors: top.mark.colors,
+							step: top.mark.step,
+							d: CATHEDRAL_MARK.d,
+							box: CATHEDRAL_MARK.box,
+							widthRatio: top.mark.width,
+							poster: top.poster
+						}}
+					></canvas>
 				{/if}
 			{:else}
 				<img
@@ -1273,17 +1281,14 @@
 		background: var(--tf-ink);
 	}
 
-	/* The wordmark: 75% of the screen's width on a phone and on a PC alike
-	   (2026-12-12, "SP/PCでwidth: 75vw"), centred on the film (the film's own
-	   width is the screen's in both the cover and the contain case). */
-	.FontTop__mark {
+	/* The film and the wordmark are drawn together on this canvas (filmCanvas), over
+	   the <video>; the wordmark is 75% of the screen's width on a phone and on a PC
+	   alike (2026-12-12, "SP/PCでwidth: 75vw", `mark.width`), centred. */
+	.FontTop__canvas {
 		position: absolute;
-		left: 50%;
-		top: 50%;
-		width: 75vw;
-		height: auto;
-		transform: translate(-50%, -50%);
-		color: var(--film-mark, #fff);
+		inset: 0;
+		width: 100%;
+		height: 100%;
 		pointer-events: none;
 	}
 
