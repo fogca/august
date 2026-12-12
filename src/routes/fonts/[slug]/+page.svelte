@@ -1276,13 +1276,14 @@
 		background: var(--tf-ink);
 	}
 
-	/* The wordmark: 60% of the screen's width, centred on the film (the film's
-	   own width is the screen's in both the cover and the contain case). */
+	/* The wordmark: 75% of the screen's width on a phone and on a PC alike
+	   (2026-12-12, "SP/PCでwidth: 75vw"), centred on the film (the film's own
+	   width is the screen's in both the cover and the contain case). */
 	.FontTop__mark {
 		position: absolute;
 		left: 50%;
 		top: 50%;
-		width: 60vw;
+		width: 75vw;
 		height: auto;
 		transform: translate(-50%, -50%);
 		color: var(--film-mark, #fff);
