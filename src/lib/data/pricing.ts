@@ -472,7 +472,8 @@ export type ToppingId =
 	| 'app'
 	| 'game'
 	| 'book'
-	| 'broadcast';
+	| 'broadcast'
+	| 'thirdparty';
 
 export interface ToppingOption {
 	id: string;
@@ -500,7 +501,7 @@ export interface ToppingDef {
 
 // Two steps (2026-12-12, the user's request — "Sサイズでは、書体は€100~で、Web,
 // Social, YouTubeではそれぞれ50ずつ加算、AppからBroadcastでは+100"): the light uses
-// (logo, web, social, YouTube) add half the size's per-style rate to every style,
+// (logo, web, social, YouTube, third party & clients) add half the size's per-style rate to every style,
 // the embedded ones (app, game, book, broadcast) add the whole of it — at S, €50 and
 // €100 on a €100 style. The logo is no longer a single fee for the license (it
 // was "fixed"): it is priced on every style like the rest, so one weight and the
@@ -590,6 +591,23 @@ export const TOPPINGS: ToppingDef[] = [
 				label: 'Film, TV and advertising',
 				labelJa: '映画・テレビ・広告',
 				ratio: EMBEDDED_USE
+			}
+		]
+	},
+	{
+		id: 'thirdparty',
+		label: 'Third Party & Clients',
+		labelJa: '第三者・クライアント',
+		blurb:
+			'Work made for your clients, and freelancers or printers who use the fonts to produce your work.',
+		blurbJa:
+			'クライアントの制作物での使用、およびお客様の制作物のためにフォントを使用するフリーランスや印刷会社。',
+		options: [
+			{
+				id: 'thirdparty',
+				label: 'Clients and third parties',
+				labelJa: 'クライアント・第三者',
+				ratio: LIGHT_USE
 			}
 		]
 	}

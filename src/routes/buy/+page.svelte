@@ -6,7 +6,7 @@
 	// Entry point is a typeface's own page: /buy?font=<TypefaceSlug>. PC is two
 	// columns: on the left, the license — the licensee's size, picked from a list
 	// (nothing else is shown until it is), then the toppings as one compact list:
-	// Logo, Web, Social, App, Game, Book, Broadcast and the subcontractors, each
+	// Logo, Web, Social, YouTube, App, Game, Book, Broadcast and Third Party & Clients, each
 	// with its volume in a small select at the right; on the right, the cart —
 	// each typeface's packages, pairs and single styles with their prices, the
 	// summary, the EULA and the checkout. SP stacks the two.
@@ -18,8 +18,8 @@
 	// Toppings (logo, web …) exist for a typeface sold with them (`licensing:
 	// 'toppings'`): each adds its ratio of the per-style rate to every style. A
 	// typeface sold bundled (Norma) already covers web and app, so its rows are
-	// left out. The subcontractors are a share of the license's price, each, for
-	// either. Every price shown is the one the server will charge: it recomputes
+	// left out. Third Party & Clients (2026-12-13, the old Sub row) is a topping like the
+	// rest. Every price shown is the one the server will charge: it recomputes
 	// the order from the same functions (see $lib/server/checkout-order).
 
 	import { onMount, untrack } from 'svelte';
@@ -48,8 +48,6 @@
 		STAGE_LABELS_JA,
 		COMPLETE_EXTRA,
 		COMPLETE_EXTRA_JA,
-		SUB_LICENSE_RATE,
-		SUB_OPTIONS,
 		TIER_DEFS,
 		TOPPINGS,
 		unavailableStyles,
@@ -124,7 +122,6 @@
 	// The logo starts on (2026-12-12, at the user's request — "LOGOもデフォで選択させ
 	// たい(一応Xで消せるけど、見にくい感じで)"); a faint × in its row takes it off.
 	let uses = $state<Record<string, string>>({ logo: 'logo-1' });
-	let subcontractors = $state(0);
 	let domains = $state<string[]>([]);
 	let domainDraft = $state('');
 	let domainError = $state('');
@@ -139,7 +136,6 @@
 	const usesList = $derived<Use[]>(
 		Object.entries(uses).map(([topping, option]) => ({ topping, option }) as Use)
 	);
-	const SUB_PERCENT = Math.round(SUB_LICENSE_RATE * 100);
 
 	function toggleTopping(topping: ToppingDef) {
 		if (uses[topping.id]) delete uses[topping.id];
@@ -355,9 +351,9 @@
 		return { price, was: wasOf(pkg, ids.length, price) };
 	}
 
-	/** The whole order, priced, for a given set of toppings and subcontractors —
+	/** The whole order, priced, for a given set of toppings —
 	 *  the order itself, and what each row on the left adds to it. */
-	function priceOrder(list: Use[], subs: number) {
+	function priceOrder(list: Use[]) {
 		if (tier === null) return null;
 		const items: CartItem[] = [];
 		for (const pkg of orderPackages) {
@@ -377,12 +373,11 @@
 		const pkgs = orderPackages.filter((pkg) => selectedOf(pkg).length > 0);
 		return computeOrder(
 			{ items, isStudent: false, firstPurchase, packageDef: pkgs[0] ?? null, packageDefs: pkgs },
-			subs
+			0
 		);
 	}
 
-	const order = $derived(priceOrder(usesList, subcontractors));
-	const subOn = $derived(subcontractors > 0);
+	const order = $derived(priceOrder(usesList));
 
 	const lines = $derived(
 		orderPackages
@@ -692,49 +687,6 @@
 									{/if}
 								{/each}
 							{/if}
-
-							<!-- Sub — each subcontractor is a share of the license's price. -->
-							<li class="Item" class:is-off={!subOn}>
-								<span class="Item__who">
-									<button
-										type="button"
-										class="Item__lead"
-										aria-pressed={subOn}
-										onclick={() => (subcontractors = subOn ? 0 : 1)}
-									>
-										<span class="Dot" class:is-on={subOn} aria-hidden="true"></span>
-										<span class="Item__name"><T en="Sub" ja="外部委託先" /></span>
-									</button>
-									{@render help(
-										tr({
-											en: 'A freelancer or a printer who uses the fonts to produce your work.',
-											ja: 'お客様の制作物のためにフォントを使用するフリーランスや印刷会社。'
-										})
-									)}
-								</span>
-								<span class="Item__volume">
-									{#if subOn}
-										<select
-											class="Mini"
-											aria-label={tr({ en: 'Subcontractors', ja: '外部委託先' })}
-											value={String(subcontractors)}
-											onchange={(e) => (subcontractors = Number(e.currentTarget.value))}
-										>
-											{#each SUB_OPTIONS as n (n)}
-												<option value={String(n)}
-													>{tr({
-														en: `${n} subcontractor${n === 1 ? '' : 's'} · +${n * SUB_PERCENT}%`,
-														ja: `外部委託先${n}件 · +${n * SUB_PERCENT}%`
-													})}</option
-												>
-											{/each}
-										</select>
-									{:else}
-										<T en={`+${SUB_PERCENT}% each`} ja={`1件につき+${SUB_PERCENT}%`} />
-									{/if}
-								</span>
-								<span class="Item__price"></span>
-							</li>
 						</ul>
 					</section>
 				{/if}
@@ -966,14 +918,6 @@
 
 						<ul class="Summary">
 							<li><T en={sizeLabel} ja={sizeLabelJa} /></li>
-							{#if subcontractors > 0}
-								<li>
-									<T
-										en={`${subcontractors} subcontractor${subcontractors === 1 ? '' : 's'}`}
-										ja={`外部委託先${subcontractors}件`}
-									/>
-								</li>
-							{/if}
 							{#if hasToppings}
 								{#each usesList as use (use.topping)}
 									{@const topping = TOPPINGS.find((t) => t.id === use.topping)}
@@ -1045,7 +989,6 @@
 						>
 							<input type="hidden" name="eula" value={eula ? '1' : ''} />
 							<input type="hidden" name="uses" value={usesJson} />
-							<input type="hidden" name="subcontractors" value={subcontractors} />
 							{#if uses.web}
 								{#each domains as host (host)}
 									<input type="hidden" name="web_domain" value={host} />
