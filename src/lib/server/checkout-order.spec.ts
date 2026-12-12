@@ -222,9 +222,9 @@ describe('buildOrder — early access', () => {
 
 describe('buildOrder — toppings', () => {
 	it('adds each topping’s ratio to every style, under the package and early discounts', () => {
-		// €100 × (1 + 0.5 + 0.5 + 0.5) × 4 = €1000 → Complete 50% = €500 → early-access fixture ×0.4 = €200.
+		// €100 × (1 + 1 + 0.5 + 0.5) × 4 = €1200 → Complete 50% = €600 → early-access fixture ×0.4 = €240.
 		const result = buildOrder(gamma(ALL_GAMMA, withUses(PRESET_USES)), CATALOGUE);
-		expect(result).toMatchObject({ ok: true, order: { total: 200 } });
+		expect(result).toMatchObject({ ok: true, order: { total: 240 } });
 		if (result.ok) expect(result.order.descriptions.join(' | ')).toContain('Logo (1 logo)');
 	});
 
@@ -247,8 +247,8 @@ describe('buildOrder — toppings', () => {
 			),
 			CATALOGUE
 		);
-		// Alpha €140 + Gamma €200.
-		expect(result).toMatchObject({ ok: true, order: { total: 340 } });
+		// Alpha €140 + Gamma €240.
+		expect(result).toMatchObject({ ok: true, order: { total: 380 } });
 	});
 
 	it('refuses toppings on an order with nothing sold with them', () => {
@@ -291,17 +291,17 @@ describe('buildOrder — toppings', () => {
 	});
 });
 
-describe('buildOrder — the logo is priced on every style, like the other light uses', () => {
-	it('adds half the style’s rate to each style, inside the package discount', () => {
+describe('buildOrder — the logo is priced on every style, at the heavier step', () => {
+	it('adds a whole rate to each style, inside the package discount', () => {
 		const logo = withUses([{ topping: 'logo', option: 'logo-1' }]);
 		const total = (styles: string[], extra: Record<string, string> = {}) => {
 			const r = buildOrder(gamma(styles, extra), CATALOGUE);
 			return r.ok ? r.order.total : NaN;
 		};
-		// One style: €100 → €150 with the logo, ×0.4 → €40 → €60. The whole family:
-		// €400 → €600, half off → €200 → €300, ×0.4 → €80 → €120.
-		expect(total(['10'], logo) - total(['10'])).toBe(20);
-		expect(total(ALL_GAMMA, logo) - total(ALL_GAMMA)).toBe(40);
+		// One style: €100 → €200 with the logo, ×0.4 → €40 → €80. The whole family:
+		// €400 → €800, half off → €200 → €400, ×0.4 → €80 → €160.
+		expect(total(['10'], logo) - total(['10'])).toBe(40);
+		expect(total(ALL_GAMMA, logo) - total(ALL_GAMMA)).toBe(80);
 	});
 
 	it('knows one volume each for Web, Social and YouTube; a larger one is a quote', () => {
@@ -342,22 +342,23 @@ describe('buildOrder — Third Party & Clients and Naming', () => {
 	});
 });
 
-describe('buildOrder — app, game and book are toppings of their own', () => {
-	it('prices each on its own ratio, not as one add-on', () => {
-		const all = [
-			{ topping: 'app', option: 'app' },
-			{ topping: 'game', option: 'game' },
-			{ topping: 'book', option: 'book' }
-		];
-		// €100 × (1 + 1 + 1 + 1) × 4 = €1600 → half off €800 → ×0.4 = €320.
-		expect(buildOrder(gamma(ALL_GAMMA, withUses(all)), CATALOGUE)).toMatchObject({
-			ok: true,
-			order: { total: 320 }
-		});
-		// The book alone: €100 × 2 × 4 = €800 → €400 → €160.
+describe('buildOrder — Commercial is one row at the heavier step', () => {
+	it('prices app, game, e-book and broadcast use as one, a whole rate on every style', () => {
+		// €100 × (1 + 1) × 4 = €800 → half off €400 → ×0.4 = €160.
 		expect(
-			buildOrder(gamma(ALL_GAMMA, withUses([{ topping: 'book', option: 'book' }])), CATALOGUE)
+			buildOrder(
+				gamma(ALL_GAMMA, withUses([{ topping: 'commercial', option: 'commercial' }])),
+				CATALOGUE
+			)
 		).toMatchObject({ ok: true, order: { total: 160 } });
+	});
+
+	it('no longer sells them one by one', () => {
+		for (const id of ['app', 'game', 'book', 'broadcast']) {
+			expect(
+				buildOrder(gamma(ALL_GAMMA, withUses([{ topping: id, option: id }])), CATALOGUE)
+			).toMatchObject({ ok: false });
+		}
 	});
 });
 

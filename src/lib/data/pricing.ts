@@ -469,10 +469,7 @@ export type ToppingId =
 	| 'web'
 	| 'social'
 	| 'youtube'
-	| 'app'
-	| 'game'
-	| 'book'
-	| 'broadcast'
+	| 'commercial'
 	| 'thirdparty'
 	| 'naming';
 
@@ -498,6 +495,8 @@ export interface ToppingDef {
 	/** A flat price in euros, once for the typeface, whatever the size and the styles
 	 *  (added to a fixed topping's ratio × the rate, which is nothing for it). */
 	flatEur?: number;
+	/** What a grouped topping covers, listed under its row once it is on. */
+	includes?: { label: string; labelJa: string }[];
 	/** The volume it is bought at; a topping with several lists them in a select,
 	 *  one with a single option shows it as the row's note. */
 	options: ToppingOption[];
@@ -505,9 +504,11 @@ export interface ToppingDef {
 
 // Two steps (2026-12-12, the user's request — "Sサイズでは、書体は€100~で、Web,
 // Social, YouTubeではそれぞれ50ずつ加算、AppからBroadcastでは+100"): the light uses
-// (logo, web, social, YouTube, third party & clients) add half the size's per-style rate to every style,
-// the embedded ones (app, game, book, broadcast) add the whole of it — at S, €50 and
-// €100 on a €100 style. The logo is no longer a single fee for the license (it
+// (web, social, YouTube, third party & clients) add half the size's per-style rate to
+// every style, the heavier ones add the whole of it — at S, €50 and €100 on a €100
+// style. 2026-12-13 (the user: "App・Game・Publishing・Broadcastはどれも同じ金額…
+// Commercialみたいな形に。LogoはSで+100"): the logo moved to the heavier step, and
+// app, game, e-book and broadcast became one row, Commercial, at that step. The logo is no longer a single fee for the license (it
 // was "fixed"): it is priced on every style like the rest, so one weight and the
 // whole family no longer sit close together. One volume each; a larger one is
 // a quote.
@@ -527,7 +528,7 @@ export const TOPPINGS: ToppingDef[] = [
 		labelJa: 'ロゴ',
 		blurb: 'Your logo or wordmark, set in the font or drawn from it.',
 		blurbJa: 'フォントで組んだ、またはフォントをもとに描いたロゴやワードマーク。',
-		options: [{ id: 'logo-1', label: '1 logo', labelJa: 'ロゴ1点', ratio: LIGHT_USE }]
+		options: [{ id: 'logo-1', label: '1 logo', labelJa: 'ロゴ1点', ratio: EMBEDDED_USE }]
 	},
 	{
 		id: 'web',
@@ -556,48 +557,24 @@ export const TOPPINGS: ToppingDef[] = [
 		options: [{ id: 'youtube', label: '1 channel', labelJa: '1チャンネル', ratio: LIGHT_USE }]
 	},
 	{
-		id: 'app',
-		label: 'App',
-		labelJa: 'アプリ',
-		blurb: 'Embedded in an app, or in software that sets text on a server.',
-		blurbJa: 'アプリへの埋め込み、またはサーバー上で文字を組むソフトウェアでの使用。',
-		options: [
-			{
-				id: 'app',
-				label: 'Apps and server software',
-				labelJa: 'アプリ・サーバー用ソフトウェア',
-				ratio: EMBEDDED_USE
-			}
-		]
-	},
-	{
-		id: 'game',
-		label: 'Game',
-		labelJa: 'ゲーム',
-		blurb: 'Embedded in a game.',
-		blurbJa: 'ゲームへの埋め込み。',
-		options: [{ id: 'game', label: 'Games', labelJa: 'ゲーム', ratio: EMBEDDED_USE }]
-	},
-	{
-		id: 'book',
-		label: 'Book',
-		labelJa: '電子書籍',
-		blurb: 'Embedded in an e-book. Printed books are ordinary print work, already covered.',
+		id: 'commercial',
+		label: 'Commercial',
+		labelJa: '商用',
+		blurb:
+			'Products and media made with the fonts: apps and server software, games, e-books, and film, TV, streaming and paid advertising.',
 		blurbJa:
-			'電子書籍への埋め込み。紙の書籍は通常の印刷物として、すでにライセンスに含まれています。',
-		options: [{ id: 'book', label: 'E-books', labelJa: '電子書籍', ratio: EMBEDDED_USE }]
-	},
-	{
-		id: 'broadcast',
-		label: 'Broadcast',
-		labelJa: '映像・放送',
-		blurb: 'Film, television, streaming and paid advertising.',
-		blurbJa: '映画、テレビ、動画配信、有料広告での使用。',
+			'フォントを組み込んだ製品・メディアでの使用：アプリ・サーバー用ソフトウェア、ゲーム、電子書籍、映画・テレビ・動画配信・有料広告。',
+		includes: [
+			{ label: 'App', labelJa: 'アプリ' },
+			{ label: 'Game', labelJa: 'ゲーム' },
+			{ label: 'Publishing', labelJa: '出版（電子書籍）' },
+			{ label: 'Broadcast', labelJa: '映像・放送' }
+		],
 		options: [
 			{
-				id: 'broadcast',
-				label: 'Film, TV and advertising',
-				labelJa: '映画・テレビ・広告',
+				id: 'commercial',
+				label: 'All four, one price',
+				labelJa: '4種まとめて',
 				ratio: EMBEDDED_USE
 			}
 		]

@@ -6,7 +6,7 @@
 	// Entry point is a typeface's own page: /buy?font=<TypefaceSlug>. PC is two
 	// columns: on the left, the license — the licensee's size, picked from a list
 	// (nothing else is shown until it is), then the toppings as one compact list:
-	// Logo, Web, Social, YouTube, App, Game, Book, Broadcast and Third Party & Clients, each
+	// Logo, Web, Social, YouTube, Commercial and Third Party & Clients, each
 	// with its volume in a small select at the right; on the right, the cart —
 	// each typeface's packages, pairs and single styles with their prices, the
 	// summary, the EULA and the checkout. SP stacks the two.
@@ -629,6 +629,13 @@
 												>
 											{/if}
 										</span>
+									{#if on && topping.includes}
+										<ul class="Item__includes">
+											{#each topping.includes as inc (inc.label)}
+												<li><T en={inc.label} ja={inc.labelJa} /></li>
+											{/each}
+										</ul>
+									{/if}
 									</li>
 									{#if topping.id === 'web' && on}
 										<!-- The Web license's domains -->
@@ -1221,6 +1228,19 @@
 	}
 
 	/* A size: the whole row is the radio. */
+	/* What a grouped row covers, under it once it is on. */
+	.Item__includes {
+		grid-column: 1 / -1;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 2px 14px;
+		margin: 0;
+		padding: 2px 0 4px 26px;
+		list-style: none;
+		color: var(--color-text-mute);
+		font-size: 13px;
+	}
+
 	.Item--pick {
 		grid-template-columns: minmax(0, 1fr) auto;
 		width: 100%;
