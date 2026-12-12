@@ -204,6 +204,14 @@ export const TYPEFACE_PAGES: Record<string, TypefacePageContent> = {
 				'letter',
 				'A letter from the Dean about the new bells, and its rust envelope, on a desk',
 				'新しい鐘について首席司祭から届いた手紙と、赤茶色の封筒。机の上'
+			],
+			// Two portrait posters (Kneller's Newton, Romney's Bishop Porteous) set
+			// side by side on one 16:9 slide; the artwork is the user's, placed in
+			// Projects/brands/August/03_visual/PARADISE (2026-12-12).
+			[
+				'portraits',
+				'Two portrait posters for the cathedral: Kneller’s Newton in amber and Romney’s Bishop Porteous in blue, each with the SP&A mark and the cathedral’s name',
+				'大聖堂の肖像ポスター2点。琥珀色のKneller「Newton」と、青のRomney「Bishop Porteous」。それぞれSP&Aのマークと大聖堂の名前入り'
 			]
 		]),
 		slidesNote: 'Concept work. St. Paradise & Anne Cathedral is a fictional cathedral.',
