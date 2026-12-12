@@ -22,7 +22,7 @@
 	 *  Display's periwinkle (palettes.ts). */
 	const MEMBERS = [
 		{ slug: 'paradise-sans', overlay: '#e09a00' },
-		{ slug: 'paradise-flare', overlay: '#952400' },
+		{ slug: 'paradise-flare', overlay: '#964025' },
 		{ slug: 'paradise-display', overlay: '#8e9fe0' }
 	];
 	const families = MEMBERS.flatMap(({ slug, overlay }) => {

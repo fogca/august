@@ -113,9 +113,16 @@
 
 		display: grid;
 		grid-template-columns: 1fr;
-		max-width: 1360px;
+		/* 1360px until 2026-12-12 ("FontBand Stageのセクションはもう少しコンパクト
+		   に"): the box is as tall as it is wide, so a narrower one is a shorter band. */
+		max-width: 1080px;
 		margin-inline: auto;
 		padding-inline: var(--padding);
+	}
+
+	/* The band round it takes less room above and below, too. */
+	:global(.FontDetail .FontBand:has(> .Stage)) {
+		padding-block: clamp(40px, 5.5vw, 80px);
 	}
 
 	@media (min-width: 600px) {

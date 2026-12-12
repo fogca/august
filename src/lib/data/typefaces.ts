@@ -1512,7 +1512,7 @@ export interface HomePanel {
 }
 
 /** How each typeface shows in the home section. The order here is the order
- *  on the page (PARADISE Display, PARADISE Sans, Maxa, Humorist since 2026-12-05; PARADISE Sans,
+ *  on the page (PARADISE Display, PARADISE Flare, PARADISE Sans, Maxa, Humorist since 2026-12-12; PARADISE Display, PARADISE Sans, Maxa, Humorist since 2026-12-05; PARADISE Sans,
  *  Maxa, Humorist since 2026-12-02; Quad Serif's panel was removed
  *  2026-11-09, at the user's request — "Quad Serifはなしで"): kept
  *  apart from `Typeface.order`, which the menus and /fonts follow. A typeface
@@ -1562,15 +1562,7 @@ const HOME_PANEL_STYLES: {
 		fg: PALETTES.paradiseDisplay.ink,
 		motion: 'none'
 	},
-	{
-		slug: 'paradise-sans',
-		weight: 400,
-		nameScale: 0.83,
-		bg: PALETTES.paradiseSans.accent,
-		fg: PALETTES.paradiseSans.ink,
-		motion: 'none'
-	},
-	// PARADISE Flare after Sans (2026-12-11, at the user's request — "Flareも
+	// PARADISE Flare, between Display and Sans (2026-12-12, "Topページの順番は、Display > Flare > Sansで"; after Sans since 2026-12-11, at the user's request — "Flareも
 	// トップページに表示して"): on its page's rust, lettered white, in its Regular.
 	// "PARADISE Flare" is 6.75em wide in the Regular (VF17), so 5.29 / 6.75.
 	{
@@ -1586,6 +1578,14 @@ const HOME_PANEL_STYLES: {
 		// (2026-12-12, "この画像でTopページの書体セクションにして").
 		image: '/images/home/paradise-flare.jpg',
 		imagePc: '/images/home/paradise-flare-pc.jpg'
+	},
+	{
+		slug: 'paradise-sans',
+		weight: 400,
+		nameScale: 0.83,
+		bg: PALETTES.paradiseSans.accent,
+		fg: PALETTES.paradiseSans.ink,
+		motion: 'none'
 	},
 	{
 		slug: 'tf-maxa',

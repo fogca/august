@@ -64,7 +64,9 @@ def load(path: str, wght: int | None) -> TTFont:
     return font
 
 
-def shape(font: TTFont, text: str) -> list[tuple[str, str, float]]:
+def shape(
+    font: TTFont, text: str, features: dict[str, bool] | None = None
+) -> list[tuple[str, str, float]]:
     """(the characters, the glyph that sets them, x of its origin), kerning and
     the standard ligatures applied — one entry may stand for two characters
     (PARADISE Sans joins "ET")."""
@@ -75,7 +77,7 @@ def shape(font: TTFont, text: str) -> list[tuple[str, str, float]]:
     run = hb.Buffer()
     run.add_str(text)
     run.guess_segment_properties()
-    hb.shape(hb_font, run)
+    hb.shape(hb_font, run, features)
     # Where each cluster's characters end: at the next cluster's first one
     starts = sorted({info.cluster for info in run.glyph_infos}) + [len(text)]
     ends = dict(zip(starts, starts[1:]))

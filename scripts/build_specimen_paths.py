@@ -77,7 +77,13 @@ def outline(glyphs, name: str, x: float, baseline: float) -> str:
 def build_one(path: str, wght: int, columns: list[list[str]]) -> dict:
     font = load(path, wght)
     glyphs = font.getGlyphSet()
-    shaped = [[shape(font, word) for word in column] for column in columns]
+    # Oldstyle figures wherever the face has them (2026-12-12, at the user's
+    # request — "onumが使える場合はonumを優先的に見せたい").
+    has_onum = "GSUB" in font and any(
+        f.FeatureTag == "onum" for f in font["GSUB"].table.FeatureList.FeatureRecord
+    )
+    features = {"onum": True} if has_onum else None
+    shaped = [[shape(font, word, features) for word in column] for column in columns]
     advance = lambda run: run[-1][2] + font["hmtx"][run[-1][1]][0]
     width = round(max(advance(run) for column in shaped for run in column)) + 2 * SIDE_ROOM
 

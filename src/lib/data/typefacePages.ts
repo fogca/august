@@ -59,8 +59,8 @@ export type TopMedia =
 			alt: string;
 			altJa?: string;
 			/** The wordmark drawn over the film as a vector, in a colour per shot
-			 *  (see lib/actions/filmMark.ts); `step` seconds each. */
-			mark?: { colors: string[]; step: number };
+			 *  (see lib/actions/filmCanvas.ts); `step` seconds each, `width` the share of the screen's width. */
+			mark?: { colors: string[]; step: number; width: number };
 	  }
 	| {
 			kind: 'image';
@@ -112,7 +112,8 @@ const PARADISE_FEATURES: OtFeature[] = [
 	{ tag: 'liga', label: 'Standard Ligatures', on: true },
 	{ tag: 'dlig', label: 'Discretionary Ligatures' },
 	{ tag: 'case', label: 'Case-Sensitive Forms' },
-	{ tag: 'onum', label: 'Oldstyle Figures' },
+	// On from the start (2026-12-12, "onumが使える場合はonumを優先的に見せたい").
+	{ tag: 'onum', label: 'Oldstyle Figures', on: true },
 	{ tag: 'tnum', label: 'Tabular Figures' },
 	{ tag: 'ss03', label: 'Alternate &' }
 ];
@@ -214,6 +215,7 @@ export const TYPEFACE_PAGES: Record<string, TypefacePageContent> = {
 			// per shot, in the film's order.
 			mark: {
 				step: 0.8,
+				width: 0.75,
 				colors: [
 					'#ACEC3D', // Brueghel & Rubens
 					'#FF6A00', // Newton
