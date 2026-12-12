@@ -470,6 +470,9 @@ export type ToppingId =
 	| 'social'
 	| 'youtube'
 	| 'commercial'
+	| 'cinema'
+	| 'corporate'
+	| 'server'
 	| 'thirdparty'
 	| 'naming';
 
@@ -497,6 +500,9 @@ export interface ToppingDef {
 	flatEur?: number;
 	/** What a grouped topping covers, listed under its row once it is on. */
 	includes?: { label: string; labelJa: string }[];
+	/** Rows that share a group are shown folded under one heading on the purchase
+	 *  page, each still chosen and priced on its own. */
+	group?: { id: string; label: string; labelJa: string; blurb: string; blurbJa: string };
 	/** The volume it is bought at; a topping with several lists them in a select,
 	 *  one with a single option shows it as the row's note. */
 	options: ToppingOption[];
@@ -518,6 +524,17 @@ const LIGHT_USE = 0.5;
 // styles): once for each typeface, outside every discount.
 const NAMING_EUR = 500;
 const EMBEDDED_USE = 1;
+// Industry (2026-12-13, the user's request — "CinemaやCorporate、Xserverなども加えて
+// +300で…それぞれ+300"): the largest uses, each three rates on every style — €300
+// at S — chosen one by one, under one folded heading.
+const INDUSTRY_USE = 3;
+const INDUSTRY_GROUP = {
+	id: 'industry',
+	label: 'Industry',
+	labelJa: '産業・大規模',
+	blurb: 'The largest uses — cinema, company-wide corporate use, and hosting services. Each is added on its own.',
+	blurbJa: '最も大規模な使用（Cinema、Corporate、Serverなど）。それぞれ個別に追加します。'
+};
 
 // One row each on the purchase page (2026-12-02, the user's request): the app,
 // the game and the book are no longer one add-on, each is priced for itself.
@@ -577,6 +594,36 @@ export const TOPPINGS: ToppingDef[] = [
 				labelJa: '4種まとめて',
 				ratio: EMBEDDED_USE
 			}
+		]
+	},
+	{
+		id: 'cinema',
+		label: 'Cinema',
+		labelJa: 'Cinema',
+		blurb: 'Theatrical release in cinemas and on stage.',
+		blurbJa: '映画館・劇場での公開。',
+		group: INDUSTRY_GROUP,
+		options: [{ id: 'cinema', label: 'Theatrical release', labelJa: '劇場公開', ratio: INDUSTRY_USE }]
+	},
+	{
+		id: 'corporate',
+		label: 'Corporate',
+		labelJa: 'Corporate',
+		blurb: 'Company-wide corporate use, across the whole organisation and its group companies.',
+		blurbJa: '全社的な法人利用（グループ会社を含む組織全体での使用）。',
+		group: INDUSTRY_GROUP,
+		options: [{ id: 'corporate', label: 'Company-wide', labelJa: '全社利用', ratio: INDUSTRY_USE }]
+	},
+	{
+		id: 'server',
+		label: 'Server',
+		labelJa: 'Server',
+		blurb:
+			'Servers and hosting services that offer the fonts to their customers, such as Xserver.',
+		blurbJa: 'Xserverなど、フォントを利用者に提供するサーバー・ホスティングサービス。',
+		group: INDUSTRY_GROUP,
+		options: [
+			{ id: 'server', label: 'Hosting services (Xserver etc.)', labelJa: 'ホスティング（Xserverなど）', ratio: INDUSTRY_USE }
 		]
 	},
 	{

@@ -362,6 +362,26 @@ describe('buildOrder — Commercial is one row at the heavier step', () => {
 	});
 });
 
+describe('buildOrder — Industry: Cinema, Corporate and Server, each its own', () => {
+	const total = (uses: unknown) => {
+		const r = buildOrder(gamma(['10'], withUses(uses)), CATALOGUE);
+		return r.ok ? r.order.total : NaN;
+	};
+	const use = (id: string) => ({ topping: id, option: id });
+
+	it('adds three rates to every style for each: €300 a style at S', () => {
+		// One style at S: €100 → €400 with one, ×0.4 (early-access fixture) → €160.
+		expect(total([use('cinema')]) - total([])).toBe(120);
+		expect(total([use('corporate')]) - total([])).toBe(120);
+		expect(total([use('server')]) - total([])).toBe(120);
+	});
+
+	it('adds up when more than one is chosen', () => {
+		// €100 → €700 with two, ×0.4 → €280.
+		expect(total([use('cinema'), use('server')]) - total([])).toBe(240);
+	});
+});
+
 describe('buildOrder — first purchase', () => {
 	it('takes 30% off when claimed', () => {
 		// €400 → €200 → ×0.4 = €80 → −30% (€24, to the ten €20) = €60.

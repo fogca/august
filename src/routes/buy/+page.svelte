@@ -119,9 +119,39 @@
 	// `tier` is null until the licensee picks a size: nothing else is shown, and
 	// nothing priced, before that.
 	let tier = $state<number | null>(null);
+	// SS (Solo & Student) is kept out of the list until asked for (2026-12-13, the
+	// user's request): a faint line under Custom reveals it.
+	let showSolo = $state(false);
 	// The logo starts on (2026-12-12, at the user's request — "LOGOもデフォで選択させ
 	// たい(一応Xで消せるけど、見にくい感じで)"); a faint × in its row takes it off.
 	let uses = $state<Record<string, string>>({ logo: 'logo-1' });
+	// Grouped rows (Industry) start folded; the open ones.
+	let openGroups = $state<string[]>([]);
+	// The toppings as rows: a grouped set becomes one heading with its members.
+	const TOPPING_ROWS = (() => {
+		type Row =
+			| { kind: 'topping'; key: string; topping: ToppingDef }
+			| {
+					kind: 'group';
+					key: string;
+					label: string;
+					labelJa: string;
+					blurb: string;
+					blurbJa: string;
+					members: ToppingDef[];
+			  };
+		const rows: Row[] = [];
+		for (const topping of TOPPINGS) {
+			if (!topping.group) {
+				rows.push({ kind: 'topping', key: topping.id, topping });
+				continue;
+			}
+			const found = rows.find((r) => r.kind === 'group' && r.key === topping.group!.id);
+			if (found && found.kind === 'group') found.members.push(topping);
+			else rows.push({ kind: 'group', key: topping.group.id, ...topping.group, members: [topping] });
+		}
+		return rows;
+	})();
 	let domains = $state<string[]>([]);
 	let domainDraft = $state('');
 	let domainError = $state('');
@@ -492,6 +522,117 @@
 	</span>
 {/snippet}
 
+{#snippet toppingRows(topping: ToppingDef, nested: boolean)}
+			{@const on = uses[topping.id] !== undefined}
+			<li class="Item" class:Item--nested={nested} class:is-off={!on}>
+				<span class="Item__who">
+					<button
+						type="button"
+						class="Item__lead"
+						aria-pressed={on}
+						onclick={() => toggleTopping(topping)}
+					>
+						<span class="Dot" class:is-on={on} aria-hidden="true"></span>
+						<span class="Item__name"><T en={topping.label} ja={topping.labelJa} /></span>
+					</button>
+					{@render help(tr({ en: topping.blurb, ja: topping.blurbJa }))}
+				</span>
+				<span class="Item__volume">
+					{#if on && topping.options.length > 1}
+						<select
+							class="Mini"
+							aria-label={tr({
+								en: `${topping.label} volume`,
+								ja: `${topping.labelJa}の利用規模`
+							})}
+							bind:value={uses[topping.id]}
+						>
+							{#each topping.options as option (option.id)}
+								<option value={option.id}
+									>{tr({ en: option.label, ja: option.labelJa })}</option
+								>
+							{/each}
+						</select>
+					{:else}
+						<T en={topping.options[0].label} ja={topping.options[0].labelJa} />
+					{/if}
+				</span>
+				<span class="Item__price">
+					{#if topping.id === 'logo' && on}
+						<button
+							type="button"
+							class="Item__x"
+							aria-label={tr({ en: 'Remove Logo', ja: 'ロゴを外す' })}
+							onclick={() => toggleTopping(topping)}>×</button
+						>
+					{/if}
+				</span>
+			{#if on && topping.includes}
+				<ul class="Item__includes">
+					{#each topping.includes as inc (inc.label)}
+						<li><T en={inc.label} ja={inc.labelJa} /></li>
+					{/each}
+				</ul>
+			{/if}
+			</li>
+			{#if topping.id === 'web' && on}
+				<!-- The Web license's domains -->
+				<li class="Domains">
+					<span class="Field__row">
+						<input
+							class="Field__input"
+							type="text"
+							inputmode="url"
+							placeholder={tr({
+								en: 'Register your website — https://',
+								ja: 'Webサイトを登録 — https://'
+							})}
+							aria-label={tr({
+								en: 'Register your website',
+								ja: 'Webサイトを登録'
+							})}
+							bind:value={domainDraft}
+							onkeydown={(e) => {
+								if (e.key === 'Enter') {
+									e.preventDefault();
+									addDomain();
+								}
+							}}
+						/>
+						<button type="button" class="Field__add" onclick={addDomain}
+							><T en="Add" ja="追加" /></button
+						>
+					</span>
+					{#if domainError}<p class="Info Info--error">
+							<T en={domainError} ja={DOMAIN_ERROR_JA} />
+						</p>{/if}
+					{#if domains.length > 0}
+						<ul class="Domains__list">
+							{#each domains as host (host)}
+								<li>
+									{host}
+									<button
+										type="button"
+										aria-label={tr({ en: `Remove ${host}`, ja: `${host}を削除` })}
+										onclick={() => (domains = domains.filter((d) => d !== host))}
+										>×</button
+									>
+								</li>
+							{/each}
+						</ul>
+					{:else}
+						<p class="Info">
+							<T
+								en="You can also register it later."
+								ja="あとから登録することもできます。"
+							/>
+						</p>
+					{/if}
+				</li>
+			{/if}
+{/snippet}
+
+
 {#snippet priceCell(pkg: FlatPackage, ids: string[], row: boolean)}
 	{@const cell = cellFor(pkg, ids, row)}
 	<span class="Option__price">
@@ -514,7 +655,7 @@
 						role="radiogroup"
 						aria-label={tr({ en: 'Company size', ja: '会社の規模' })}
 					>
-						{#each TIER_DEFS as t (t.index)}
+						{#each TIER_DEFS.filter((d) => d.index !== 1 || showSolo || tier === 1) as t (t.index)}
 							{@const on = tier === t.index}
 							<li>
 								<button
@@ -542,6 +683,11 @@
 							</li>
 						{/each}
 					</ul>
+					{#if !showSolo && tier !== 1}
+						<button type="button" class="Solo" onclick={() => (showSolo = true)}
+							><T en="Are you a student or freelance?" ja="学生・フリーランスの方はこちら" /></button
+						>
+					{/if}
 				</section>
 
 				{#if tier !== null && isCustomQuote}
@@ -584,113 +730,42 @@
 								<span class="Item__price"></span>
 							</li>
 							{#if hasToppings}
-								{#each TOPPINGS as topping (topping.id)}
-									{@const on = uses[topping.id] !== undefined}
-									<li class="Item" class:is-off={!on}>
-										<span class="Item__who">
-											<button
-												type="button"
-												class="Item__lead"
-												aria-pressed={on}
-												onclick={() => toggleTopping(topping)}
-											>
-												<span class="Dot" class:is-on={on} aria-hidden="true"></span>
-												<span class="Item__name"><T en={topping.label} ja={topping.labelJa} /></span>
-											</button>
-											{@render help(tr({ en: topping.blurb, ja: topping.blurbJa }))}
-										</span>
-										<span class="Item__volume">
-											{#if on && topping.options.length > 1}
-												<select
-													class="Mini"
-													aria-label={tr({
-														en: `${topping.label} volume`,
-														ja: `${topping.labelJa}の利用規模`
-													})}
-													bind:value={uses[topping.id]}
-												>
-													{#each topping.options as option (option.id)}
-														<option value={option.id}
-															>{tr({ en: option.label, ja: option.labelJa })}</option
-														>
-													{/each}
-												</select>
-											{:else}
-												<T en={topping.options[0].label} ja={topping.options[0].labelJa} />
-											{/if}
-										</span>
-										<span class="Item__price">
-											{#if topping.id === 'logo' && on}
+								{#each TOPPING_ROWS as row (row.key)}
+									{#if row.kind === 'topping'}
+										{@render toppingRows(row.topping, false)}
+									{:else}
+										{@const n = row.members.filter((m) => uses[m.id] !== undefined).length}
+										{@const open = openGroups.includes(row.key)}
+										<li class="Item" class:is-off={n === 0}>
+											<span class="Item__who">
 												<button
 													type="button"
-													class="Item__x"
-													aria-label={tr({ en: 'Remove Logo', ja: 'ロゴを外す' })}
-													onclick={() => toggleTopping(topping)}>×</button
+													class="Item__lead"
+													aria-expanded={open}
+													onclick={() =>
+														(openGroups = open
+															? openGroups.filter((k) => k !== row.key)
+															: [...openGroups, row.key])}
 												>
-											{/if}
-										</span>
-									{#if on && topping.includes}
-										<ul class="Item__includes">
-											{#each topping.includes as inc (inc.label)}
-												<li><T en={inc.label} ja={inc.labelJa} /></li>
-											{/each}
-										</ul>
-									{/if}
-									</li>
-									{#if topping.id === 'web' && on}
-										<!-- The Web license's domains -->
-										<li class="Domains">
-											<span class="Field__row">
-												<input
-													class="Field__input"
-													type="text"
-													inputmode="url"
-													placeholder={tr({
-														en: 'Register your website — https://',
-														ja: 'Webサイトを登録 — https://'
-													})}
-													aria-label={tr({
-														en: 'Register your website',
-														ja: 'Webサイトを登録'
-													})}
-													bind:value={domainDraft}
-													onkeydown={(e) => {
-														if (e.key === 'Enter') {
-															e.preventDefault();
-															addDomain();
-														}
-													}}
-												/>
-												<button type="button" class="Field__add" onclick={addDomain}
-													><T en="Add" ja="追加" /></button
-												>
+													<span class="Fold" aria-hidden="true">{open ? '−' : '+'}</span>
+													<span class="Item__name"><T en={row.label} ja={row.labelJa} /></span>
+												</button>
+												{@render help(tr({ en: row.blurb, ja: row.blurbJa }))}
 											</span>
-											{#if domainError}<p class="Info Info--error">
-													<T en={domainError} ja={DOMAIN_ERROR_JA} />
-												</p>{/if}
-											{#if domains.length > 0}
-												<ul class="Domains__list">
-													{#each domains as host (host)}
-														<li>
-															{host}
-															<button
-																type="button"
-																aria-label={tr({ en: `Remove ${host}`, ja: `${host}を削除` })}
-																onclick={() => (domains = domains.filter((d) => d !== host))}
-																>×</button
-															>
-														</li>
-													{/each}
-												</ul>
-											{:else}
-												<p class="Info">
-													<T
-														en="You can also register it later."
-														ja="あとから登録することもできます。"
-													/>
-												</p>
-											{/if}
+											<span class="Item__volume">
+												{#if n > 0}
+													<T en={`${n} added`} ja={`${n}件を追加`} />
+												{:else}
+													{row.members.map((m) => m.label).join(', ')}
+												{/if}
+											</span>
+											<span class="Item__price"></span>
 										</li>
+										{#if open}
+											{#each row.members as member (member.id)}
+												{@render toppingRows(member, true)}
+											{/each}
+										{/if}
 									{/if}
 								{/each}
 							{/if}
@@ -1229,6 +1304,17 @@
 
 	/* A size: the whole row is the radio. */
 	/* What a grouped row covers, under it once it is on. */
+	.Fold {
+		display: inline-block;
+		width: 14px;
+		text-align: center;
+		color: var(--color-text-mute);
+	}
+
+	.Item--nested .Item__lead {
+		padding-left: 26px;
+	}
+
 	.Item__includes {
 		grid-column: 1 / -1;
 		display: flex;
@@ -1239,6 +1325,27 @@
 		list-style: none;
 		color: var(--color-text-mute);
 		font-size: 13px;
+	}
+
+	/* The way to SS: there, but out of the way. */
+	.Solo {
+		display: block;
+		margin-top: 8px;
+		padding: 0;
+		border: 0;
+		background: transparent;
+		color: inherit;
+		font: inherit;
+		font-size: 13px;
+		text-decoration: underline;
+		text-underline-offset: 3px;
+		opacity: 0.3;
+		cursor: pointer;
+	}
+
+	.Solo:hover,
+	.Solo:focus-visible {
+		opacity: 0.7;
 	}
 
 	.Item--pick {
