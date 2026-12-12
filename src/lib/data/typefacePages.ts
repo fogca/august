@@ -59,6 +59,17 @@ export interface TypefacePageContent {
 	slidesNote?: string;
 	/** The same line in Japanese. */
 	slidesNoteJa?: string;
+	/** A muted looping film across the page's width, just under the name (the
+	 *  first view stays the name alone). Delivered to Dev/_VIDEO_SPEC.md. */
+	topVideo?: {
+		src: string;
+		poster: string;
+		/** The film's own size, so the box is held before it loads. */
+		width: number;
+		height: number;
+		alt: string;
+		altJa?: string;
+	};
 	features?: OtFeature[];
 	/** The OpenType section; none for a font with no features to switch. */
 	tiles?: FeatureTile[];
@@ -169,6 +180,19 @@ export const TYPEFACE_PAGES: Record<string, TypefacePageContent> = {
 		// cathedral's work, as Display's are the museum's and Sans's the running
 		// club's (lab/mockups/psd); the subhead is still Sam's placeholder.
 		headline: 'St. Paradise\n& Anne Cathedral',
+		// The cathedral's opening film (2026-12-12, at the user's request —
+		// "サイトに反映, Flareのtop"): ten public-domain and CC0 pictures, cut
+		// every 0.8 s under the cathedral's name. Sources are listed in
+		// Projects/brands/August/00_Typeface/PARADISE_Flare/Specimen_Cathedral.
+		topVideo: {
+			src: '/videos/flare_cathedral_top_1920x1280_30fps.mp4',
+			poster: '/videos/flare_cathedral_top_poster.jpg',
+			width: 1920,
+			height: 1280,
+			alt: 'A film for St. Paradise & Anne Cathedral: portraits, sculpture, paintings and interiors cut in quick succession under the cathedral’s name',
+			altJa:
+				'St. Paradise & Anne Cathedralのフィルム。肖像画、彫刻、絵画、聖堂の内部が素早く切り替わり、大聖堂の名前が重なる'
+		},
 		subhead:
 			'Cut, not drawn: each stroke ends a little wider than it runs, and the line holds the light.',
 		body: PARADISE_TESTER_TEXT,

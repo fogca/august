@@ -46,6 +46,7 @@
 	import { resolve } from '$app/paths';
 	import { dragScroll } from '$lib/actions/dragScroll';
 	import { fitText } from '$lib/actions/fitText';
+	import { playInView } from '$lib/actions/playInView';
 	import TitleOutline from '$lib/components/fonts/TitleOutline.svelte';
 	import { TITLE_PATHS } from '$lib/data/titlePaths.js';
 	import GlyphSet from '$lib/components/fonts/GlyphSet.svelte';
@@ -464,6 +465,29 @@
 			/>
 		</p>
 	</section>
+
+	<!-- A film under the name, where a page has one (Flare's cathedral). The
+	     box is held at the film's own ratio, so nothing jumps when it loads. -->
+	{#if content?.topVideo}
+		{@const film = content.topVideo}
+		<section class="FontFilm" data-tone="ink">
+			<video
+				class="FontFilm__video"
+				style:aspect-ratio="{film.width} / {film.height}"
+				src={film.src}
+				poster={film.poster}
+				width={film.width}
+				height={film.height}
+				muted
+				loop
+				playsinline
+				preload="none"
+				disablepictureinpicture
+				aria-label={t({ en: film.alt, ja: film.altJa })}
+				use:playInView
+			></video>
+		</section>
+	{/if}
 
 	<!-- Styles, each set in itself at its own weight (Kontrapunkt Type's
 	     "KP Duo Sans Light, Italic ..." list); upright only. -->
@@ -1185,6 +1209,20 @@
 	}
 
 	/* ── Intro: spec lines, description, gallery ── */
+	/* The film: the page's whole width, uncropped, on the name's dark band. */
+	.FontFilm {
+		/* base.css pads every section by the page inset; the film bleeds. */
+		padding: 0;
+		background: var(--tf-ink);
+	}
+
+	.FontFilm__video {
+		display: block;
+		width: 100%;
+		height: auto;
+		background: var(--tf-ink);
+	}
+
 	.FontIntro {
 		/* At least a screen tall, what is in it centred (2026-12-08, "FontIntro
 		   セクション100vh以上になるようにして"). */
