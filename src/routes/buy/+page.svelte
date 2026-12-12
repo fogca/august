@@ -23,6 +23,7 @@
 	// the order from the same functions (see $lib/server/checkout-order).
 
 	import { onMount, untrack } from 'svelte';
+	import { fly } from 'svelte/transition';
 	import { enhance } from '$app/forms';
 	import { page } from '$app/state';
 	import { resolve } from '$app/paths';
@@ -165,6 +166,30 @@
 	const isComplete = (pkg: FlatPackage) =>
 		allStyles(pkg).length > 0 && selectedOf(pkg).length === allStyles(pkg).length;
 
+	/** The first typeface on sale in the boxes' order. */
+	const firstOnSale = () => banners.find((b) => b.pkg)?.pkg?.id ?? null;
+
+	// The typeface whose prices are showing, and the side its panel slides in from.
+	let viewedId = $state<string | null>(
+		untrack(() => selectedIds[0] ?? firstOnSale())
+	);
+	const viewedPkg = $derived(TYPEFACES.find((p) => p.id === viewedId) ?? null);
+	let slide = $state<1 | -1>(1);
+
+	function view(pkg: FlatPackage) {
+		const at = (id: string | null) => banners.findIndex((b) => b.pkg?.id === id);
+		slide = at(pkg.id) >= at(viewedId) ? 1 : -1;
+		viewedId = pkg.id;
+	}
+
+	/** Picking a style of a typeface not yet in the cart puts it there, on that
+	 *  style alone. */
+	function ensureInCart(pkg: FlatPackage) {
+		if (selectedIds.includes(pkg.id)) return;
+		selectedIds = [...selectedIds, pkg.id];
+		selection[pkg.id] = [];
+	}
+
 	// Each typeface starts on its Complete Collection.
 	function addTypeface(pkg: FlatPackage) {
 		if (selectedIds.includes(pkg.id)) return;
@@ -189,6 +214,7 @@
 		if (fontSlug === lastSlug) return;
 		lastSlug = fontSlug;
 		selectedIds = idsForSlug(fontSlug);
+		viewedId = selectedIds[0] ?? viewedId;
 		selection = Object.fromEntries(
 			selectedIds.map((id) => [id, [...allStyles(TYPEFACES.find((p) => p.id === id)!)]])
 		);
@@ -198,10 +224,12 @@
 	// the whole family is selected, becomes the selection on its own; otherwise
 	// it is added or taken off.
 	function chooseComplete(pkg: FlatPackage) {
+		ensureInCart(pkg);
 		selection[pkg.id] = isComplete(pkg) ? [] : [...allStyles(pkg)];
 	}
 
 	function choose(pkg: FlatPackage, ids: string[]) {
+		ensureInCart(pkg);
 		const current = selectedOf(pkg);
 		if (isComplete(pkg)) {
 			selection[pkg.id] = [...ids];
@@ -482,49 +510,6 @@
 <main class="Buy">
 	{#if data.checkoutOpen}
 		<h1 class="sr-only">Buy</h1>
-		<!-- The typefaces: 3:1 banners side by side. A click adds one to the order,
-		     the × takes it off. -->
-		<ul class="Banners" aria-label={tr({ en: 'Typefaces', ja: '書体' })}>
-			{#each banners as { tf, pkg } (tf.slug)}
-				{@const colours = tf.palette ?? DEFAULT_PALETTE}
-				{@const weight = tf.specimenWeight ?? 400}
-				{@const on = pkg !== null && selectedIds.includes(pkg.id)}
-				<li class="Banner" class:is-on={on} class:is-soon={pkg === null}>
-					<button
-						type="button"
-						class="Banner__tile"
-						disabled={pkg === null}
-						aria-pressed={on}
-						aria-label={tr({
-							en: `${on ? 'Added' : 'Add'} ${tf.name}`,
-							ja: `${tf.name}${on ? 'は追加済み' : 'を追加'}`
-						})}
-						style="--type-font: '{tf.fontFamily}'; background: {colours.band ??
-							colours.ink}; color: {colours.onBand ?? colours.paper};"
-						onclick={() => pkg && toggleTypeface(pkg)}
-					>
-						<span
-							class="Banner__name"
-							style:font-variation-settings="'wght' {weight}"
-							style:font-weight={weight}
-							style:color={colours.highlight}>{displayNameAsSet(tf)}</span
-						>
-						{#if pkg === null}
-							<span class="Banner__meta"><T en="Coming soon" ja="近日発売" /></span>
-						{/if}
-					</button>
-					{#if on && pkg}
-						<button
-							type="button"
-							class="Banner__remove"
-							aria-label={tr({ en: `Remove ${tf.name}`, ja: `${tf.name}を削除` })}
-							onclick={() => removeTypeface(pkg)}>×</button
-						>
-					{/if}
-				</li>
-			{/each}
-		</ul>
-
 		<div class="Buy__grid">
 			<!-- ── Left: the license ── -->
 			<div class="Buy__license">
@@ -761,37 +746,68 @@
 				aria-label={tr({ en: 'Cart', ja: 'カート' })}
 				data-lenis-prevent={isWide ? '' : undefined}
 			>
-				<h2 class="Cart__title"><T en="Cart" /></h2>
-
-				{#if tier === null}
-					<p class="Cart__hint">
-						<T
-							en="Choose your company size to see the prices."
-							ja="会社の規模を選ぶと、価格が表示されます。"
-						/>
-					</p>
-				{:else if isCustomQuote}
-					<p class="Cart__hint">
-						<T
-							en="Let’s make a custom plan — please contact us."
-							ja="カスタムプランをご用意します。お問い合わせください。"
-						/>
-					</p>
-				{:else if orderPackages.length === 0}
-					<p class="Cart__hint">
-						<T en="Choose a typeface above." ja="上から書体を選んでください。" />
-					</p>
-				{:else}
-					{#each orderPackages as pkg (pkg.id)}
-						{@const toCome = unavailableStyles(pkg)}
-						{@const pairs = pairsOf(pkg)}
-						<section class="Face" aria-label={pkg.label}>
-							<header class="Face__head">
-								<span class="Face__pill">{pkg.label}</span>
-								<button type="button" class="Face__remove" onclick={() => removeTypeface(pkg)}
-									><T en="Remove" ja="削除" /></button
+				<!-- Styles: the typefaces as boxes side by side — grey until added, one
+				     viewed at a time, its prices sliding in from the side it sits on. -->
+				<section class="Pricing" aria-label={tr({ en: 'Styles', ja: 'スタイル' })}>
+					<ul class="Boxes" aria-label={tr({ en: 'Typefaces', ja: '書体' })}>
+						{#each banners as { tf, pkg } (tf.slug)}
+							{@const on = pkg !== null && selectedIds.includes(pkg.id)}
+							{@const viewing = pkg !== null && viewedId === pkg.id}
+							<li class="Box" class:is-on={on} class:is-viewed={viewing} class:is-soon={pkg === null}>
+								<button
+									type="button"
+									class="Box__tile"
+									disabled={pkg === null}
+									aria-pressed={viewing}
+									style="--type-font: '{tf.fontFamily}';"
+									onclick={() => pkg && view(pkg)}
 								>
-							</header>
+									{displayNameAsSet(tf)}
+									{#if pkg === null}<small><T en="Coming soon" ja="近日発売" /></small>{/if}
+								</button>
+								{#if on && pkg}
+									<button
+										type="button"
+										class="Box__remove"
+										aria-label={tr({ en: `Remove ${tf.name}`, ja: `${tf.name}を削除` })}
+										onclick={() => removeTypeface(pkg)}>×</button
+									>
+								{/if}
+							</li>
+						{/each}
+					</ul>
+
+					{#if tier === null}
+						<p class="Cart__hint">
+							<T
+								en="Choose your company size to see the prices."
+								ja="会社の規模を選ぶと、価格が表示されます。"
+							/>
+						</p>
+					{:else if isCustomQuote}
+						<p class="Cart__hint">
+							<T
+								en="Let’s make a custom plan — please contact us."
+								ja="カスタムプランをご用意します。お問い合わせください。"
+							/>
+						</p>
+					{:else if viewedPkg}
+						{#key viewedPkg.id}
+							{@const pkg = viewedPkg}
+							{@const toCome = unavailableStyles(pkg)}
+							{@const pairs = pairsOf(pkg)}
+							<div class="Face" in:fly={{ x: slide * 48, duration: 260 }}>
+								<header class="Face__head">
+									{#if selectedIds.includes(pkg.id)}
+										<button type="button" class="Face__remove" onclick={() => removeTypeface(pkg)}
+											><T en="Remove from cart" ja="カートから外す" /></button
+										>
+									{:else}
+										<button type="button" class="Face__add" onclick={() => addTypeface(pkg)}
+											><T en="Add to cart" ja="カートに追加" /></button
+										>
+									{/if}
+								</header>
 							{#if stageFactor(pkg) < 1}
 								<p class="Face__stage">
 									<T
@@ -914,10 +930,31 @@
 										>{:else}{@render priceCell(pkg, [id], true)}{/if}
 								</button>
 							{/each}
-						</section>
-					{/each}
+							</div>
+						{/key}
+					{/if}
+				</section>
 
-					<!-- Totals and checkout -->
+				<!-- Your cart: what is in it and what it costs. -->
+				<section class="Yours" aria-label={tr({ en: 'Your Cart', ja: 'カート' })}>
+					<h2 class="Yours__title"><T en="Your Cart" ja="カート" /></h2>
+
+					{#if tier === null || isCustomQuote}
+						<p class="Cart__hint">
+							<T
+								en={isCustomQuote
+									? 'Let’s make a custom plan — please contact us.'
+									: 'Choose your company size to see the prices.'}
+								ja={isCustomQuote
+									? 'カスタムプランをご用意します。お問い合わせください。'
+									: '会社の規模を選ぶと、価格が表示されます。'}
+							/>
+						</p>
+					{:else if orderPackages.length === 0}
+						<p class="Cart__hint">
+							<T en="Add a typeface to your cart." ja="書体をカートに追加してください。" />
+						</p>
+					{:else}
 					<section class="Total" aria-live="polite">
 						{#if order && order.items.length > 0}
 							<div class="Total__row">
@@ -1050,7 +1087,8 @@
 							</p>
 						{/if}
 					</section>
-				{/if}
+					{/if}
+				</section>
 			</aside>
 		</div>
 	{:else}
@@ -1091,89 +1129,92 @@
 		color: inherit;
 	}
 
-	/* ── The typefaces to add: 3:1 banners side by side, scrolling sideways when
-	   they do not fit. A click adds one; the × on an added one takes it off. ── */
-	.Banners {
+	/* ── The typefaces: white boxes side by side, grey until they are in the cart.
+	   A click shows that typeface's prices; the × on one in the cart takes it out. ── */
+	.Boxes {
 		display: flex;
-		gap: 10px;
-		margin: 0;
-		padding: 24px var(--padding) 40px;
+		gap: 8px;
+		margin: 0 0 24px;
+		padding: 0;
 		list-style: none;
 		overflow-x: auto;
 		scrollbar-width: none;
 	}
 
-	.Banners::-webkit-scrollbar {
+	.Boxes::-webkit-scrollbar {
 		display: none;
 	}
 
-	.Banner {
+	.Box {
 		position: relative;
 		flex: 0 0 auto;
-		width: min(420px, 78vw);
-		aspect-ratio: 3 / 1;
 		padding: 0;
 	}
 
-	.Banner__tile {
-		container-type: inline-size;
+	.Box__tile {
 		display: flex;
-		flex-direction: column;
-		align-items: flex-start;
-		justify-content: flex-end;
-		gap: 4px;
-		width: 100%;
-		height: 100%;
-		padding: 5cqw 6cqw;
-		border: 0;
-		border-radius: 0;
+		align-items: baseline;
+		gap: 10px;
+		padding: 10px 18px;
+		border: 1px solid transparent;
+		border-radius: var(--radius-button);
+		background: #fff;
 		font: inherit;
-		text-align: left;
-		cursor: pointer;
-		/* Not yet in the order: quiet, until pointed at. */
-		opacity: 0.42;
-		transition: opacity 0.15s;
-	}
-
-	.Banner__tile:hover,
-	.Banner.is-on .Banner__tile {
-		opacity: 1;
-	}
-
-	.Banner.is-soon .Banner__tile {
-		cursor: default;
-		opacity: 0.3;
-	}
-
-	/* The face's own name, in its own face and its second colour. */
-	.Banner__name {
 		font-family: var(--type-font), 'Norma', sans-serif !important;
-		font-size: 12cqw;
-		line-height: 1;
+		font-size: 20px;
+		line-height: 1.1;
 		white-space: nowrap;
+		cursor: pointer;
+		/* Not in the cart: greyed out. */
+		color: rgba(0, 0, 0, 0.32) !important;
+		transition: color 0.15s;
 	}
 
-	.Banner__meta {
-		font-size: 12px;
-		opacity: 0.8;
+	.Box__tile small {
+		font-family: 'Norma', sans-serif !important;
+		font-size: 11px;
 	}
 
-	.Banner__remove {
+	.Box.is-on .Box__tile {
+		color: #000 !important;
+		/* Room for the ×. */
+		padding-right: 40px;
+	}
+
+	.Box__tile:hover:not(:disabled) {
+		color: rgba(0, 0, 0, 0.7) !important;
+	}
+
+	.Box.is-on .Box__tile:hover {
+		color: #000 !important;
+	}
+
+	/* The one whose prices are showing. */
+	.Box.is-viewed .Box__tile {
+		border-color: #000;
+	}
+
+	.Box.is-soon .Box__tile {
+		cursor: default;
+	}
+
+	.Box__remove {
 		position: absolute;
-		top: 8px;
-		right: 8px;
+		top: 50%;
+		right: 10px;
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		width: 28px;
-		height: 28px;
+		width: 22px;
+		height: 22px;
+		margin-top: -11px;
 		padding: 0;
 		border: 0;
 		border-radius: 50%;
-		background: #fff;
-		color: #000 !important;
+		background: #000;
+		color: #fff !important;
 		font: inherit;
-		font-size: 18px;
+		font-size: 15px;
 		line-height: 1;
 		cursor: pointer;
 	}
@@ -1447,13 +1488,31 @@
 	}
 
 	/* ── The cart (after Kontrapunkt's): a black column. ── */
+	/* The right column: the prices on grey above, the cart on black below. */
 	.Cart {
+		margin: 0 var(--padding) var(--padding);
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+	}
+
+	.Pricing,
+	.Yours {
+		padding: 28px 20px 40px;
+		border-radius: 30px;
+	}
+
+	.Pricing {
+		background: #e9e9e9;
+		color: #000;
+		--mute: rgba(0, 0, 0, 0.5);
+		--rule: rgba(0, 0, 0, 0.2);
+		--dot-inner: #fff;
+	}
+
+	.Yours {
 		background: #000;
 		color: #fff;
-		border-radius: 30px;
-		/* The page margin on its sides and below it, as a card. */
-		margin: 0 var(--padding) var(--padding);
-		padding: 28px 20px 40px;
 		--mute: rgba(255, 255, 255, 0.55);
 		--rule: rgba(255, 255, 255, 0.25);
 	}
@@ -1463,12 +1522,21 @@
 			position: sticky;
 			top: 0;
 			height: 100vh;
-			border-radius: 0;
 			margin: 0;
+			gap: 0;
 			overflow-y: auto;
 			overscroll-behavior: contain;
-			padding: 80px 32px 40px;
 			box-sizing: border-box;
+		}
+
+		.Pricing,
+		.Yours {
+			border-radius: 0;
+			padding-inline: 32px;
+		}
+
+		.Pricing {
+			padding-top: 80px;
 		}
 	}
 
@@ -1479,7 +1547,7 @@
 		color: var(--mute) !important;
 	}
 
-	.Cart__title {
+	.Yours__title {
 		margin: 0 0 20px;
 		padding-bottom: 14px;
 		border-bottom: 1px solid #fff;
@@ -1500,19 +1568,20 @@
 	.Face__head {
 		display: flex;
 		align-items: center;
-		justify-content: space-between;
+		justify-content: flex-end;
 		gap: 12px;
 		margin-bottom: 10px;
 	}
 
-	.Face__pill {
-		display: inline-block;
-		background: #fff;
-		color: #000 !important;
-		border-radius: var(--radius-button);
+	.Face__add {
 		padding: 6px 16px;
-		font-size: 22px;
-		line-height: 1.1;
+		border: 0;
+		border-radius: var(--radius-button);
+		background: #000;
+		color: #fff !important;
+		font: inherit;
+		font-size: 13px;
+		cursor: pointer;
 	}
 
 	.Face__remove {
@@ -1559,11 +1628,11 @@
 	}
 
 	.Option.is-on {
-		background: rgba(255, 255, 255, 0.18);
+		background: rgba(0, 0, 0, 0.1);
 	}
 
 	.Option:not(.is-on):not(:disabled):hover {
-		background: rgba(255, 255, 255, 0.08);
+		background: rgba(0, 0, 0, 0.05);
 	}
 
 	.Option:disabled {
@@ -1574,14 +1643,14 @@
 		margin-top: 3px;
 	}
 
-	/* In the cart: white, with a black dot inside when on. */
-	.Cart .Dot {
-		border-color: #fff;
-		--dot-inner: #000;
+	/* On the grey: black, with a white dot inside when on. */
+	.Pricing .Dot {
+		border-color: #000;
+		--dot-inner: #fff;
 	}
 
-	.Cart .Dot.is-on {
-		background: #fff;
+	.Pricing .Dot.is-on {
+		background: #000;
 	}
 
 	.Option__name {
@@ -1645,9 +1714,8 @@
 	}
 
 	.Total {
-		margin-top: 28px;
-		padding: 16px 0 0;
-		border-top: 1px solid var(--rule);
+		margin: 0;
+		padding: 0;
 	}
 
 	.Total__row {
