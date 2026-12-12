@@ -110,7 +110,12 @@
 			.sort((a, b) => a.order - b.order)
 			.map((tf) => ({ tf, pkg: TYPEFACES.find((p) => p.typefaceSlug === tf.slug) ?? null }))
 	);
-	const hasToppings = $derived(orderPackages.some((p) => p.licensing === 'toppings'));
+	// Every typeface on sale is sold with toppings, so the whole list shows from the
+	// start, before any typeface is in the cart (2026-12-12, at the user's request —
+	// "ライセンスが2種しか表示されない。全て表示して").
+	const hasToppings = $derived(
+		orderPackages.length === 0 || orderPackages.some((p) => p.licensing === 'toppings')
+	);
 
 	// ── The license (left) — the size first, then the toppings ──────
 	// `tier` is null until the licensee picks a size: nothing else is shown, and
@@ -753,7 +758,11 @@
 			>
 				<!-- Styles: the typefaces as boxes side by side — grey until added, one
 				     viewed at a time, its prices sliding in from the side it sits on. -->
-				<section class="Pricing" aria-label={tr({ en: 'Styles', ja: 'スタイル' })}>
+				<section
+					class="Pricing"
+					data-tone="paper"
+					aria-label={tr({ en: 'Styles', ja: 'スタイル' })}
+				>
 					<ul class="Boxes" aria-label={tr({ en: 'Typefaces', ja: '書体' })}>
 						{#each banners as { tf, pkg } (tf.slug)}
 							{@const on = pkg !== null && selectedIds.includes(pkg.id)}
@@ -941,7 +950,11 @@
 				</section>
 
 				<!-- Your cart: what is in it and what it costs. -->
-				<section class="Yours" aria-label={tr({ en: 'Your Cart', ja: 'カート' })}>
+				<section
+					class="Yours"
+					data-tone="ink"
+					aria-label={tr({ en: 'Your Cart', ja: 'カート' })}
+				>
 					<h2 class="Yours__title"><T en="Your Cart" ja="カート" /></h2>
 
 					{#if tier === null || isCustomQuote}
@@ -1554,10 +1567,12 @@
 		border-radius: 30px;
 	}
 
+	/* The price tables' ground: orange (2026-12-12, at the user's request —
+	   "上の価格表の背景色を、EF552B"). */
 	.Pricing {
-		background: #e9e9e9;
+		background: #ef552b;
 		color: #000;
-		--mute: rgba(0, 0, 0, 0.5);
+		--mute: rgba(0, 0, 0, 0.6);
 		--rule: rgba(0, 0, 0, 0.2);
 		--dot-inner: #fff;
 	}
