@@ -31,7 +31,7 @@ OUT = ROOT / "src/lib/data/specimenPaths.ts"
 # slug: (font file, wght of its Regular, the two columns, top to bottom)
 SPECIMENS = {
     "paradise-display": (
-        "static/fonts/ParadiseDisplay-VF17.woff2",
+        "static/fonts/ParadiseDisplay-VF18.woff2",
         400,
         [["Paradise", "Velours", "Atelier", "1926"], ["Quimper", "Ourlet", "Fil & Soie", "c. 1958"]],
     ),

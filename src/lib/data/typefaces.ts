@@ -981,7 +981,7 @@ export const TYPEFACES: Typeface[] = [
 			formats: 'OTF, TTF, WOFF2',
 			// Every glyph a user can reach — mapped characters plus the forms the
 			// OpenType features swap in — .notdef aside (2026-12-10, at the user's
-			// request — "全書体正確なグリフ数にして欲しい"). Measured from ParadiseDisplay-VF17.woff2.
+			// request — "全書体正確なグリフ数にして欲しい"). Measured from ParadiseDisplay-VF18.woff2.
 			glyphs: '528',
 			languages: '108'
 		},
@@ -1553,11 +1553,11 @@ const HOME_PANEL_STYLES: {
 	{
 		slug: 'paradise-display',
 		weight: PARADISE_DISPLAY_REGULAR_WGHT,
-		// "PARADISE Display" is 7.58em wide in the Regular where the widest of the
-		// others, HUMORIST, is 5.29em, so it takes 5.29 / 7.58 of the common size
+		// "PARADISE Display" is 7.78em wide in the Regular (VF18) where the widest of the
+		// others, HUMORIST, is 5.29em, so it takes 5.29 / 7.78 of the common size
 		// and sits at the same share of the width (about 81%); "PARADISE Sans",
 		// 6.39em, likewise below. Measure again if a face's spacing changes.
-		nameScale: 0.7,
+		nameScale: 0.68,
 		bg: PALETTES.paradiseDisplay.accent,
 		fg: PALETTES.paradiseDisplay.ink,
 		motion: 'none'
