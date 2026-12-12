@@ -439,53 +439,69 @@
 >
 	<!-- The name, prefix dropped, as wide as the page (see fitText). The h1
 	     says the full name to a screen reader. -->
-	<section class="FontTitle" aria-label={tf.name} data-tone="ink">
-		<h1 class="FontTitle__name" class:FontTitle__name--outline={titlePath} aria-label={tf.name}>
-			{#if titlePath}
-				{#key tf.slug}
-					<TitleOutline path={titlePath} />
-				{/key}
+	{#if content?.top}
+		<!-- The first screen is a film or a picture (the page's `top`), the whole
+		     screen tall, with the name in it. The h1 stays for screen readers. -->
+		{@const top = content.top}
+		<section class="FontTop" aria-label={tf.name} data-tone="ink">
+			<h1 class="sr-only">{tf.name}</h1>
+			{#if top.kind === 'video'}
+				<video
+					class="FontTop__media"
+					src={top.src}
+					poster={top.poster}
+					width={top.width}
+					height={top.height}
+					muted
+					loop
+					playsinline
+					preload="none"
+					disablepictureinpicture
+					aria-label={t({ en: top.alt, ja: top.altJa })}
+					use:playInView
+				></video>
 			{:else}
-				<span
-					class="FontTitle__text"
-					use:fitText={tf.slug}
-					style="font-variation-settings: 'wght' {titleWeight}; font-weight: {titleWeight};"
-					>{titleText}</span
-				>
+				<img
+					class="FontTop__media"
+					src={top.src}
+					width={top.width}
+					height={top.height}
+					alt={t({ en: top.alt, ja: top.altJa })}
+					fetchpriority="high"
+					decoding="async"
+				/>
 			{/if}
-		</h1>
-		<p class="FontTitle__meta">
-			<T
-				en="{tf.category ?? ''}{showWeights ? ` · ${tf.weights.length} weights` : ''}{isAvailable
-					? ''
-					: ' · In development'}"
-				ja="{tf.category ?? ''}{showWeights ? ` · ${tf.weights.length}ウェイト` : ''}{isAvailable
-					? ''
-					: ' · 開発中'}"
-			/>
-		</p>
-	</section>
-
-	<!-- A film under the name, where a page has one (Flare's cathedral). The
-	     box is held at the film's own ratio, so nothing jumps when it loads. -->
-	{#if content?.topVideo}
-		{@const film = content.topVideo}
-		<section class="FontFilm" data-tone="ink">
-			<video
-				class="FontFilm__video"
-				style:aspect-ratio="{film.width} / {film.height}"
-				src={film.src}
-				poster={film.poster}
-				width={film.width}
-				height={film.height}
-				muted
-				loop
-				playsinline
-				preload="none"
-				disablepictureinpicture
-				aria-label={t({ en: film.alt, ja: film.altJa })}
-				use:playInView
-			></video>
+			<!-- Declares the band's colours so the Header takes white over the film
+			     (over a bare video it blends, which reads poorly on a light cut);
+			     a soft shade at the top keeps it legible. -->
+			<div class="FontTop__veil" data-tone="ink" aria-hidden="true"></div>
+		</section>
+	{:else}
+		<section class="FontTitle" aria-label={tf.name} data-tone="ink">
+			<h1 class="FontTitle__name" class:FontTitle__name--outline={titlePath} aria-label={tf.name}>
+				{#if titlePath}
+					{#key tf.slug}
+						<TitleOutline path={titlePath} />
+					{/key}
+				{:else}
+					<span
+						class="FontTitle__text"
+						use:fitText={tf.slug}
+						style="font-variation-settings: 'wght' {titleWeight}; font-weight: {titleWeight};"
+						>{titleText}</span
+					>
+				{/if}
+			</h1>
+			<p class="FontTitle__meta">
+				<T
+					en="{tf.category ?? ''}{showWeights ? ` · ${tf.weights.length} weights` : ''}{isAvailable
+						? ''
+						: ' · In development'}"
+					ja="{tf.category ?? ''}{showWeights ? ` · ${tf.weights.length}ウェイト` : ''}{isAvailable
+						? ''
+						: ' · 開発中'}"
+				/>
+			</p>
 		</section>
 	{/if}
 
@@ -507,6 +523,22 @@
 				</li>
 			{/each}
 		</ul>
+	{/snippet}
+
+	<!-- The slides, the width of the screen, and the line under them. Straight
+	     after the intro where the page says so, else under the three specimens. -->
+	{#snippet slideshow()}
+		{#if content?.slides.length}
+			<Slider
+				slides={content.slides}
+				label={t({ en: `${tf.name} in use`, ja: `${tf.name}の使用例` })}
+			/>
+		{/if}
+		{#if content?.slidesNote}
+			<p class="SlidesNote">
+				<T en={content.slidesNote} ja={content.slidesNoteJa} />
+			</p>
+		{/if}
 	{/snippet}
 
 	<!-- Spec lines (two columns) and the description, under a rule -->
@@ -667,6 +699,12 @@
 		{/if}
 	</section>
 
+	{#if content?.slidesAfterIntro}
+		{#key tf.slug}
+			{@render slideshow()}
+		{/key}
+	{/if}
+
 	<!-- On dark: the name, animated, then the long text in Regular. -->
 	{#if notes}
 		<div class="FontBand" id="notes" data-tone="ink">
@@ -744,16 +782,8 @@
 					buyHref={canBuy ? buyHref : undefined}
 				/>
 			</div>
-			{#if content.slides.length}
-				<Slider
-					slides={content.slides}
-					label={t({ en: `${tf.name} in use`, ja: `${tf.name}の使用例` })}
-				/>
-			{/if}
-			{#if content.slidesNote}
-				<p class="SlidesNote">
-					<T en={content.slidesNote} ja={content.slidesNoteJa} />
-				</p>
+			{#if !content.slidesAfterIntro}
+				{@render slideshow()}
 			{/if}
 		{/key}
 	{/if}
@@ -1209,18 +1239,40 @@
 	}
 
 	/* ── Intro: spec lines, description, gallery ── */
-	/* The film: the page's whole width, uncropped, on the name's dark band. */
-	.FontFilm {
-		/* base.css pads every section by the page inset; the film bleeds. */
+	/* The first screen when it is a film or a picture: the whole screen, as the
+	   plain name is (it reaches back up over the Masthead's spacer; the Header
+	   floats above). The media fills it; on a screen narrower than the media's
+	   own 3:2 it is shown whole on the band instead of cropped at the sides,
+	   because the name is in it. */
+	.FontTop {
+		position: relative;
+		margin-top: calc(-1 * var(--masthead-h));
+		height: 100vh;
+		height: 100svh;
 		padding: 0;
 		background: var(--tf-ink);
 	}
 
-	.FontFilm__video {
+	.FontTop__media {
 		display: block;
 		width: 100%;
-		height: auto;
+		height: 100%;
+		object-fit: cover;
 		background: var(--tf-ink);
+	}
+
+	.FontTop .FontTop__veil {
+		position: absolute;
+		inset: 0 0 auto 0;
+		height: calc(var(--masthead-h) + 96px);
+		background: linear-gradient(to bottom, rgb(0 0 0 / 0.32), transparent);
+		pointer-events: auto;
+	}
+
+	@media (max-aspect-ratio: 3/2) {
+		.FontTop__media {
+			object-fit: contain;
+		}
 	}
 
 	.FontIntro {

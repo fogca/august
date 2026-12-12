@@ -47,6 +47,27 @@ export interface FeatureTile {
 	text: string;
 }
 
+/** The first screen of a typeface page, when it is not the plain name. The
+ *  media's own size is given so the box is held before it loads. */
+export type TopMedia =
+	| {
+			kind: 'video';
+			src: string;
+			poster: string;
+			width: number;
+			height: number;
+			alt: string;
+			altJa?: string;
+	  }
+	| {
+			kind: 'image';
+			src: string;
+			width: number;
+			height: number;
+			alt: string;
+			altJa?: string;
+	  };
+
 export interface TypefacePageContent {
 	/** One word in Bold, as wide as the page. */
 	headline: string;
@@ -59,17 +80,13 @@ export interface TypefacePageContent {
 	slidesNote?: string;
 	/** The same line in Japanese. */
 	slidesNoteJa?: string;
-	/** A muted looping film across the page's width, just under the name (the
-	 *  first view stays the name alone). Delivered to Dev/_VIDEO_SPEC.md. */
-	topVideo?: {
-		src: string;
-		poster: string;
-		/** The film's own size, so the box is held before it loads. */
-		width: number;
-		height: number;
-		alt: string;
-		altJa?: string;
-	};
+	/** What fills the first screen (100vh). Left out, it is the plain one: the
+	 *  name on the colour band. A film or a picture replaces it, and the name is
+	 *  in the media itself (the page keeps an h1 for screen readers). */
+	top?: TopMedia;
+	/** Show the slides straight after the intro (the styles and the spec lines)
+	 *  instead of after the three specimens. */
+	slidesAfterIntro?: boolean;
 	features?: OtFeature[];
 	/** The OpenType section; none for a font with no features to switch. */
 	tiles?: FeatureTile[];
@@ -184,22 +201,25 @@ export const TYPEFACE_PAGES: Record<string, TypefacePageContent> = {
 		// "サイトに反映, Flareのtop"): ten public-domain and CC0 pictures, cut
 		// every 0.8 s under the cathedral's name. Sources are listed in
 		// Projects/brands/August/00_Typeface/PARADISE_Flare/Specimen_Cathedral.
-		topVideo: {
-			src: '/videos/flare_cathedral_top_1920x1280_30fps.mp4',
-			poster: '/videos/flare_cathedral_top_poster.jpg',
+		top: {
+			kind: 'video',
+			src: '/videos/flare_cathedral_top_v2_1920x1280_30fps.mp4',
+			poster: '/videos/flare_cathedral_top_v2_poster.jpg',
 			width: 1920,
 			height: 1280,
 			alt: 'A film for St. Paradise & Anne Cathedral: portraits, sculpture, paintings and interiors cut in quick succession under the cathedral’s name',
 			altJa:
 				'St. Paradise & Anne Cathedralのフィルム。肖像画、彫刻、絵画、聖堂の内部が素早く切り替わり、大聖堂の名前が重なる'
 		},
+		// The slides come straight after the intro (代表 2026-12-12: 「画像スライダーは書体概要セクションが終わったら」).
+		slidesAfterIntro: true,
 		subhead:
 			'Cut, not drawn: each stroke ends a little wider than it runs, and the line holds the light.',
 		body: PARADISE_TESTER_TEXT,
 		features: PARADISE_FEATURES,
 		tiles: PARADISE_TILES,
 		slides: concept('flare', [
-			// Three posters side by side on one 16:9 slide, first in the slider
+			// Three posters side by side on one 16:9 slide (ground #f6f6f6), first in the slider
 			// (Kneller's Newton, Romney's Bishop Porteous, Wren's section of the
 			// dome). The artwork is the user's, placed in
 			// Projects/brands/August/03_visual/PARADISE (2026-12-12).
