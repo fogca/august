@@ -1243,7 +1243,7 @@
 	   plain name is (it reaches back up over the Masthead's spacer; the Header
 	   floats above). The media fills it; on a screen narrower than the media's
 	   own 3:2 it is shown whole on the band instead of cropped at the sides,
-	   because the name is in it. */
+	   because the name is in it (except on a phone, below). */
 	.FontTop {
 		position: relative;
 		margin-top: calc(-1 * var(--masthead-h));
@@ -1272,6 +1272,20 @@
 	@media (max-aspect-ratio: 3/2) {
 		.FontTop__media {
 			object-fit: contain;
+		}
+	}
+
+	/* A phone: cropped to fill, and 80% of the screen rather than all of it
+	   (2026-12-12, "スマホは切り抜きで全画面にして、けど100vhまでは不要かな。
+	   80vh"). The sides of the film are lost on a narrow screen. */
+	@media (max-width: 767.98px) {
+		.FontTop {
+			height: 80vh;
+			height: 80svh;
+		}
+
+		.FontTop__media {
+			object-fit: cover;
 		}
 	}
 
