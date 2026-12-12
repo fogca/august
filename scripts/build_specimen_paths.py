@@ -41,7 +41,7 @@ SPECIMENS = {
         [["Paradise", "Albertus", "Lapidary", "1926"], ["Chisel", "Bronze", "Incised", "c. 1480"]],
     ),
     "paradise-sans": (
-        "static/fonts/ParadiseSans-VF52.woff2",
+        "static/fonts/ParadiseSans-VF53.woff2",
         400,
         [["Lapis", "Marmor", "Aedes", "1461"], ["Stone", "Bronze", "Vault", "c. 1480"]],
     ),
