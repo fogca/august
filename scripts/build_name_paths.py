@@ -37,7 +37,7 @@ NAMES = {
     "paradise-flare": ("static/fonts/ParadiseFlare-VF23.woff2", "PARADISE Flare", (400, 900, 100)),
     "paradise-sans": ("static/fonts/ParadiseSans-VF53.woff2", "PARADISE Sans", (400, 900, 100)),
     "tf-maxa": ("static/fonts/Maxica-VF49.woff2", "Maxa", (450, 950, 50)),
-    "tf-humorist": ("static/fonts/Ango-VF60.woff2", "HUMORIST", (450, 950, 50)),
+    "tf-humorist": ("static/fonts/Ango-VF61.woff2", "HUMORIST", (450, 950, 50)),
 }
 
 # In font units (1000 to the em).
