@@ -34,7 +34,7 @@ OUT = ROOT / "src/lib/data/namePaths.ts"
 # slug: (font file, the name as the page sets it, wght of Regular, Black, Hair)
 NAMES = {
     "paradise-display": ("static/fonts/ParadiseDisplay-VF18.woff2", "PARADISE Display", (400, 900, 100)),
-    "paradise-flare": ("static/fonts/ParadiseFlare-VF21.woff2", "PARADISE Flare", (400, 900, 100)),
+    "paradise-flare": ("static/fonts/ParadiseFlare-VF22.woff2", "PARADISE Flare", (400, 900, 100)),
     "paradise-sans": ("static/fonts/ParadiseSans-VF52.woff2", "PARADISE Sans", (400, 900, 100)),
     "tf-maxa": ("static/fonts/Maxica-VF49.woff2", "Maxa", (450, 950, 50)),
     "tf-humorist": ("static/fonts/Ango-VF59.woff2", "HUMORIST", (450, 950, 50)),
