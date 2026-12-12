@@ -106,6 +106,8 @@
 		--slider-h: 60vh;
 		--slider-gap: 10px;
 		position: relative;
+		/* Room below the strip (2026-12-12, "下側も余白は120pxは欲しい"). */
+		padding-bottom: 120px;
 	}
 
 	@media (max-width: 767.98px) {
@@ -119,6 +121,10 @@
 		display: flex;
 		gap: var(--slider-gap);
 		height: var(--slider-h);
+		/* The first picture starts where the page's other content does, and scrolls
+		   away to the edge with the rest (2026-12-12, "1枚目の左に余白を入れて、他の
+		   コンテンツと左側が最初alignするように"). */
+		padding-inline-start: var(--padding);
 		overflow-x: auto;
 		overflow-y: hidden;
 		overscroll-behavior-x: contain;
