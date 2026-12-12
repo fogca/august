@@ -1,90 +1,56 @@
-<!-- A full-width slider at 16:9 (2026-12-08, at the user's request —
-     "pc/sp width100vwで画像を表示…16:9などで高さを固定して、画像をスライダーで").
-     A finger swipes it natively (scroll-snap); the mouse swipes or uses the
-     arrows. It moves on by itself while on screen and left alone. -->
+<!-- A strip of pictures at one fixed height, side by side with a 10px gap, each at
+     its own proportion (2026-12-12, at the user's request — "画像スライダーは1枚ず
+     つ表示するというよりかは、それぞれ高さだけ固定して、gap10pxで横に並んでるって
+     感じにして。spでは50vh、pcでは60vh"). It was one 16:9 slide at a time, full width.
+     A finger or trackpad scrolls it natively, the mouse drags it (dragScroll) or
+     uses the arrows. -->
 <script lang="ts">
 	import { t } from '$lib/state/lang.svelte';
-	import { onMount } from 'svelte';
+	import { dragScroll } from '$lib/actions/dragScroll';
 	import type { Slide } from '$lib/data/typefacePages.js';
 
 	let { slides, label }: { slides: Slide[]; label: string } = $props();
 
-	const INTERVAL_MS = 4500;
-	/** A mouse drag of this much turns the slide. */
-	const SWIPE_PX = 40;
+	/** How close (px) to the end counts as being at it. */
+	const END_SLACK = 4;
 
 	let track = $state<HTMLElement>();
-	let root = $state<HTMLElement>();
 	let index = $state(0);
-	let held = false;
-	let seen = false;
-	let pressedAt: number | null = null;
 
-	function go(to: number) {
-		if (!track) return;
-		const next = (to + slides.length) % slides.length;
-		track.scrollTo({ left: next * track.clientWidth, behavior: 'smooth' });
+	/** The first picture not yet scrolled out of sight at the left. */
+	function current(): number {
+		if (!track) return 0;
+		const items = Array.from(track.children) as HTMLElement[];
+		const at = items.findIndex((el) => el.offsetLeft + el.offsetWidth > track!.scrollLeft + 2);
+		return at < 0 ? 0 : at;
 	}
 
 	function onScroll() {
-		if (track && track.clientWidth) index = Math.round(track.scrollLeft / track.clientWidth);
+		index = current();
 	}
 
-	function release(e: PointerEvent) {
-		if (pressedAt === null) return;
-		const dx = e.clientX - pressedAt;
-		pressedAt = null;
-		if (Math.abs(dx) >= SWIPE_PX) go(index + (dx < 0 ? 1 : -1));
+	/** One picture on, or back; past the last it comes round to the first. */
+	function step(delta: 1 | -1) {
+		if (!track) return;
+		const items = Array.from(track.children) as HTMLElement[];
+		const atEnd = track.scrollLeft >= track.scrollWidth - track.clientWidth - END_SLACK;
+		let to = current() + delta;
+		if (delta > 0 && atEnd) to = 0;
+		if (delta < 0 && current() === 0 && track.scrollLeft <= END_SLACK) to = items.length - 1;
+		to = Math.min(Math.max(to, 0), items.length - 1);
+		track.scrollTo({ left: items[to].offsetLeft, behavior: 'smooth' });
 	}
-
-	onMount(() => {
-		if (!root || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-		const watch = new IntersectionObserver(([entry]) => (seen = entry.isIntersecting), {
-			threshold: 0.5
-		});
-		watch.observe(root);
-		const timer = setInterval(() => {
-			if (seen && !held) go(index + 1);
-		}, INTERVAL_MS);
-		return () => {
-			watch.disconnect();
-			clearInterval(timer);
-		};
-	});
 </script>
 
-<div
-	bind:this={root}
-	class="Slider"
-	role="group"
-	aria-roledescription="carousel"
-	aria-label={label}
-	onpointerenter={() => (held = true)}
-	onpointerleave={() => (held = false)}
-	onfocusin={() => (held = true)}
-	onfocusout={() => (held = false)}
->
+<div class="Slider" role="group" aria-roledescription="carousel" aria-label={label}>
 	<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
-	<!-- svelte-ignore a11y_no_static_element_interactions -->
-	<div
-		bind:this={track}
-		class="Slider__track"
-		tabindex="0"
-		onscroll={onScroll}
-		onpointerdown={(e) => {
-			if (e.pointerType === 'mouse') pressedAt = e.clientX;
-		}}
-		onpointerup={release}
-		onpointercancel={() => (pressedAt = null)}
-		ondragstart={(e) => e.preventDefault()}
-	>
+	<div bind:this={track} class="Slider__track" tabindex="0" onscroll={onScroll} use:dragScroll>
 		{#each slides as slide, i (i)}
-			<div class="Slider__slide">
+			<div class="Slider__slide" class:is-image={slide.kind === 'image'}>
 				{#if slide.kind === 'image'}
 					<img
 						src={slide.src}
 						alt={t({ en: slide.alt, ja: slide.altJa })}
-						loading={i === 0 ? 'lazy' : 'eager'}
 						fetchpriority={i === 0 ? undefined : 'low'}
 						decoding="async"
 						draggable="false"
@@ -120,51 +86,72 @@
 		<div class="Slider__controls">
 			<button
 				type="button"
-				aria-label={t({ en: 'Previous slide', ja: '前のスライド' })}
-				onclick={() => go(index - 1)}>←</button>
+				aria-label={t({ en: 'Previous picture', ja: '前の画像' })}
+				onclick={() => step(-1)}>←</button>
 			<span aria-live="polite">{index + 1} / {slides.length}</span>
 			<button
 				type="button"
-				aria-label={t({ en: 'Next slide', ja: '次のスライド' })}
-				onclick={() => go(index + 1)}>→</button>
+				aria-label={t({ en: 'Next picture', ja: '次の画像' })}
+				onclick={() => step(1)}>→</button>
 		</div>
 	{/if}
 </div>
 
 <style>
 	.Slider {
+		/* One height for every picture: 60vh on a PC, 50vh on a phone. */
+		--slider-h: 60vh;
+		--slider-gap: 10px;
 		position: relative;
 	}
 
+	@media (max-width: 767.98px) {
+		.Slider {
+			--slider-h: 50vh;
+		}
+	}
+
 	.Slider__track {
+		position: relative;
 		display: flex;
+		gap: var(--slider-gap);
+		height: var(--slider-h);
 		overflow-x: auto;
 		overflow-y: hidden;
-		scroll-snap-type: x mandatory;
 		overscroll-behavior-x: contain;
 		scrollbar-width: none;
-		aspect-ratio: 16 / 9;
 		cursor: grab;
 		user-select: none;
+	}
+
+	.Slider__track:global(.is-dragging) {
+		cursor: grabbing;
 	}
 
 	.Slider__track::-webkit-scrollbar {
 		display: none;
 	}
 
+	/* A picture keeps its own proportion at the strip's height (16:9 until it has
+	   loaded); anything else is a 16:9 box. */
 	.Slider__slide {
-		flex: 0 0 100%;
-		min-width: 0;
+		flex: 0 0 auto;
 		height: 100%;
+		aspect-ratio: 16 / 9;
 		overflow: hidden;
-		scroll-snap-align: start;
 		container-type: inline-size;
+	}
+
+	.Slider__slide.is-image {
+		aspect-ratio: auto;
+		container-type: normal;
 	}
 
 	img {
 		display: block;
-		width: 100%;
+		width: auto;
 		height: 100%;
+		aspect-ratio: auto 16 / 9;
 	}
 
 	.Slider__posters,

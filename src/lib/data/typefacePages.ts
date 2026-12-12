@@ -241,14 +241,25 @@ export const TYPEFACE_PAGES: Record<string, TypefacePageContent> = {
 		features: PARADISE_FEATURES,
 		tiles: PARADISE_TILES,
 		slides: concept('flare', [
-			// Three posters side by side on one 16:9 slide (ground #f6f6f6), first in the slider
-			// (Kneller's Newton, Romney's Bishop Porteous, Wren's section of the
-			// dome). The artwork is the user's, placed in
-			// Projects/brands/August/03_visual/PARADISE (2026-12-12).
+			// The three posters, each its own picture, first in the strip (they were one
+			// 16:9 image on #f6f6f6 until 2026-12-12: "3枚をf6f6f6で囲ったのはキャンセル
+			// して、それぞれの画像として扱って"). Kneller's Newton, Romney's Bishop
+			// Porteous, Wren's section of the dome; the artwork is the user's, placed in
+			// Projects/brands/August/03_visual/PARADISE.
 			[
-				'portraits',
-				'Three posters for the cathedral: Kneller’s Newton in amber, Romney’s Bishop Porteous in blue, and a section drawing of the dome in rust, each with the cathedral’s name',
-				'大聖堂のポスター3点。琥珀色のKneller「Newton」、青のRomney「Bishop Porteous」、赤茶色の文字を重ねたドームの断面図。それぞれ大聖堂の名前入り'
+				'newton',
+				'A poster for the cathedral: Kneller’s portrait of Newton, with SP&A and the cathedral’s name in amber',
+				'大聖堂のポスター。Kneller作のニュートンの肖像に、SP&Aと大聖堂の名前を琥珀色で重ねたもの'
+			],
+			[
+				'porteous',
+				'A poster for the cathedral: Romney’s portrait of Bishop Porteous, with SP&A and the cathedral’s name in blue',
+				'大聖堂のポスター。Romney作のポーティアス司教の肖像に、SP&Aと大聖堂の名前を青で重ねたもの'
+			],
+			[
+				'wren',
+				'A poster for the cathedral: Wren’s section drawing of the dome, with a page of text and the cathedral’s name over it in rust',
+				'大聖堂のポスター。Wrenのドームの断面図に、文章と大聖堂の名前を赤茶色で重ねたもの'
 			],
 			[
 				'carved',

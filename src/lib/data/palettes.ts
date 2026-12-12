@@ -68,10 +68,11 @@ function jacket(ground: string, lettering: string): TypefacePalette {
 export const PALETTES = {
 	/** Oxblood and periwinkle. */
 	paradiseDisplay: duotone('#3a0f17', '#b3bfe6'),
-	/** Rust and white (2026-12-11, at the user's request — "Flareのカラー#952400
-	 *  こちらに変えて"; #964025 from 2026-12-12 — "--tf-ink: #964025; 背景も合わせて").
+	/** Charcoal and white (rust until 2026-12-12; 2026-12-11, at the user's request — "Flareのカラー#952400
+	 *  こちらに変えて"; #964025 from 2026-12-12 — "--tf-ink: #964025; 背景も合わせて"; #2f2927 the same
+	 *  day — "Flareで使ってる色を全て#2f2927;こちらに変更").
 	 *  Its first pair waits in SPARE_PALETTES. */
-	paradiseFlare: duotone('#964025', WHITE),
+	paradiseFlare: duotone('#2f2927', WHITE),
 	/** Yellow-orange lettered in black, after the book jacket the user gave
 	 *  ("Paradise sansはこのカラーリングで"). */
 	paradiseSans: jacket('#ffb100', '#17130d'),
