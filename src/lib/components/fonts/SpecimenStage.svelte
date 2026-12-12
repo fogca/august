@@ -125,6 +125,14 @@
 		padding-block: clamp(40px, 5.5vw, 80px);
 	}
 
+	/* One column on a phone, and narrower than the screen: its box is as tall as
+	   it is wide, so the setting was a screen tall (2026-12-12, "SPでもっと小さくして"). */
+	@media (max-width: 599.98px) {
+		.Stage {
+			max-width: 56vw;
+		}
+	}
+
 	@media (min-width: 600px) {
 		.Stage {
 			grid-template-columns: 1fr 1fr;

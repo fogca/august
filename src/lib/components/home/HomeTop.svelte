@@ -58,6 +58,7 @@
 	import { homeIntro } from '$lib/state/homeIntro.svelte';
 	import { initScroll, getLenis } from '$lib/scroll';
 	import Logo from '$lib/components/Logo.svelte';
+	import { CATHEDRAL_MARK } from '$lib/data/cathedralMark';
 	import T from '$lib/components/T.svelte';
 
 	interface Props {
@@ -300,8 +301,27 @@
 						{#if panel.imagePc}
 							<source media="(min-width: 768px)" srcset={panel.imagePc} />
 						{/if}
-						<img class="HomeHero__image" src={panel.image} alt="" loading="lazy" />
+						<img
+							class="HomeHero__image"
+							src={panel.image}
+							alt=""
+							loading="lazy"
+							style:object-position={panel.imagePosition}
+						/>
 					</picture>
+					{#if panel.mark}
+						<!-- A phone only: PC's picture has the wordmark in it. -->
+						<svg
+							class="HomeHero__mark"
+							viewBox="0 0 {CATHEDRAL_MARK.box.width} {CATHEDRAL_MARK.box.height}"
+							style:--mark-colour={panel.mark.colour}
+							style:--mark-width="{panel.mark.widthPhone * 100}vw"
+							aria-hidden="true"
+							focusable="false"
+						>
+							<path d={CATHEDRAL_MARK.d} fill="currentColor" />
+						</svg>
+					{/if}
 				{:else}
 					<!-- The caption says it all to a screen reader, so the big name is
 				     for the eye only. Its letters are spans, for the motions that
@@ -671,6 +691,25 @@
 		height: 100%;
 		object-fit: cover;
 		object-position: 50% 100%;
+	}
+
+	/* The wordmark on a picture, on a phone: centred a little below the middle,
+	   --mark-width wide (see HomePanel.mark). */
+	.HomeHero__mark {
+		position: absolute;
+		left: 50%;
+		top: 52%;
+		width: var(--mark-width, 90vw);
+		height: auto;
+		transform: translate(-50%, -50%);
+		color: var(--mark-colour, #fff);
+		pointer-events: none;
+	}
+
+	@media (min-width: 768px) {
+		.HomeHero__mark {
+			display: none;
+		}
 	}
 
 	/* The foot's colours: white on the picture, a black bar (Figma); on a

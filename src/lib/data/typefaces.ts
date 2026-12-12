@@ -1505,6 +1505,13 @@ export interface HomePanel {
 	 *  request — "PCとSPで画像を出し分けられるようにして"). `image` is the
 	 *  phone's portrait one and stands in on PC until this is set. */
 	imagePc?: string;
+	/** Where the picture sits in the panel when it is cropped, as CSS
+	 *  `object-position` (the foot, 50% 100%, where absent). */
+	imagePosition?: string;
+	/** A wordmark laid over the picture on a phone, as a vector (so it is the
+	 *  same share of the screen's width whatever the crop): its colour, and its
+	 *  width as a share of the screen's. PC's picture carries its own. */
+	mark?: { colour: string; widthPhone: number };
 	/** What the caption says after the name, one part each ("Grotesque", "In
 	 *  development"). Set apart by space, not by a "·": Ango's middle dot sits
 	 *  on the baseline. */
@@ -1533,6 +1540,10 @@ const HOME_PANEL_STYLES: {
 	/** Its landscape version for PC (see HomePanel.imagePc),
 	 *  '/images/home/<slug>-pc.jpg'. */
 	imagePc?: string;
+	/** See HomePanel.imagePosition. */
+	imagePosition?: string;
+	/** See HomePanel.mark. */
+	mark?: { colour: string; widthPhone: number };
 }[] = [
 	// Maxa's axis is the widest (50-950) and its name the shortest, so it takes
 	// the weight wave; Quad Sans has the one weight, so it is typed.
@@ -1577,7 +1588,12 @@ const HOME_PANEL_STYLES: {
 		// Projects/brands/August/00_Typeface/PARADISE_Flare/Specimen_Cathedral/refs/hires
 		// (2026-12-12, "この画像でTopページの書体セクションにして").
 		image: '/images/home/paradise-flare.jpg',
-		imagePc: '/images/home/paradise-flare-pc.jpg'
+		imagePc: '/images/home/paradise-flare-pc.jpg',
+		// On a phone the picture is bare and the wordmark is laid over it at 90% of
+		// the screen's width (2026-12-12, "SP Topページのロゴも90vwまで大きくして");
+		// a baked one followed the crop, which changes with the screen's height.
+		imagePosition: '50% 25%',
+		mark: { colour: '#E99F9F', widthPhone: 0.9 }
 	},
 	{
 		slug: 'paradise-sans',
