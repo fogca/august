@@ -22,6 +22,8 @@ export interface FilmCanvasOptions {
 	box: { width: number; height: number };
 	/** The wordmark's width as a share of the canvas's. */
 	widthRatio: number;
+	/** The same on a phone (a viewport under 768 px wide), where it differs. */
+	widthRatioPhone?: number;
 	/** The still shown until the film has a frame. */
 	poster?: string;
 }
@@ -31,6 +33,8 @@ const EDGE_S = 0.001;
 /** Pixel density is capped: the film is 1920 px wide, more only costs memory. */
 const MAX_DPR = 2;
 const MAX_CANVAS_WIDTH = 3200;
+/** The page's phone breakpoint. */
+const PHONE = '(max-width: 767.98px)';
 
 export function filmCanvas(canvas: HTMLCanvasElement, options: FilmCanvasOptions) {
 	let o = options;
@@ -40,6 +44,7 @@ export function filmCanvas(canvas: HTMLCanvasElement, options: FilmCanvasOptions
 	let poster: HTMLImageElement | undefined;
 	let stopped = false;
 	let handle = 0;
+	const phone = window.matchMedia(PHONE);
 
 	function loadPoster() {
 		if (!o.poster) return;
@@ -86,7 +91,8 @@ export function filmCanvas(canvas: HTMLCanvasElement, options: FilmCanvasOptions
 		const n = o.colors.length;
 		if (!n) return;
 		const colour = o.colors[Math.floor((time + EDGE_S) / o.step) % n];
-		const s = (cw * o.widthRatio) / o.box.width;
+		const share = phone.matches ? (o.widthRatioPhone ?? o.widthRatio) : o.widthRatio;
+		const s = (cw * share) / o.box.width;
 		ctx.save();
 		ctx.translate((cw - o.box.width * s) / 2, (ch - o.box.height * s) / 2);
 		ctx.scale(s, s);

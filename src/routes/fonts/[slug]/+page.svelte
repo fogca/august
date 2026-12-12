@@ -479,6 +479,7 @@
 							d: CATHEDRAL_MARK.d,
 							box: CATHEDRAL_MARK.box,
 							widthRatio: top.mark.width,
+							widthRatioPhone: top.mark.widthPhone,
 							poster: top.poster
 						}}
 					></canvas>
@@ -1283,7 +1284,8 @@
 
 	/* The film and the wordmark are drawn together on this canvas (filmCanvas), over
 	   the <video>; the wordmark is 75% of the screen's width on a phone and on a PC
-	   alike (2026-12-12, "SP/PCでwidth: 75vw", `mark.width`), centred. */
+	   alike (2026-12-12, "SP/PCでwidth: 75vw", `mark.width`; 90% on a phone since the same
+	   day, `mark.widthPhone`), centred. */
 	.FontTop__canvas {
 		position: absolute;
 		inset: 0;

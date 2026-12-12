@@ -60,7 +60,7 @@ export type TopMedia =
 			altJa?: string;
 			/** The wordmark drawn over the film as a vector, in a colour per shot
 			 *  (see lib/actions/filmCanvas.ts); `step` seconds each, `width` the share of the screen's width. */
-			mark?: { colors: string[]; step: number; width: number };
+			mark?: { colors: string[]; step: number; width: number; widthPhone?: number };
 	  }
 	| {
 			kind: 'image';
@@ -216,6 +216,8 @@ export const TYPEFACE_PAGES: Record<string, TypefacePageContent> = {
 			mark: {
 				step: 0.8,
 				width: 0.75,
+				// 90% on a phone (2026-12-12, "SPではFontTop__mark {width90vwに").
+				widthPhone: 0.9,
 				colors: [
 					'#ACEC3D', // Brueghel & Rubens
 					'#FF6A00', // Newton
