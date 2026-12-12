@@ -121,7 +121,9 @@
 	// `tier` is null until the licensee picks a size: nothing else is shown, and
 	// nothing priced, before that.
 	let tier = $state<number | null>(null);
-	let uses = $state<Record<string, string>>({});
+	// The logo starts on (2026-12-12, at the user's request — "LOGOもデフォで選択させ
+	// たい(一応Xで消せるけど、見にくい感じで)"); a faint × in its row takes it off.
+	let uses = $state<Record<string, string>>({ logo: 'logo-1' });
 	let subcontractors = $state(0);
 	let domains = $state<string[]>([]);
 	let domainDraft = $state('');
@@ -325,6 +327,10 @@
 	 *  each style cheaper the more are picked — or, once picked, its share (the
 	 *  average of what is picked). */
 	function cellFor(pkg: FlatPackage, ids: string[], row: boolean) {
+		// A single style is always its full price here (2026-12-12, at the user's
+		// request — "Single Stylesのところでは金額変えないで"): what picking several
+		// takes off shows in the subtotal and the discount lines below.
+		if (row && ids.length === 1) return { price: optionPrice(pkg, ids), was: null };
 		const current = selectedOf(pkg);
 		let price: number | null;
 		if (!row || isComplete(pkg) || current.length === 0) {
@@ -377,26 +383,6 @@
 
 	const order = $derived(priceOrder(usesList, subcontractors));
 	const subOn = $derived(subcontractors > 0);
-
-	/** What a row adds to the total: with it on, against without it. */
-	function rowDelta(id: string): number | null {
-		if (!order) return null;
-		if (id === 'sub') {
-			const other = priceOrder(usesList, subcontractors > 0 ? 0 : 1);
-			return other ? Math.abs(order.total - other.total) : null;
-		}
-		const topping = TOPPINGS.find((t) => t.id === id);
-		if (!topping) return null;
-		const without = usesList.filter((u) => u.topping !== id);
-		const withIt = uses[id]
-			? usesList
-			: [...without, { topping: topping.id, option: topping.options[0].id }];
-		const a = priceOrder(withIt, subcontractors);
-		const b = priceOrder(without, subcontractors);
-		return a && b ? a.total - b.total : null;
-	}
-
-	const subDelta = $derived(rowDelta('sub'));
 
 	const lines = $derived(
 		orderPackages
@@ -605,7 +591,6 @@
 							{#if hasToppings}
 								{#each TOPPINGS as topping (topping.id)}
 									{@const on = uses[topping.id] !== undefined}
-									{@const delta = rowDelta(topping.id)}
 									<li class="Item" class:is-off={!on}>
 										<span class="Item__who">
 											<button
@@ -639,9 +624,16 @@
 												<T en={topping.options[0].label} ja={topping.options[0].labelJa} />
 											{/if}
 										</span>
-										<span class="Item__price"
-											>{delta !== null && delta > 0 ? `+${formatPrice(delta)}` : ''}</span
-										>
+										<span class="Item__price">
+											{#if topping.id === 'logo' && on}
+												<button
+													type="button"
+													class="Item__x"
+													aria-label={tr({ en: 'Remove Logo', ja: 'ロゴを外す' })}
+													onclick={() => toggleTopping(topping)}>×</button
+												>
+											{/if}
+										</span>
 									</li>
 									{#if topping.id === 'web' && on}
 										<!-- The Web license's domains -->
@@ -741,9 +733,7 @@
 										<T en={`+${SUB_PERCENT}% each`} ja={`1件につき+${SUB_PERCENT}%`} />
 									{/if}
 								</span>
-								<span class="Item__price"
-									>{subDelta !== null && subDelta > 0 ? `+${formatPrice(subDelta)}` : ''}</span
-								>
+								<span class="Item__price"></span>
 							</li>
 						</ul>
 					</section>
@@ -909,19 +899,6 @@
 							{/if}
 
 							<h3 class="Face__group"><T en="Single Styles" /></h3>
-							{#if !isComplete(pkg) && selectedOf(pkg).length > 0}
-								{@const picked = selectedOf(pkg)}
-								{@const total = optionPrice(pkg, picked)}
-								{@const cut = wasOf(pkg, picked.length, total)}
-								{@const each =
-									total !== null ? formatPrice(Math.round(total / picked.length)) : null}
-								<p class="Face__stage">
-									<T
-										en={`${picked.length} style${picked.length === 1 ? '' : 's'}${each !== null ? ` — ${each} each` : ''}${cut ? ` · −${cut.off}%` : ''}. Each style you add costs less.`}
-										ja={`${picked.length}スタイル${each !== null ? ` — 1スタイルあたり${each}` : ''}${cut ? ` · −${cut.off}%` : ''}。スタイルを追加するほど単価が下がります。`}
-									/>
-								</p>
-							{/if}
 							{#each allStyles(pkg) as id (id)}
 								{@const soon = toCome.includes(id)}
 								<button
@@ -1399,6 +1376,24 @@
 		font-size: 13px;
 		text-align: right;
 		font-variant-numeric: tabular-nums;
+	}
+
+	/* The logo's way off: there, but easy to miss. */
+	.Item__x {
+		padding: 0 2px;
+		border: 0;
+		background: transparent;
+		color: var(--color-text-mute) !important;
+		font: inherit;
+		font-size: 14px;
+		line-height: 1;
+		opacity: 0.35;
+		cursor: pointer;
+	}
+
+	.Item__x:hover,
+	.Item__x:focus-visible {
+		opacity: 0.9;
 	}
 
 	.Item.is-off .Item__price {

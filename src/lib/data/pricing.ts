@@ -41,7 +41,9 @@ export interface TierDef {
 // request — "Solo=1, S=~5, M~10, L~50, XL~100 Custom=100~でお問い合わせ"): the tiers
 // are SS (Solo & Student, 1 person, €60), S (5), M (10), L (50), XL (100) and Custom above 100,
 // which is a quote; Duo / Team / Studio / Agency / Brand became SS / S / M / L /
-// XL at the same rates, and Firm (500) went. Every price shown or charged is also rounded to €10
+// XL, and Firm (500) went. Also 2026-12-12 (the user: "Sサイズでは、書体は€100~"):
+// S went from €80 to €100 a style, and the others were set by Sam, for the
+// market: SS €60 stays the way in, then €100 / 150 / 250 / 400. Every price shown or charged is also rounded to €10
 // (roundTen), so the rates need not be tidy multiples of one another.
 export const TIER_DEFS: TierDef[] = [
 	{
@@ -58,7 +60,7 @@ export const TIER_DEFS: TierDef[] = [
 		label: 'Up to 5',
 		labelJa: '5名まで',
 		maxHeadcount: 5,
-		perStyleEur: 80
+		perStyleEur: 100
 	},
 	{
 		index: 3,
@@ -66,7 +68,7 @@ export const TIER_DEFS: TierDef[] = [
 		label: 'Up to 10',
 		labelJa: '10名まで',
 		maxHeadcount: 10,
-		perStyleEur: 120
+		perStyleEur: 150
 	},
 	{
 		index: 4,
@@ -74,7 +76,7 @@ export const TIER_DEFS: TierDef[] = [
 		label: 'Up to 50',
 		labelJa: '50名まで',
 		maxHeadcount: 50,
-		perStyleEur: 200
+		perStyleEur: 250
 	},
 	{
 		index: 5,
@@ -82,7 +84,7 @@ export const TIER_DEFS: TierDef[] = [
 		label: 'Up to 100',
 		labelJa: '100名まで',
 		maxHeadcount: 100,
-		perStyleEur: 320
+		perStyleEur: 400
 	},
 	// Index 6 (Firm, up to 500) is gone: above 100 people is a quote.
 	{
@@ -496,6 +498,17 @@ export interface ToppingDef {
 	options: ToppingOption[];
 }
 
+// Two steps (2026-12-12, the user's request — "Sサイズでは、書体は€100~で、Web,
+// Social, YouTubeではそれぞれ50ずつ加算、AppからBroadcastでは+100"): the light uses
+// (logo, web, social, YouTube) add half the size's per-style rate to every style,
+// the embedded ones (app, game, book, broadcast) add the whole of it — at S, €50 and
+// €100 on a €100 style. The logo is no longer a single fee for the license (it
+// was "fixed"): it is priced on every style like the rest, so one weight and the
+// whole family no longer sit close together. One volume each; a larger one is
+// a quote.
+const LIGHT_USE = 0.5;
+const EMBEDDED_USE = 1;
+
 // One row each on the purchase page (2026-12-02, the user's request): the app,
 // the game and the book are no longer one add-on, each is priced for itself.
 export const TOPPINGS: ToppingDef[] = [
@@ -505,11 +518,7 @@ export const TOPPINGS: ToppingDef[] = [
 		labelJa: 'ロゴ',
 		blurb: 'Your logo or wordmark, set in the font or drawn from it.',
 		blurbJa: 'フォントで組んだ、またはフォントをもとに描いたロゴやワードマーク。',
-		fixed: true,
-		options: [
-			{ id: 'logo-1', label: '1 logo', labelJa: 'ロゴ1点', ratio: 2 },
-			{ id: 'logo-3', label: 'Up to 3 logos', labelJa: 'ロゴ3点まで', ratio: 4 }
-		]
+		options: [{ id: 'logo-1', label: '1 logo', labelJa: 'ロゴ1点', ratio: LIGHT_USE }]
 	},
 	{
 		id: 'web',
@@ -518,9 +527,7 @@ export const TOPPINGS: ToppingDef[] = [
 		blurb: 'Your own website(s), by web font, registered by domain.',
 		blurbJa: '自社のWebサイトでのWebフォントとしての使用。ドメインごとに登録します。',
 		options: [
-			{ id: 'web-100k', label: 'Up to 100K views / month', labelJa: '月間10万PVまで', ratio: 0.3 },
-			{ id: 'web-500k', label: 'Up to 500K views / month', labelJa: '月間50万PVまで', ratio: 0.6 },
-			{ id: 'web-1m', label: 'Up to 1M views / month', labelJa: '月間100万PVまで', ratio: 1 }
+			{ id: 'web-100k', label: 'Up to 100K views / month', labelJa: '月間10万PVまで', ratio: LIGHT_USE }
 		]
 	},
 	{
@@ -529,10 +536,7 @@ export const TOPPINGS: ToppingDef[] = [
 		labelJa: 'SNS',
 		blurb: 'Your social media posts and profiles.',
 		blurbJa: '自社のSNSの投稿やプロフィールでの使用。',
-		options: [
-			{ id: 'social', label: 'Up to 3 accounts', labelJa: '3アカウントまで', ratio: 0.2 },
-			{ id: 'social-10', label: 'Up to 10 accounts', labelJa: '10アカウントまで', ratio: 0.4 }
-		]
+		options: [{ id: 'social', label: 'Up to 3 accounts', labelJa: '3アカウントまで', ratio: LIGHT_USE }]
 	},
 	{
 		id: 'youtube',
@@ -540,10 +544,7 @@ export const TOPPINGS: ToppingDef[] = [
 		labelJa: 'YouTube',
 		blurb: 'Your YouTube channel — thumbnails, titles and captions in your videos.',
 		blurbJa: '自社のYouTubeチャンネルでの使用（サムネイル、タイトル、動画内のテロップ）。',
-		options: [
-			{ id: 'youtube', label: '1 channel', labelJa: '1チャンネル', ratio: 0.2 },
-			{ id: 'youtube-3', label: 'Up to 3 channels', labelJa: '3チャンネルまで', ratio: 0.4 }
-		]
+		options: [{ id: 'youtube', label: '1 channel', labelJa: '1チャンネル', ratio: LIGHT_USE }]
 	},
 	{
 		id: 'app',
@@ -556,7 +557,7 @@ export const TOPPINGS: ToppingDef[] = [
 				id: 'app',
 				label: 'Apps and server software',
 				labelJa: 'アプリ・サーバー用ソフトウェア',
-				ratio: 1
+				ratio: EMBEDDED_USE
 			}
 		]
 	},
@@ -566,7 +567,7 @@ export const TOPPINGS: ToppingDef[] = [
 		labelJa: 'ゲーム',
 		blurb: 'Embedded in a game.',
 		blurbJa: 'ゲームへの埋め込み。',
-		options: [{ id: 'game', label: 'Games', labelJa: 'ゲーム', ratio: 1 }]
+		options: [{ id: 'game', label: 'Games', labelJa: 'ゲーム', ratio: EMBEDDED_USE }]
 	},
 	{
 		id: 'book',
@@ -575,7 +576,7 @@ export const TOPPINGS: ToppingDef[] = [
 		blurb: 'Embedded in an e-book. Printed books are ordinary print work, already covered.',
 		blurbJa:
 			'電子書籍への埋め込み。紙の書籍は通常の印刷物として、すでにライセンスに含まれています。',
-		options: [{ id: 'book', label: 'E-books', labelJa: '電子書籍', ratio: 0.5 }]
+		options: [{ id: 'book', label: 'E-books', labelJa: '電子書籍', ratio: EMBEDDED_USE }]
 	},
 	{
 		id: 'broadcast',
@@ -588,7 +589,7 @@ export const TOPPINGS: ToppingDef[] = [
 				id: 'broadcast',
 				label: 'Film, TV and advertising',
 				labelJa: '映画・テレビ・広告',
-				ratio: 1.5
+				ratio: EMBEDDED_USE
 			}
 		]
 	}
@@ -662,6 +663,8 @@ export function normalizeDomain(input: string): string | null {
 // steps depend on the package's own Essentials count, not on a fraction of the
 // family, so a seven-style and a twenty-style family read alike.
 
+/** The style count the ladder's discount starts at. */
+export const LADDER_FROM = 3;
 export const ESSENTIALS_DISCOUNT = 0.3;
 export const COMPLETE_DISCOUNT = 0.5;
 
@@ -698,6 +701,10 @@ export function ladderRate(pkg: PackageDef, styleCount: number): number {
 	if (styleCount >= total) return COMPLETE_DISCOUNT;
 	const essentials = pkg.essentials?.length ?? 0;
 	if (essentials < 2 || essentials >= total) return 0;
+	// Two styles pay in full; the discount starts with the third (2026-12-12, the
+	// user's request — "Single Stylesは2スタイルでは割引されないように。3スタイルから").
+	// A package whose Essentials are fewer than that keeps its own.
+	if (styleCount < LADDER_FROM && styleCount < essentials) return 0;
 	if (styleCount <= essentials) return (ESSENTIALS_DISCOUNT * (styleCount - 1)) / (essentials - 1);
 	return (
 		ESSENTIALS_DISCOUNT +
