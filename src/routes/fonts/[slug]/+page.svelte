@@ -541,7 +541,7 @@
 	{/snippet}
 
 	<!-- The slides, the width of the screen, and the line under them. Straight
-	     after the intro where the page says so, else under the three specimens. -->
+	     after the intro, on every page (2026-12-12, "それは全書体共通で"). -->
 	{#snippet slideshow()}
 		{#if content?.slides.length}
 			<Slider
@@ -714,7 +714,7 @@
 		{/if}
 	</section>
 
-	{#if content?.slidesAfterIntro}
+	{#if content}
 		{#key tf.slug}
 			{@render slideshow()}
 		{/key}
@@ -797,9 +797,6 @@
 					buyHref={canBuy ? buyHref : undefined}
 				/>
 			</div>
-			{#if !content.slidesAfterIntro}
-				{@render slideshow()}
-			{/if}
 		{/key}
 	{/if}
 

@@ -78,6 +78,8 @@ export interface TypefacePageContent {
 	subhead: string;
 	/** Running text in Regular, in columns. */
 	body: string;
+	/** Shown straight after the intro (the styles and the spec lines), on every page
+	 *  (2026-12-12, 「それは全書体共通で」). */
 	slides: Slide[];
 	/** A line under the slides: what the pictures are. */
 	slidesNote?: string;
@@ -87,9 +89,6 @@ export interface TypefacePageContent {
 	 *  name on the colour band. A film or a picture replaces it, and the name is
 	 *  in the media itself (the page keeps an h1 for screen readers). */
 	top?: TopMedia;
-	/** Show the slides straight after the intro (the styles and the spec lines)
-	 *  instead of after the three specimens. */
-	slidesAfterIntro?: boolean;
 	features?: OtFeature[];
 	/** The OpenType section; none for a font with no features to switch. */
 	tiles?: FeatureTile[];
@@ -232,8 +231,6 @@ export const TYPEFACE_PAGES: Record<string, TypefacePageContent> = {
 			altJa:
 				'St. Paradise & Anne Cathedralのフィルム。肖像画、彫刻、絵画、聖堂の内部が素早く切り替わり、大聖堂の名前が重なる'
 		},
-		// The slides come straight after the intro (代表 2026-12-12: 「画像スライダーは書体概要セクションが終わったら」).
-		slidesAfterIntro: true,
 		subhead:
 			'Cut, not drawn: each stroke ends a little wider than it runs, and the line holds the light.',
 		body: PARADISE_TESTER_TEXT,
