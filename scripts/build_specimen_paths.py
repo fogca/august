@@ -51,7 +51,7 @@ SPECIMENS = {
         [["Basel", "Zürich", "Signal", "1963"], ["Dresden", "Leipzig", "Plakat", "c. 1969"]],
     ),
     "tf-humorist": (
-        "static/fonts/Ango-VF59.woff2",
+        "static/fonts/Ango-VF60.woff2",
         450,
         [["Euston", "Brighton", "Express", "1928"], ["Railway", "Penzance", "Terminus", "No. 7"]],
     ),

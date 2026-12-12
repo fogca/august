@@ -359,7 +359,7 @@ const ANGO_TESTER_TEXTS: Record<
  *  draw on it by length — the first paragraph at 48px, the first four at
  *  19px, all six at 14px. Every character is in Ango-VF43's cmap. Quotes
  *  and apostrophes are set straight (" '): Ango-VF43's curly ones (“ ” ‘ ’)
- *  are still drafts that read as primes and backticks. */
+ *  were drafts that read as primes and backticks (drawn again in VF60). */
 const ALICE_PARAGRAPHS = [
 	"Alice was beginning to get very tired of sitting by her sister on the bank, and of having nothing to do: once or twice she had peeped into the book her sister was reading, but it had no pictures or conversations in it, \"and what is the use of a book,\" thought Alice \"without pictures or conversations?\"",
 	"So she was considering in her own mind (as well as she could, for the hot day made her feel very sleepy and stupid), whether the pleasure of making a daisy-chain would be worth the trouble of getting up and picking the daisies, when suddenly a White Rabbit with pink eyes ran close by her.",
@@ -1241,13 +1241,13 @@ export const TYPEFACES: Typeface[] = [
 			formats: 'OTF, TTF, WOFF2',
 			// Every glyph a user can reach — mapped characters plus the forms the
 			// OpenType features swap in — .notdef aside (2026-12-10, at the user's
-			// request — "全書体正確なグリフ数にして欲しい"). Measured from Ango-VF59.woff2.
-			glyphs: '248',
-			languages: '92'
+			// request — "全書体正確なグリフ数にして欲しい"). Measured from Ango-VF60.woff2.
+			glyphs: '249',
+			languages: '93'
 		},
 		// Now a real variable font — all 10 named stops are genuine
 		// interpolation between the drawn Hair/Ultra masters (Ango-VF34: 2026-11-06
-		// counts above are the shipped cmap, 234, and Hyperglot verified, 92).
+		// counts above are the shipped cmap, 239, and Hyperglot verified, 93).
 		weights: ANGO_WEIGHTS,
 		overview: { groups: HUMORIST_GLYPH_GROUPS, metrics: HUMORIST_METRICS },
 		information: { features: HUMORIST_FEATURES, languages: HUMORIST_LANGUAGES },

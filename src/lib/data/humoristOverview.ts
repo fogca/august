@@ -23,8 +23,8 @@ export interface MetricLine {
 }
 
 export const HUMORIST_GLYPH_GROUPS: GlyphGroup[] = [
-	{ title: 'Basic Latin', chars: ' !"#$%&\'()*+,-./0123456789:;<=>?ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~' },
-	{ title: 'Latin-1 Supplement', chars: '¡¢¤¥¦§¨©ª«¬®¯°±²³´µ¶·¸¹º»¼½¾¿ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖ×ØÙÚÛÜÝÞàáâãäåæçèéêëìíîïðñòóôõö÷øùúûüýþÿ' },
+	{ title: 'Basic Latin', chars: ' !"#$%&\'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~' },
+	{ title: 'Latin-1 Supplement', chars: '¡¢£¤¥¦§¨©ª«¬®¯°±²³´µ¶·¸¹º»¼½¾¿ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖ×ØÙÚÛÜÝÞßàáâãäåæçèéêëìíîïðñòóôõö÷øùúûüýþÿ' },
 	{ title: 'Latin Extended-A', chars: 'ĀāĒēĪīıŌōŒœŠšŪūŸŽž' },
 	{ title: 'Latin Extended-B', chars: 'ƒ' },
 	{ title: 'Spacing Modifier Letters', chars: 'ˆ˜' },
@@ -75,6 +75,7 @@ export const HUMORIST_LANGUAGES: string[] = [
 	'Fijian',
 	'French',
 	'Friulian',
+	'German',
 	'Gheg Albanian',
 	'Gilbertese',
 	'Gusii',
