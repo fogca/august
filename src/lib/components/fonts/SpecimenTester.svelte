@@ -495,6 +495,7 @@
 
 		.Specimen__bar {
 			padding: 3px 10px 5px;
+			font-size: 10.5px;
 		}
 
 		.Specimen__caption {
