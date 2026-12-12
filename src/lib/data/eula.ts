@@ -241,6 +241,7 @@ export const EULA_SECTIONS: EulaSection[] = [
 			'Article 4.5/4.6 (no derivative typeface, no logo-resale-as-font) carried over from the original Desktop-licence draft by convention — confirm they match how Paradise Type wants client logo work treated.',
 			"Liability cap and termination clauses (Articles 5–6) are real legal disclaimers — recommend a lawyer's review pass, particularly the liability cap, the undefined 'reasonable time to cure', and Japan's Consumer Contract Act / APPI.",
 			'No specific court/venue is named for disputes (only "governed by the laws of Japan") — add one (e.g. Nagoya District Court) if a named jurisdiction is wanted.',
+			'Naming (2026-12-13: a €500 Add-on that lets the Licensee call a typeface by its own company name) and Third Party & Clients (replacing the per-count Subcontractors Add-on on /buy) are not yet reflected in the Articles: Naming needs a clause on what renaming covers (name only, files unchanged) and on how it sits with Articles 4.5/4.6 (no derivative typeface) — for the lawyer review.',
 			'Tiers renamed on 2026-12-12 (SS Solo & Student 1 person, S up to 5, M up to 10, L up to 50, XL up to 100; Custom above 100 is a quote; Firm removed). Articles 1.x and 2.7 and the heading were reworded to match; the lawyer review above should cover them.'
 		]
 	}

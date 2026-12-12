@@ -473,7 +473,8 @@ export type ToppingId =
 	| 'game'
 	| 'book'
 	| 'broadcast'
-	| 'thirdparty';
+	| 'thirdparty'
+	| 'naming';
 
 export interface ToppingOption {
 	id: string;
@@ -494,6 +495,9 @@ export interface ToppingDef {
 	 *  a logo costs the same whether it's set in one weight or in all of them
 	 *  (2026-12-02, the user's request). The package discounts don't touch it. */
 	fixed?: boolean;
+	/** A flat price in euros, once for the typeface, whatever the size and the styles
+	 *  (added to a fixed topping's ratio × the rate, which is nothing for it). */
+	flatEur?: number;
 	/** The volume it is bought at; a topping with several lists them in a select,
 	 *  one with a single option shows it as the row's note. */
 	options: ToppingOption[];
@@ -508,6 +512,10 @@ export interface ToppingDef {
 // whole family no longer sit close together. One volume each; a larger one is
 // a quote.
 const LIGHT_USE = 0.5;
+// Naming a typeface after the licensee (2026-12-13, the user's request — "書体の
+// 命名…高くてもいい"; €500, a flat price for the license whatever its size and
+// styles): once for each typeface, outside every discount.
+const NAMING_EUR = 500;
 const EMBEDDED_USE = 1;
 
 // One row each on the purchase page (2026-12-02, the user's request): the app,
@@ -610,6 +618,18 @@ export const TOPPINGS: ToppingDef[] = [
 				ratio: LIGHT_USE
 			}
 		]
+	},
+	{
+		id: 'naming',
+		label: 'Naming',
+		labelJa: '書体の命名',
+		blurb: 'Call the typeface by your own company name and use it that way in your products.',
+		blurbJa: '書体に自社の名前をつけ、その名前で製品に使用する権利。',
+		fixed: true,
+		flatEur: NAMING_EUR,
+		options: [
+			{ id: 'naming', label: 'Under your own name', labelJa: '自社名で命名', ratio: 0 }
+		]
 	}
 ];
 
@@ -634,6 +654,13 @@ export function getToppingOption(
 /** The ratios of the toppings that are priced on every style, or (with `fixed`)
  *  of those priced once for the license; unknown ones count for nothing — the
  *  order check refuses them before a price is taken. */
+export function usesFlatEur(uses: Use[]): number {
+	return uses.reduce(
+		(sum, use) => sum + (getToppingOption(use.topping, use.option)?.topping.flatEur ?? 0),
+		0
+	);
+}
+
 export function usesRatio(uses: Use[], fixed = false): number {
 	return uses.reduce((sum, use) => {
 		const found = getToppingOption(use.topping, use.option);
@@ -745,7 +772,7 @@ function discountRateFor(pkg: PackageDef, styles: StyleSelection): number {
 function fixedEur(pkg: PackageDef, tierIndex: number, uses: Use[]): number {
 	const rate = getTierDef(tierIndex)?.perStyleEur;
 	if (!rate || pkg.licensing !== 'toppings') return 0;
-	return roundTen(rate * usesRatio(uses, true));
+	return roundTen(rate * usesRatio(uses, true)) + usesFlatEur(uses);
 }
 
 // Gross EUR for a given package × tier × selected styles (× the toppings, for a

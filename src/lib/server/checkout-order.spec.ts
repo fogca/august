@@ -320,6 +320,28 @@ describe('buildOrder — the logo is priced on every style, like the other light
 	});
 });
 
+describe('buildOrder — Third Party & Clients and Naming', () => {
+	const total = (uses: unknown, styles = ALL_GAMMA, tier = TEAM) => {
+		const r = buildOrder(form([{ pkg: GAMMA.id, tier, styles }], withUses(uses)), CATALOGUE);
+		return r.ok ? r.order.total : NaN;
+	};
+	const bare = total([]);
+
+	it('prices Third Party & Clients like the other light uses: half the rate on every style', () => {
+		expect(total([{ topping: 'thirdparty', option: 'thirdparty' }]) - bare).toBe(
+			total([{ topping: 'web', option: 'web-100k' }]) - bare
+		);
+	});
+
+	it('charges Naming a flat €500 for the typeface, whatever the size and the styles', () => {
+		const naming = [{ topping: 'naming', option: 'naming' }];
+		// The early-access fixture takes ×0.4 off the lot: €500 → €200.
+		expect(total(naming) - bare).toBe(200);
+		expect(total(naming, ['10'], TEAM) - total([], ['10'], TEAM)).toBe(200);
+		expect(total(naming, ALL_GAMMA, STUDIO) - total([], ALL_GAMMA, STUDIO)).toBe(200);
+	});
+});
+
 describe('buildOrder — app, game and book are toppings of their own', () => {
 	it('prices each on its own ratio, not as one add-on', () => {
 		const all = [
