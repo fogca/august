@@ -129,10 +129,6 @@
 		)
 	);
 	const label = $derived(named.label);
-	/** The weight label and "OT Features" are set in the tester's own weight
-	 *  (2026-12-12, at the user's request — "Weight表記やOT Featuresはそのテスターの
-	 *  ウェイトと合わせて"). */
-	const barWeight = $derived(`font-variation-settings: 'wght' ${current}; font-weight: ${current};`);
 	const isOn = (f: OtFeature) => (off[f.tag] === undefined ? Boolean(f.on) : !off[f.tag]);
 	const featureSettings = $derived(
 		features?.map((f) => `"${f.tag}" ${isOn(f) ? 1 : 0}`).join(', ')
@@ -169,7 +165,7 @@
 <div class="Specimen">
 	<div class="Specimen__bar" class:is-open={adjusting}>
 		<span class="Specimen__name">{name}</span>
-		<label class="Specimen__style" style={barWeight}>
+		<label class="Specimen__style">
 			<span class="Specimen__caption" aria-hidden="true">{label}</span>
 			<select
 				class="Specimen__select"
@@ -258,7 +254,7 @@
 				{/each}
 			</div>
 			{#if features?.length}
-				<details class="Specimen__features" bind:this={menu} style={barWeight}>
+				<details class="Specimen__features" bind:this={menu}>
 					<summary class="Specimen__caption">OT Features</summary>
 					<div class="Specimen__menu">
 						{#each features as f (f.tag)}
@@ -366,6 +362,20 @@
 		border-top: 1px solid var(--color-line);
 		font-size: 12px;
 		line-height: 1.4;
+	}
+
+	/* The weight's name and "OT Features" are always in Humorist (Ango) at the
+	   site's regular weight, whatever the face being tried (2026-12-12, at the
+	   user's request — "Weight名とかOT Featuresとかは、書体はHUMORIST fw-regularで固定
+	   しようか"; it first followed the tester's weight). The page forces the face on
+	   every element with !important, so this is as specific as it takes to win. */
+	.Specimen__bar .Specimen__style,
+	.Specimen__bar .Specimen__style :global(*),
+	.Specimen__bar .Specimen__features,
+	.Specimen__bar .Specimen__features :global(*) {
+		font-family: 'Ango', 'Norma', sans-serif !important;
+		font-weight: var(--fw-regular);
+		font-variation-settings: normal;
 	}
 
 	.Specimen__style {
@@ -476,6 +486,21 @@
 	   lets its children into the bar's own order (display: contents); the bar's
 	   ::before is the break before the second line. */
 	@media (max-width: 767.98px) {
+		/* The phone's tester runs to the edges, its bar a little inset (2026-12-12,
+		   at the user's request — "SP Tester .Specimen {padding: 0 / .Specimen__bar
+		   {padding: 3px 10px 5px; / .Specimen__caption {gap: 3px"). */
+		.Specimen {
+			padding: 0;
+		}
+
+		.Specimen__bar {
+			padding: 3px 10px 5px;
+		}
+
+		.Specimen__caption {
+			gap: 3px;
+		}
+
 		/* More specific than the base .Specimen__end rule further down. */
 		.Specimen__bar .Specimen__end {
 			display: contents;
