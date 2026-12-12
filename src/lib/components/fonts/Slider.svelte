@@ -11,6 +11,9 @@
 
 	let { slides, label }: { slides: Slide[]; label: string } = $props();
 
+	/** The arrows and the "1 / 9" count are not shown for now (2026-12-12, "<6/7>など
+	 *  は一旦非表示で"); the strip is dragged or swiped. */
+	const SHOW_CONTROLS = false;
 	/** How close (px) to the end counts as being at it. */
 	const END_SLACK = 4;
 
@@ -82,7 +85,7 @@
 		{/each}
 	</div>
 
-	{#if slides.length > 1}
+	{#if SHOW_CONTROLS && slides.length > 1}
 		<div class="Slider__controls">
 			<button
 				type="button"

@@ -558,11 +558,8 @@
 				label={t({ en: `${tf.name} in use`, ja: `${tf.name}の使用例` })}
 			/>
 		{/if}
-		{#if content?.slidesNote}
-			<p class="SlidesNote">
-				<T en={content.slidesNote} ja={content.slidesNoteJa} />
-			</p>
-		{/if}
+		<!-- The line under the slides (`slidesNote`, "Concept work. ...") is not shown
+		     (2026-12-12, "Concept work~~~などの文章は無くして"); the text stays in the data. -->
 	{/snippet}
 
 	<!-- Spec lines (two columns) and the description, under a rule -->
@@ -1250,13 +1247,6 @@
 		.FontTitle__meta {
 			display: none;
 		}
-	}
-
-	.SlidesNote {
-		margin: 0;
-		padding: 10px var(--padding) 14px;
-		font-size: 12px;
-		opacity: 0.6;
 	}
 
 	/* ── Intro: spec lines, description, gallery ── */
