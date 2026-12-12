@@ -47,6 +47,8 @@
 	import { dragScroll } from '$lib/actions/dragScroll';
 	import { fitText } from '$lib/actions/fitText';
 	import { playInView } from '$lib/actions/playInView';
+	import { filmMark } from '$lib/actions/filmMark';
+	import { CATHEDRAL_MARK } from '$lib/data/cathedralMark.js';
 	import TitleOutline from '$lib/components/fonts/TitleOutline.svelte';
 	import { TITLE_PATHS } from '$lib/data/titlePaths.js';
 	import GlyphSet from '$lib/components/fonts/GlyphSet.svelte';
@@ -459,7 +461,20 @@
 					disablepictureinpicture
 					aria-label={t({ en: top.alt, ja: top.altJa })}
 					use:playInView
+					use:filmMark={top.mark ?? { colors: [], step: 1 }}
 				></video>
+				{#if top.mark}
+					<!-- The wordmark, a vector over the film so it stays sharp at any
+					     size; its colour follows the shot (filmMark). -->
+					<svg
+						class="FontTop__mark"
+						viewBox={CATHEDRAL_MARK.viewBox}
+						aria-hidden="true"
+						focusable="false"
+					>
+						<path d={CATHEDRAL_MARK.d} fill="currentColor" />
+					</svg>
+				{/if}
 			{:else}
 				<img
 					class="FontTop__media"
@@ -1259,6 +1274,19 @@
 		height: 100%;
 		object-fit: cover;
 		background: var(--tf-ink);
+	}
+
+	/* The wordmark: 60% of the screen's width, centred on the film (the film's
+	   own width is the screen's in both the cover and the contain case). */
+	.FontTop__mark {
+		position: absolute;
+		left: 50%;
+		top: 50%;
+		width: 60vw;
+		height: auto;
+		transform: translate(-50%, -50%);
+		color: var(--film-mark, #fff);
+		pointer-events: none;
 	}
 
 	.FontTop .FontTop__veil {

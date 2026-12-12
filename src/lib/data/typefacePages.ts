@@ -58,6 +58,9 @@ export type TopMedia =
 			height: number;
 			alt: string;
 			altJa?: string;
+			/** The wordmark drawn over the film as a vector, in a colour per shot
+			 *  (see lib/actions/filmMark.ts); `step` seconds each. */
+			mark?: { colors: string[]; step: number };
 	  }
 	| {
 			kind: 'image';
@@ -203,10 +206,28 @@ export const TYPEFACE_PAGES: Record<string, TypefacePageContent> = {
 		// Projects/brands/August/00_Typeface/PARADISE_Flare/Specimen_Cathedral.
 		top: {
 			kind: 'video',
-			src: '/videos/flare_cathedral_top_v3_1920x1280_30fps.mp4',
-			poster: '/videos/flare_cathedral_top_v3_poster.jpg',
+			src: '/videos/flare_cathedral_top_v4_1920x1280_30fps.mp4',
+			poster: '/videos/flare_cathedral_top_v4_poster.jpg',
 			width: 1920,
 			height: 1280,
+			// v4 has no wordmark in it: it is drawn over the film (the picture was soft
+			// at the letters' edges as video). Colours follow the Figma poster set, one
+			// per shot, in the film's order.
+			mark: {
+				step: 0.8,
+				colors: [
+					'#ACEC3D', // Brueghel & Rubens
+					'#FF6A00', // Newton
+					'#EF552B', // Wren's section
+					'#E99F9F', // Cole
+					'#8E56D8', // Malton
+					'#6C6EFF', // Romney
+					'#00857E', // Chichester elevation
+					'#FFB200', // Reynolds
+					'#E99F9F', // Rembrandt
+					'#6C6EFF' // Madonna and Child
+				]
+			},
 			alt: 'A film for St. Paradise & Anne Cathedral: portraits, sculpture, paintings and interiors cut in quick succession under the cathedral’s name',
 			altJa:
 				'St. Paradise & Anne Cathedralのフィルム。肖像画、彫刻、絵画、聖堂の内部が素早く切り替わり、大聖堂の名前が重なる'
