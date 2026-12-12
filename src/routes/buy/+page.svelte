@@ -1562,8 +1562,10 @@
 		--dot-inner: #fff;
 	}
 
+	/* The violet of the home page's opening (--opening-ground, HomeTop.svelte), at
+	   the user's request — "Cartの背景色、OPアニメーションの背景色にして". */
 	.Yours {
-		background: #000;
+		background: #4640a0;
 		color: #fff;
 		--mute: rgba(255, 255, 255, 0.55);
 		--rule: rgba(255, 255, 255, 0.25);
