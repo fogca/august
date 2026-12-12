@@ -981,7 +981,7 @@ export const TYPEFACES: Typeface[] = [
 			formats: 'OTF, TTF, WOFF2',
 			// Every glyph a user can reach — mapped characters plus the forms the
 			// OpenType features swap in — .notdef aside (2026-12-10, at the user's
-			// request — "全書体正確なグリフ数にして欲しい"). Measured from ParadiseDisplay-VF16.woff2.
+			// request — "全書体正確なグリフ数にして欲しい"). Measured from ParadiseDisplay-VF17.woff2.
 			glyphs: '528',
 			languages: '108'
 		},
